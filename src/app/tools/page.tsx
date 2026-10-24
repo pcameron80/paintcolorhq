@@ -11,7 +11,7 @@ import "../redesign.css";
 
 const TITLE = "Free Paint Color Tools: Visualizer & Calculator";
 const DESCRIPTION =
-  "Free paint tools: palette generator, room visualizer, photo color identifier and paint calculator. Preview colors, match photos, estimate how much to buy.";
+  "Free paint tools: hex to paint color matcher, LRV finder, palette generator, room visualizer, photo color identifier and paint calculator.";
 const URL = "https://www.paintcolorhq.com/tools";
 
 export const metadata: Metadata = {
@@ -35,6 +35,20 @@ const tools = [
     description:
       `Upload a photo and click a spot, or type a hex code, to find the closest paint colors among 26,000+ colors from ${BRAND_COUNT} brands.`,
     href: "/tools/color-identifier",
+  },
+  {
+    title: "Hex to Paint Color",
+    art: "hex",
+    description:
+      "Enter a hex or RGB code and get the closest current paint color from each of 13 brands, with closeness and LRV.",
+    href: "/tools/hex-to-paint-color",
+  },
+  {
+    title: "LRV Finder",
+    art: "lrv",
+    description:
+      "Find Sherwin-Williams, Benjamin Moore, Behr and Dutch Boy colors by light reflectance value, brand and color family.",
+    href: "/tools/lrv-finder",
   },
   {
     title: "Room Color Visualizer",
@@ -97,6 +111,28 @@ function ToolArt({ kind }: { kind: string }) {
       </div>
     );
   }
+  if (kind === "hex") {
+    return (
+      <div className="pch-art" role="img" aria-label={`The hex code ${set.source.hex} matched to the closest color in each brand`} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 112 }}>
+        <div style={{ backgroundColor: set.source.hex, display: "grid", alignContent: "end", padding: 12 }}><span className="mono" style={{ fontSize: 14 }}>{set.source.hex}</span></div>
+        <div style={{ display: "grid", alignContent: "center", gap: 6, padding: 12 }}>
+          {set.matches.slice(0, 3).map((m) => (
+            <span key={m.name} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}><b className="pch-dot" style={{ backgroundColor: m.hex }} />{m.brand}</span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (kind === "lrv") {
+    const steps = ["#f4f1ea", "#d9d4c8", "#b7b0a0", "#8d8676", "#5f594d"];
+    return (
+      <div className="pch-art" role="img" aria-label="Paint colors ordered from high to low light reflectance value" style={{ minHeight: 112, display: "grid", gridTemplateColumns: "repeat(5, 1fr)" }}>
+        {steps.map((c, i) => (
+          <div key={c} style={{ backgroundColor: c, display: "grid", alignContent: "end", padding: 8, fontSize: 13, color: i > 2 ? "#fff" : "#161935" }}>{["85", "68", "50", "34", "18"][i]}</div>
+        ))}
+      </div>
+    );
+  }
   if (kind === "room") {
     return (
       <div className="pch-art" aria-hidden="true" style={{ aspectRatio: "16 / 7", display: "flex" }}>
@@ -145,15 +181,17 @@ export default function ToolsPage() {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "ItemList",
         name: "Paint Tools",
-        description: "Free paint tools: palette generator, room color visualizer, photo color identifier, paint calculator, and side-by-side color comparison.",
-        numberOfItems: 6,
+        description: "Free paint tools: hex to paint color matcher, LRV finder, palette generator, room color visualizer, photo color identifier, paint calculator, and side-by-side color comparison.",
+        numberOfItems: 8,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Paint Calculator", url: "https://www.paintcolorhq.com/tools/paint-calculator" },
           { "@type": "ListItem", position: 2, name: "Photo Color Identifier", url: "https://www.paintcolorhq.com/tools/color-identifier" },
-          { "@type": "ListItem", position: 3, name: "Room Color Visualizer", url: "https://www.paintcolorhq.com/tools/room-visualizer" },
-          { "@type": "ListItem", position: 4, name: "Paint Color Palette Generator", url: "https://www.paintcolorhq.com/tools/palette-generator" },
-          { "@type": "ListItem", position: 5, name: "Compare Paint Colors", url: "https://www.paintcolorhq.com/compare" },
-          { "@type": "ListItem", position: 6, name: "Embed the Match Widget", url: "https://www.paintcolorhq.com/embed" },
+          { "@type": "ListItem", position: 3, name: "Hex to Paint Color", url: "https://www.paintcolorhq.com/tools/hex-to-paint-color" },
+          { "@type": "ListItem", position: 4, name: "LRV Finder", url: "https://www.paintcolorhq.com/tools/lrv-finder" },
+          { "@type": "ListItem", position: 5, name: "Room Color Visualizer", url: "https://www.paintcolorhq.com/tools/room-visualizer" },
+          { "@type": "ListItem", position: 6, name: "Paint Color Palette Generator", url: "https://www.paintcolorhq.com/tools/palette-generator" },
+          { "@type": "ListItem", position: 7, name: "Compare Paint Colors", url: "https://www.paintcolorhq.com/compare" },
+          { "@type": "ListItem", position: 8, name: "Embed the Match Widget", url: "https://www.paintcolorhq.com/embed" },
         ],
       }} />
       <JsonLd data={{
@@ -220,6 +258,8 @@ export default function ToolsPage() {
           <div className="pch-prose">
             <p><strong>Paint Calculator</strong>: before ordering. A gallon of interior wall paint covers about 350 to 450 sq ft per coat on primed drywall, depending on the product&apos;s data sheet. Two coats is standard for a color change, and darker colors often need a tinted primer plus two topcoats. The calculator subtracts doors and windows and also handles ceilings, doors, cabinets and exteriors.</p>
             <p><strong>Photo Color Identifier</strong>: when you already have a color you love but don&apos;t know its name. Works best on interior walls photographed in natural light. Results are ranked by Delta E distance, so the top match is the closest, not necessarily the one you expected.</p>
+            <p><strong>Hex to Paint Color</strong>: when a designer, a brand guide or a website gives you a hex or RGB code instead of a paint name. You get the closest current color in each of 13 brands, with a plain-language closeness label, so you can see which brands have a near match and which do not.</p>
+            <p><strong>LRV Finder</strong>: when you know how light the color needs to be. Filter Sherwin-Williams, Benjamin Moore, Behr and Dutch Boy colors by LRV range, brand and family, for example the brightest whites for a ceiling or a trim white a set number of points above the wall.</p>
             <p><strong>Room Color Visualizer</strong>: for testing combinations before buying samples. Tests walls, an accent wall, trim and window frames in 10 reference rooms. Useful for catching clashes before committing to a $60 quart you won&apos;t end up using.</p>
             <p><strong>Palette Generator</strong>: when you&apos;re starting from a single color you already like. Builds five palettes (warm, cool, complementary contrast, analogous and earthy), each with Walls, Trim, Accent and Pop colors matched to real paint, not abstract hex values.</p>
             <p><strong>Compare Paint Colors</strong>: when you are down to two candidates, or want to know whether a cheaper brand&apos;s color is a stand-in for the one you picked. It shows both swatches with hex, RGB and LRV and gives one verdict (nearly identical, very similar or visible difference), then links to a room preview of the pair.</p>

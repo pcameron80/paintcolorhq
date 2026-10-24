@@ -1,6 +1,7 @@
 import { AdUnit } from "@/components/ad-unit";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SearchResults } from "./search-results";
@@ -62,7 +63,7 @@ export default function SearchPage() {
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-6">Search tips</h2>
           <p className="mb-4"><strong>By name.</strong> Partial names work: &ldquo;agreeable&rdquo; finds Agreeable Gray and &ldquo;chantilly&rdquo; finds Chantilly Lace. &ldquo;Grey&rdquo; and &ldquo;gray&rdquo; are the same search. Add a brand to narrow the results, as in &ldquo;Behr Swiss Coffee&rdquo; or &ldquo;Sherwin Williams Alabaster&rdquo;. If that brand has no match, you see every brand&apos;s matches instead.</p>
           <p className="mb-4"><strong>By color number.</strong> Type the number the way it appears on the chip or the can. &ldquo;SW 7029&rdquo;, &ldquo;SW7029&rdquo; and &ldquo;7029&rdquo; all find Agreeable Gray. Spaces and dashes are optional, so &ldquo;OC17&rdquo;, &ldquo;OC 17&rdquo; and &ldquo;OC-17&rdquo; all find White Dove, and &ldquo;hdcnt11&rdquo; finds Behr HDC-NT-11. Benjamin Moore&apos;s OC and PM numbers work alongside the four-digit numbers, so &ldquo;OC-117&rdquo; finds Simply White (2143-70).</p>
-          <p className="mb-4"><strong>By hex or RGB.</strong> Paste a six-digit hex code, with or without the #, or an RGB value such as &ldquo;rgb(240, 236, 228)&rdquo;. If no paint is that exact color, you get the closest paint colors across all brands. This helps when a designer hands you a screen color rather than a paint name, or when you are matching a fabric or tile.</p>
+          <p className="mb-4"><strong>By hex or RGB.</strong> Paste a six-digit hex code, with or without the #, or an RGB value such as &ldquo;rgb(240, 236, 228)&rdquo;. If no paint is that exact color, you get the closest paint colors across all brands. This helps when a designer hands you a screen color rather than a paint name, or when you are matching a fabric or tile. For the single closest current color in every brand, use the <Link href="/tools/hex-to-paint-color" className="text-primary underline hover:text-primary/80">hex to paint color tool</Link>.</p>
           <p>Search one color at a time. In a list separated by commas, only the first color is searched.</p>
         </div>
       </section>
