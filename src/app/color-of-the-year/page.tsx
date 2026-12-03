@@ -443,7 +443,7 @@ export default async function ColorOfTheYearPage() {
                 </div>
                 <p className="mt-4 text-sm text-on-surface-variant">
                   Pantone sells color standards for design and manufacturing, not paint, so you can&apos;t buy {pantone.name} as a paint color.
-                  The hex is the value Pantone shows for it on screen. The list beside it is the closest current paint color in each brand we track.
+                  The hex is the value Pantone shows for it on screen. The matches are the closest current paint color in each brand we track.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 text-sm">
                   <a href={pantone.sourceUrl} rel="noopener" target="_blank" className="rounded-lg px-4 py-2 font-medium text-primary ring-1 ring-outline-variant hover:bg-surface-container">
