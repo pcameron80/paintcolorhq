@@ -37,7 +37,9 @@ interface PageProps {
   searchParams: Promise<CatalogSearch>;
 }
 
-const BRAND_TITLE_TEST = new Set(["sherwin-williams", "benjamin-moore"]);
+// Valspar added 2026-12-03 (Philip's OK on the 2026-11-26 Bing read): third
+// test brand, judged against the remaining controls for 4 weeks.
+const BRAND_TITLE_TEST = new Set(["sherwin-williams", "benjamin-moore", "valspar"]);
 
 const PER_PAGE = 60;
 
@@ -549,7 +551,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       {/* FAQ — rendered visibly (JSON-LD-only FAQ gets ignored) + FAQPage schema below */}
       {brandFaqs.length > 0 && (
         <section className="max-w-4xl mx-auto px-6 md:px-12 py-16">
-          <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-8">{brand.name} colors — frequently asked</h2>
+          <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-8">{brand.name} colors FAQ</h2>
           <div className="space-y-3">
             {brandFaqs.map((f) => (
               <details key={f.q} className="group rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-5">
