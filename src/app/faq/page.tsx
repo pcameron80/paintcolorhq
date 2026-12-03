@@ -51,7 +51,7 @@ const faqs = [
   {
     question: "What's the difference between paint sheen levels?",
     answer:
-      "Paint sheen refers to how glossy or matte the finish is. From least to most shiny: Flat/Matte has no shine and hides imperfections well: good for ceilings and low-traffic walls. Eggshell has a slight soft sheen and is the most popular for living rooms and bedrooms. Satin has a noticeable sheen, cleans easily, and works well for kitchens, bathrooms, and kids' rooms. Semi-Gloss is shiny and very durable: ideal for trim, doors, and cabinets. High-Gloss is the shiniest and most durable: used for accent pieces and doors.",
+      "Paint sheen refers to how glossy or matte the finish is. From least to most shiny: Flat/Matte has no shine and hides imperfections well: good for ceilings and low-traffic walls. Eggshell has a slight soft sheen and is a common choice for living rooms and bedrooms. Satin has a noticeable sheen, cleans easily, and works well for kitchens, bathrooms, and kids' rooms. Semi-Gloss is shiny and very durable: ideal for trim, doors, and cabinets. High-Gloss is the shiniest and most durable: used for accent pieces and doors.",
   },
   {
     question: "How do I identify a paint color from a photo?",
@@ -76,7 +76,7 @@ const faqs = [
   {
     question: "What is the most popular paint color?",
     answer:
-      "Neutral tones dominate: warm whites, light grays, and greige (gray-beige) shades are consistently the best sellers across all major brands. Sherwin-Williams Agreeable Gray, Benjamin Moore White Dove, and Behr Silver Drop are perennial favorites. Earthy tones like warm terracotta, sage green, and muted blues have been gaining ground on pure grays. You can browse the most popular colors from each brand on our brand pages.",
+      "Paint brands do not publish full sales rankings, so we do not rank colors by sales. What we can show is our own traffic: each brand page lists the colors viewed most on Paint Color HQ, with the dates the ranking covers. Brands also name a Color of the Year each year, and our Color of the Year page lists every pick with its closest match in other brands.",
   },
   {
     question: "Is Paint Color HQ free to use?",

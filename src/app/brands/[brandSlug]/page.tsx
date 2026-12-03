@@ -241,18 +241,26 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const brandFaqs: { q: string; a: string }[] = [
     {
       q: `How many ${brand.name} paint colors are there?`,
-      a: `${brand.name} has ${totalCount.toLocaleString()} paint colors catalogued on Paint Color HQ, each with its exact hex code, RGB values, LRV (light reflectance value), and undertone. You can filter the full ${brand.name} color chart by color family or undertone, and open any color to see its closest cross-brand matches — the equivalent shade in Sherwin-Williams, Benjamin Moore, Behr, and other catalogued brands.`,
+      a: `${brand.name} has ${totalCount.toLocaleString()} paint colors catalogued on Paint Color HQ, each with its exact hex code, RGB values, LRV (light reflectance value), and undertone. You can filter the full ${brand.name} color chart by color family or undertone, and open any color to see its closest cross-brand matches: the equivalent shade in Sherwin-Williams, Benjamin Moore, Behr, and other catalogued brands.`,
     },
-    ...(popularColors.length >= 3
+    // No popularity claim without a source: page 1 names the colors with the
+    // most pageviews on this site (Plausible, our own traffic, not sales);
+    // other pages fall back to the curated well-known list, labeled as such.
+    ...(mostViewed.length >= 3
       ? [{
-          q: `What are the most popular ${brand.name} paint colors?`,
-          a: `Selected ${brand.name} colors on Paint Color HQ include ${popularColors.slice(0, 3).map((c) => c.name).join(", ")}. Each links to a detail page with its hex code, LRV, undertone, and the closest matching shades in other brands, so you can compare them side by side before you buy.`,
+          q: `Which ${brand.name} colors are viewed most on Paint Color HQ?`,
+          a: `From ${mostViewedWindowLabel()}, the most viewed ${brand.name} colors on Paint Color HQ were ${mostViewed.slice(0, 3).map((c) => c.name).join(", ")}. That ranking is our own page traffic, not sales data. Each color page lists its hex code, LRV, undertone and the closest matching shades in other brands.`,
         }]
-      : []),
+      : popularColors.length >= 3
+        ? [{
+            q: `Which ${brand.name} colors are a good place to start?`,
+            a: `Well-known ${brand.name} colors on Paint Color HQ include ${popularColors.slice(0, 3).map((c) => c.name).join(", ")}. Each links to a detail page with its hex code, LRV, undertone, and the closest matching shades in other brands, so you can compare them side by side before you buy.`,
+          }]
+        : []),
     ...(matchTargetNames.length >= 2
       ? [{
           q: `Can I match ${brand.name} colors to other brands?`,
-          a: `Yes — every ${brand.name} color has its closest equivalents in ${matchTargetNames.join(", ")}, and ${allBrands.length} brands in total, computed with the CIEDE2000 color-difference formula. That's the ISO standard for how similar two colors look to the human eye, rather than matching by name or code, so it's the reliable way to get a ${brand.name} look in whatever brand your local store carries.`,
+          a: `Yes. Every ${brand.name} color has its closest equivalents in ${matchTargetNames.join(", ")}, and ${allBrands.length} brands in total, computed with the CIEDE2000 color-difference formula. That's the ISO standard for how similar two colors look to the human eye, rather than matching by name or code, so it's the reliable way to get a ${brand.name} look in whatever brand your local store carries.`,
         }]
       : []),
   ];
@@ -329,7 +337,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         <section id="alternatives" className="pb-20 px-6 md:px-12 scroll-mt-20">
           <div className="max-w-7xl mx-auto">
             <h2 className="font-headline text-3xl font-bold tracking-tight text-on-surface">
-              Popular {brand.name} colors in other brands
+              Well-known {brand.name} colors in other brands
             </h2>
             <p className="mt-2 mb-8 text-on-surface-variant max-w-3xl leading-relaxed">
               The closest digital match to each color in {alternativeTargets.join(", ").replace(/, ([^,]*)$/, " and $1")}. Matches are calculated from color data, so confirm with a physical sample before you buy.
@@ -492,7 +500,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       {/* Crawlable server-rendered color library */}
 
 
-      {/* Popular Colors / Brand Details */}
+      {/* Brand details */}
       {brandContent?.details && (
         <section className="py-16 px-6 md:px-12 bg-tertiary-fixed">
           <div className="max-w-7xl mx-auto">

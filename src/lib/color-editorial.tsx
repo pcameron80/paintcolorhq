@@ -192,8 +192,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "sherwin-williams/tricorn-black-6258": (
     <>
       <p>
-        Tricorn Black is a true, neutral black — no blue, no brown, no green cast — which is exactly why
-        it&apos;s the go-to for trim, doors, window sashes, and cabinetry. At LRV 3 it&apos;s about as dark as
+        Tricorn Black is a true, neutral black — no blue, no brown, no green cast — which is why
+        it suits trim, doors, window sashes, and cabinetry. At LRV 3 it&apos;s about as dark as
         architectural paint gets, and its neutrality means it won&apos;t fight whatever undertone your walls
         carry.
       </p>
@@ -273,8 +273,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         Every match here compares digital values, not wet paint.
       </p>
       <p>
-        White Dove is one of Benjamin Moore&apos;s best-selling colors, a soft white at LRV 83 that has
-        become the default for trim, cabinets, and whole rooms. What makes it the safe pick is
+        White Dove is a soft Benjamin Moore white at LRV 83 that works for trim, cabinets, and whole
+        rooms. What makes it the safe pick is
         restraint: Benjamin Moore calls it a softly shaded white, and it leans only slightly warm, so it
         feels inviting without reading yellow and flatters both warm and cool palettes.
       </p>
@@ -332,9 +332,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
     <>
       <p>
         Simply White is the warm counterpart to Chantilly Lace — nearly as bright (LRV 90) but with a
-        soft warm tint that keeps it from feeling stark. Benjamin Moore named it a Color of the Year for
-        good reason: it&apos;s a crowd-pleaser that reads clean in most rooms without the chill of a true
-        cool white.
+        soft warm tint that keeps it from feeling stark. Benjamin Moore named it a Color of the Year. It
+        reads clean in most rooms without the chill of a true cool white.
       </p>
       <p>
         In strong warm light it can edge slightly yellow, so it&apos;s happiest in rooms with balanced or
@@ -372,7 +371,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         since these matches are calculated from digital values.
       </p>
       <p>
-        Pale Oak is one of the lightest and softest of Benjamin Moore&apos;s popular greiges, a light
+        Pale Oak is one of the lightest and softest Benjamin Moore greiges, a light
         oatmeal-taupe at LRV 69 that reads almost white in bright light and gently warm in shadow.
         It&apos;s the choice when you want warmth without obvious yellow.
       </p>
@@ -442,7 +441,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         7048) for high contrast. Confirm any match with a physical sample.
       </p>
       <p>
-        Greek Villa is the warmest of Sherwin-Williams&apos; popular whites — a soft, creamy white at LRV 84
+        Greek Villa is one of the warmer Sherwin-Williams whites, a soft, creamy white at LRV 84
         that&apos;s a half-step warmer than Alabaster without tipping into yellow. It&apos;s the right call when
         you want a white that feels cozy and a little old-world rather than crisp and modern.
       </p>
@@ -572,7 +571,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "behr/silver-drop-790c-2": (
     <>
       <p>
-        Silver Drop is one of Behr&apos;s most popular light neutrals — a soft greige-white at LRV 70 that
+        Silver Drop is a Behr light neutral, a soft greige-white at LRV 70 that
         sits between a warm white and a light greige. It&apos;s bright enough to keep a room open but warm
         enough to feel soft, which makes it a low-risk whole-house pick for Home Depot shoppers.
       </p>
@@ -618,7 +617,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Heritage Gray is, for practical purposes, Agreeable Gray at Lowe&apos;s. It shares the same hex and
         the same LRV 60, and rates nearly identical against Sherwin-Williams&apos;
-        most popular color. If you love Agreeable Gray but buy paint at Lowe&apos;s, this is
+        Agreeable Gray. If you love Agreeable Gray but buy paint at Lowe&apos;s, this is
         the color to ask for by name.
       </p>
       <p>
@@ -650,8 +649,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         October Mist is Benjamin Moore&apos;s gently grayed sage — a 2022 Color of the Year that reads as a
         calm, dusty green at LRV 47. It&apos;s soft enough to use across a whole room yet has enough body to
-        feel like a real color rather than a tinted neutral, which is the balance that made it a
-        designer favorite for bedrooms and quiet living spaces.
+        feel like a real color rather than a tinted neutral, which suits
+        bedrooms and quiet living spaces.
       </p>
       <p>
         It leans muted rather than vivid, so it plays well with creamy whites, warm wood, and other
@@ -726,7 +725,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         cabinetry, and dramatic accent walls, but not so dark it reads black.
       </p>
       <p>
-        It&apos;s a popular exterior body color precisely because it holds its character in full sun without
+        It works as an exterior body color because it holds its character in full sun without
         washing out. Indoors it needs decent light to avoid going heavy. It pairs with crisp white trim
         and black hardware for a modern look. Behr Unpredictable Hue is a nearly identical cross-brand match.
       </p>
@@ -806,7 +805,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "benjamin-moore/collingwood-859": (
     <>
       <p>
-        Collingwood is one of Benjamin Moore&apos;s most popular soft greiges — a light, gentle gray-beige
+        Collingwood is a soft Benjamin Moore greige, a light, gentle gray-beige
         at LRV 62 with a barely-there violet warmth that keeps it soft and livable. It&apos;s the easygoing,
         can&apos;t-go-wrong neutral for people who find Revere Pewter too deep or too green.
       </p>
@@ -846,7 +845,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         room. Sample before you switch brands.
       </p>
       <p>
-        Shoji White is one of Sherwin-Williams&apos; most-used warm off-whites — at LRV 74 it&apos;s the
+        Shoji White is a warm Sherwin-Williams off-white. At LRV 74 it&apos;s the
         in-between people reach for when a true white feels too cold and a greige feels too gray. It has
         a soft, warm linen quality that flatters cabinetry, trim, and whole rooms, and it&apos;s a natural
         partner for the warm-greige walls that replaced the gray era.
@@ -861,8 +860,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "sherwin-williams/modern-gray-7632": (
     <>
       <p>
-        Modern Gray is a light, warm greige at LRV 62 with a subtle taupe-mauve base — the warmest of
-        Sherwin-Williams&apos; popular light neutrals. It&apos;s the choice when Agreeable Gray feels too cool
+        Modern Gray is a light, warm greige at LRV 62 with a subtle taupe-mauve base, one of the warmer
+        Sherwin-Williams light neutrals. It&apos;s the choice when Agreeable Gray feels too cool
         or too gray; it brings genuine warmth to a room without going full beige.
       </p>
       <p>
@@ -919,7 +918,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Natural Linen is a warm, soft greige-tan at LRV 60 — the kind of light earth-tone that reads
         cozy and organic without going yellow. It&apos;s a versatile whole-house neutral for people who
-        lean warm, sitting a touch more beige than the popular gray-greiges.
+        lean warm, sitting a touch more beige than the gray-leaning greiges.
       </p>
       <p>
         Its warmth makes it forgiving in north-facing rooms where cooler neutrals can feel flat, but it
@@ -1106,7 +1105,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         enough restraint to disappear behind your furnishings.
       </p>
       <p>
-        It holds its character well across lighting, which is part of why it became a go-to for whole
+        It holds its character well across lighting, so it works for whole
         rooms and even exteriors. It pairs cleanly with white trim and both warm and cool accents. Behr
         Keystone Gray is a nearly identical cross-brand match.
       </p>
@@ -1131,7 +1130,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Tradewind is a serene, light blue-gray at LRV 61 — barely-there blue with enough gray to behave
         like a soft neutral. It&apos;s the choice for a tranquil, coastal-leaning room that still feels
-        grown-up, popular in bedrooms and bathrooms for its spa-like calm.
+        grown-up, and suits bedrooms and bathrooms.
       </p>
       <p>
         Its gentle, grayed quality keeps it from reading juvenile, though it can lean cooler in north
@@ -1172,8 +1171,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
     <>
       <p>
         Network Gray is a mid-tone gray with a warm, slightly green-brown base at LRV 37 — deep enough to
-        give a room contrast and definition, warm enough to avoid feeling cold. It&apos;s a popular exterior
-        body color and a strong interior choice for accent walls and rooms with good light.
+        give a room contrast and definition, warm enough to avoid feeling cold. It works as an exterior
+        body color and as an interior choice for accent walls and rooms with good light.
       </p>
       <p>
         At this depth it reads darker in low light, so check it in your own space. It pairs with white
@@ -1359,7 +1358,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "sherwin-williams/pewter-green-6208": (
     <>
       <p>
-        Pewter Green is the deep, muted green that became a go-to for moody kitchen cabinets and
+        Pewter Green is a deep, muted green used for moody kitchen cabinets and
         built-ins. At LRV 12 it&apos;s a rich gray-green with real depth — saturated enough to feel like a
         statement, grayed enough to behave like a sophisticated neutral rather than a bold green.
       </p>
@@ -1374,7 +1373,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
     <>
       <p>
         Clary Sage is a muted, mid-tone sage green at LRV 41 — a soft, grayed herbal green that sits in
-        the same color family as the popular sages but with a touch more gray, which keeps it calm and
+        the same color family as other sages but with a touch more gray, which keeps it calm and
         livable. It works as a whole-room color in bedrooms, kitchens, and studies.
       </p>
       <p>
@@ -1459,7 +1458,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
     <>
       <p>
         Creamy is exactly what it sounds like — a soft, warm white at LRV 81 with a gentle cream tone
-        that reads cozy and inviting rather than stark. It&apos;s a go-to for trim, cabinets, and whole rooms
+        that reads cozy and inviting rather than stark. It suits trim, cabinets, and whole rooms
         in homes that lean warm and traditional, the antidote to the cool, gallery-clean whites.
       </p>
       <p>
@@ -1583,8 +1582,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "sherwin-williams/retreat-6207": (
     <>
       <p>
-        Retreat is a deep, muted green-gray at LRV 21 — a grayed forest green with real depth that&apos;s
-        become popular for moody cabinetry, libraries, and accent walls. It&apos;s in the deep-green family
+        Retreat is a deep, muted green-gray at LRV 21 — a grayed forest green with real depth that
+        suits moody cabinetry, libraries, and accent walls. It&apos;s in the deep-green family
         with Pewter Green but reads a touch cooler and grayer.
       </p>
       <p>
@@ -1598,7 +1597,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
     <>
       <p>
         Softened Green is a gentle, mid-tone sage at LRV 49 — a calm, grayed green that reads as a restful
-        near-neutral rather than a vivid color. It&apos;s a close cousin of the popular Benjamin Moore October
+        near-neutral rather than a vivid color. It&apos;s a close cousin of Benjamin Moore October
         Mist, making it the SW pick for that soft, dusty-sage look.
       </p>
       <p>
@@ -1640,7 +1639,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Boothbay Gray is a mid-tone blue-gray at LRV 43 — a soft, coastal gray with a clear blue cast
         that gives a room a calm, nautical character. It has enough depth to register as a color while
-        still behaving like a serene neutral, popular for exteriors, shutters, and tranquil interiors.
+        still behaving like a serene neutral, and suits exteriors, shutters, and quiet interiors.
       </p>
       <p>
         Its blue base reads stronger in cool light, so it&apos;s strongest with warm or balanced light, or
@@ -1737,7 +1736,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
     <>
       <p>
         Mega Greige is a deeper, mid-tone greige at LRV 37 — a warm gray-beige with genuine presence,
-        darker than the popular light greiges. It&apos;s the choice when you want a greige that grounds a
+        darker than the light greiges. It&apos;s the choice when you want a greige that grounds a
         room and gives it definition rather than a pale, recede-into-the-background neutral.
       </p>
       <p>
@@ -1822,7 +1821,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Wedgewood Gray is a soft, historic blue-gray at LRV 50 — a gentle mid-tone with a clear blue cast
         that has a timeless, slightly coastal character. It has enough color to feel intentional while
-        still behaving like a calm, livable neutral, popular for bedrooms, bathrooms, and trim accents.
+        still behaving like a calm, livable neutral, and suits bedrooms, bathrooms, and trim accents.
       </p>
       <p>
         Its blue base reads stronger in cool light, so it&apos;s strongest with warm or balanced light. It
@@ -2019,7 +2018,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Buxton Blue is a soft, historic blue with a green whisper at LRV 45 — a gentle, slightly grayed
         blue-green with a vintage, coastal character. It has enough color to feel intentional while
-        staying calm and livable, popular for bedrooms, bathrooms, and exteriors.
+        staying calm and livable, and suits bedrooms, bathrooms, and exteriors.
       </p>
       <p>
         It swings a touch between blue and green with the light, so sample in place. It pairs with crisp
@@ -2129,7 +2128,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Magnetic Gray is a mid-tone gray at LRV 46 with a soft warm-green base — a balanced gray that
         gives a room definition while staying easy to live with. It&apos;s a versatile choice for a gray with
-        a hint of warmth, popular for both interiors and exteriors.
+        a hint of warmth, for both interiors and exteriors.
       </p>
       <p>
         It holds a fairly steady character across lighting, leaning a touch warm or green in some light.
@@ -2213,7 +2212,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Yarmouth Blue is a soft, historic powder blue at LRV 56 — a gentle, slightly grayed light blue
         with a timeless, coastal charm. It&apos;s clearly a blue but soft enough to behave like a serene
-        near-neutral, popular for bedrooms, bathrooms, and traditional exteriors.
+        near-neutral, and suits bedrooms, bathrooms, and traditional exteriors.
       </p>
       <p>
         Its soft blue reads a touch cooler in north light and gentler under warm bulbs. It pairs with
@@ -2227,7 +2226,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Comfort Gray (since renamed Quietude) is a soft, spa-like green-gray at LRV 54 — a gentle, grayed
         sage-blue that reads more green or more gray depending on the light. It&apos;s a close relative of Sea
-        Salt, a touch grayer and more muted, beloved for calm bedrooms and bathrooms.
+        Salt, a touch grayer and more muted, and suits calm bedrooms and bathrooms.
       </p>
       <p>
         Like all of this family it shifts with the light, so a sample is essential. It pairs with crisp

@@ -194,7 +194,7 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
                 visualizer hands you a match, open its page and check that number before you commit.
                 A mid-range LRV, roughly 45 to 60, is the most forgiving starting point if
                 you are unsure: it holds its color in shade without darkening the room, which is
-                why so many popular greiges and soft sages land there.
+                why so many greiges and soft sages land there.
               </p>
               <p className="mt-3">
                 A dark or north-facing room gets cool, indirect light for most of the day, so it
