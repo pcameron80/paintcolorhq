@@ -6,6 +6,7 @@ import { AdSenseScript } from "@/components/adsense-script";
 import { SamplizeOffer } from "@/components/samplize-offer";
 import { getColorsBySlugList, getCrossBrandMatches } from "@/lib/queries";
 import { nearestMatchesPerBrand } from "@/lib/color-description";
+import { findColorMatchesWithBestPerBrand, type PaintMatch } from "@/lib/color-match";
 import { hexToRgb, rgbToLab, deltaE2000 } from "@/lib/color-utils";
 import { COLOR_OF_THE_YEAR, COTY_HUB_DATES, CURRENT_COTY, sharedParentCompany, type ColorOfTheYearPick } from "@/lib/color-of-the-year";
 import type { ColorWithBrand, CrossBrandMatchWithColor } from "@/lib/types";
@@ -99,6 +100,14 @@ export default async function ColorOfTheYearPage() {
   const [current, ...archive] = COLOR_OF_THE_YEAR;
   const picks = await resolvePicks(current.picks, true);
   const archived = await Promise.all(archive.map(async (cycle) => ({ cycle, picks: await resolvePicks(cycle.picks, false) })));
+  const pantone = current.pantone;
+  // Pantone is not a paint brand, so its pick has no catalog row or stored
+  // matches. The closest current paint color per brand comes from the same
+  // matcher the color identifier uses, run on Pantone's on-screen hex.
+  const pantoneMatches: PaintMatch[] = pantone
+    ? (await findColorMatchesWithBestPerBrand(pantone.hex, 10)).bestPerBrand.filter((m) => !m.availability)
+    : [];
+  const pantoneBest = pantoneMatches[0];
 
   const inData = picks.filter((p): p is ResolvedPick & { color: ColorWithBrand } => p.color !== null);
   const lrvs = inData.map((p) => Number(p.color.lrv)).filter((n) => Number.isFinite(n));
@@ -156,6 +165,12 @@ export default async function ColorOfTheYearPage() {
       q: `What are the ${YEAR} paint colors of the year?`,
       a: `As of ${formatDate(COTY_HUB_DATES.updated)}: ${pickNames.join("; ")}.${pendingSentence}`,
     },
+    ...(pantone && pantoneBest
+      ? [{
+          q: `What is Pantone's ${YEAR} Color of the Year in paint?`,
+          a: `Pantone's ${YEAR} Color of the Year is ${pantone.name} (${pantone.code}), a light blue-green. Pantone makes color standards, not paint, so there is no can labeled ${pantone.name}. The closest paint color in our data is ${pantoneBest.brandName} ${pantoneBest.name}${pantoneBest.colorNumber ? ` (${pantoneBest.colorNumber})` : ""}, rated ${closenessLabel(pantoneBest.deltaE)}. It is a digital match, so confirm it with a physical sample.`,
+        }]
+      : []),
     {
       q: "Can I get a Color of the Year in a different paint brand?",
       a: "Usually, yes. Each pick on this page lists the closest color from every other brand we track, with a plain-language label for how close it is. A paint store can also color-match a physical chip. Treat any substitute as a starting point and compare physical samples in your own room before buying, because sheen and lighting change how a color reads.",
@@ -257,6 +272,13 @@ export default async function ColorOfTheYearPage() {
               {lrvs.length > 0 && <> {darkCount} of the {lrvs.length} picks in our data have an estimated LRV under 30, so this year leans toward deeper, muted shades.</>}
               {current.pending.length > 0 && <> Still to come: {current.pending.map((p) => `${p.brandName}, expected ${p.expected}`).join("; ")}.</>}
             </p>
+            {pantone && pantoneBest && (
+              <p>
+                <strong className="text-on-surface">Pantone picked {pantone.name}.</strong> Pantone is not a paint brand, so its pick is listed{" "}
+                <a href="#pantone" className="text-primary underline-offset-4 hover:underline">separately below</a>. The closest paint color in our data is{" "}
+                {pantoneBest.brandName} {pantoneBest.name}, rated {closenessLabelLower(pantoneBest.deltaE)}.
+              </p>
+            )}
             {allHaveTwin && (
               <p>
                 All {summaryRows.length} announced {YEAR} picks have a Nearly identical match at another brand.
@@ -406,6 +428,61 @@ export default async function ColorOfTheYearPage() {
             </div>
           </section>
         ))}
+
+        {pantone && (
+          <section id="pantone" className={`scroll-mt-20 px-6 py-14 md:px-12 ${picks.length % 2 ? "bg-surface-container-low" : ""}`}>
+            <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <div>
+                <div
+                  className={`pch-pickcard flex aspect-[4/3] flex-col justify-end rounded-2xl p-6 ${isLight(pantone.hex) ? "text-on-surface" : "text-white"}`}
+                  style={{ backgroundColor: pantone.hex }}
+                >
+                  <span className="text-xs font-bold uppercase tracking-widest opacity-80">Pantone · {YEAR}</span>
+                  <h2 className="font-headline text-3xl font-extrabold tracking-tight">{pantone.name}</h2>
+                  <span className="text-sm opacity-80">{pantone.code} · {pantone.hex.toUpperCase()}</span>
+                </div>
+                <p className="mt-4 text-sm text-on-surface-variant">
+                  Pantone sells color standards for design and manufacturing, not paint, so you can&apos;t buy {pantone.name} as a paint color.
+                  The hex is the value Pantone shows for it on screen. The list beside it is the closest current paint color in each brand we track.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3 text-sm">
+                  <a href={pantone.sourceUrl} rel="noopener" target="_blank" className="rounded-lg px-4 py-2 font-medium text-primary ring-1 ring-outline-variant hover:bg-surface-container">
+                    Pantone&apos;s announcement
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                {pantoneMatches.length > 0 ? (
+                  <>
+                    <h3 className="mb-3 font-headline text-lg font-bold text-on-surface">Closest paint color to {pantone.name} in each brand</h3>
+                    <ul className="divide-y divide-outline-variant/30 rounded-xl bg-surface-container-lowest">
+                      {pantoneMatches.map((m) => (
+                        <li key={m.brandSlug}>
+                          <Link href={`/colors/${m.brandSlug}/${m.colorSlug}`} className="group flex items-center gap-3 px-4 py-2.5">
+                            <span className="h-8 w-8 shrink-0 rounded-md border border-outline-variant/25" style={{ backgroundColor: m.hex }} aria-hidden="true" />
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-medium text-on-surface group-hover:text-primary">{m.name}</span>
+                              <span className="block text-xs text-on-surface-variant">{m.brandName}{m.colorNumber ? ` · ${m.colorNumber}` : ""}</span>
+                            </span>
+                            <span className="shrink-0 text-right text-xs text-on-surface-variant">{matchLabel(m.deltaE)}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 text-sm text-on-surface-variant">
+                      These are digital matches to an on-screen color. Paint a sample and compare it with a physical Pantone chip before you buy.
+                    </p>
+                  </>
+                ) : (
+                  <div className="rounded-xl bg-surface-container-lowest p-6 text-sm text-on-surface-variant">
+                    No paint color in our data is close enough to list.
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="px-6 py-14 md:px-12">
           <div className="mx-auto max-w-4xl">
