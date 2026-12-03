@@ -16,7 +16,7 @@ export const inspirationPalettes: InspirationPalette[] = [
     colors: ["#d6d0c4", "#f0ece2", "#4a4a48", "#7a8c6e", "#b8a99a"],
     editorial: `The modern farmhouse palette works because it resolves a tension most decorating schemes can't: warmth without weight. The warm greige wall color (LRV around 55–65) reflects enough light to keep spaces open while the soft taupe and organic sage green ground the room visually. The near-black charcoal acts as punctuation (cabinet hardware, window frames, light fixtures) preventing the palette from reading as too soft or ambiguous.
 
-This combination became popular in the late 2010s largely through open floor plan renovations where the challenge was making a large connected space feel cohesive but not monotonous. The greige anchors the walls, the crisp off-white goes on trim and ceilings, and the sage appears as a kitchen island color, a mudroom accent, or exterior shutters.
+This combination suits open floor plans, where the challenge is making a large connected space feel cohesive but not monotonous. The greige anchors the walls, the crisp off-white goes on trim and ceilings, and the sage appears as a kitchen island color, a mudroom accent, or exterior shutters.
 
 In practice, the best room candidates are kitchens, dining rooms, and main living areas. The palette is particularly forgiving in east- and west-facing rooms, where the warm undertones in the greige and taupe counteract both the cool morning light (east) and the golden afternoon light (west) without overcorrecting.
 
@@ -258,7 +258,7 @@ The light sage (LRV around 52–58) is a particularly easy-to-use wall color. At
 
 This makes it one of the most versatile colors in the green family for residential use. It works in kitchens, living rooms, bedrooms, and bathrooms, almost any room type, and it pairs well with both warm and cool-toned woods, making it flexible for existing furniture.
 
-The medium forest green (LRV around 20–25) is the depth accent. Kitchen lower cabinets in this deeper green with upper cabinets in the lighter sage (or cream) is a two-tone kitchen approach that has grown significantly in popularity. The deeper green reads as the grounding element while the lighter sage provides visual relief.
+The medium forest green (LRV around 20–25) is the depth accent. Kitchen lower cabinets in this deeper green with upper cabinets in the lighter sage (or cream) is a two-tone kitchen approach. The deeper green reads as the grounding element while the lighter sage provides visual relief.
 
 The soft peach-orange (LRV around 60–65) is the warmth injection. As a wall color in a dining room or breakfast nook it creates the light, welcoming quality associated with morning light. As an accent it appears in ceramic dinnerware, woven throw blankets, upholstered accent chairs, and cut flowers.
 
