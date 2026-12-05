@@ -72,6 +72,13 @@ export const AD_FLUID_MIN_HEIGHT = 150;
  *  render, so the content under them never moves when the ad loads. */
 export const RESERVED_SLOTS: ReadonlySet<AdSlotName> = new Set<AdSlotName>(["colorAfterAnswer", "matchAfterResult"]);
 
+/**
+ * "collapsed-bottom" = the regular anchor bar, bottom only. Plain "bottom" also
+ * allows Google's collapsible anchor, which opened at 338 px on a 812 px phone
+ * screen (2026-12-05); the regular bar measured 87 px.
+ */
+export const ANCHOR_OVERLAYS = "collapsed-bottom";
+
 /** Widest viewport that gets the bottom anchor, in px. AdSense counts screens
  *  over 1000 px as desktop. */
 export const ANCHOR_MAX_WIDTH = 999;
@@ -81,7 +88,8 @@ export const ANCHOR_MAX_WIDTH = 999;
 const ANCHOR_PATHS = [/^\/colors\//, /^\/match\//, /^\/brands\/[^/]+/, /^\/blog\/[^/]+/, /^\/inspiration\/[^/]+/];
 
 /**
- * Whether the loader asks AdSense for its bottom anchor (data-overlays="bottom").
+ * Whether the loader asks AdSense for its bottom anchor (data-overlays, value
+ * ANCHOR_OVERLAYS).
  * That attribute turns the anchor on even with Auto ads off in the dashboard,
  * and nothing else: no vignettes, no auto-placed in-page units.
  */
