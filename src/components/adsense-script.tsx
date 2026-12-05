@@ -9,9 +9,11 @@ import {
 } from "@/lib/consent";
 import { ADSENSE_SRC, adSensePageAllowed } from "@/lib/adsense";
 
-// Sitewide AdSense Auto ads loader, rendered once from the root layout so
-// every template (color, family and brand pages included) can carry ads.
-// Google places the ads; turn Auto ads on in the AdSense dashboard.
+// Sitewide AdSense loader, rendered once from the root layout. It serves the
+// manual <AdUnit> placements only: Auto ads stay OFF in the AdSense dashboard
+// (Philip's rule: manual placement, no sticky or interstitial ads). If Auto ads
+// is ever switched on there, Google adds its own anchor, vignette and in-page
+// ads on every page this loads on.
 //
 // It loads only on the production host, never on /embed/match or /admin, and
 // only when the visitor's consent allows ads (adsAllowed: EEA/UK/CH need an

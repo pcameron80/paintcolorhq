@@ -13,3 +13,19 @@ export const ADSENSE_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsb
 export function adSensePageAllowed(hostname: string, pathname: string): boolean {
   return hostname === "www.paintcolorhq.com" && !isNonTrackedPath(pathname);
 }
+
+// Manual ad units (Philip's standing rule, docs/plans/2026-03-10-adsense-integration.md:
+// manual placement, never Auto ads; no ads above the fold; 2 or 3 per page at
+// most; fixed sizes; no sticky or interstitial units; none on utility pages).
+// Slot ids come from AdSense > Ads > By ad unit. An empty id renders nothing,
+// so a placement stays dark until its unit exists.
+export const AD_SLOTS = {
+  colorAfterMatches: "6019356582",
+  colorBeforeSimilar: "1729978976",
+  brandAfterGrid: "4514703227",
+} as const;
+
+export type AdSlotName = keyof typeof AD_SLOTS;
+
+/** Reserved height in px, so the page does not shift when the ad fills. */
+export const AD_UNIT_MIN_HEIGHT = 280;
