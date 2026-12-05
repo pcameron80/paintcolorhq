@@ -16,6 +16,7 @@ import { FOUNDER_PERSON, ORG_REF } from "@/lib/entity-schema";
 import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { TrackedLink } from "@/components/tracked-link";
 import { getColorBySlug } from "@/lib/queries";
+import { withMidArticle } from "@/lib/mid-article";
 
 // ISR: re-render hourly so a scheduled post becomes reachable on its date
 // (and 404s before it). dynamicParams (default true) renders not-yet-prebuilt
@@ -206,7 +207,8 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             <div id="blog-content" className="prose prose-gray max-w-none mt-10 text-on-surface-variant leading-relaxed">
               <TableOfContents />
-              {articleContent}
+              {/* Long guides (4+ sections) get a unit before the middle h2. */}
+              {withMidArticle(articleContent, <div className="not-prose my-10"><AdUnit slot="blogMidArticle" inline /></div>)}
               <div className="not-prose my-10"><AdUnit slot="blogAfterArticle" inline /></div>
               {/* The faq array is also the FAQPage JSON-LD below, so it has to be
                   printed here: schema for questions a reader cannot see is a

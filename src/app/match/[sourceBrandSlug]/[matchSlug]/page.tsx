@@ -253,6 +253,10 @@ export default async function MatchPage({ params }: PageProps) {
               </Link>
             </div>
 
+            {/* The page's one ad: right under the result (the two swatches), so it
+                shows without much scrolling. */}
+            <AdUnit slot="matchAfterResult" inline className="mb-12" />
+
             {/* Methodology — gives match pages real, extractable prose (they were
                 ~70 words to content/AI extractors) grounded in the actual pair. */}
             <article id="match-methodology" className="max-w-3xl mb-12 text-on-surface-variant leading-relaxed">
@@ -266,8 +270,6 @@ export default async function MatchPage({ params }: PageProps) {
                 Sheen, lighting, and the existing wall color all shift perceived color, so order a sample of {bestMatch.match_color.name} and check it in your actual room before committing.
               </p>
             </article>
-
-            <AdUnit slot="matchAfterMethod" inline className="mb-12" />
 
             {targetMatches.length > 1 && (
               <section className="mb-12">

@@ -391,6 +391,10 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         </section>
       )}
 
+      {/* Under the brand's answer (its top alternatives), above the full chart.
+          The grid's own in-feed row sits 20 rows further down. */}
+      {alternatives.length > 0 && <AdUnit slot="brandAfterAlternatives" />}
+
       <section id="colors" className="py-24 px-6 md:px-12 bg-surface-container-low scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <div className="mb-10">
@@ -557,6 +561,9 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
           </section>
         );
       })()}
+
+      {/* Only when a section separates it from the after-grid unit. */}
+      {brandFaqs.length > 0 && (brandContent?.intro || brandContent?.details || matchTargets.length > 0) && <AdUnit slot="brandBeforeFaq" />}
 
       {/* FAQ — rendered visibly (JSON-LD-only FAQ gets ignored) + FAQPage schema below */}
       {brandFaqs.length > 0 && (
