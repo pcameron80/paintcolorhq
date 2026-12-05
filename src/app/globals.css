@@ -162,3 +162,8 @@ body {
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #fff;
 }
+
+/* Manual AdSense units: collapse the reserved box when AdSense has no ad. */
+.ad-unit:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

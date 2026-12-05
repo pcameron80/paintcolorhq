@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { ColorDecisionGuide } from "@/components/color-decision-guide";
 import { extractVariantSuffix, isColorIndexable } from "@/lib/indexing";
 import { Metadata } from "next";
@@ -707,6 +708,8 @@ export default async function ColorPage({ params }: PageProps) {
           />
       </div>
 
+      <AdUnit slot="colorAfterMatches" />
+
       {/* Recommended Pairings — Room Preview */}
       <PairingSelector colorHex={color.hex} colorName={color.name} compact={compactMobile} />
 
@@ -721,6 +724,8 @@ export default async function ColorPage({ params }: PageProps) {
           <CuratedPalettes hex={color.hex} brandId={color.brand_id} currentPath={`/colors/${brandSlug}/${colorSlug}`} colorName={color.name} viewedColor={isHeadColor ? undefined : color} compact={compactMobile} />
         </div>
       </section>
+
+      <AdUnit slot="colorBeforeSimilar" />
 
       {/* Similar Colors */}
       {similarColors.length > 0 && (

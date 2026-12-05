@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { parseCatalogSearch, catalogCanonical, type CatalogSearch } from "@/lib/catalog-pagination";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -412,6 +413,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
           />
         </div>
       </section>
+
+      <AdUnit slot="brandAfterGrid" />
 
       {/* Editorial Content */}
       {brandContent?.intro && (

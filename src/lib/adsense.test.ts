@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ADSENSE_CLIENT, ADSENSE_SRC, adSensePageAllowed } from "./adsense";
+import { AD_SLOTS, ADSENSE_CLIENT, ADSENSE_SRC, adSensePageAllowed } from "./adsense";
 
 test("loads on public pages of the production host", () => {
   assert.equal(adSensePageAllowed("www.paintcolorhq.com", "/"), true);
@@ -23,4 +23,10 @@ test("never loads on the embed widget or the private dashboard", () => {
 test("loader URL carries the publisher id from ads.txt", () => {
   assert.equal(ADSENSE_CLIENT, "ca-pub-6269963973031881");
   assert.ok(ADSENSE_SRC.endsWith(`?client=${ADSENSE_CLIENT}`));
+});
+
+test("slot ids are empty (dark) or numeric AdSense ids", () => {
+  for (const [name, id] of Object.entries(AD_SLOTS)) {
+    assert.match(id, /^(\d{8,12})?$/, `${name} has a malformed slot id`);
+  }
 });
