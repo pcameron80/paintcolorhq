@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import study from "@/data/duplication-study.json";
 import stats from "@/data/palette-stats-study.json";
 import { LIGHTEST_WHITES } from "@/data/lightest-whites";
@@ -757,7 +756,6 @@ export default function PaintColorStatisticsPage() {
         </section>
       </main>
 
-      <AdSenseScript />
       <Footer />
     </div>
   );

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { CATALOG_BRANDS, BRAND_COUNT } from "@/lib/catalog-stats";
 import { ogDefaults } from "@/lib/og";
 import { urbanist } from "@/lib/redesign-font";
@@ -155,7 +154,6 @@ export default function FAQPage() {
           </div>
         </section>
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import { AnalyticsProvider } from "@/components/analytics-provider";
 import { CookieConsent } from "@/components/cookie-consent";
 import { PlausibleScript } from "@/components/plausible-script";
+import { AdSenseScript } from "@/components/adsense-script";
 import { WebVitalsReporter } from "@/components/web-vitals-reporter";
 import { ogDefaults } from "@/lib/og";
 import { BRAND_COUNT, moreBrands } from "@/lib/site-facts";
@@ -85,6 +86,7 @@ export default function RootLayout({
         <AnalyticsProvider />
         <WebVitalsReporter />
         <PlausibleScript />
+        <AdSenseScript />
       </body>
     </html>
   );

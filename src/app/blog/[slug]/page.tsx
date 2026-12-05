@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getAllPosts, getPostBySlug, getAllBlogSlugs, getRelatedPosts } from "@/lib/blog-posts";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { TrackPage } from "@/components/track-page";
@@ -305,7 +304,6 @@ export default async function BlogPostPage({ params }: PageProps) {
       </main>
 
       <TrackPage eventName="blog_read" params={{ page_type: "blog", content_category: post.tags[0], blog_slug: slug }} />
-      <AdSenseScript />
       <Footer />
 
       <JsonLd data={{

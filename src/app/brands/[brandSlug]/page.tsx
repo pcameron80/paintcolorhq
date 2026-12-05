@@ -14,7 +14,6 @@ import { closenessLabel } from "@/lib/closeness";
 import { getBrandContent, BrandCotyNote } from "@/lib/brand-content";
 import { BRAND_ORG_DATA } from "@/lib/brand-org-data";
 import { POPULAR_COLOR_SLUGS, MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { ColorLinkEnhancer } from "@/components/color-link-enhancer";
 import { matchPairsForBrand, type MatchPair } from "@/lib/match-pairs";
@@ -606,7 +605,6 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
 
       </main>
       </div>
-      <AdSenseScript />
       <Footer />
     </div>
   );

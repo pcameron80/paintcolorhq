@@ -6,7 +6,6 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { InspirationSection } from "@/components/inspiration-section";
 import { TrackPage } from "@/components/track-page";
-import { AdSenseScript } from "@/components/adsense-script";
 import { getAllPosts } from "@/lib/blog-posts";
 import { ORG_ID, FOUNDER_PERSON, ORG_SAME_AS } from "@/lib/entity-schema";
 import { ogDefaults } from "@/lib/og";
@@ -533,7 +532,6 @@ export default async function Home() {
 
       <MomentsLoader />
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

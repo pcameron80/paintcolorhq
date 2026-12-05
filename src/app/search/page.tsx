@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { SearchResults } from "./search-results";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
@@ -66,7 +65,6 @@ export default function SearchPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

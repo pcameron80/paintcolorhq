@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { FOUNDER_PERSON, ORG_REF, ORG_SAME_AS } from "@/lib/entity-schema";
 import { ogDefaults } from "@/lib/og";
 import { urbanist } from "@/lib/redesign-font";
@@ -347,7 +346,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

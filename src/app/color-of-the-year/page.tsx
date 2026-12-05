@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { SamplizeOffer } from "@/components/samplize-offer";
 import { getColorsBySlugList, getCrossBrandMatches } from "@/lib/queries";
 import { nearestMatchesPerBrand } from "@/lib/color-description";
@@ -543,7 +542,6 @@ export default async function ColorOfTheYearPage() {
         </section>
       </main>
 
-      <AdSenseScript />
       <Footer />
     </div>
   );

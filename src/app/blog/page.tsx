@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { getAllPosts } from "@/lib/blog-posts";
 import { TagFilter } from "@/components/tag-filter";
 import { urbanist } from "@/lib/redesign-font";
@@ -168,7 +167,6 @@ export default async function BlogIndex({ searchParams }: BlogPageProps) {
       }} />
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

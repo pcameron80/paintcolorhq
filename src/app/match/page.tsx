@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { MatchHubPicker } from "@/components/match-hub-picker";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -210,7 +209,6 @@ export default async function MatchHubPage() {
       </main>
       </div>
       <Footer />
-      <AdSenseScript />
     </div>
   );
 }

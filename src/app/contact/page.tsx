@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { ContactForm } from "@/components/contact-form";
 import { urbanist } from "@/lib/redesign-font";
 import "../redesign.css";
@@ -74,7 +73,6 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

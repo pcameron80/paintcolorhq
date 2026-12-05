@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PaintCalculator } from "./calculator";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -444,7 +443,6 @@ export default function PaintCalculatorPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

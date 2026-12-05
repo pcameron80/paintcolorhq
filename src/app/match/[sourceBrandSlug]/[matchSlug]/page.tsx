@@ -4,7 +4,6 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getBrandBySlug } from "@/lib/queries";
 import sitemapSnapshot from "@/generated/sitemap.json";
@@ -332,7 +331,6 @@ export default async function MatchPage({ params }: PageProps) {
 
       <TrackPage eventName="page_view_enriched" params={{ page_type: "match", source_brand: sourceColor.brand.name, target_brand: targetBrand.name }} />
       </div>
-      <AdSenseScript />
       <Footer />
     </div>
   );
