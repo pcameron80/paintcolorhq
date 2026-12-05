@@ -20,9 +20,9 @@ export function adSensePageAllowed(hostname: string, pathname: string): boolean 
 // Slot ids come from AdSense > Ads > By ad unit. An empty id renders nothing,
 // so a placement stays dark until its unit exists.
 export const AD_SLOTS = {
-  colorAfterMatches: "",
-  colorBeforeSimilar: "",
-  brandAfterGrid: "",
+  colorAfterMatches: "6019356582",
+  colorBeforeSimilar: "1729978976",
+  brandAfterGrid: "4514703227",
 } as const;
 
 export type AdSlotName = keyof typeof AD_SLOTS;
