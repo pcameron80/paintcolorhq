@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -160,6 +161,10 @@ export default async function MatchHubPage() {
           </ul>
         </div>
       </section>
+
+      {/* The page's one ad: after the brand-pair list, well below the match
+          picker (never inside the tool). */}
+      <AdUnit slot="matchIndexAfterPairs" />
 
       <section className="px-6 md:px-12 py-14">
         <div className="max-w-7xl mx-auto">
