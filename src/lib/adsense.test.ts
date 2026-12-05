@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AD_SLOTS, type AdSlot, ADSENSE_CLIENT, ADSENSE_SRC, ANCHOR_OVERLAYS, adSensePageAllowed, anchorAllowed, RESERVED_SLOTS } from "./adsense";
+import { adPresentation, AD_UNIT_MIN_HEIGHT, AD_FLUID_MIN_HEIGHT, PHONE_IN_ARTICLE_SLOT, phoneAdSize, AD_SLOTS, type AdSlot, ADSENSE_CLIENT, ADSENSE_SRC, ANCHOR_OVERLAYS, adSensePageAllowed, anchorAllowed, RESERVED_SLOTS } from "./adsense";
 
 test("loads on public pages of the production host", () => {
   assert.equal(adSensePageAllowed("www.paintcolorhq.com", "/"), true);
@@ -56,4 +56,40 @@ test("reserved slots are real slots", () => {
 
 test("the anchor is the regular bar, not the large collapsible one", () => {
   assert.equal(ANCHOR_OVERLAYS, "collapsed-bottom");
+});
+
+test("on phones, display and in-article units get an exact size inside the reserved box", () => {
+  for (const w of [320, 360, 375, 390, 430, 767]) {
+    const size = phoneAdSize(w)!;
+    assert.ok(size, String(w));
+    assert.ok(size.height <= AD_UNIT_MIN_HEIGHT, `${w}: ${size.height}`);
+    assert.ok(size.width + 48 <= w + 1 || w < 348, `${w}: ${size.width} too wide`);
+  }
+  const display = adPresentation(AD_SLOTS.matchIndexAfterPairs, 375);
+  assert.deepEqual(display.exact, { width: 300, height: 250 });
+  assert.deepEqual(display.formatProps, {});
+  const article = adPresentation(AD_SLOTS.blogMidArticle, 375);
+  assert.equal(article.slotId, PHONE_IN_ARTICLE_SLOT);
+  assert.deepEqual(article.formatProps, {});
+});
+
+test("tablets and desktops keep Google's responsive and fluid sizes", () => {
+  assert.equal(phoneAdSize(768), null);
+  const display = adPresentation(AD_SLOTS.colorAfterAnswer, 1366);
+  assert.equal(display.exact, null);
+  assert.equal(display.formatProps["data-ad-format"], "auto");
+  assert.equal(display.formatProps["data-full-width-responsive"], "true");
+  const article = adPresentation(AD_SLOTS.blogAfterArticle, 1024);
+  assert.equal(article.slotId, AD_SLOTS.blogAfterArticle.id);
+  assert.equal(article.formatProps["data-ad-layout"], "in-article");
+});
+
+test("in-feed rows stay fluid on every screen", () => {
+  for (const w of [375, 1366]) {
+    const p = adPresentation(AD_SLOTS.colorGridInFeed, w);
+    assert.equal(p.exact, null);
+    assert.equal(p.formatProps["data-ad-format"], "fluid");
+    assert.ok(p.formatProps["data-ad-layout-key"]);
+  }
+  assert.ok(AD_FLUID_MIN_HEIGHT >= 150);
 });

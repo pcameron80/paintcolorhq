@@ -13,6 +13,7 @@ import {
   AD_UNIT_MIN_HEIGHT,
   ADSENSE_CLIENT,
   RESERVED_SLOTS,
+  adPresentation,
   adSensePageAllowed,
   type AdSlot,
   type AdSlotName,
@@ -37,11 +38,16 @@ declare global {
 // a box that appears after hydration near the top of the page would push the
 // visible content down. The box is removed only where ads cannot show
 // (previews, consent withheld).
+//
+// On phones (adPresentation), display and in-article units render at an exact
+// size (300x250) inside the same 280 px box, so no ad grows past its box. The
+// width is read once, when the unit is first shown.
 export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotName; inline?: boolean; className?: string }) {
   const unit: AdSlot = AD_SLOTS[slot];
   const reserved = RESERVED_SLOTS.has(slot);
   const [show, setShow] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(0);
   const pushed = useRef(false);
 
   useEffect(() => {
@@ -51,7 +57,10 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
       const region = allowedHere ? await fetchConsentRegion() : null;
       if (!active) return;
       const ok = allowedHere && region !== null && adsAllowed(getStoredConsent(), region);
-      if (ok) setShow(true);
+      if (ok) {
+        setViewportWidth(window.innerWidth);
+        setShow(true);
+      }
       else setBlocked(true);
     }
     check();
@@ -84,13 +93,8 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
     );
   }
 
-  const fluid = unit.kind !== "display";
-  const formatProps =
-    unit.kind === "in-feed"
-      ? { "data-ad-format": "fluid", "data-ad-layout-key": unit.layoutKey }
-      : unit.kind === "in-article"
-        ? { "data-ad-format": "fluid", "data-ad-layout": "in-article" }
-        : { "data-ad-format": "auto", "data-full-width-responsive": "true" };
+  const p = adPresentation(unit, viewportWidth);
+  const fluid = !p.exact && unit.kind !== "display";
 
   return (
     <aside
@@ -98,13 +102,26 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
       className={wrapper}
     >
       <p className="mb-2 text-[11px] uppercase tracking-widest text-on-surface-variant">Advertisement</p>
-      <ins
-        className="adsbygoogle block"
-        style={{ display: "block", minHeight: fluid ? AD_FLUID_MIN_HEIGHT : AD_UNIT_MIN_HEIGHT, ...(unit.kind === "in-article" ? { textAlign: "center" as const } : {}) }}
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={unit.id}
-        {...formatProps}
-      />
+      {p.exact ? (
+        // Exact size per AdSense's documented method: width and height set on
+        // the <ins> itself, no data-ad-format or data-full-width-responsive.
+        <div style={{ minHeight: AD_UNIT_MIN_HEIGHT }}>
+          <ins
+            className="adsbygoogle"
+            style={{ display: "block", width: p.exact.width, height: p.exact.height, margin: "0 auto" }}
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={p.slotId}
+          />
+        </div>
+      ) : (
+        <ins
+          className="adsbygoogle block"
+          style={{ display: "block", minHeight: fluid ? AD_FLUID_MIN_HEIGHT : AD_UNIT_MIN_HEIGHT, ...(unit.kind === "in-article" ? { textAlign: "center" as const } : {}) }}
+          data-ad-client={ADSENSE_CLIENT}
+          data-ad-slot={p.slotId}
+          {...p.formatProps}
+        />
+      )}
     </aside>
   );
 }
