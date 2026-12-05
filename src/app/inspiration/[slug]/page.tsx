@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -248,6 +249,8 @@ export default async function InspirationDetailPage({ params, searchParams }: Pa
           <SamplizeOffer sid="inspiration" intro="Love this palette?" />
         </div>
       </div></section>
+
+      <AdUnit slot="inspirationAfterPalette" />
 
       {/* Editorial content */}
       {palette.editorial && (

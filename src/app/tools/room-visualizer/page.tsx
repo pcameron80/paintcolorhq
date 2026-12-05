@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -142,6 +143,8 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       {/* How it works — the guide behind the tool */}
       <section className="py-16 px-6 md:px-12 bg-surface-container-low/40">
@@ -443,6 +446,7 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
         </div>
       </section>
 
+      <AdUnit slot="toolBeforeFaq" />
       <ToolFaq title="Room visualizer FAQ" faqs={FAQS} />
 
       <section className="px-6 md:px-12 pb-16">
