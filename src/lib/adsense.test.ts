@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AD_SLOTS, type AdSlot, ADSENSE_CLIENT, ADSENSE_SRC, adSensePageAllowed, anchorAllowed, RESERVED_SLOTS } from "./adsense";
+import { AD_SLOTS, type AdSlot, ADSENSE_CLIENT, ADSENSE_SRC, ANCHOR_OVERLAYS, adSensePageAllowed, anchorAllowed, RESERVED_SLOTS } from "./adsense";
 
 test("loads on public pages of the production host", () => {
   assert.equal(adSensePageAllowed("www.paintcolorhq.com", "/"), true);
@@ -52,4 +52,8 @@ test("no anchor on desktop, tools, compare, the homepage or utility pages", () =
 
 test("reserved slots are real slots", () => {
   for (const name of RESERVED_SLOTS) assert.ok(AD_SLOTS[name].id, `${name} has no id`);
+});
+
+test("the anchor is the regular bar, not the large collapsible one", () => {
+  assert.equal(ANCHOR_OVERLAYS, "collapsed-bottom");
 });
