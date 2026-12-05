@@ -41,13 +41,13 @@ export const AD_SLOTS = {
   colorBeforeSimilar: { id: COLOR_B, kind: "display" },
   colorBeforeFaq: { id: COLOR_B, kind: "display" },
   brandAfterGrid: { id: BRAND, kind: "display" },
-  colorGridInFeed: { id: "", kind: "in-feed", layoutKey: "" }, // "brand grid infeed", brand + family grids
-  blogAfterArticle: { id: "", kind: "in-article" }, // "blog in-article"
+  colorGridInFeed: { id: "4869926448", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "brand grid infeed", brand + family grids
+  blogAfterArticle: { id: "4609412856", kind: "in-article" }, // "blog in-article"
   blogBeforeTools: { id: BLOG, kind: "display" },
   inspirationAfterPalette: { id: BLOG, kind: "display" },
   matchAfterMethod: { id: MATCH, kind: "display" },
   matchBeforeExplore: { id: MATCH, kind: "display" },
-  matchTableInFeed: { id: "", kind: "in-feed", layoutKey: "" }, // "match table infeed"
+  matchTableInFeed: { id: "6605854951", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "match table infeed"
   matchAfterFaq: { id: MATCH, kind: "display" },
   searchAfterResults: { id: SEARCH, kind: "display" },
   toolAfterIntro: { id: TOOLS, kind: "display" },
