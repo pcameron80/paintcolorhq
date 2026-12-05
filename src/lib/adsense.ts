@@ -46,7 +46,6 @@ export const AD_SLOTS = {
   blogBeforeTools: { id: BLOG, kind: "display" },
   inspirationAfterPalette: { id: BLOG, kind: "display" },
   matchAfterMethod: { id: MATCH, kind: "display" },
-  matchBeforeExplore: { id: MATCH, kind: "display" },
   matchTableInFeed: { id: "6605854951", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "match table infeed"
   matchAfterFaq: { id: MATCH, kind: "display" },
   searchAfterResults: { id: SEARCH, kind: "display" },
