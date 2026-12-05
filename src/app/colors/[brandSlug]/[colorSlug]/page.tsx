@@ -482,6 +482,10 @@ export default async function ColorPage({ params }: PageProps) {
         </article>
       </section>
 
+      {/* First ad: under the answer (the brand strip and the lede), above the
+          technical profile, so it shows within a short scroll. */}
+      <AdUnit slot="colorAfterAnswer" />
+
       <ColorDecisionGuide color={color} matches={matches} />
 
       {/* Curated review — only on high-demand colors (null for the long tail). */}
@@ -750,7 +754,9 @@ export default async function ColorPage({ params }: PageProps) {
         </section>
       )}
 
-      <AdUnit slot="colorBeforeFaq" />
+      {/* Only when a rail sits between this and the unit above, so two ads
+          never stack. */}
+      {(similarColors.length > 0 || (moreFromFamily.length > 0 && color.color_family)) && faqItems.length > 0 && <AdUnit slot="colorBeforeFaq" />}
 
       {/* FAQ */}
       {faqItems.length > 0 && (

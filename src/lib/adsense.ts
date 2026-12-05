@@ -14,9 +14,13 @@ export function adSensePageAllowed(hostname: string, pathname: string): boolean 
   return hostname === "www.paintcolorhq.com" && !isNonTrackedPath(pathname);
 }
 
-// Manual ad units (Philip's standing rule, docs/plans/2026-03-10-adsense-integration.md:
-// manual placement, never Auto ads; no ads above the fold; 3 per page at most;
-// fixed sizes; no sticky or interstitial units; none on utility pages).
+// Manual ad units. Rules (loosened 2026-12-05, see docs/monetization.md):
+// in-page units are placed by hand, never by Auto ads; one unit may sit right
+// under a page's main answer, never inside a tool; long pages (color, brand,
+// guides) carry 3 to 4 units spaced between sections, never two back to back;
+// every unit keeps a fixed-height box; one mobile bottom anchor is allowed
+// (anchorAllowed below); no vignettes or other interstitials; none on utility
+// pages.
 // Ids come from AdSense > Ads > By ad unit. An empty id renders nothing, so a
 // placement stays dark until its unit exists. One unit may serve several
 // placements; AdSense reports per unit, so keep one unit per page type.
@@ -37,15 +41,19 @@ const SEARCH = "6024447206"; // "search"
 const TOOLS = "5979168991"; // "tools"
 
 export const AD_SLOTS = {
+  colorAfterAnswer: { id: COLOR_A, kind: "display" },
   colorAfterMatches: { id: COLOR_A, kind: "display" },
   colorBeforeSimilar: { id: COLOR_B, kind: "display" },
   colorBeforeFaq: { id: COLOR_B, kind: "display" },
+  brandAfterAlternatives: { id: BRAND, kind: "display" },
   brandAfterGrid: { id: BRAND, kind: "display" },
+  brandBeforeFaq: { id: BRAND, kind: "display" },
   colorGridInFeed: { id: "4869926448", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "brand grid infeed", brand + family grids
-  blogAfterArticle: { id: "4609412856", kind: "in-article" }, // "blog in-article"
+  blogMidArticle: { id: "4609412856", kind: "in-article" }, // "blog in-article"
+  blogAfterArticle: { id: "4609412856", kind: "in-article" },
   blogBeforeTools: { id: BLOG, kind: "display" },
   inspirationAfterPalette: { id: BLOG, kind: "display" },
-  matchAfterMethod: { id: MATCH, kind: "display" },
+  matchAfterResult: { id: MATCH, kind: "display" },
   matchTableInFeed: { id: "6605854951", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "match table infeed"
   matchAfterFaq: { id: MATCH, kind: "display" },
   searchAfterResults: { id: SEARCH, kind: "display" },
@@ -59,3 +67,24 @@ export type AdSlotName = keyof typeof AD_SLOTS;
 export const AD_UNIT_MIN_HEIGHT = 280;
 /** Reserved height for in-feed and in-article (fluid) units. */
 export const AD_FLUID_MIN_HEIGHT = 150;
+
+/** Slots that sit high on the page. Their box is reserved from the server
+ *  render, so the content under them never moves when the ad loads. */
+export const RESERVED_SLOTS: ReadonlySet<AdSlotName> = new Set<AdSlotName>(["colorAfterAnswer", "matchAfterResult"]);
+
+/** Widest viewport that gets the bottom anchor, in px. AdSense counts screens
+ *  over 1000 px as desktop. */
+export const ANCHOR_MAX_WIDTH = 999;
+
+// Content pages only. Tools and compare are left out so the bar never covers a
+// tool's controls; the homepage and utility pages carry no ads at all.
+const ANCHOR_PATHS = [/^\/colors\//, /^\/match\//, /^\/brands\/[^/]+/, /^\/blog\/[^/]+/, /^\/inspiration\/[^/]+/];
+
+/**
+ * Whether the loader asks AdSense for its bottom anchor (data-overlays="bottom").
+ * That attribute turns the anchor on even with Auto ads off in the dashboard,
+ * and nothing else: no vignettes, no auto-placed in-page units.
+ */
+export function anchorAllowed(pathname: string, viewportWidth: number): boolean {
+  return viewportWidth <= ANCHOR_MAX_WIDTH && ANCHOR_PATHS.some((re) => re.test(pathname));
+}

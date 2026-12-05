@@ -7,13 +7,15 @@ import {
   fetchConsentRegion,
   getStoredConsent,
 } from "@/lib/consent";
-import { ADSENSE_SRC, adSensePageAllowed } from "@/lib/adsense";
+import { ADSENSE_SRC, adSensePageAllowed, anchorAllowed } from "@/lib/adsense";
 
 // Sitewide AdSense loader, rendered once from the root layout. It serves the
-// manual <AdUnit> placements only: Auto ads stay OFF in the AdSense dashboard
-// (Philip's rule: manual placement, no sticky or interstitial ads). If Auto ads
-// is ever switched on there, Google adds its own anchor, vignette and in-page
-// ads on every page this loads on.
+// manual <AdUnit> placements plus one bottom anchor on phones and tablets:
+// data-overlays="bottom" turns the anchor on even though Auto ads stay OFF in
+// the AdSense dashboard, and turns on nothing else. If Auto ads is ever
+// switched on there, Google adds vignettes and its own in-page ads on every
+// page this loads on, which the rules forbid. The anchor is decided once, on
+// the page the loader first runs on (anchorAllowed in src/lib/adsense.ts).
 //
 // It loads only on the production host, never on /embed/match or /admin, and
 // only when the visitor's consent allows ads (adsAllowed: EEA/UK/CH need an
@@ -32,6 +34,7 @@ export function AdSenseScript() {
       s.src = ADSENSE_SRC;
       s.crossOrigin = "anonymous";
       s.setAttribute("data-adsense", "");
+      if (anchorAllowed(window.location.pathname, window.innerWidth)) s.setAttribute("data-overlays", "bottom");
       document.head.appendChild(s);
     }
 

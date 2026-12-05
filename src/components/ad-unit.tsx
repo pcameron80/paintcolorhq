@@ -12,6 +12,7 @@ import {
   AD_SLOTS,
   AD_UNIT_MIN_HEIGHT,
   ADSENSE_CLIENT,
+  RESERVED_SLOTS,
   adSensePageAllowed,
   type AdSlot,
   type AdSlotName,
@@ -31,18 +32,27 @@ declare global {
 //
 // `inline` drops the page-width wrapper, for units that sit inside a grid
 // row or table (the caller supplies the container).
+//
+// High slots (RESERVED_SLOTS) render their empty box from the server, because
+// a box that appears after hydration near the top of the page would push the
+// visible content down. The box is removed only where ads cannot show
+// (previews, consent withheld).
 export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotName; inline?: boolean; className?: string }) {
   const unit: AdSlot = AD_SLOTS[slot];
+  const reserved = RESERVED_SLOTS.has(slot);
   const [show, setShow] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const pushed = useRef(false);
 
   useEffect(() => {
-    if (!unit.id) return;
-    if (!adSensePageAllowed(window.location.hostname, window.location.pathname)) return;
+    const allowedHere = !!unit.id && adSensePageAllowed(window.location.hostname, window.location.pathname);
     let active = true;
     async function check() {
-      const region = await fetchConsentRegion();
-      if (active && adsAllowed(getStoredConsent(), region)) setShow(true);
+      const region = allowedHere ? await fetchConsentRegion() : null;
+      if (!active) return;
+      const ok = allowedHere && region !== null && adsAllowed(getStoredConsent(), region);
+      if (ok) setShow(true);
+      else setBlocked(true);
     }
     check();
     window.addEventListener(CONSENT_CHANGE_EVENT, check);
@@ -62,7 +72,17 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
     }
   }, [show]);
 
-  if (!show) return null;
+  const wrapper = `ad-unit ${inline ? "" : "max-w-7xl mx-auto px-6 md:px-12 py-8"} ${className}`;
+
+  if (!show) {
+    if (!reserved || blocked) return null;
+    // Same height as the filled box: the label line plus the reserved ad height.
+    return (
+      <div aria-hidden="true" className={wrapper}>
+        <div style={{ minHeight: AD_UNIT_MIN_HEIGHT + 24 }} />
+      </div>
+    );
+  }
 
   const fluid = unit.kind !== "display";
   const formatProps =
@@ -75,7 +95,7 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
   return (
     <aside
       aria-label="Advertisement"
-      className={`ad-unit ${inline ? "" : "max-w-7xl mx-auto px-6 md:px-12 py-8"} ${className}`}
+      className={wrapper}
     >
       <p className="mb-2 text-[11px] uppercase tracking-widest text-on-surface-variant">Advertisement</p>
       <ins
