@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getAllPosts } from "@/lib/blog-posts";
-import { AdSenseScript } from "@/components/adsense-script";
 import { FOUNDER_PERSON, ORG_REF } from "@/lib/entity-schema";
 import { ogDefaults } from "@/lib/og";
 import { urbanist } from "@/lib/redesign-font";
@@ -161,7 +160,6 @@ export default function PhilipCameronPage() {
         )}
       </main>
 
-      <AdSenseScript />
       <Footer />
     </div>
   );

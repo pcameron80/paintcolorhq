@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { RoomVisualizer } from "./visualizer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -453,7 +452,6 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { getAllBrands, getColorsByBrand } from "@/lib/queries";
 import { ogDefaults } from "@/lib/og";
 import { BRAND_COUNT } from "@/lib/site-facts";
@@ -186,7 +185,6 @@ export default async function BrandsPage() {
 
       </main>
       </div>
-      <AdSenseScript />
       <Footer />
     </div>
   );

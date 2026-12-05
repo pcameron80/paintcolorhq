@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter text-on-surface leading-[0.9] mt-2 mb-4">
               Privacy Policy
             </h1>
-            <p className="text-sm text-outline">Effective date: October 26, 2026</p>
+            <p className="text-sm text-outline">Effective date: December 5, 2026</p>
           </div>
         </section>
 
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li><strong className="text-on-surface">Essential cookies:</strong> Required for authentication and core site functionality.</li>
                 <li><strong className="text-on-surface">Analytics cookies:</strong> Google Analytics uses cookies to collect anonymous usage data. You can opt out using the{" "}<a href="https://tools.google.com/dlpage/gaoptout" className="text-primary underline hover:text-primary/80" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.</li>
-                <li><strong className="text-on-surface">Advertising cookies:</strong> We do not currently show third-party ads. If that changes, this section will name the ad partner and explain how to opt out.</li>
+                <li><strong className="text-on-surface">Advertising cookies:</strong> We show ads through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the Internet. You can opt out of personalized advertising in{" "}<a href="https://adssettings.google.com" className="text-primary underline hover:text-primary/80" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or opt out of some third-party vendors&rsquo; use of cookies for personalized advertising at{" "}<a href="https://www.aboutads.info/choices/" className="text-primary underline hover:text-primary/80" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
               </ul>
               <p className="mt-4"><strong className="text-on-surface">Your choices by location:</strong> If you visit from the European Economic Area, the United Kingdom or Switzerland, analytics and advertising cookies stay off until you click Accept on the cookie banner. Everywhere else, they are on by default, and you can turn them off at any time with the &ldquo;Your Privacy Choices&rdquo; link in the site footer. That link is how California and other US-state residents opt out of the sale or sharing of personal information for targeted advertising. We also honor the Global Privacy Control (GPC) browser signal as an opt-out of advertising cookies.</p>
             </div>

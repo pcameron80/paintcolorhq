@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { MatchColorSearch } from "@/components/match-color-search";
 import { getBrandBySlug, getBrandPairChart } from "@/lib/queries";
@@ -353,7 +352,6 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
 
       </main>
       </div>
-      <AdSenseScript />
       <Footer />
     </div>
   );

@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { getColorById, getColorsBySlugList } from "@/lib/queries";
@@ -205,7 +204,6 @@ export default async function ComparePage({ searchParams }: PageProps) {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

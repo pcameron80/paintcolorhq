@@ -12,9 +12,9 @@ Google Analytics 4 is installed via gtag.js in the root layout (`src/app/layout.
 
 ### Status (October 2026)
 
-- **Google AdSense is removed.** The account (`ca-pub-6269963973031881`) was rejected on 2026-06-14 and never re-applied. `AdSenseScript` in `src/components/adsense-script.tsx` renders nothing; the 25 pages that import it get cleaned up in a later PR. The loader had cost 205-375 KB per page on those templates and earned nothing.
+- **Google AdSense is live (approved 2026-12-05).** Publisher `ca-pub-6269963973031881`. `AdSenseScript` (`src/components/adsense-script.tsx`) renders once from the root layout and loads the Auto ads script on every public page of www.paintcolorhq.com, after the load event and an idle moment, when consent allows ads (`adsAllowed` in `src/lib/consent.ts`). It never loads on previews, `/embed/match` or `/admin` (`adSensePageAllowed` in `src/lib/adsense.ts`). Ad placement is Auto ads, switched on in the AdSense dashboard. The rejected-account history: rejected 2026-06-14, loader removed 2026-10-24.
 - **The Pinterest tag is removed** from `src/components/cookie-consent.tsx`. Pinterest sent 0 GA4 sessions in October 2026. The Pinterest save button and pin images are unaffected; they need no script.
-- **Journey by Mediavine is the ad path.** Its entry bar is 1,000 sessions/month. Journey must be the only ad provider on the page, which is a second reason the AdSense loader had to go.
+- **Journey by Mediavine is still the target ad path.** Its entry bar is 1,000 sessions/month. Journey must be the only ad provider on the page, so AdSense comes off the day Journey installs.
 - `public/ads.txt` still carries the AdSense line. Journey supplies its own ads.txt on install day.
 
 ### Content Security Policy

@@ -10,7 +10,6 @@ import { SamplizeOffer } from "@/components/samplize-offer";
 import { getPaletteBySlug, assignPaletteRoles, inspirationPalettes } from "@/lib/palettes";
 import { getAllBrands, findClosestColor, getBrandBySlug } from "@/lib/queries";
 import type { ColorWithBrand } from "@/lib/types";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 
@@ -306,7 +305,6 @@ export default async function InspirationDetailPage({ params, searchParams }: Pa
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );
