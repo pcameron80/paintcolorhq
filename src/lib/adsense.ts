@@ -109,3 +109,55 @@ const ANCHOR_PATHS = [/^\/colors\//, /^\/match\//, /^\/brands\/[^/]+/, /^\/blog\
 export function anchorAllowed(pathname: string, viewportWidth: number): boolean {
   return viewportWidth <= ANCHOR_MAX_WIDTH && ANCHOR_PATHS.some((re) => re.test(pathname));
 }
+
+/** Widest viewport that counts as a phone for ad sizing, in px. Tablets and
+ *  desktops keep Google's responsive sizes. */
+export const PHONE_MAX_WIDTH = 767;
+
+/**
+ * Display unit that stands in for in-article units on phones. In-article ads
+ * are fluid and cannot be given an exact size, and on a 375 px phone they
+ * served up to 812 px tall (a full screen) on 2026-12-05.
+ */
+export const PHONE_IN_ARTICLE_SLOT = BLOG;
+
+/**
+ * Exact ad size for a phone (AdSense's "exact size per screen width" method,
+ * support.google.com/adsense/answer/9183363): 300x250, or 250x250 when the
+ * screen is too narrow for 300 px plus the page's 24 px gutters. Always within
+ * the 280 px reserved box. null above PHONE_MAX_WIDTH.
+ */
+export function phoneAdSize(viewportWidth: number): { width: number; height: number } | null {
+  if (viewportWidth > PHONE_MAX_WIDTH) return null;
+  return viewportWidth >= 348 ? { width: 300, height: 250 } : { width: 250, height: 250 };
+}
+
+export interface AdPresentation {
+  slotId: string;
+  /** Exact width and height in px, or null for Google's responsive sizing. */
+  exact: { width: number; height: number } | null;
+  /** data-ad-* attributes for responsive and fluid units. Empty for exact sizes:
+   *  the exact-size method requires dropping data-ad-format and
+   *  data-full-width-responsive. */
+  formatProps: Record<string, string>;
+}
+
+/**
+ * How one unit renders at a given viewport width. On phones, display and
+ * in-article units get an exact size, so no in-page ad can grow past its box
+ * (display units served 375 to 812 px tall on a 375 px phone before this).
+ * In-feed rows stay fluid: they measured 135 to 150 px, inside their 150 px box.
+ */
+export function adPresentation(unit: AdSlot, viewportWidth: number): AdPresentation {
+  if (unit.kind === "in-feed") {
+    return { slotId: unit.id, exact: null, formatProps: { "data-ad-format": "fluid", "data-ad-layout-key": unit.layoutKey ?? "" } };
+  }
+  const exact = phoneAdSize(viewportWidth);
+  if (exact) {
+    return { slotId: unit.kind === "in-article" ? PHONE_IN_ARTICLE_SLOT : unit.id, exact, formatProps: {} };
+  }
+  if (unit.kind === "in-article") {
+    return { slotId: unit.id, exact: null, formatProps: { "data-ad-format": "fluid", "data-ad-layout": "in-article" } };
+  }
+  return { slotId: unit.id, exact: null, formatProps: { "data-ad-format": "auto", "data-full-width-responsive": "true" } };
+}
