@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -102,6 +103,9 @@ export default async function ColorsPage() {
           </div>
         </div>
       </section>
+
+      {/* The page's one ad: after the family grid, never above it. */}
+      <AdUnit slot="colorsIndexAfterFamilies" />
 
       <section className="py-16 px-6 md:px-12 bg-surface">
         <div className="max-w-3xl mx-auto text-on-surface-variant leading-relaxed">

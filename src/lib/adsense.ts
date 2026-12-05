@@ -20,7 +20,9 @@ export function adSensePageAllowed(hostname: string, pathname: string): boolean 
 // guides) carry 3 to 4 units spaced between sections, never two back to back;
 // every unit keeps a fixed-height box; one mobile bottom anchor is allowed
 // (anchorAllowed below); no vignettes or other interstitials; none on utility
-// pages.
+// pages. Hub pages carry none except three (added 2026-12-05): the brand A to Z
+// lists, the /colors index and the /match index, one low unit each. The
+// homepage and the other index pages stay ad-free.
 // Ids come from AdSense > Ads > By ad unit. An empty id renders nothing, so a
 // placement stays dark until its unit exists. One unit may serve several
 // placements; AdSense reports per unit, so keep one unit per page type.
@@ -57,6 +59,9 @@ export const AD_SLOTS = {
   matchTableInFeed: { id: "6605854951", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "match table infeed"
   matchAfterFaq: { id: MATCH, kind: "display" },
   searchAfterResults: { id: SEARCH, kind: "display" },
+  brandAtoZ: { id: BRAND, kind: "display" },
+  colorsIndexAfterFamilies: { id: COLOR_B, kind: "display" },
+  matchIndexAfterPairs: { id: MATCH, kind: "display" },
   toolAfterIntro: { id: TOOLS, kind: "display" },
   toolBeforeFaq: { id: TOOLS, kind: "display" },
 } as const satisfies Record<string, AdSlot>;
@@ -68,9 +73,17 @@ export const AD_UNIT_MIN_HEIGHT = 280;
 /** Reserved height for in-feed and in-article (fluid) units. */
 export const AD_FLUID_MIN_HEIGHT = 150;
 
-/** Slots that sit high on the page. Their box is reserved from the server
- *  render, so the content under them never moves when the ad loads. */
-export const RESERVED_SLOTS: ReadonlySet<AdSlotName> = new Set<AdSlotName>(["colorAfterAnswer", "matchAfterResult"]);
+/** Slots whose box is reserved from the server render, so the content under
+ *  them never moves when the ad loads: the high units, plus the hub units.
+ *  A to Z visitors often land on or jump to a letter (#m), so a box inserted
+ *  above it after hydration would push the list they are reading. */
+export const RESERVED_SLOTS: ReadonlySet<AdSlotName> = new Set<AdSlotName>([
+  "colorAfterAnswer",
+  "matchAfterResult",
+  "brandAtoZ",
+  "colorsIndexAfterFamilies",
+  "matchIndexAfterPairs",
+]);
 
 /**
  * "collapsed-bottom" = the regular anchor bar, bottom only. Plain "bottom" also
