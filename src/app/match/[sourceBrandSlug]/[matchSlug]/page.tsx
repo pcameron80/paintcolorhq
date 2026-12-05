@@ -287,8 +287,6 @@ export default async function MatchPage({ params }: PageProps) {
               </section>
             )}
 
-            <AdUnit slot="matchBeforeExplore" inline className="mb-12" />
-
             <section className="bg-surface-container-low rounded-2xl p-8 md:p-12">
               <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-6">Keep Exploring {sourceColor.name}</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
