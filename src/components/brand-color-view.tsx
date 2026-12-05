@@ -1,6 +1,7 @@
 "use client";
+import { AdUnit } from "@/components/ad-unit";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { ColorCard } from "./color-card";
 
@@ -67,8 +68,11 @@ export function BrandColorView({ brandSlug, brandName, rows }: { brandSlug: stri
 
       {view === "grid" ? (
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {rows.map((c) => (
-            <ColorCard key={c.id} name={c.name} hex={c.hex} brandName={brandName} brandSlug={brandSlug} colorSlug={c.slug} colorNumber={c.code} />
+          {rows.map((c, i) => (
+            <Fragment key={c.id}>
+              <ColorCard name={c.name} hex={c.hex} brandName={brandName} brandSlug={brandSlug} colorSlug={c.slug} colorNumber={c.code} />
+              {i === 19 && rows.length > 30 && <div className="col-span-full"><AdUnit slot="colorGridInFeed" inline /></div>}
+            </Fragment>
           ))}
         </div>
       ) : (

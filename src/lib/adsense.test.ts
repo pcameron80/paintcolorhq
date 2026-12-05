@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AD_SLOTS, ADSENSE_CLIENT, ADSENSE_SRC, adSensePageAllowed } from "./adsense";
+import { AD_SLOTS, type AdSlot, ADSENSE_CLIENT, ADSENSE_SRC, adSensePageAllowed } from "./adsense";
 
 test("loads on public pages of the production host", () => {
   assert.equal(adSensePageAllowed("www.paintcolorhq.com", "/"), true);
@@ -26,7 +26,10 @@ test("loader URL carries the publisher id from ads.txt", () => {
 });
 
 test("slot ids are empty (dark) or numeric AdSense ids", () => {
-  for (const [name, id] of Object.entries(AD_SLOTS)) {
-    assert.match(id, /^(\d{8,12})?$/, `${name} has a malformed slot id`);
+  for (const [name, slot] of Object.entries(AD_SLOTS) as [string, AdSlot][]) {
+    assert.match(slot.id, /^(\d{8,12})?$/, `${name} has a malformed slot id`);
+    if (slot.kind === "in-feed" && slot.id) {
+      assert.ok(slot.layoutKey, `${name} is in-feed and needs its layout key`);
+    }
   }
 });

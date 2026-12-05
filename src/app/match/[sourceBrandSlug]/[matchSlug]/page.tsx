@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { extractVariantSuffix, isMatchIndexable } from "@/lib/indexing";
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -266,6 +267,8 @@ export default async function MatchPage({ params }: PageProps) {
               </p>
             </article>
 
+            <AdUnit slot="matchAfterMethod" inline className="mb-12" />
+
             {targetMatches.length > 1 && (
               <section className="mb-12">
                 <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-6">Other Close Matches in {targetBrand.name}</h2>
@@ -283,6 +286,8 @@ export default async function MatchPage({ params }: PageProps) {
                 </div>
               </section>
             )}
+
+            <AdUnit slot="matchBeforeExplore" inline className="mb-12" />
 
             <section className="bg-surface-container-low rounded-2xl p-8 md:p-12">
               <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-6">Keep Exploring {sourceColor.name}</h2>

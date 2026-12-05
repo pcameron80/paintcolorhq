@@ -750,6 +750,8 @@ export default async function ColorPage({ params }: PageProps) {
         </section>
       )}
 
+      <AdUnit slot="colorBeforeFaq" />
+
       {/* FAQ */}
       {faqItems.length > 0 && (
         <section className={`bg-surface-container-low ${secPad} px-6 md:px-12`}>

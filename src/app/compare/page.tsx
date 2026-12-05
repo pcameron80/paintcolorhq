@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -167,6 +168,8 @@ export default async function ComparePage({ searchParams }: PageProps) {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       <section className="px-6 md:px-12 pb-8">
         <div className="max-w-7xl mx-auto">

@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -104,6 +105,8 @@ export default function ColorIdentifierPage() {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       {/* How it works — the guide behind the tool */}
       <section className="py-16 px-6 md:px-12 bg-surface-container-low/40">
@@ -237,6 +240,7 @@ export default function ColorIdentifierPage() {
         </div>
       </section>
 
+      <AdUnit slot="toolBeforeFaq" />
       <ToolFaq title="Paint color identifier FAQ" faqs={FAQS} hidden={[WHAT_COLOR_QUESTION]} />
 
       {/* What to Do After */}

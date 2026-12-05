@@ -1,3 +1,5 @@
+import { AdUnit } from "@/components/ad-unit";
+import { Fragment } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -172,9 +174,10 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
                 <span className="text-right text-[10px] font-bold uppercase tracking-widest text-outline">Match Quality</span>
               </div>
               <div className="divide-y divide-outline-variant/10">
-                {matches.map((m) => {
+                {matches.map((m, i) => {
                   const { label, className } = getDeltaELabel(m.deltaE);
                   return (
+                    <Fragment key={`${m.source.id}-${m.match.id}`}>
                     <Link key={`${m.source.id}-${m.match.id}`} href={`/match/${sourceBrandSlug}/${m.source.slug}-to-${targetBrandSlug}`}
                       className="block px-4 sm:px-6 py-4 transition hover:bg-surface-container-low group">
                       <div className="hidden sm:grid sm:grid-cols-[1fr_40px_1fr_140px] sm:items-center sm:gap-4">
@@ -211,6 +214,8 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
                         <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-xs font-bold ${className}`}>{label}</span>
                       </div>
                     </Link>
+                    {i === 14 && matches.length > 20 && <div className="px-4 sm:px-6 py-4"><AdUnit slot="matchTableInFeed" inline /></div>}
+                    </Fragment>
                   );
                 })}
               </div>
@@ -243,6 +248,8 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <AdUnit slot="matchAfterFaq" />
 
       {/* Search CTA */}
       <section className="py-20 px-6 md:px-12 bg-tertiary-fixed">

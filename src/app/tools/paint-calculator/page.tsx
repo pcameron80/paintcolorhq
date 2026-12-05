@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -148,6 +149,8 @@ export default function PaintCalculatorPage() {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       {/* Coverage per gallon, cited row by row */}
       <section className="py-16 px-6 md:px-12">

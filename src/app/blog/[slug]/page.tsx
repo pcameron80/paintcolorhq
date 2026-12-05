@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Children, isValidElement, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -206,6 +207,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div id="blog-content" className="prose prose-gray max-w-none mt-10 text-on-surface-variant leading-relaxed">
               <TableOfContents />
               {articleContent}
+              <div className="not-prose my-10"><AdUnit slot="blogAfterArticle" inline /></div>
               {/* The faq array is also the FAQPage JSON-LD below, so it has to be
                   printed here: schema for questions a reader cannot see is a
                   structured-data mismatch. */}
@@ -281,6 +283,8 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
             </section>
           )}
+
+          <AdUnit slot="blogBeforeTools" inline className="mt-16" />
 
           {/* Explore Tools */}
           <section className="mt-16 pt-10">
