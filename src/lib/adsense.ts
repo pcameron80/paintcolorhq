@@ -26,7 +26,7 @@ export function adSensePageAllowed(hostname: string, pathname: string): boolean 
 // Ids come from AdSense > Ads > By ad unit. An empty id renders nothing, so a
 // placement stays dark until its unit exists. One unit may serve several
 // placements; AdSense reports per unit, so keep one unit per page type.
-export type AdKind = "display" | "in-feed" | "in-article";
+export type AdKind = "display" | "in-feed";
 export interface AdSlot {
   id: string;
   kind: AdKind;
@@ -51,8 +51,11 @@ export const AD_SLOTS = {
   brandAfterGrid: { id: BRAND, kind: "display" },
   brandBeforeFaq: { id: BRAND, kind: "display" },
   colorGridInFeed: { id: "4869926448", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "brand grid infeed", brand + family grids
-  blogMidArticle: { id: "4609412856", kind: "in-article" }, // "blog in-article"
-  blogAfterArticle: { id: "4609412856", kind: "in-article" },
+  // Both used the fluid "blog in-article" unit (4609412856) until 2026-12-05.
+  // Fluid in-article ads cannot take an exact size and served 280 to 812 px
+  // tall, so these are display units at the exact sizes below.
+  blogMidArticle: { id: BLOG, kind: "display" },
+  blogAfterArticle: { id: BLOG, kind: "display" },
   blogBeforeTools: { id: BLOG, kind: "display" },
   inspirationAfterPalette: { id: BLOG, kind: "display" },
   matchAfterResult: { id: MATCH, kind: "display" },
@@ -70,7 +73,7 @@ export type AdSlotName = keyof typeof AD_SLOTS;
 
 /** Reserved height in px for display units, so the page does not shift when the ad fills. */
 export const AD_UNIT_MIN_HEIGHT = 280;
-/** Reserved height for in-feed and in-article (fluid) units. */
+/** Reserved height for in-feed (fluid) rows. */
 export const AD_FLUID_MIN_HEIGHT = 150;
 
 /** Slots whose box is reserved from the server render, so the content under
@@ -110,16 +113,12 @@ export function anchorAllowed(pathname: string, viewportWidth: number): boolean 
   return viewportWidth <= ANCHOR_MAX_WIDTH && ANCHOR_PATHS.some((re) => re.test(pathname));
 }
 
-/** Widest viewport that counts as a phone for ad sizing, in px. Tablets and
- *  desktops keep Google's responsive sizes. */
+/** Widest viewport that counts as a phone for ad sizing, in px. */
 export const PHONE_MAX_WIDTH = 767;
 
-/**
- * Display unit that stands in for in-article units on phones. In-article ads
- * are fluid and cannot be given an exact size, and on a 375 px phone they
- * served up to 812 px tall (a full screen) on 2026-12-05.
- */
-export const PHONE_IN_ARTICLE_SLOT = BLOG;
+/** Exact display size on tablets and desktops: the 336x280 large rectangle,
+ *  as tall as the reserved box, so the box and the ad match exactly. */
+export const WIDE_AD_SIZE = { width: 336, height: 280 } as const;
 
 /**
  * Exact ad size for a phone (AdSense's "exact size per screen width" method,
@@ -132,32 +131,33 @@ export function phoneAdSize(viewportWidth: number): { width: number; height: num
   return viewportWidth >= 348 ? { width: 300, height: 250 } : { width: 250, height: 250 };
 }
 
+/** Exact size for a display unit at any viewport width: the phone size, or
+ *  WIDE_AD_SIZE above PHONE_MAX_WIDTH. */
+export function displayAdSize(viewportWidth: number): { width: number; height: number } {
+  return phoneAdSize(viewportWidth) ?? { ...WIDE_AD_SIZE };
+}
+
 export interface AdPresentation {
   slotId: string;
-  /** Exact width and height in px, or null for Google's responsive sizing. */
+  /** Exact width and height in px, or null for fluid in-feed rows. */
   exact: { width: number; height: number } | null;
-  /** data-ad-* attributes for responsive and fluid units. Empty for exact sizes:
-   *  the exact-size method requires dropping data-ad-format and
+  /** data-ad-* attributes for fluid in-feed rows. Empty for exact sizes: the
+   *  exact-size method requires dropping data-ad-format and
    *  data-full-width-responsive. */
   formatProps: Record<string, string>;
 }
 
 /**
- * How one unit renders at a given viewport width. On phones, display and
- * in-article units get an exact size, so no in-page ad can grow past its box
- * (display units served 375 to 812 px tall on a 375 px phone before this).
- * In-feed rows stay fluid: they measured 135 to 150 px, inside their 150 px box.
+ * How one unit renders at a given viewport width. Display units always get an
+ * exact size, so no in-page ad can grow past its 280 px box: responsive units
+ * served 375 to 812 px tall on a 375 px phone and 280 or 305 px on a 1366 px
+ * desktop, where a 25 px growth in view pushed the FAQ down (2026-12-05).
+ * In-feed rows stay fluid: they measured 120 px on desktop and 135 to 150 px
+ * on a phone, inside their 150 px box.
  */
 export function adPresentation(unit: AdSlot, viewportWidth: number): AdPresentation {
   if (unit.kind === "in-feed") {
     return { slotId: unit.id, exact: null, formatProps: { "data-ad-format": "fluid", "data-ad-layout-key": unit.layoutKey ?? "" } };
   }
-  const exact = phoneAdSize(viewportWidth);
-  if (exact) {
-    return { slotId: unit.kind === "in-article" ? PHONE_IN_ARTICLE_SLOT : unit.id, exact, formatProps: {} };
-  }
-  if (unit.kind === "in-article") {
-    return { slotId: unit.id, exact: null, formatProps: { "data-ad-format": "fluid", "data-ad-layout": "in-article" } };
-  }
-  return { slotId: unit.id, exact: null, formatProps: { "data-ad-format": "auto", "data-full-width-responsive": "true" } };
+  return { slotId: unit.id, exact: displayAdSize(viewportWidth), formatProps: {} };
 }

@@ -39,9 +39,9 @@ declare global {
 // visible content down. The box is removed only where ads cannot show
 // (previews, consent withheld).
 //
-// On phones (adPresentation), display and in-article units render at an exact
-// size (300x250) inside the same 280 px box, so no ad grows past its box. The
-// width is read once, when the unit is first shown.
+// Display units render at an exact size (adPresentation): 300x250 on phones,
+// 336x280 on tablets and desktops, inside the same 280 px box, so no ad grows
+// past its box. The width is read once, when the unit is first shown.
 export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotName; inline?: boolean; className?: string }) {
   const unit: AdSlot = AD_SLOTS[slot];
   const reserved = RESERVED_SLOTS.has(slot);
@@ -94,7 +94,6 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
   }
 
   const p = adPresentation(unit, viewportWidth);
-  const fluid = !p.exact && unit.kind !== "display";
 
   return (
     <aside
@@ -116,7 +115,7 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
       ) : (
         <ins
           className="adsbygoogle block"
-          style={{ display: "block", minHeight: fluid ? AD_FLUID_MIN_HEIGHT : AD_UNIT_MIN_HEIGHT, ...(unit.kind === "in-article" ? { textAlign: "center" as const } : {}) }}
+          style={{ display: "block", minHeight: AD_FLUID_MIN_HEIGHT }}
           data-ad-client={ADSENSE_CLIENT}
           data-ad-slot={p.slotId}
           {...p.formatProps}
