@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { ogDefaults } from "@/lib/og";
 import { BRAND_COUNT } from "@/lib/site-facts";
 import { HOME_MATCH_SETS } from "@/lib/home-matches";
@@ -230,7 +229,6 @@ export default function ToolsPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

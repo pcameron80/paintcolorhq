@@ -4,7 +4,6 @@ import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { supabase } from "@/lib/supabase";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
@@ -431,7 +430,6 @@ export default async function DiscontinuedPage({ searchParams }: { searchParams:
         )}
       </main>
 
-      <AdSenseScript />
       <Footer />
     </div>
   );

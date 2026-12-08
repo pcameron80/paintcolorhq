@@ -1,9 +1,9 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { RoomVisualizer } from "./visualizer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -144,6 +144,8 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
         </div>
       </section>
 
+      <AdUnit slot="toolAfterIntro" />
+
       {/* How it works — the guide behind the tool */}
       <section className="py-16 px-6 md:px-12 bg-surface-container-low/40">
         <div className="max-w-4xl mx-auto">
@@ -194,7 +196,7 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
                 visualizer hands you a match, open its page and check that number before you commit.
                 A mid-range LRV, roughly 45 to 60, is the most forgiving starting point if
                 you are unsure: it holds its color in shade without darkening the room, which is
-                why so many popular greiges and soft sages land there.
+                why so many greiges and soft sages land there.
               </p>
               <p className="mt-3">
                 A dark or north-facing room gets cool, indirect light for most of the day, so it
@@ -444,6 +446,7 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
         </div>
       </section>
 
+      <AdUnit slot="toolBeforeFaq" />
       <ToolFaq title="Room visualizer FAQ" faqs={FAQS} />
 
       <section className="px-6 md:px-12 pb-16">
@@ -453,7 +456,6 @@ export default async function RoomVisualizerPage({ searchParams }: PageProps) {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

@@ -1,9 +1,9 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ColorIdentifier } from "./identifier";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -105,6 +105,8 @@ export default function ColorIdentifierPage() {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       {/* How it works — the guide behind the tool */}
       <section className="py-16 px-6 md:px-12 bg-surface-container-low/40">
@@ -238,6 +240,7 @@ export default function ColorIdentifierPage() {
         </div>
       </section>
 
+      <AdUnit slot="toolBeforeFaq" />
       <ToolFaq title="Paint color identifier FAQ" faqs={FAQS} hidden={[WHAT_COLOR_QUESTION]} />
 
       {/* What to Do After */}
@@ -306,7 +309,6 @@ export default function ColorIdentifierPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

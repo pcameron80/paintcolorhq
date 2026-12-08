@@ -12,7 +12,7 @@ import "@/app/redesign.css";
 const EFFECTIVE_DATE =
   MEDIAVINE_ENABLED && MEDIAVINE_PRIVACY_EFFECTIVE_DATE
     ? MEDIAVINE_PRIVACY_EFFECTIVE_DATE
-    : "October 26, 2026";
+    : "December 5, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
                 {MEDIAVINE_ENABLED ? (
                   <li><strong className="text-on-surface">Advertising cookies:</strong> Ads on Paint Color HQ are served by Mediavine (Journey by Mediavine) and its advertising partners, which use cookies and similar technologies as described in the Mediavine section below.</li>
                 ) : (
-                  <li><strong className="text-on-surface">Advertising cookies:</strong> We do not currently show third-party ads. If that changes, this section will name the ad partner and explain how to opt out.</li>
+                  <li><strong className="text-on-surface">Advertising cookies:</strong> We show ads through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the Internet. You can opt out of personalized advertising in{" "}<a href="https://adssettings.google.com" className="text-primary underline hover:text-primary/80" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or opt out of some third-party vendors&rsquo; use of cookies for personalized advertising at{" "}<a href="https://www.aboutads.info/choices/" className="text-primary underline hover:text-primary/80" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
                 )}
               </ul>
               {MEDIAVINE_ENABLED ? (

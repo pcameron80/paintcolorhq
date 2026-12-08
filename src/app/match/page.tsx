@@ -1,14 +1,16 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { MatchHubPicker } from "@/components/match-hub-picker";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { getAllBrands } from "@/lib/queries";
 import { MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { ogDefaults } from "@/lib/og";
+import { urbanist } from "@/lib/redesign-font";
+import "@/app/redesign.css";
 
 export const revalidate = 2592000;
 
@@ -110,6 +112,7 @@ export default async function MatchHubPage() {
       }} />
 
       <Header />
+      <div className={`pch-color ${urbanist.variable}`}>
       <main id="main-content">
 
       <section className="relative pt-24 px-6 md:px-12 py-16">
@@ -159,6 +162,10 @@ export default async function MatchHubPage() {
         </div>
       </section>
 
+      {/* The page's one ad: after the brand-pair list, well below the match
+          picker (never inside the tool). */}
+      <AdUnit slot="matchIndexAfterPairs" />
+
       <section className="px-6 md:px-12 py-14">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
@@ -205,8 +212,8 @@ export default async function MatchHubPage() {
       </section>
 
       </main>
+      </div>
       <Footer />
-      <AdSenseScript />
     </div>
   );
 }

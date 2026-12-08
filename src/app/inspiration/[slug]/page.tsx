@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -10,7 +11,6 @@ import { SamplizeOffer } from "@/components/samplize-offer";
 import { getPaletteBySlug, assignPaletteRoles, inspirationPalettes } from "@/lib/palettes";
 import { getAllBrands, findClosestColor, getBrandBySlug } from "@/lib/queries";
 import type { ColorWithBrand } from "@/lib/types";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 
@@ -250,6 +250,8 @@ export default async function InspirationDetailPage({ params, searchParams }: Pa
         </div>
       </div></section>
 
+      <AdUnit slot="inspirationAfterPalette" />
+
       {/* Editorial content */}
       {palette.editorial && (
         <section className="px-6 md:px-12 py-16 bg-surface border-t border-outline-variant/10">
@@ -306,7 +308,6 @@ export default async function InspirationDetailPage({ params, searchParams }: Pa
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

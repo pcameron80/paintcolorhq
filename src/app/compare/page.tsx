@@ -1,7 +1,7 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { getColorById, getColorsBySlugList } from "@/lib/queries";
@@ -169,6 +169,8 @@ export default async function ComparePage({ searchParams }: PageProps) {
         </div>
       </section>
 
+      <AdUnit slot="toolAfterIntro" />
+
       <section className="px-6 md:px-12 pb-8">
         <div className="max-w-7xl mx-auto">
           <SamplizeOffer sid="compare" intro="Deciding between these two?" />
@@ -205,7 +207,6 @@ export default async function ComparePage({ searchParams }: PageProps) {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

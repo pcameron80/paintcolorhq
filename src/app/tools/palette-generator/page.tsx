@@ -1,10 +1,10 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PaletteGenerator } from "./generator";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -141,6 +141,8 @@ export default async function PaletteGeneratorPage() {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       <section className="py-16 px-6 md:px-12 bg-surface-container-low">
         <div className="max-w-3xl mx-auto text-on-surface-variant leading-relaxed">
@@ -300,6 +302,7 @@ export default async function PaletteGeneratorPage() {
         </div>
       </section>
 
+      <AdUnit slot="toolBeforeFaq" />
       <ToolFaq title="Palette generator FAQ" faqs={faqs} />
 
       <section className="py-20 px-6 md:px-12">
@@ -312,7 +315,6 @@ export default async function PaletteGeneratorPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

@@ -20,15 +20,28 @@ export interface ColorOfTheYearPick {
   note?: string;
 }
 
+// Pantone's pick sits apart from the paint picks: Pantone sells color
+// standards, not paint, so the pick has no color page in our catalog and its
+// paint matches are computed from its hex at render time. hex is the value
+// Pantone itself renders on its Color of the Year page (its color finder
+// gates the published values), so treat it as an on-screen value.
+export interface PantonePick {
+  name: string;
+  code: string;
+  hex: string;
+  sourceUrl: string;
+}
+
 export interface ColorOfTheYearCycle {
   year: number;
   picks: ColorOfTheYearPick[];
+  pantone?: PantonePick;
   pending: { brandName: string; expected: string }[];
 }
 
 export const COTY_HUB_DATES = {
   published: "2026-10-05",
-  updated: "2026-10-31",
+  updated: "2026-12-03",
 } as const;
 
 export const COLOR_OF_THE_YEAR: ColorOfTheYearCycle[] = [
@@ -100,7 +113,13 @@ export const COLOR_OF_THE_YEAR: ColorOfTheYearCycle[] = [
         sourceUrl: "https://www.dunnedwards.com/colors/color-of-the-year/",
       },
     ],
-    pending: [{ brandName: "Pantone", expected: "early December 2026" }],
+    pantone: {
+      name: "Aqua Splash",
+      code: "PANTONE 14-4812",
+      hex: "#85CED1",
+      sourceUrl: "https://www.pantone.com/color-of-the-year/2027",
+    },
+    pending: [],
   },
   {
     year: 2026,

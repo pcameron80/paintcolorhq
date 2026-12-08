@@ -1,8 +1,8 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { SearchResults } from "./search-results";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
@@ -55,6 +55,8 @@ export default function SearchPage() {
         </div>
       </section>
 
+      <AdUnit slot="searchAfterResults" />
+
       <section className="py-16 px-6 md:px-12 bg-surface-container-low">
         <div className="max-w-3xl mx-auto text-on-surface-variant leading-relaxed">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-6">Search tips</h2>
@@ -66,7 +68,6 @@ export default function SearchPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

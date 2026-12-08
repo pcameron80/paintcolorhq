@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Children, isValidElement, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -6,7 +7,6 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getAllPosts, getPostBySlug, getAllBlogSlugs, getRelatedPosts } from "@/lib/blog-posts";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { TrackPage } from "@/components/track-page";
@@ -16,6 +16,7 @@ import { FOUNDER_PERSON, ORG_REF } from "@/lib/entity-schema";
 import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { TrackedLink } from "@/components/tracked-link";
 import { getColorBySlug } from "@/lib/queries";
+import { withMidArticle } from "@/lib/mid-article";
 
 // ISR: re-render hourly so a scheduled post becomes reachable on its date
 // (and 404s before it). dynamicParams (default true) renders not-yet-prebuilt
@@ -206,7 +207,9 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             <div id="blog-content" className="prose prose-gray max-w-none mt-10 text-on-surface-variant leading-relaxed">
               <TableOfContents />
-              {articleContent}
+              {/* Long guides (4+ sections) get a unit before the middle h2. */}
+              {withMidArticle(articleContent, <div className="not-prose my-10"><AdUnit slot="blogMidArticle" inline /></div>)}
+              <div className="not-prose my-10"><AdUnit slot="blogAfterArticle" inline /></div>
               {/* The faq array is also the FAQPage JSON-LD below, so it has to be
                   printed here: schema for questions a reader cannot see is a
                   structured-data mismatch. */}
@@ -283,6 +286,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </section>
           )}
 
+          <AdUnit slot="blogBeforeTools" inline className="mt-16" />
+
           {/* Explore Tools */}
           <section className="mt-16 pt-10">
             <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-8">Explore Our Tools</h2>
@@ -305,7 +310,6 @@ export default async function BlogPostPage({ params }: PageProps) {
       </main>
 
       <TrackPage eventName="blog_read" params={{ page_type: "blog", content_category: post.tags[0], blog_slug: slug }} />
-      <AdSenseScript />
       <Footer />
 
       <JsonLd data={{

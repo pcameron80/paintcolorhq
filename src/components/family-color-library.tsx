@@ -1,6 +1,7 @@
 "use client";
+import { AdUnit } from "@/components/ad-unit";
 
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ColorCard } from "./color-card";
@@ -199,9 +200,9 @@ export function FamilyColorLibrary({
       <div
         className={`grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 transition-opacity ${loading ? "opacity-50" : ""}`}
       >
-        {colors.map((color) => (
+        {colors.map((color, i) => (
+          <Fragment key={color.id}>
           <ColorCard
-            key={color.id}
             name={color.name}
             hex={color.hex}
             brandName={color.brand.name}
@@ -209,6 +210,8 @@ export function FamilyColorLibrary({
             colorSlug={color.slug}
             colorNumber={color.color_number}
           />
+          {i === 19 && colors.length > 30 && <div className="col-span-full"><AdUnit slot="colorGridInFeed" inline /></div>}
+          </Fragment>
         ))}
       </div>
 

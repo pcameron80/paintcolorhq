@@ -1,9 +1,9 @@
+import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PaintCalculator } from "./calculator";
-import { AdSenseScript } from "@/components/adsense-script";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -149,6 +149,8 @@ export default function PaintCalculatorPage() {
           </p>
         </div>
       </section>
+
+      <AdUnit slot="toolAfterIntro" />
 
       {/* Coverage per gallon, cited row by row */}
       <section className="py-16 px-6 md:px-12">
@@ -444,7 +446,6 @@ export default function PaintCalculatorPage() {
       </section>
 
       </main>
-      <AdSenseScript />
       <Footer />
     </div>
   );

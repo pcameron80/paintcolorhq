@@ -4,6 +4,7 @@ import { AdScripts } from "@/components/ad-scripts";
 import { AnalyticsProvider } from "@/components/analytics-provider";
 import { CookieConsent } from "@/components/cookie-consent";
 import { PlausibleScript } from "@/components/plausible-script";
+import { AdSenseScript } from "@/components/adsense-script";
 import { WebVitalsReporter } from "@/components/web-vitals-reporter";
 import { ogDefaults } from "@/lib/og";
 import { BRAND_COUNT, moreBrands } from "@/lib/site-facts";
@@ -86,6 +87,7 @@ export default function RootLayout({
         <AnalyticsProvider />
         <WebVitalsReporter />
         <PlausibleScript />
+        <AdSenseScript />
         {/* Journey by Mediavine. Renders nothing until the dashboard values in
             src/lib/mediavine.ts are filled in, and never on /embed, /admin,
             /dashboard, /auth or /search. Last so the order above is unchanged. */}
