@@ -9604,6 +9604,256 @@ const blogPosts: BlogPost[] = [
 
   /* ──────────────── Post 16 ──────────────── */
   {
+    slug: "shutter-colors",
+    title: "Shutter Colors for White, Gray, Tan and Beige Houses",
+    date: "2027-02-18",
+    author: "Philip Cameron",
+    excerpt:
+      "Shutter colors sorted by house color: white, gray, tan, beige, yellow and cream. Each pick has its LRV, the gap to the body color and a digital match.",
+    coverColor: "#2f2f30",
+    coverImage: "/blog/shutter-colors.webp",
+    tags: ["Exterior", "Shutters", "Guide"],
+    faq: [
+      {
+        question: "What color shutters go with a white house?",
+        answer:
+          "Sherwin-Williams Tricorn Black (6258, LRV 2.9), Sherwin-Williams Naval (6244, LRV 4.5) and Benjamin Moore Essex Green (HC-188, LRV 5.6) all sit more than 76 points below Alabaster at LRV 82.2. Tricorn Black is neutral at b* -0.6, Naval is the bluest at b* -11.0, and Essex Green leans green. Sample on the actual siding.",
+      },
+      {
+        question: "What color shutters go with a gray house?",
+        answer:
+          "Against Sherwin-Williams Repose Gray (LRV 58.4), Iron Ore (LRV 5.6) and Behr Cracked Pepper (LRV 8) leave a gap of about 50 points and stay neutral, at b* 1.2 and -0.9. Benjamin Moore Hale Navy (LRV 8.4, b* -7.6) adds a cool color to a body that leans slightly warm at b* 4.9.",
+      },
+      {
+        question: "What shutter colors go with a tan or beige house?",
+        answer:
+          "For tan, Benjamin Moore Monroe Bisque has a b* of 18.0, so blues and greens such as Behr Nocturne Blue (b* -10.7) and Benjamin Moore Hunter Green sit opposite it. For beige, such as Sherwin-Williams Accessible Beige, Benjamin Moore Kendall Charcoal (LRV 14.6) is the softest option at a 43.3-point gap, and Naval leaves the most at 53.4.",
+      },
+      {
+        question: "How much LRV contrast should shutters have?",
+        answer:
+          "There is no US residential rule that we found. UK Approved Document M, for buildings other than dwellings, treats a difference greater than 30 points as contrast. Every pairing in this guide clears that, from the 43.3-point gap of Kendall Charcoal on Accessible Beige to 79.3 points for Tricorn Black on Alabaster.",
+      },
+      {
+        question: "Can I use a different brand's color for my shutters?",
+        answer:
+          "Yes, if you treat it as a starting point. Valspar Tomcat is a nearly identical digital match to Sherwin-Williams Tricorn Black, and Sherwin-Williams Sea Mariner is a nearly identical digital match to Benjamin Moore Hale Navy. Confirm with a physical sample before buying a gallon, because screens and siding both change how a color reads.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best shutter colors for a white house are dark ones, and <Swatch hex="#2f2f30" name="Tricorn Black" brand="Sherwin-Williams" href="/colors/sherwin-williams/tricorn-black-6258" /> (6258, LRV 2.9) is the one to start with. Tan, beige, gray, yellow and cream houses follow the same logic, so this guide is organized by body color. Each pairing lists the LRV gap between body and shutter and a warm or cool reading from the hex. Ten shutter colors from Sherwin-Williams, Benjamin Moore and Behr cover all six.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to read the numbers</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          LRV, light reflectance value, runs from 0 for black to 100 for white. The gap is the body color&apos;s LRV minus the shutter&apos;s. The only published figure we found is in UK Approved Document M, Volume 2, which covers buildings other than dwellings. It calls two surfaces contrasting when the LRV difference &quot;is greater than 30 points.&quot; We found no US residential equivalent, so treat 30 as a reference point, not a rule. Every pairing below clears it, and the smallest gap is 43.3 points.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          For warm or cool, we use b*, the yellow-to-blue axis of CIELAB computed from each color&apos;s hex. Positive is yellower, negative is bluer. Our database lists most of these colors as neutral, so b* separates them better. Shutters on red brick follow different rules, and our guide to <Link href="/blog/painted-brick-house-colors" className="text-brand-blue hover:underline">painted brick house colors</Link> covers them.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a white house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The body here is <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (7008, LRV 82.2, b* 5.2), a white that leans slightly warm. Browse the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link> for other bodies.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Tricorn Black is 79.3 points darker than the body and sits at b* -0.6, so it adds no color of its own. <Swatch hex="#2f3d4c" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" /> (6244, LRV 4.5) is 77.7 points darker and the bluest shutter in this guide at b* -11.0. <Swatch hex="#28372f" name="Essex Green" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" /> (HC-188, LRV 5.6) is 76.6 points darker and leans green, with an a* of -8.2. The three differ by 2.7 points of gap. The real choice is black, blue or green.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a gray house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The body is <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> (7015, LRV 58.4, b* 4.9). Because it leans slightly warm, neutral shutters keep the house in one family. <Swatch hex="#434341" name="Iron Ore" brand="Sherwin-Williams" href="/colors/sherwin-williams/iron-ore-7069" /> (7069, LRV 5.6, b* 1.2) leaves a 52.8-point gap. <Swatch hex="#4f5152" name="Cracked Pepper" brand="Behr" href="/colors/behr/cracked-pepper-ppu18-01" /> (PPU18-01, LRV 8, b* -0.9) leaves 50.4.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          For color, <Swatch hex="#444c57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8.4, b* -7.6) leaves a gap of 50.0 and moves the house cooler. See more bodies in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a tan house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The body is <Swatch hex="#dbcbab" name="Monroe Bisque" brand="Benjamin Moore" href="/colors/benjamin-moore/monroe-bisque-hc-26" /> (HC-26, LRV 58.4, b* 18.0). That b* is more than three times Repose Gray&apos;s, so this is a warm body, and blue or green shutters sit on the opposite side of the axis. <Swatch hex="#334c59" name="Nocturne Blue" brand="Behr" href="/colors/behr/nocturne-blue-hdc-cl-28" /> (HDC-CL-28, LRV 7, b* -10.7) is 51.4 points darker and 28.7 b* points away.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#2b463e" name="Hunter Green" brand="Benjamin Moore" href="/colors/benjamin-moore/hunter-green-2041-10" /> (2041-10, LRV 6.4) has an a* of -12.4, the greenest in the guide, and a 52.0-point gap. <Swatch hex="#313132" name="Black" brand="Benjamin Moore" href="/colors/benjamin-moore/black-hc-190" /> (HC-190, LRV 4.6) is the neutral choice, 53.8 points darker.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a beige house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The body is <Swatch hex="#d1c7b8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (7036, LRV 57.9, b* 8.8). <Swatch hex="#686763" name="Kendall Charcoal" brand="Benjamin Moore" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /> (HC-166, LRV 14.6, b* 2.4) gives the softest gap in this guide, 43.3 points. It reads as a mid charcoal, not black, and it is the pick if you want the shutters to recede.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          For stronger contrast, Naval leaves 53.4 points and Hunter Green leaves 51.5. Both are cooler than the body by 19.8 and 7.2 b* points. More bodies live in the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a yellow house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The body is <Swatch hex="#f6e2a5" name="Hawthorne Yellow" brand="Benjamin Moore" href="/colors/benjamin-moore/hawthorne-yellow-hc-4" /> (HC-4, LRV 71.3, b* 32.4), the yellowest body here. Black leaves a 66.7-point gap and lets the yellow lead. Essex Green leaves 65.7. Hale Navy leaves 62.9 and sits 40.0 b* points from the body, the widest color distance of any pairing here. See the <Link href="/colors/family/yellow" className="text-brand-blue hover:underline">yellow family</Link> for other bodies.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a cream house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The body is <Swatch hex="#f4e6c4" name="Hepplewhite Ivory" brand="Benjamin Moore" href="/colors/benjamin-moore/hepplewhite-ivory-hc-36" /> (HC-36, LRV 75.3, b* 18.3). Iron Ore leaves 69.7 points and is nearly neutral at b* 1.2. Hunter Green leaves 68.9, and Hale Navy leaves 66.9. Cream sits between white and tan, so any of the three works. The choice between them comes down to green, blue or neutral.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing between black, blue and green</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The ten shutters fall into three groups. The neutrals are Tricorn Black, Black, Iron Ore, Cracked Pepper and Kendall Charcoal, with b* between -0.9 and 2.4. The blues are Naval, Nocturne Blue and Hale Navy, with b* between -11.0 and -7.6. The greens are Essex Green and Hunter Green, with a* of -8.2 and -12.4. Within a group the colors are close enough that LRV decides it. The lower the LRV, the stronger the gap to a given body.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Pick the group from the body&apos;s b*. A body above 15, like Monroe Bisque, Hepplewhite Ivory or Hawthorne Yellow, is warm enough to take a blue. A body close to 5, like Alabaster at 5.2 or Repose Gray at 4.9, is quiet enough that any group works, so the decision is taste.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All ten shutter colors, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Shutter color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Family</th>
+                <th className="py-2 pr-4 font-semibold">b*</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#2f2f30" name="Tricorn Black" brand="SW 6258" href="/colors/sherwin-williams/tricorn-black-6258" /></td>
+                <td className="py-2 pr-4">2.9</td>
+                <td className="py-2 pr-4">Black</td>
+                <td className="py-2 pr-4">-0.6</td>
+                <td className="py-2"><Swatch hex="#2f2f2f" name="Tomcat" brand="Valspar 8006-12G" href="/colors/valspar/tomcat-8006-12g" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#2f3d4c" name="Naval" brand="SW 6244" href="/colors/sherwin-williams/naval-6244" /></td>
+                <td className="py-2 pr-4">4.5</td>
+                <td className="py-2 pr-4">Blue</td>
+                <td className="py-2 pr-4">-11.0</td>
+                <td className="py-2"><Swatch hex="#2c3c4d" name="North Sea" brand="BM CC-932" href="/colors/benjamin-moore/north-sea-cc-932" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#28372f" name="Essex Green" brand="BM HC-188" href="/colors/benjamin-moore/essex-green-hc-188" /></td>
+                <td className="py-2 pr-4">5.6</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4">3.0</td>
+                <td className="py-2"><Swatch hex="#324038" name="Roycroft Bottle Green" brand="SW 2847" href="/colors/sherwin-williams/roycroft-bottle-green-2847" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#434341" name="Iron Ore" brand="SW 7069" href="/colors/sherwin-williams/iron-ore-7069" /></td>
+                <td className="py-2 pr-4">5.6</td>
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2 pr-4">1.2</td>
+                <td className="py-2"><Swatch hex="#434342" name="Black Suede" brand="Behr S-H-790" href="/colors/behr/black-suede-s-h-790" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#4f5152" name="Cracked Pepper" brand="Behr PPU18-01" href="/colors/behr/cracked-pepper-ppu18-01" /></td>
+                <td className="py-2 pr-4">8</td>
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2 pr-4">-0.9</td>
+                <td className="py-2"><Swatch hex="#4c4e50" name="Cheating Heart" brand="BM 1617" href="/colors/benjamin-moore/cheating-heart-1617" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#444c57" name="Hale Navy" brand="BM HC-154" href="/colors/benjamin-moore/hale-navy-hc-154" /></td>
+                <td className="py-2 pr-4">8.4</td>
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2 pr-4">-7.6</td>
+                <td className="py-2"><Swatch hex="#434a54" name="Sea Mariner" brand="SW 9640" href="/colors/sherwin-williams/sea-mariner-9640" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#2b463e" name="Hunter Green" brand="BM 2041-10" href="/colors/benjamin-moore/hunter-green-2041-10" /></td>
+                <td className="py-2 pr-4">6.4</td>
+                <td className="py-2 pr-4">Green</td>
+                <td className="py-2 pr-4">1.6</td>
+                <td className="py-2"><Swatch hex="#2c4841" name="Peacock House" brand="Valspar 5010-4" href="/colors/valspar/peacock-house-5010-4" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#334c59" name="Nocturne Blue" brand="Behr HDC-CL-28" href="/colors/behr/nocturne-blue-hdc-cl-28" /></td>
+                <td className="py-2 pr-4">7</td>
+                <td className="py-2 pr-4">Blue</td>
+                <td className="py-2 pr-4">-10.7</td>
+                <td className="py-2"><Swatch hex="#314d58" name="Seaworthy" brand="SW 7620" href="/colors/sherwin-williams/seaworthy-7620" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#686763" name="Kendall Charcoal" brand="BM HC-166" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /></td>
+                <td className="py-2 pr-4">14.6</td>
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2 pr-4">2.4</td>
+                <td className="py-2"><Swatch hex="#696863" name="Storm Warning" brand="SW 9555" href="/colors/sherwin-williams/storm-warning-9555" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#313132" name="Black" brand="BM HC-190" href="/colors/benjamin-moore/black-hc-190" /></td>
+                <td className="py-2 pr-4">4.6</td>
+                <td className="py-2 pr-4">Black</td>
+                <td className="py-2 pr-4">-0.6</td>
+                <td className="py-2"><Swatch hex="#2f2f30" name="True Black" brand="Dutch Boy 438-7DB" href="/colors/dutch-boy/true-black-438-7db" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Every match is a digital match, computed from published color data. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. Browse the <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link>, <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> and <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr</Link> catalogs for more dark shades, including the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue</Link> and <Link href="/colors/family/green" className="text-brand-blue hover:underline">green</Link> families.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Body colors used for the numbers</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">House color</th>
+                <th className="py-2 pr-4 font-semibold">Body color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 font-semibold">b*</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4">White</td>
+                <td className="py-2 pr-4"><Swatch hex="#edeae0" name="Alabaster" brand="SW 7008" href="/colors/sherwin-williams/alabaster-7008" /></td>
+                <td className="py-2 pr-4">82.2</td>
+                <td className="py-2">5.2</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2 pr-4"><Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /></td>
+                <td className="py-2 pr-4">58.4</td>
+                <td className="py-2">4.9</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4">Tan</td>
+                <td className="py-2 pr-4"><Swatch hex="#dbcbab" name="Monroe Bisque" brand="BM HC-26" href="/colors/benjamin-moore/monroe-bisque-hc-26" /></td>
+                <td className="py-2 pr-4">58.4</td>
+                <td className="py-2">18.0</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4">Beige</td>
+                <td className="py-2 pr-4"><Swatch hex="#d1c7b8" name="Accessible Beige" brand="SW 7036" href="/colors/sherwin-williams/accessible-beige-7036" /></td>
+                <td className="py-2 pr-4">57.9</td>
+                <td className="py-2">8.8</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4">Yellow</td>
+                <td className="py-2 pr-4"><Swatch hex="#f6e2a5" name="Hawthorne Yellow" brand="BM HC-4" href="/colors/benjamin-moore/hawthorne-yellow-hc-4" /></td>
+                <td className="py-2 pr-4">71.3</td>
+                <td className="py-2">32.4</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4">Cream</td>
+                <td className="py-2 pr-4"><Swatch hex="#f4e6c4" name="Hepplewhite Ivory" brand="BM HC-36" href="/colors/benjamin-moore/hepplewhite-ivory-hc-36" /></td>
+                <td className="py-2 pr-4">75.3</td>
+                <td className="py-2">18.3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you commit</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Your body color will differ from the six used here, so find its LRV on its color page and subtract. Then pair the shutters with the front door and trim: our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors</Link> guide shows doors that sit next to dark shutters, and <Link href="/blog/how-to-choose-trim-color" className="text-brand-blue hover:underline">how to choose a trim color</Link> covers the white between them. For the whole exterior, see <Link href="/blog/best-exterior-paint-colors" className="text-brand-blue hover:underline">the best exterior paint colors</Link>, and preview a combination in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "best-dining-room-paint-colors",
     title: "13 Best Dining Room Paint Colors for Every Style (2026)",
     date: "2026-02-12",
