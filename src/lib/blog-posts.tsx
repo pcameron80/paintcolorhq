@@ -1667,6 +1667,189 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
+  /* ──────────────── Best Behr Living Room Paint Colors (2027-01-07) ──────────────── */
+  {
+    slug: "best-behr-living-room-colors",
+    title: "Best Behr Living Room Paint Colors",
+    date: "2027-01-07",
+    author: "Philip Cameron",
+    excerpt:
+      "Nine Behr living room colors sorted by window direction and LRV, with undertone data and a digital match at Sherwin-Williams, Benjamin Moore or Valspar.",
+    coverColor: "#d1ccc0",
+    coverImage: "/blog/best-behr-living-room-colors.webp",
+    tags: ["Behr", "Living Room", "Guide"],
+    faq: [
+      {
+        question: "What is the best Behr paint color for a living room with little light?",
+        answer:
+          "Toasty Gray (N320-2, LRV 61) is our first pick for a north-facing living room, with Resort White (BXC-01, LRV 88) as the lighter option. Sherwin-Williams advises avoiding cool undertones and choosing a higher LRV in north-facing rooms. Both Behr colors have a warm golden undertone in our data.",
+      },
+      {
+        question: "Which Behr colors work in a south-facing living room?",
+        answer:
+          "Sparkling Silver (HDC-MD-06G, LRV 62) and Frosted Sage (N400-2, LRV 61) both carry a cool green undertone in our data. Benjamin Moore says southern exposure has an amber cast and suggests blue-toned grays to balance it. Sage Gray (710F-4, LRV 36) is the deeper choice for the same light.",
+      },
+      {
+        question: "Can I use a dark Behr color in a living room?",
+        answer:
+          "Yes, if the room gets a lot of light. Vine Leaf (N400-7, LRV 10) and Rain Storm (530F-7, LRV 9) absorb most of the light that hits them. Benjamin Moore says slightly darker hues keep color from washing out in strong southern light. In a dim room, the same colors will read much heavier.",
+      },
+      {
+        question: "Can I get a Behr living room color matched at another brand?",
+        answer:
+          "Yes. Gratifying Gray (DC-008, LRV 58) has Sherwin-Williams Repose Gray (SW 7015) as a nearly identical digital match. Matches are computed from published color data, so confirm with a physical sample before you buy a gallon, because lighting and sheen change how a color reads.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Behr living room paint color to sample first is <Swatch hex="#d1ccc0" name="Toasty Gray" brand="Behr" href="/colors/behr/toasty-gray-n320-2" /> (N320-2, LRV 61), a warm greige light enough for most rooms and warm enough for cool northern light. This guide sorts nine Behr colors by window direction and LRV, using Sherwin-Williams and Benjamin Moore light guidance, and gives a digital match for each.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Behr living room paint colors by window direction</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Two numbers decide how a wall color behaves in a living room. LRV is the share of light a color reflects, from 0 (black) to 100 (pure white), and undertone is the hue hiding in a neutral. Our guide to <Link href="/blog/what-is-lrv-in-paint" className="text-brand-blue hover:underline">LRV in paint</Link> explains the scale. Window direction tells you which way to push each one.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams says north-facing rooms &quot;receive the least amount of light throughout the day&quot; and recommends a higher LRV there. It describes south-facing rooms as getting consistent warm light, and east-facing rooms as warm in the morning and cool toward evening, with west-facing rooms the reverse. We read that as a rule of thumb. North needs warmth and lightness, south can take cooler or deeper colors, and east and west need a balanced middle.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm, light colors for north-facing rooms</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams says it is best to avoid cool undertones in north light, and Benjamin Moore suggests a clean white with &quot;a hint of yellow.&quot; Both Behr colors here have a warm golden undertone in our data. Browse more in the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d1ccc0" name="Toasty Gray" brand="Behr" href="/colors/behr/toasty-gray-n320-2" /> (LRV 61) is a greige that sits just past the 60 mark, so it reflects more light than most mid-tone neutrals. Sherwin-Williams <Swatch hex="#cfcabd" name="Useful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/useful-gray-7050" /> is a nearly identical digital match (confirm with a physical sample).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#f4f1e4" name="Resort White" brand="Behr" href="/colors/behr/resort-white-bxc-01" /> (LRV 88) is 27 points lighter than Toasty Gray, which makes it the choice when a north-facing living room needs every bit of brightness. Benjamin Moore <Swatch hex="#f6f3e6" name="Capitol White" brand="Benjamin Moore" href="/colors/benjamin-moore/capitol-white-cw-10" /> is a nearly identical digital match. For more on this exposure, see our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Cooler colors for south-facing rooms</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore says southern light has a warmer tone, with an &quot;amber cast,&quot; and recommends blues, greens and blue-toned grays to balance it. Three Behr colors with a cool green undertone fit that advice. See the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for more.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#cbd0cd" name="Sparkling Silver" brand="Behr" href="/colors/behr/sparkling-silver-hdc-md-06g" /> (LRV 62) is the lightest of the three. Benjamin Moore <Swatch hex="#cfd3cf" name="Sterling" brand="Benjamin Moore" href="/colors/benjamin-moore/sterling-1591" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#c6d1c4" name="Frosted Sage" brand="Behr" href="/colors/behr/frosted-sage-n400-2" /> (LRV 61) trades a little of that gray for more green. Benjamin Moore <Swatch hex="#cad5c9" name="Crystalline" brand="Benjamin Moore" href="/colors/benjamin-moore/crystalline-af-485" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#9ea49d" name="Sage Gray" brand="Behr" href="/colors/behr/sage-gray-710f-4" /> (LRV 36) is the deeper step. Benjamin Moore says slightly darker hues keep colors from washing out in strong southern light, and 36 is about 25 points below the other two. Sherwin-Williams <Swatch hex="#a3a7a0" name="Unusual Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/unusual-gray-7059" /> is a nearly identical digital match. Read our <Link href="/blog/best-paint-colors-south-facing-rooms" className="text-brand-blue hover:underline">south-facing rooms guide</Link> for the full case.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Balanced mid-tones for east and west light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          East and west rooms swing between warm and cool light during the day, so a color that holds a neutral undertone changes least. Gratifying Gray is that default. Rustic Taupe is the warm exception, for east-facing rooms only. Both Behr colors below come from the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>, and our <Link href="/blog/best-paint-colors-east-facing-rooms" className="text-brand-blue hover:underline">east-facing rooms guide</Link> covers the morning case in detail.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /> (LRV 58) has a neutral undertone in our data and sits only 3 points below Toasty Gray. Sherwin-Williams <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> is its closest digital match at that brand, and nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#a69c91" name="Rustic Taupe" brand="Behr" href="/colors/behr/rustic-taupe-n200-4" /> (LRV 34) has a warm golden undertone. Use it in an east-facing living room, because Sherwin-Williams says east light turns cool toward evening and a golden undertone offsets that, the same logic as warmth in a north-facing room. Skip it on a west wall, where evening light is already warm and would push it further toward gold. Benjamin Moore <Swatch hex="#a69b8e" name="Ashley Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/ashley-gray-hc-87" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep Behr colors for very bright rooms</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Below LRV 12, a color reflects less than 12 percent of the light that reaches it, so it needs a room with plenty to spare. Benjamin Moore points to darker shades for strong southern light. Use one wall or a built-in at first, and compare the result against white trim.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#4d5f4f" name="Vine Leaf" brand="Behr" href="/colors/behr/vine-leaf-n400-7" /> (LRV 10) has a cool green undertone. Valspar <Swatch hex="#445c4c" name="Billiard Room" brand="Valspar" href="/colors/valspar/billiard-room-5005-6c" /> is a very similar digital match. Browse the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link> for more.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#3e5964" name="Rain Storm" brand="Behr" href="/colors/behr/rain-storm-530f-7" /> (LRV 9) has a cool blue undertone. Benjamin Moore <Swatch hex="#455a63" name="New Providence Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/new-providence-navy-1651" /> is a nearly identical digital match. More in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Reading the nine by LRV</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Resort White is the only color above 80. Toasty Gray, Sparkling Silver, Frosted Sage and Gratifying Gray sit in a narrow band from 58 to 62, so choosing among them changes undertone, not brightness. Sage Gray and Rustic Taupe sit at 36 and 34, and Vine Leaf and Rain Storm at 10 and 9. The step from the 60s group down to the 30s pair is 22 to 28 points, enough that a room with a bright window will read the 30s as clearly deeper.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Trim follows the same arithmetic. Resort White on trim sits 26 to 30 points above any of the four colors in the 58 to 62 band, a gap you can see without squinting. Toasty Gray and Gratifying Gray differ by only 3 LRV points, so the real decision between them is golden versus neutral undertone, and the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link> shows the pair side by side.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All nine, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#f4f1e4" name="Resort White" brand="Behr BXC-01" href="/colors/behr/resort-white-bxc-01" /></td>
+                <td className="py-2 pr-4">88</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#f6f3e6" name="Capitol White" brand="BM CW-10" href="/colors/benjamin-moore/capitol-white-cw-10" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#cbd0cd" name="Sparkling Silver" brand="Behr HDC-MD-06G" href="/colors/behr/sparkling-silver-hdc-md-06g" /></td>
+                <td className="py-2 pr-4">62</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#cfd3cf" name="Sterling" brand="BM 1591" href="/colors/benjamin-moore/sterling-1591" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d1ccc0" name="Toasty Gray" brand="Behr N320-2" href="/colors/behr/toasty-gray-n320-2" /></td>
+                <td className="py-2 pr-4">61</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#cfcabd" name="Useful Gray" brand="SW 7050" href="/colors/sherwin-williams/useful-gray-7050" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c6d1c4" name="Frosted Sage" brand="Behr N400-2" href="/colors/behr/frosted-sage-n400-2" /></td>
+                <td className="py-2 pr-4">61</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#cad5c9" name="Crystalline" brand="BM AF-485" href="/colors/benjamin-moore/crystalline-af-485" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr DC-008" href="/colors/behr/gratifying-gray-dc-008" /></td>
+                <td className="py-2 pr-4">58</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#9ea49d" name="Sage Gray" brand="Behr 710F-4" href="/colors/behr/sage-gray-710f-4" /></td>
+                <td className="py-2 pr-4">36</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#a3a7a0" name="Unusual Gray" brand="SW 7059" href="/colors/sherwin-williams/unusual-gray-7059" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#a69c91" name="Rustic Taupe" brand="Behr N200-4" href="/colors/behr/rustic-taupe-n200-4" /></td>
+                <td className="py-2 pr-4">34</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#a69b8e" name="Ashley Gray" brand="BM HC-87" href="/colors/benjamin-moore/ashley-gray-hc-87" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#4d5f4f" name="Vine Leaf" brand="Behr N400-7" href="/colors/behr/vine-leaf-n400-7" /></td>
+                <td className="py-2 pr-4">10</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#445c4c" name="Billiard Room" brand="Valspar 5005-6C" href="/colors/valspar/billiard-room-5005-6c" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#3e5964" name="Rain Storm" brand="Behr 530F-7" href="/colors/behr/rain-storm-530f-7" /></td>
+                <td className="py-2 pr-4">9</td>
+                <td className="py-2 pr-4">Cool (Blue)</td>
+                <td className="py-2"><Swatch hex="#455a63" name="New Providence Navy" brand="BM 1651" href="/colors/benjamin-moore/new-providence-navy-1651" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See all <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr</Link> colors for more options.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you buy a gallon</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Preview two or three of these on your own walls in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, then build a trim and furniture scheme in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>. If your living room is not the only room being painted, our <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">best Behr paint colors</Link> list and the cross-brand <Link href="/blog/best-living-room-paint-colors" className="text-brand-blue hover:underline">living room guide</Link> cover other styles.
+        </p>
+      </>
+    ),
+  },
+
   /* ──────────────── The Weirdest Paint Color Names, Measured (2026-11-17) ──────────────── */
   {
     slug: "weirdest-paint-color-names",
