@@ -7928,6 +7928,180 @@ const blogPosts: BlogPost[] = [
 
   /* ──────────────── Post 3 ──────────────── */
   {
+    slug: "best-farrow-and-ball-paint-colors",
+    title: "Best Farrow and Ball Paint Colors",
+    date: "2027-02-09",
+    author: "Philip Cameron",
+    excerpt:
+      "Nine Farrow & Ball colors from LRV 89.7 down to 7.1, each with its closest digital match at Benjamin Moore and Sherwin-Williams for US buyers.",
+    coverColor: "#D1CBC3",
+    coverImage: "/blog/best-farrow-and-ball-paint-colors.webp",
+    tags: ["Farrow & Ball", "Guide", "Brand"],
+    faq: [
+      {
+        question: "How close are Benjamin Moore and Sherwin-Williams matches to Farrow & Ball colors?",
+        answer:
+          "For the nine colors in this guide, seven have a Benjamin Moore digital match that rates nearly identical, and seven have a nearly identical Sherwin-Williams match. Calke Green and Stiffkey Blue only reach very similar at Sherwin-Williams. These are digital matches, so confirm with a physical sample before buying a substitute.",
+      },
+      {
+        question: "What is a good Farrow & Ball gray?",
+        answer:
+          "Cornforth White (No. 228, LRV 60.2) is the first to try, because Farrow & Ball describes it as neither too warm nor too cool. Elephant's Breath (No. 229, LRV 53.4) is darker and, according to the brand, can turn almost lilac in the cooler light of west-facing rooms. Mizzle (No. 266, LRV 53.0) is a soft gray green.",
+      },
+      {
+        question: "Which Farrow & Ball white is the easiest to match elsewhere?",
+        answer:
+          "Wimborne White (No. 239, LRV 89.7), which Farrow & Ball calls just off white, has a nearly identical digital match at both Benjamin Moore, Mountain Peak White, and Sherwin-Williams, Cheviot. Skimming Stone (No. 241, LRV 68.1) is the darker, warmer option. Confirm either with a physical sample before substituting.",
+      },
+      {
+        question: "Is Farrow & Ball Hague Blue too dark for a small room?",
+        answer:
+          "Hague Blue (No. 30) has an LRV of 7.1, so it absorbs most of the light that reaches it. Farrow & Ball describes it as a deep, dark blue with green undertones that suits small rooms and exteriors. Benjamin Moore Brush Blue and Sherwin-Williams Sea Serpent are its nearly identical digital matches (confirm with a physical sample).",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Farrow and Ball paint color to start with is <Swatch hex="#d1cbc3" name="Cornforth White" brand="Farrow & Ball" href="/colors/farrow-ball/cornforth-white-228" /> (No. 228, LRV 60.2), which Farrow &amp; Ball calls &quot;neither too warm nor too cool.&quot; This guide covers nine colors from white to deep blue, each with its LRV and its closest digital match at Benjamin Moore and Sherwin-Williams.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Farrow and Ball paint colors, matched for US stores</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Our database holds 167 Farrow &amp; Ball colors, and every pick below comes from it with its LRV, the percentage of light a color reflects. For each one we list the closest match at Benjamin Moore and at Sherwin-Williams, scored with CIEDE2000. Nearly identical means hard to tell apart even side by side. Very similar means close, but you may notice a difference.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Two matches are left out on purpose. Benjamin Moore&apos;s closest options for Calke Green and Stiffkey Blue sit on the line between the two labels, so we only name the Sherwin-Williams pairing for those. Our guide to <Link href="/blog/how-to-find-perfect-color-match-across-brands" className="text-brand-blue hover:underline">finding a color in another brand</Link> explains the method, and the full list lives on the <Link href="/brands/farrow-ball" className="text-brand-blue hover:underline">Farrow &amp; Ball brand page</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Whites and light neutrals</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#f7f3e8" name="Wimborne White" brand="Farrow & Ball" href="/colors/farrow-ball/wimborne-white-239" /> (No. 239, LRV 89.7) is what Farrow &amp; Ball calls &quot;just off white.&quot; Benjamin Moore&apos;s <Swatch hex="#f8f6ec" name="Mountain Peak White" brand="Benjamin Moore" href="/colors/benjamin-moore/mountain-peak-white-2148-70" /> is a nearly identical digital match (confirm with a physical sample). Sherwin-Williams&apos; <Swatch hex="#f6f2e8" name="Cheviot" brand="Sherwin-Williams" href="/colors/sherwin-williams/cheviot-9503" /> is also nearly identical. To see how whites compare across brands, read our <Link href="/blog/famous-white-paints-compared" className="text-brand-blue hover:underline">famous whites comparison</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#dfd6cb" name="Skimming Stone" brand="Farrow & Ball" href="/colors/farrow-ball/skimming-stone-241" /> (No. 241, LRV 68.1) is 21.6 points darker than Wimborne White, and our database files it with the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>. The brand cites its &quot;warm light grey undertones&quot; and suggests it for bedrooms. Benjamin Moore&apos;s <Swatch hex="#ddd4cb" name="Bone China" brand="Benjamin Moore" href="/colors/benjamin-moore/bone-china-cc-426" /> is a nearly identical match. Sherwin-Williams&apos; <Swatch hex="#e0d6c8" name="Kestrel White" brand="Sherwin-Williams" href="/colors/sherwin-williams/kestrel-white-7516" /> is nearly identical too.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Grays that change with the light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Cornforth White is the lightest gray here, and it is 7.9 points darker than Skimming Stone. Its closest Benjamin Moore match is <Swatch hex="#d0cbc3" name="Wish" brand="Benjamin Moore" href="/colors/benjamin-moore/wish-af-680" />, nearly identical. Its closest Sherwin-Williams match is <Swatch hex="#d3ccc4" name="Pediment" brand="Sherwin-Williams" href="/colors/sherwin-williams/pediment-7634" />, also nearly identical. Compare it with other light grays in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#ccbfb3" name="Elephant's Breath" brand="Farrow & Ball" href="/colors/farrow-ball/elephants-breath-229" /> (No. 229, LRV 53.4) is an &quot;uplifting mid grey&quot; to the brand, and it adds that the color can become &quot;almost lilac in the cooler light of west facing rooms.&quot; Benjamin Moore&apos;s <Swatch hex="#cbbeb0" name="Hampshire Taupe" brand="Benjamin Moore" href="/colors/benjamin-moore/hampshire-taupe-990" /> is its closest match and is nearly identical. Sherwin-Williams&apos; <Swatch hex="#cdbfb0" name="Bungalow Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/bungalow-beige-7511" /> is also nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#c0c2b3" name="Mizzle" brand="Farrow & Ball" href="/colors/farrow-ball/mizzle-266" /> (No. 266, LRV 53.0) is a &quot;soft grey green&quot; and sits 0.4 points from Elephant&apos;s Breath in lightness, so the choice between them is hue, not depth. Benjamin Moore&apos;s <Swatch hex="#c0c1b2" name="Horizon Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/horizon-gray-2141-50" /> is a nearly identical match. Sherwin-Williams&apos; <Swatch hex="#bdc0b3" name="Contented" brand="Sherwin-Williams" href="/colors/sherwin-williams/contented-6191" /> is nearly identical as well.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Blues and greens with depth</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#8b9d9b" name="Oval Room Blue" brand="Farrow & Ball" href="/colors/farrow-ball/oval-room-blue-85" /> (No. 85, LRV 32.0) is &quot;the most blackened of our blues,&quot; and our database files it under gray. Benjamin Moore&apos;s <Swatch hex="#899e9b" name="Atmospheric" brand="Benjamin Moore" href="/colors/benjamin-moore/atmospheric-af-500" /> is a nearly identical match. Sherwin-Williams&apos; <Swatch hex="#8b9fa0" name="Delft" brand="Sherwin-Williams" href="/colors/sherwin-williams/delft-9134" /> is nearly identical too.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#768769" name="Calke Green" brand="Farrow & Ball" href="/colors/farrow-ball/calke-green-34" /> (No. 34, LRV 22.2) is a sage green the brand traces to the breakfast room at Calke Abbey. Here the match loosens. Sherwin-Williams&apos; <Swatch hex="#6c8867" name="Inland" brand="Sherwin-Williams" href="/colors/sherwin-williams/inland-6452" /> is very similar, not nearly identical, so sample the two together. More options sit in the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#4d5b6a" name="Stiffkey Blue" brand="Farrow & Ball" href="/colors/farrow-ball/stiffkey-blue-281" /> (No. 281, LRV 10.1) is described as a &quot;deep navy hue.&quot; Its closest Sherwin-Williams match is <Swatch hex="#515763" name="Mineral Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mineral-gray-2740" />, which is very similar rather than nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#3d4e57" name="Hague Blue" brand="Farrow & Ball" href="/colors/farrow-ball/hague-blue-30" /> (No. 30, LRV 7.1) is 3.0 points darker than Stiffkey Blue. The brand calls it a &quot;deep, dark blue&quot; with green undertones that works in small rooms and outdoors. Benjamin Moore&apos;s <Swatch hex="#425058" name="Brush Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/brush-blue-cw-675" /> is a nearly identical match. Sherwin-Williams&apos; <Swatch hex="#3e4b54" name="Sea Serpent" brand="Sherwin-Williams" href="/colors/sherwin-williams/sea-serpent-7615" /> is nearly identical too. For colors darker still, see the <Link href="/blog/best-black-paint-colors" className="text-brand-blue hover:underline">best black paint colors</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Pairing the nine by LRV</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The nine fall into three groups. Wimborne White (89.7) and Skimming Stone (68.1) are the light pair. Cornforth White, Elephant&apos;s Breath and Mizzle sit between 53.0 and 60.2, close enough that the choice among them is hue. Oval Room Blue, Calke Green, Stiffkey Blue and Hague Blue run from 32.0 down to 7.1. Wimborne White works as the trim color for any of the darker seven. Against Cornforth White walls the gap is 29.5 points, a soft edge. Against Hague Blue it is 82.6 points, a sharp one. If you buy the Benjamin Moore or Sherwin-Williams matches instead, check the wall and trim substitutes side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>, because two substitutes can each drift a little from their originals.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All nine, with US matches</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 pr-4 font-semibold">Benjamin Moore match</th>
+                <th className="py-2 font-semibold">Sherwin-Williams match</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#f7f3e8" name="Wimborne White" brand="No. 239" href="/colors/farrow-ball/wimborne-white-239" /></td>
+                <td className="py-2 pr-4">89.7</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#f8f6ec" name="Mountain Peak White" href="/colors/benjamin-moore/mountain-peak-white-2148-70" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#f6f2e8" name="Cheviot" href="/colors/sherwin-williams/cheviot-9503" /> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#dfd6cb" name="Skimming Stone" brand="No. 241" href="/colors/farrow-ball/skimming-stone-241" /></td>
+                <td className="py-2 pr-4">68.1</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#ddd4cb" name="Bone China" href="/colors/benjamin-moore/bone-china-cc-426" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#e0d6c8" name="Kestrel White" href="/colors/sherwin-williams/kestrel-white-7516" /> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d1cbc3" name="Cornforth White" brand="No. 228" href="/colors/farrow-ball/cornforth-white-228" /></td>
+                <td className="py-2 pr-4">60.2</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#d0cbc3" name="Wish" href="/colors/benjamin-moore/wish-af-680" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#d3ccc4" name="Pediment" href="/colors/sherwin-williams/pediment-7634" /> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#ccbfb3" name="Elephant's Breath" brand="No. 229" href="/colors/farrow-ball/elephants-breath-229" /></td>
+                <td className="py-2 pr-4">53.4</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#cbbeb0" name="Hampshire Taupe" href="/colors/benjamin-moore/hampshire-taupe-990" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#cdbfb0" name="Bungalow Beige" href="/colors/sherwin-williams/bungalow-beige-7511" /> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c0c2b3" name="Mizzle" brand="No. 266" href="/colors/farrow-ball/mizzle-266" /></td>
+                <td className="py-2 pr-4">53.0</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#c0c1b2" name="Horizon Gray" href="/colors/benjamin-moore/horizon-gray-2141-50" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#bdc0b3" name="Contented" href="/colors/sherwin-williams/contented-6191" /> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#8b9d9b" name="Oval Room Blue" brand="No. 85" href="/colors/farrow-ball/oval-room-blue-85" /></td>
+                <td className="py-2 pr-4">32.0</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#899e9b" name="Atmospheric" href="/colors/benjamin-moore/atmospheric-af-500" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#8b9fa0" name="Delft" href="/colors/sherwin-williams/delft-9134" /> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#768769" name="Calke Green" brand="No. 34" href="/colors/farrow-ball/calke-green-34" /></td>
+                <td className="py-2 pr-4">22.2</td>
+                <td className="py-2 pr-4">Cool (green)</td>
+                <td className="py-2 pr-4">Not listed</td>
+                <td className="py-2"><Swatch hex="#6c8867" name="Inland" href="/colors/sherwin-williams/inland-6452" /> (very similar)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#4d5b6a" name="Stiffkey Blue" brand="No. 281" href="/colors/farrow-ball/stiffkey-blue-281" /></td>
+                <td className="py-2 pr-4">10.1</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4">Not listed</td>
+                <td className="py-2"><Swatch hex="#515763" name="Mineral Gray" href="/colors/sherwin-williams/mineral-gray-2740" /> (very similar)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#3d4e57" name="Hague Blue" brand="No. 30" href="/colors/farrow-ball/hague-blue-30" /></td>
+                <td className="py-2 pr-4">7.1</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2 pr-4"><Swatch hex="#425058" name="Brush Blue" href="/colors/benjamin-moore/brush-blue-cw-675" /> (nearly identical)</td>
+                <td className="py-2"><Swatch hex="#3e4b54" name="Sea Serpent" href="/colors/sherwin-williams/sea-serpent-7615" /> (nearly identical)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Seven of the nine have a nearly identical match at each brand, and the two exceptions at Sherwin-Williams, Calke Green and Stiffkey Blue, are very similar. Every match is a digital match computed from published color data, so confirm any substitute with a physical sample. Browse <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> and <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> colors, or check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Planning a Farrow and Ball scheme</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Farrow &amp; Ball builds its palette in groups, and Cornforth White sits between Ammonite and Purbeck Stone in its Relaxed Neutrals, so you can test a light-to-dark run of grays from one family. Build a scheme around any pick in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>, or preview a shortlist in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "understanding-paint-color-undertones",
     title: "Paint Color Undertones: Why Your Gray Looks Blue",
     date: "2025-10-09",
