@@ -4875,13 +4875,14 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
+  /* ──────────────── Best Benjamin Moore Bathroom Paint Colors (2027-01-19) ──────────────── */
   {
     slug: "best-benjamin-moore-bathroom-colors",
     title: "Best Benjamin Moore Bathroom Paint Colors",
     date: "2027-01-19",
     author: "Philip Cameron",
     excerpt:
-      "Eight Benjamin Moore bathroom colors, from soft grays and spa blues to a deep powder-room charcoal, with LRV, undertone and a digital match at another brand.",
+      "Eight Benjamin Moore bathroom colors, from clean whites and spa blues to a deep powder-room charcoal, with LRV, undertone and a digital match at another brand.",
     coverColor: "#D8DDDF",
     coverImage: "/blog/best-benjamin-moore-bathroom-colors.webp",
     tags: ["Benjamin Moore", "Bathroom", "Guide"],
@@ -4889,12 +4890,12 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the best Benjamin Moore paint color for a bathroom?",
         answer:
-          "Gray Cloud (2126-60, LRV 69.7) is our pick for most bathrooms. It is a light gray with a hint of blue, bright enough for a small room and cool enough to sit well with white fixtures. Benjamin Moore lists it among its most popular bathroom colors. Behr Billowing Clouds is a nearly identical digital match (confirm with a physical sample).",
+          "Gray Cloud (2126-60, LRV 69.7) is our pick for most bathrooms. Benjamin Moore describes it as a light gray brightened with a hint of blue, and it is bright enough for a small room and cool enough to sit well with white fixtures. Benjamin Moore lists it among its most popular bathroom paint colors. Behr Billowing Clouds is a nearly identical digital match (confirm with a physical sample).",
       },
       {
         question: "What Benjamin Moore paint does the brand recommend for bathrooms?",
         answer:
-          "Benjamin Moore recommends Aura Bath & Spa for bathrooms and describes it as a mildew-resistant formula with a matte finish. We do not test paint products, so confirm the formula details with Benjamin Moore before you buy.",
+          "Benjamin Moore recommends Aura Bath & Spa for bathrooms and describes it as a mildew-resistant formula with a matte finish. We do not test paint products, so confirm the formula details with Benjamin Moore before you buy. Its bathroom guide also advises testing paint samples from morning to evening under natural and artificial light.",
       },
       {
         question: "What Benjamin Moore color works in a small bathroom?",
@@ -4904,35 +4905,35 @@ const blogPosts: BlogPost[] = [
       {
         question: "Is there a Sherwin-Williams match for Palladian Blue?",
         answer:
-          "Sherwin-Williams Waterscape (SW 6470) is a nearly identical digital match to Palladian Blue (HC-144, LRV 60.4), a soft blue-green at the darker end of this guide's pale colors. It is computed from published color data, so confirm any substitute with a physical sample on your own bathroom wall before you buy.",
+          "Sherwin-Williams Waterscape (SW 6470) is a nearly identical digital match to Palladian Blue (HC-144, LRV 60.4), which Benjamin Moore calls a soft, airy blue-green. It sits at the darker end of this guide's pale colors. It is computed from published color data, so confirm any substitute with a physical sample on your own bathroom wall before you buy.",
       },
     ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
           The best Benjamin Moore bathroom paint color for most homes is{" "}
-          <Swatch hex="#d8dddf" name="Gray Cloud" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-cloud-2126-60" /> (2126-60, LRV 69.7), a light gray with a hint of blue that reflects about 70 percent of the light that hits it. The guide below picks eight Benjamin Moore colors for bathrooms and sorts them by what you want the room to do. Soft blues and greens come first, then whites and neutrals, then one dark color for a powder room.
+          <Swatch hex="#d8dddf" name="Gray Cloud" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-cloud-2126-60" /> (2126-60, LRV 69.7), which Benjamin Moore describes as a light gray &quot;brightened with a hint of blue.&quot; It reflects about 70 percent of the light that hits it. The guide below picks eight Benjamin Moore colors for bathrooms and sorts them by what you want the room to do. Soft blues and greens come first, then whites and neutrals, then one dark color for a powder room.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">What Benjamin Moore says about bathroom paint</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore&apos;s bathroom guide says light directly affects how a color looks on the wall, and advises testing samples from morning to evening under natural and artificial light. It suggests painting a sample on white foam board and watching it in the room. For product, Benjamin Moore points to Aura Bath &amp; Spa, which it describes as a mildew-resistant formula with a matte finish. We do not test paint products, so that is the manufacturer&apos;s description and we cannot add to it. What we can add is the color data, an LRV for each pick, the undertone and a digital match at another brand.
+          Benjamin Moore&apos;s bathroom guide says light directly affects how a color looks on the wall, and advises testing samples from morning to evening under natural and artificial light. It suggests painting a sample on white foam board and watching it in the room. For product, Benjamin Moore points to Aura Bath &amp; Spa, which it describes as a mildew-resistant formula with a matte finish. That is the manufacturer&apos;s description. What we can add is the color data, an LRV for each pick, the undertone and a digital match at another brand.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft blues and greens for a spa bathroom</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Gray Cloud sits at the gray end of this group, and its neutral undertone keeps the blue subtle. Behr <Swatch hex="#d7dcdf" name="Billowing Clouds" brand="Behr" href="/colors/behr/billowing-clouds-hdc-ct-16" /> is a nearly identical digital match (confirm with a physical sample). Benjamin Moore lists Gray Cloud among its most popular bathroom colors.
+          Gray Cloud sits at the gray end of this group, and its neutral undertone keeps the blue subtle. Behr <Swatch hex="#d7dcdf" name="Billowing Clouds" brand="Behr" href="/colors/behr/billowing-clouds-hdc-ct-16" /> is a nearly identical digital match (confirm with a physical sample). Benjamin Moore lists Gray Cloud among its most popular bathroom paint colors.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#cadee6" name="Breath of Fresh Air" brand="Benjamin Moore" href="/colors/benjamin-moore/breath-of-fresh-air-806" /> (806, LRV 69.1) is the bluest pick, with a cool (blue) undertone and almost the same LRV as Gray Cloud. Benjamin Moore describes it as a light blue offering &quot;soothing relief.&quot; PPG <Swatch hex="#ccdfe8" name="Duck&apos;s Egg Blue" brand="PPG" href="/colors/ppg/ducks-egg-blue-1239-2" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#c2d2ca" name="Palladian Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/palladian-blue-hc-144" /> (HC-144, LRV 60.4) is a blue-green that Benjamin Moore calls &quot;soft, airy,&quot; and it is nine LRV points darker than Breath of Fresh Air. Sherwin-Williams <Swatch hex="#bfd2c9" name="Waterscape" brand="Sherwin-Williams" href="/colors/sherwin-williams/waterscape-6470" /> is a nearly identical digital match. For a green with less blue in it, <Swatch hex="#cbd8c1" name="Van Alen Green" brand="Benjamin Moore" href="/colors/benjamin-moore/van-alen-green-hc-120" /> (HC-120, LRV 64.3) has a cool (green) undertone, and Benjamin Moore says its &quot;bright, clean undertones&quot; give it a fresh look. Sherwin-Williams <Swatch hex="#cfddc7" name="Supreme Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/supreme-green-6442" /> is a nearly identical digital match. Browse more in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link> and the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link>.
+          <Swatch hex="#c2d2ca" name="Palladian Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/palladian-blue-hc-144" /> (HC-144, LRV 60.4) is what Benjamin Moore calls a &quot;soft, airy&quot; blue-green, and it is nine LRV points darker than Breath of Fresh Air. Sherwin-Williams <Swatch hex="#bfd2c9" name="Waterscape" brand="Sherwin-Williams" href="/colors/sherwin-williams/waterscape-6470" /> is a nearly identical digital match. For a green with less blue in it, <Swatch hex="#cbd8c1" name="Van Alen Green" brand="Benjamin Moore" href="/colors/benjamin-moore/van-alen-green-hc-120" /> (HC-120, LRV 64.3) has a cool (green) undertone, and Benjamin Moore says its &quot;bright, clean undertones&quot; give it a fresh look. Sherwin-Williams <Swatch hex="#cfddc7" name="Supreme Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/supreme-green-6442" /> is a nearly identical digital match. Browse more in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link> and the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Whites and warm neutrals</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90.0) is the brightest color here and the first white in Benjamin Moore&apos;s bathroom guide. Its neutral undertone makes it a clean backdrop for tile and chrome. Behr <Swatch hex="#f8f9f4" name="Blanca Peak" brand="Behr" href="/colors/behr/blanca-peak-hdc-nt-04g" /> is a nearly identical digital match.
+          <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the brightest color here and the first white in Benjamin Moore&apos;s bathroom guide. Its neutral undertone makes it a clean backdrop for tile and chrome. Behr <Swatch hex="#f8f9f4" name="Blanca Peak" brand="Behr" href="/colors/behr/blanca-peak-hdc-nt-04g" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" /> (OC-17, LRV 83.2) is 6.8 points lower than Chantilly Lace, so it softens next to white fixtures instead of competing with them. Behr <Swatch hex="#eeede4" name="Harmonious White" brand="Behr" href="/colors/behr/harmonious-white-dc-013" /> is a nearly identical digital match.
@@ -4968,14 +4969,14 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Undertone, family</th>
+                <th className="py-2 pr-4 font-semibold">Undertone, family in our database</th>
                 <th className="py-2 font-semibold">Digital match at another brand</th>
               </tr>
             </thead>
             <tbody className="text-gray-800">
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#F4F6F1" name="Chantilly Lace" brand="BM 2121-70" href="/colors/benjamin-moore/chantilly-lace-2121-70" /></td>
-                <td className="py-2 pr-4">90.0</td>
+                <td className="py-2 pr-4">90</td>
                 <td className="py-2 pr-4">Neutral, white</td>
                 <td className="py-2"><Swatch hex="#f8f9f4" name="Blanca Peak" brand="Behr HDC-NT-04G" href="/colors/behr/blanca-peak-hdc-nt-04g" /></td>
               </tr>
@@ -5025,11 +5026,12 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+          The family column is our database&apos;s grouping by measured color, which is why Gray Cloud files under off-white and Palladian Blue under neutral even though Benjamin Moore describes them as a light gray and a blue-green. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
         </p>
       </>
     ),
   },
+
   {
     slug: "sea-salt-sw-6204",
     modifiedDate: "2026-10-29",
