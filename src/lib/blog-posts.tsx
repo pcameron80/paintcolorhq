@@ -10837,6 +10837,184 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
+  /* ──────────────── Best Sherwin-Williams Exterior House Paint Colors (2027-02-16) ──────────────── */
+  {
+    slug: "best-sherwin-williams-exterior-colors",
+    title: "Best Sherwin-Williams Exterior House Paint Colors",
+    date: "2027-02-16",
+    author: "Philip Cameron",
+    excerpt:
+      "Eight Sherwin-Williams exterior colors by body family, with LRV, the trim Sherwin-Williams pairs with each, and a digital match at Behr or Benjamin Moore.",
+    coverColor: "#D1C7B8",
+    coverImage: "/blog/best-sherwin-williams-exterior-colors.webp",
+    tags: ["Sherwin-Williams", "Exterior", "Guide"],
+    faq: [
+      {
+        question: "What is a good Sherwin-Williams exterior paint color to start with?",
+        answer:
+          "Accessible Beige SW 7036 is a safe starting point. It has LRV 57.9, Sherwin-Williams describes it as having undertones of gray, and Sherwin-Williams lists it on its Top 50 exterior colors page. Its coordinating colors include Aesthetic White for trim. Sample it on the actual siding next to your roof and stone before you buy gallons.",
+      },
+      {
+        question: "Which Sherwin-Williams colors are blue-gray for a house exterior?",
+        answer:
+          "Three in this guide. Network Gray SW 7073 (LRV 37.2) is the one Sherwin-Williams calls a blue-gray on its Top 50 exterior page. Cadet SW 9143 (LRV 31.2) is a darker blue-gray, and Mineral Gray SW 2740 (LRV 9.5) is a deep navy gray suited to doors and shutters.",
+      },
+      {
+        question: "What trim color goes with Repose Gray?",
+        answer:
+          "Sherwin-Williams pairs Repose Gray SW 7015 with Eider White SW 7014 for trim. Repose Gray measures LRV 58.4 and Eider White measures LRV 73.4, a gap of 15.0 points, so the trim reads lighter without a hard contrast. For a crisper edge, step up to a brighter white.",
+      },
+      {
+        question: "Can I use a Behr or Benjamin Moore color instead?",
+        answer:
+          "Only as a digital match, and only after a physical sample. Behr Shoreline Haze is nearly identical to Accessible Beige, and Behr Ball Gown is nearly identical to Mineral Gray. Screens and paint chips differ from a painted wall in daylight, so confirm with a physical sample on your siding.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Sherwin-Williams exterior house paint color to start with is Accessible Beige (SW 7036, LRV 57.9), which Sherwin-Williams describes as a beige with undertones of gray. The eight colors below are grouped by body family (whites, greiges and grays, blue-grays, a soft green and darks), each with the trim Sherwin-Williams pairs with it and a digital match at another brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How these Sherwin-Williams exterior picks were chosen</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams&apos; own color data flags all eight as exterior colors, and five of them (Pure White, Accessible Beige, Repose Gray, Network Gray and Iron Ore) are on its Top 50 exterior colors list. LRV is the percentage of light a color reflects, from 0 (black) to 100 (pure white). Trim pairings come from the coordinating colors on each Sherwin-Williams color page. For a cross-brand view of exterior color, read our <Link href="/blog/best-exterior-paint-colors" className="text-brand-blue hover:underline">best exterior paint colors guide</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Whites for siding and trim</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#edece6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> (LRV 83.7) is the white to pick for siding. Sherwin-Williams says it has &quot;the slightest yellow undertone&quot; that keeps it from looking stark, and that it works on trim. Its closest match at Behr is <Swatch hex="#ecebe4" name="Melting Icicles" brand="Behr" href="/colors/behr/melting-icicles-bwc-20" />, nearly identical as a digital match (confirm with a physical sample).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          If the house is not white, you still need a trim white. Sherwin-Williams calls <Link href="/colors/sherwin-williams/extra-white-7006" className="text-brand-blue hover:underline">Extra White</Link> (LRV 85.9) an ideal choice for trim because of its high light reflectivity. Browse the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link> for more.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Greige and gray Sherwin-Williams exterior house paint colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d1c7b8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (LRV 57.9) is the warm neutral body color here. Sherwin-Williams lists <Link href="/colors/sherwin-williams/aesthetic-white-7035" className="text-brand-blue hover:underline">Aesthetic White</Link> (LRV 72.7) as a coordinating color, which puts trim 14.8 LRV points above the siding. Its closest match at Behr is <Swatch hex="#d0c7b8" name="Shoreline Haze" brand="Behr" href="/colors/behr/shoreline-haze-mq6-31" />, nearly identical as a digital match. Our <Link href="/blog/accessible-beige-sw-7036" className="text-brand-blue hover:underline">Accessible Beige guide</Link> covers it in depth, and the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link> has more warm neutrals.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> (LRV 58.4) is within 0.5 LRV points of Accessible Beige, so lightness will not separate them. Choose between them on undertone against your roof and stone. Sherwin-Williams suggests <Link href="/colors/sherwin-williams/eider-white-7014" className="text-brand-blue hover:underline">Eider White</Link> (LRV 73.4) as its trim. Behr&apos;s <Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /> is its closest match, also nearly identical. See the full <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Sherwin-Williams blue-gray exterior house paint colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Blue-grays are the group to look at if beige and greige feel too warm for the house. They run darker than the neutrals above, with the two mid-tones at LRV 37.2 and 31.2.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#a0a5a7" name="Network Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/network-gray-7073" /> (LRV 37.2) is the one Sherwin-Williams calls &quot;a sophisticated blue-gray&quot; on its Top 50 exterior page. Its coordinating colors include Site White and Mineral Gray. Behr&apos;s <Swatch hex="#a0a6a8" name="Iron Wood" brand="Behr" href="/colors/behr/iron-wood-ecc-33-1" /> is the closest match at that brand, nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#91999c" name="Cadet" brand="Sherwin-Williams" href="/colors/sherwin-williams/cadet-9143" /> (LRV 31.2) is about 6 LRV points darker than Network Gray, and our database reads its undertone as cool blue. Sherwin-Williams&apos; exterior accent colors page calls it a versatile blue-gray, and its coordinating colors include Alabaster. Benjamin Moore&apos;s <Swatch hex="#919799" name="Tucker Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/tucker-gray-cw-705" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#515763" name="Mineral Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mineral-gray-2740" /> (LRV 9.5) is what Sherwin-Williams calls a deep navy gray. At that depth it is a door, shutter or full dark siding color. Behr&apos;s <Swatch hex="#525661" name="Ball Gown" brand="Behr" href="/colors/behr/ball-gown-mq5-06" /> is nearly identical as a digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A soft green</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#cdd2ca" name="Sea Salt" brand="Sherwin-Williams" href="/colors/sherwin-williams/sea-salt-6204" /> (LRV 63.3) is described by Sherwin-Williams as a cool, muted green with blue undertones, and it advises white trim. Our database files it under gray, which is why the table below lists it that way. Our <Link href="/blog/sea-salt-sw-6204" className="text-brand-blue hover:underline">Sea Salt guide</Link> covers it in depth. Benjamin Moore&apos;s <Swatch hex="#d0d6ce" name="Gray Cashmere" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-cashmere-2138-60" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Darks for siding and doors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#434341" name="Iron Ore" brand="Sherwin-Williams" href="/colors/sherwin-williams/iron-ore-7069" /> (LRV 5.6) is a charcoal, and Sherwin-Williams&apos; description mentions exteriors as a place to use it. Its coordinating colors include Extra White, which sits 80.3 LRV points above it, the widest contrast in this guide. Behr&apos;s <Swatch hex="#434342" name="Black Suede" brand="Behr" href="/colors/behr/black-suede-s-h-790" /> is a nearly identical digital match. For door ideas on dark and light siding, see our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors guide</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Three body, trim and accent schemes</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          These come straight from the coordinating colors Sherwin-Williams lists on each color page, so the pairing is the maker&apos;s own and not our guess.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Accessible Beige body, Aesthetic White trim and Cadet as the accent or door. Aesthetic White and Cadet both come from Accessible Beige&apos;s coordinating list. Trim sits 14.8 LRV points above the body, and Cadet at LRV 31.2 is dark enough to read as a door.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Network Gray body, <Link href="/colors/sherwin-williams/site-white-7070" className="text-brand-blue hover:underline">Site White</Link> trim and Mineral Gray accent. This is the all-cool option, and it comes from Network Gray&apos;s coordinating list. The accent at LRV 9.5 is 27.7 points darker than the body.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Iron Ore body with Extra White trim, an 80.3-point gap. It is the highest-contrast scheme here, so it shows every trim line on the house.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">What the LRV gap tells you</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The eight colors run from LRV 83.7 (Pure White) down to 5.6 (Iron Ore), a spread of 78.1 points. The trim pairings above fall in two bands. Greige and gray bodies with their trim whites sit about 15 points apart, which frames the house without outlining it. Dark bodies with white trim sit 80 points apart, which outlines every edge. If you are unsure which you want, look at a photo of a house with each treatment before you commit.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Family and undertone in our database</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#edece6" name="Pure White" brand="SW 7005" href="/colors/sherwin-williams/pure-white-7005" /></td>
+                <td className="py-2 pr-4">83.7</td>
+                <td className="py-2 pr-4">Off-white, neutral</td>
+                <td className="py-2"><Swatch hex="#ecebe4" name="Melting Icicles" brand="Behr BWC-20" href="/colors/behr/melting-icicles-bwc-20" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d1c7b8" name="Accessible Beige" brand="SW 7036" href="/colors/sherwin-williams/accessible-beige-7036" /></td>
+                <td className="py-2 pr-4">57.9</td>
+                <td className="py-2 pr-4">Beige, neutral</td>
+                <td className="py-2"><Swatch hex="#d0c7b8" name="Shoreline Haze" brand="Behr MQ6-31" href="/colors/behr/shoreline-haze-mq6-31" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /></td>
+                <td className="py-2 pr-4">58.4</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr DC-008" href="/colors/behr/gratifying-gray-dc-008" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#a0a5a7" name="Network Gray" brand="SW 7073" href="/colors/sherwin-williams/network-gray-7073" /></td>
+                <td className="py-2 pr-4">37.2</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#a0a6a8" name="Iron Wood" brand="Behr ECC-33-1" href="/colors/behr/iron-wood-ecc-33-1" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#91999c" name="Cadet" brand="SW 9143" href="/colors/sherwin-williams/cadet-9143" /></td>
+                <td className="py-2 pr-4">31.2</td>
+                <td className="py-2 pr-4">Gray, cool (blue)</td>
+                <td className="py-2"><Swatch hex="#919799" name="Tucker Gray" brand="BM CW-705" href="/colors/benjamin-moore/tucker-gray-cw-705" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#515763" name="Mineral Gray" brand="SW 2740" href="/colors/sherwin-williams/mineral-gray-2740" /></td>
+                <td className="py-2 pr-4">9.5</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#525661" name="Ball Gown" brand="Behr MQ5-06" href="/colors/behr/ball-gown-mq5-06" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#cdd2ca" name="Sea Salt" brand="SW 6204" href="/colors/sherwin-williams/sea-salt-6204" /></td>
+                <td className="py-2 pr-4">63.3</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#d0d6ce" name="Gray Cashmere" brand="BM 2138-60" href="/colors/benjamin-moore/gray-cashmere-2138-60" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#434341" name="Iron Ore" brand="SW 7069" href="/colors/sherwin-williams/iron-ore-7069" /></td>
+                <td className="py-2 pr-4">5.6</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#434342" name="Black Suede" brand="Behr S-H-790" href="/colors/behr/black-suede-s-h-790" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The family and undertone column is our database&apos;s grouping, which is why Network Gray, Mineral Gray and Sea Salt show as gray, neutral even though Sherwin-Williams describes them as a blue-gray, a navy gray and a muted green. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See all <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> colors for more options.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Test before you commit</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Build a body, trim and accent scheme in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> before you buy samples. If the house is brick, start with our <Link href="/blog/painted-brick-house-colors" className="text-brand-blue hover:underline">painted brick house colors</Link>. For the white-versus-wall question on trim, read <Link href="/blog/how-to-choose-trim-color" className="text-brand-blue hover:underline">how to choose a trim color</Link>, and size the job with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>.
+        </p>
+      </>
+    ),
+  },
+
   /* ──────────────── Post 12 ──────────────── */
   {
     slug: "best-living-room-paint-colors",
