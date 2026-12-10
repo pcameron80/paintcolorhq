@@ -13047,6 +13047,194 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
+  /* ──────────────── Best Behr Exterior Paint Colors (2027-02-25) ──────────────── */
+  {
+    slug: "best-behr-exterior-paint-colors",
+    title: "Best Behr Exterior Paint Colors",
+    date: "2027-02-25",
+    author: "Philip Cameron",
+    excerpt:
+      "Eight Behr colors for house bodies, trim and doors, sorted by body color, each with its LRV and digital matches at three other brands.",
+    coverColor: "#c5c5c3",
+    coverImage: "/blog/best-behr-exterior-paint-colors.webp",
+    tags: ["Behr", "Exterior", "Guide"],
+    faq: [
+      {
+        question: "What are good Behr colors for a house exterior?",
+        answer:
+          "For bodies, Silver Bullet (N520-2, LRV 56) in gray, Castle Path (730C-3, LRV 50) in greige, Swiss Coffee (12, LRV 84) in white and Clary Sage (PPU11-07, LRV 36) in green. Trim goes lighter than the body, with Ultra Pure White (UPW, LRV 94) or Swiss Coffee, and doors go much darker, at LRV 14 or below.",
+      },
+      {
+        question: "What trim color goes with a gray or greige Behr house?",
+        answer:
+          "Ultra Pure White (LRV 94) is 38 points lighter than Silver Bullet and the cleanest choice on gray, because its b* of 2.8 is within 2 points of the body's 1.0. Swiss Coffee (LRV 84) is 34 points lighter than Castle Path. At b* 6.8 it is warmer than Ultra Pure White and closer to the greige's 9.5, so it suits greige.",
+      },
+      {
+        question: "What Behr door colors work with these house colors?",
+        answer:
+          "Dark Navy (S530-7, LRV 7) on white, Limousine Leather (MQ5-05, LRV 4) on greige and green, and Hidden Gem (N430-6A, LRV 14) on gray. Each is at least 32 LRV points below its body color. Our front door guide covers door colors across brands.",
+      },
+      {
+        question: "Can I get a Behr exterior color matched at another brand?",
+        answer:
+          "Yes, with a sample first. Sherwin-Williams Autonomous is a nearly identical digital match to Silver Bullet. Benjamin Moore Stone Hearth is a nearly identical digital match to Castle Path. Confirm with a physical sample before buying, since a digital match compares published color data, not paint on your siding.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Behr exterior paint colors for a house body are mid-light neutrals, and <Swatch hex="#c5c5c3" name="Silver Bullet" brand="Behr" href="/colors/behr/silver-bullet-n520-2" /> (N520-2, LRV 56) is the one to start with on a gray house. This guide covers eight Behr colors, organized by body color, with the trim and door that go with each. Every pick lists its LRV, how far it sits from its partners, and digital matches at Sherwin-Williams, Benjamin Moore and a third brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How these Behr exterior paint colors were chosen</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          This is a guide to colors, not to paint products. Every number comes from our database of published color data. LRV, light reflectance value, runs from 0 for black to 100 for white, and the gap between two colors is the difference in their LRVs. We also give b*, the yellow-to-blue axis of CIELAB computed from the hex. Positive is warmer, negative is bluer. Our database lists most of these colors as neutral, so b* shows which ones lean warm.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The pattern across all four houses is the same. Trim sits 10 to 48 points lighter than the body, and the door sits 32 to 77 points darker. For the wider rules on building a three-color exterior, see our guide to <Link href="/blog/best-exterior-paint-colors" className="text-brand-blue hover:underline">the best exterior paint colors</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A gray house, trimmed in white</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Silver Bullet (LRV 56, b* 1.0) is almost neutral, so it takes a crisp trim. <Swatch hex="#f8f9f3" name="Ultra Pure White" brand="Behr" href="/colors/behr/ultra-pure-white-upw" /> (UPW, LRV 94, b* 2.8) is 38 points lighter and within 2 b* points of the body, which keeps the trim from looking yellow against the siding. Browse more bodies in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          For the door, <Swatch hex="#596D69" name="Hidden Gem" brand="Behr" href="/colors/behr/hidden-gem-n430-6a" /> (N430-6A, LRV 14) sits 42 points below the body. Its a* of -8.3 is green, which adds color without adding warmth, since its b* is -0.2.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Silver Bullet has a nearly identical digital match in <Link href="/colors/sherwin-williams/autonomous-9557" className="text-brand-blue hover:underline">Sherwin-Williams Autonomous</Link> (confirm with a physical sample). Silver Bullet is also nearly identical to <Link href="/colors/benjamin-moore/metro-gray-1459" className="text-brand-blue hover:underline">Benjamin Moore Metro Gray</Link>. Hidden Gem is nearly identical to <Link href="/colors/sherwin-williams/rocky-river-6215" className="text-brand-blue hover:underline">Sherwin-Williams Rocky River</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A greige house, trimmed in warm white</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#c5baaa" name="Castle Path" brand="Behr" href="/colors/behr/castle-path-730c-3" /> (730C-3, LRV 50, b* 9.5) is warm, so we pair it with <Swatch hex="#f1ede0" name="Swiss Coffee" brand="Behr" href="/colors/behr/swiss-coffee-12" /> (12, LRV 84, b* 6.8) instead of a neutral white. The trim is 34 points lighter and 2.7 b* points less yellow than the body, close enough that the two read as one family. Our <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link> has similar bodies.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The door is <Swatch hex="#3b3c3b" name="Limousine Leather" brand="Behr" href="/colors/behr/limousine-leather-mq5-05" /> (MQ5-05, LRV 4, b* 0.5), 46 points below the body and close to black.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Castle Path has a nearly identical digital match in <Link href="/colors/benjamin-moore/stone-hearth-984" className="text-brand-blue hover:underline">Benjamin Moore Stone Hearth</Link>. Castle Path is also nearly identical to <Link href="/colors/sherwin-williams/shiitake-9173" className="text-brand-blue hover:underline">Sherwin-Williams Shiitake</Link>. Limousine Leather is nearly identical to <Link href="/colors/valspar/caviar-8006-4g" className="text-brand-blue hover:underline">Valspar Caviar</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A white house with a navy door</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Swiss Coffee works as a body as well as a trim. At LRV 84 it is the lightest body in this guide. Its b* of 6.8 makes it a cream-leaning white. The trim is Ultra Pure White, 10 points lighter, which is a gentle step and the narrowest gap in the guide. Explore the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link> for other bodies.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#40495b" name="Dark Navy" brand="Behr" href="/colors/behr/dark-navy-s530-7" /> (S530-7, LRV 7, b* -11.8) is the bluest color here and sits 77 points below the body.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Dark Navy is very similar to <Link href="/colors/benjamin-moore/stunning-826" className="text-brand-blue hover:underline">Benjamin Moore Stunning</Link> as a digital match. Swiss Coffee is nearly identical to <Link href="/colors/ppg/candlelit-beige-1207-1" className="text-brand-blue hover:underline">PPG Candlelit Beige</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A green house, trimmed in warm white</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#9fa688" name="Clary Sage" brand="Behr" href="/colors/behr/clary-sage-ppu11-07" /> (PPU11-07, LRV 36, b* 14.7, a* -7.9) is the darkest and most colorful body in the guide. Swiss Coffee trim is 48 points lighter, the widest trim gap here. It is the warmer of the two whites, at b* 6.8 against Ultra Pure White&apos;s 2.8, which keeps the trim closer to the sage&apos;s b* of 14.7. Limousine Leather on the door is 32 points darker than the body. See the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link> for more.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Clary Sage is very similar to <Link href="/colors/sherwin-williams/rookwood-jade-2812" className="text-brand-blue hover:underline">Sherwin-Williams Rookwood Jade</Link> as a digital match. Clary Sage is also very similar to <Link href="/colors/benjamin-moore/russell-green-cw-495" className="text-brand-blue hover:underline">Benjamin Moore Russell Green</Link>. For door colors from every brand, see our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors</Link> guide.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Why the door gap changes with the body</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The door gap is 77 points on the white house, 46 on the greige, 42 on the gray and 32 on the green. Two numbers set it, the body&apos;s LRV and the door&apos;s. Hidden Gem, at LRV 14, is the lightest door here, which is why the gray house ends up with a smaller gap than the darker greige one. A door cannot go below LRV 0, so the darker the body, the less room is left. The green house is the case to watch. Clary Sage is LRV 36, so even a near-black door leaves only 32 points, and a lighter door color would leave less. If you want a stronger door, choose the lighter body, not the darker door.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Trim works the other way. The trim gaps run from 10 points on Swiss Coffee to 48 on Clary Sage, set by how dark the body is and which white you pick. A wide trim gap outlines windows and corners sharply, and a narrow one, like Ultra Pure White against Swiss Coffee, reads softer.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight Behr colors, with digital matches</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Behr color</th>
+                <th className="py-2 pr-4 font-semibold">Role</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Sherwin-Williams</th>
+                <th className="py-2 pr-4 font-semibold">Benjamin Moore</th>
+                <th className="py-2 font-semibold">Valspar, PPG or Dutch Boy</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c5c5c3" name="Silver Bullet" brand="N520-2" href="/colors/behr/silver-bullet-n520-2" /></td>
+                <td className="py-2 pr-4">Gray body</td>
+                <td className="py-2 pr-4">56</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/autonomous-9557" className="text-brand-blue hover:underline">Autonomous</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/metro-gray-1459" className="text-brand-blue hover:underline">Metro Gray</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/ppg/silver-band-ppg0995-3" className="text-brand-blue hover:underline">PPG Silver Band</Link> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c5baaa" name="Castle Path" brand="730C-3" href="/colors/behr/castle-path-730c-3" /></td>
+                <td className="py-2 pr-4">Greige body</td>
+                <td className="py-2 pr-4">50</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/shiitake-9173" className="text-brand-blue hover:underline">Shiitake</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/stone-hearth-984" className="text-brand-blue hover:underline">Stone Hearth</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/ppg/stonington-15-25" className="text-brand-blue hover:underline">PPG Stonington</Link> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#f1ede0" name="Swiss Coffee" brand="12" href="/colors/behr/swiss-coffee-12" /></td>
+                <td className="py-2 pr-4">White body, trim</td>
+                <td className="py-2 pr-4">84</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/dover-white-6385" className="text-brand-blue hover:underline">Dover White</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/vapor-af-35" className="text-brand-blue hover:underline">Vapor</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/ppg/candlelit-beige-1207-1" className="text-brand-blue hover:underline">PPG Candlelit Beige</Link> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#9fa688" name="Clary Sage" brand="PPU11-07" href="/colors/behr/clary-sage-ppu11-07" /></td>
+                <td className="py-2 pr-4">Green body</td>
+                <td className="py-2 pr-4">36</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/rookwood-jade-2812" className="text-brand-blue hover:underline">Rookwood Jade</Link> (very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/russell-green-cw-495" className="text-brand-blue hover:underline">Russell Green</Link> (very similar)</td>
+                <td className="py-2"><Link href="/colors/ppg/zebra-grass-1126-5" className="text-brand-blue hover:underline">PPG Zebra Grass</Link> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#f8f9f3" name="Ultra Pure White" brand="UPW" href="/colors/behr/ultra-pure-white-upw" /></td>
+                <td className="py-2 pr-4">Trim</td>
+                <td className="py-2 pr-4">94</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/high-reflective-white-7757" className="text-brand-blue hover:underline">High Reflective White</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/dutch-boy/super-white-001w" className="text-brand-blue hover:underline">Dutch Boy Super White</Link> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#40495b" name="Dark Navy" brand="S530-7" href="/colors/behr/dark-navy-s530-7" /></td>
+                <td className="py-2 pr-4">Door</td>
+                <td className="py-2 pr-4">7</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/charcoal-blue-2739" className="text-brand-blue hover:underline">Charcoal Blue</Link> (very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/stunning-826" className="text-brand-blue hover:underline">Stunning</Link> (very similar)</td>
+                <td className="py-2"><Link href="/colors/ppg/federal-blue-50bb-08-129" className="text-brand-blue hover:underline">PPG Federal Blue</Link> (very similar)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#3b3c3b" name="Limousine Leather" brand="MQ5-05" href="/colors/behr/limousine-leather-mq5-05" /></td>
+                <td className="py-2 pr-4">Door</td>
+                <td className="py-2 pr-4">4</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/greenblack-6994" className="text-brand-blue hover:underline">Greenblack</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/black-tar-2126-10" className="text-brand-blue hover:underline">Black Tar</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/valspar/caviar-8006-4g" className="text-brand-blue hover:underline">Valspar Caviar</Link> (nearly identical)</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#596D69" name="Hidden Gem" brand="N430-6A" href="/colors/behr/hidden-gem-n430-6a" /></td>
+                <td className="py-2 pr-4">Door</td>
+                <td className="py-2 pr-4">14</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/rocky-river-6215" className="text-brand-blue hover:underline">Rocky River</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/jack-pine-692" className="text-brand-blue hover:underline">Jack Pine</Link> (very similar)</td>
+                <td className="py-2"><Link href="/colors/dutch-boy/luscious-spruce-331-6db" className="text-brand-blue hover:underline">Dutch Boy Luscious Spruce</Link> (very similar)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          All matches are digital matches, computed from published color data. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. To convert a whole palette, use the <Link href="/match/behr/to/sherwin-williams" className="text-brand-blue hover:underline">Behr to Sherwin-Williams</Link> chart, or browse every <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr color</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you buy a gallon</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Preview a body, trim and door together in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, then size the job with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>. For Behr colors beyond the exterior, see <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">the best Behr paint colors</Link>.
+        </p>
+      </>
+    ),
+  },
   /* ──────────────── Post 24 (Tier 3 — Educational) ──────────────── */
   {
     slug: "color-theory-for-home-decorators",
