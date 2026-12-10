@@ -3092,6 +3092,180 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
+  /* ──────────────── Best Sherwin-Williams Bedroom Paint Colors (2027-01-12) ──────────────── */
+  {
+    slug: "best-sherwin-williams-bedroom-colors",
+    title: "Best Sherwin-Williams Bedroom Paint Colors",
+    date: "2027-01-12",
+    author: "Philip Cameron",
+    excerpt:
+      "Eight Sherwin-Williams colors the brand names for bedrooms, from Sleepy Blue to Naval, with LRV, undertone and a digital match at another brand.",
+    coverColor: "#bccbce",
+    coverImage: "/blog/best-sherwin-williams-bedroom-colors.webp",
+    tags: ["Sherwin-Williams", "Bedroom", "Guide"],
+    faq: [
+      {
+        question: "What are the best Sherwin-Williams bedroom paint colors?",
+        answer:
+          "Sherwin-Williams names Sleepy Blue, Repose Gray, Mindful Gray, Neutral Ground, Alabaster, Accessible Beige, Willowleaf and Naval for bedrooms. We lead with Sleepy Blue (LRV 57.9) for a calm blue, Repose Gray (LRV 58.4) for a soft gray and Neutral Ground (LRV 70.6) for a warm white. Sample two or three on the wall before you buy a gallon.",
+      },
+      {
+        question: "What Sherwin-Williams color makes a small bedroom look bigger?",
+        answer:
+          "Sherwin-Williams says lighter shades such as Alabaster open up small spaces. Alabaster measures LRV 82.2, the highest in this guide, so it reflects the most light. Neutral Ground, at LRV 70.6, is the next lightest and reads as a warmer white. Both are warm whites, so check them against your bedding and flooring.",
+      },
+      {
+        question: "Can I paint a bedroom navy?",
+        answer:
+          "Yes, and Sherwin-Williams suggests a bold blue like Naval for an accent wall. Naval measures LRV 4.5, which means it reflects very little light, so one wall is easier to live with than four. Pair it with a lighter wall color such as Sleepy Blue (LRV 57.9) so the room keeps some brightness.",
+      },
+      {
+        question: "Can I buy these Sherwin-Williams colors at another brand?",
+        answer:
+          "You can ask for a digital match. Behr Gratifying Gray is nearly identical to Repose Gray, Behr Varnished Ivory is nearly identical to Neutral Ground, and Benjamin Moore Smoke is nearly identical to Sleepy Blue. These are digital matches, so confirm with a physical sample before you commit to a gallon.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Sherwin-Williams bedroom paint colors start with Sleepy Blue (SW 6225, LRV 57.9), a light blue that Sherwin-Williams calls calming and says works well in most spaces. This guide covers eight colors from the brand&apos;s own bedroom pages, grouped into soft blues and grays, warm whites and beiges, and two deeper shades. Each one lists its LRV and a digital match at another brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these Sherwin-Williams bedroom paint colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Every color here is one that Sherwin-Williams names for bedrooms, either on its bedroom paint colors page or in its guide to choosing bedroom colors. We added each color&apos;s LRV, the percentage of light it reflects from 0 (black) to 100 (white), and the cross-brand matches from our database. Sherwin-Williams notes that the size of your bedroom and the natural light it gets both change how a color looks on the wall, so treat every number below as a reason to sample, not a verdict.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Three of the eight sit within 0.5 LRV points of each other. Sleepy Blue and Accessible Beige are both 57.9, and Repose Gray is 58.4. They reflect the same amount of light, so choosing between them is a choice of hue, blue or beige or gray, and has nothing to do with brightness.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft blues and grays</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#bccbce" name="Sleepy Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/sleepy-blue-6225" /> (LRV 57.9) is the pick for a bedroom wall that reads as a real color. Sherwin-Williams says light blues like it are &quot;calming and work well in most spaces.&quot; Its blue is muted enough that our database files it in the <Link href="/colors/family/neutral" className="text-brand-blue hover:underline">neutral family</Link>, not with the blues. Benjamin Moore&apos;s <Swatch hex="#bbc9ca" name="Smoke" brand="Benjamin Moore" href="/colors/benjamin-moore/smoke-2122-40" /> is a nearly identical digital match (confirm with a physical sample).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> (LRV 58.4) is the one to choose when you want no visible blue. Sherwin-Williams says soft grays like it make a &quot;sophisticated and neutral backdrop.&quot; Behr&apos;s <Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (LRV 47.6) is about 11 points darker than Repose Gray, so a bedroom wall in it looks visibly deeper while the color stays in the light-gray range. For a room with cherry wood furniture, Sherwin-Williams suggests a muted green or gray like Mindful Gray. PPG&apos;s <Swatch hex="#bcb7ad" name="Ghost Writer" brand="PPG" href="/colors/ppg/ghost-writer-1007-3" /> is a nearly identical digital match. See the full <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for lighter and darker steps.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm whites and beiges</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#e2daca" name="Neutral Ground" brand="Sherwin-Williams" href="/colors/sherwin-williams/neutral-ground-7568" /> (LRV 70.6, beige family) is Sherwin-Williams&apos; example of a warm white that can make a bedroom feel &quot;warm and cozy.&quot; Behr&apos;s <Swatch hex="#e3daca" name="Varnished Ivory" brand="Behr" href="/colors/behr/varnished-ivory-mq3-40" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (LRV 82.2) is 11.6 points lighter than Neutral Ground and the lightest color here. Sherwin-Williams recommends lighter shades such as Alabaster for opening up small spaces. Behr&apos;s <Swatch hex="#edebe2" name="Arcade White" brand="Behr" href="/colors/behr/arcade-white-gr-w08" /> is a nearly identical digital match. Our comparison of <Link href="/blog/sherwin-williams-white-paint-colors-compared" className="text-brand-blue hover:underline">Sherwin-Williams whites</Link> shows how it sits next to its closest neighbors, and the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link> has the rest.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d1c7b8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (LRV 57.9) is the one Sherwin-Williams points to for a room with dark brown furniture. It sits at the same brightness as Sleepy Blue but reads warm. Valspar&apos;s <Swatch hex="#cec4b3" name="Oatbran" brand="Valspar" href="/colors/valspar/oatbran-6006-1b" /> is a nearly identical digital match. For more warm neutrals, see the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          For two other Sherwin-Williams colors often used in bedrooms, read our guides to <Link href="/blog/sea-salt-sw-6204" className="text-brand-blue hover:underline">Sea Salt</Link> and <Link href="/blog/agreeable-gray-sw-7029" className="text-brand-blue hover:underline">Agreeable Gray</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Green and navy for a darker bedroom</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams" href="/colors/sherwin-williams/willowleaf-9649" /> (LRV 23.7) reflects about half the light of Mindful Gray. Sherwin-Williams says a green neutral like it can provide &quot;subtle but refreshing energy,&quot; and says the color is available only in its Designer Color Collection paints. Valspar&apos;s <Swatch hex="#808374" name="Cottage Lattice Green" brand="Valspar" href="/colors/valspar/cottage-lattice-green-5003-2a" /> is a very similar digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#2f3d4c" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" /> (LRV 4.5) is the deepest color in the guide. Sherwin-Williams suggests a bold blue like it for an accent wall, and describes it as a deep blue that brings &quot;meditative serenity.&quot; At 4.5 it reflects very little light, so one wall is easier to live with than four. Benjamin Moore&apos;s <Swatch hex="#2c3c4d" name="North Sea" brand="Benjamin Moore" href="/colors/benjamin-moore/north-sea-cc-932" /> is a nearly identical digital match. Preview it against a lighter wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Pairing walls with trim and bedding</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams&apos; color data lists coordinating colors for each shade. For Sleepy Blue it lists Mountain Air, <Link href="/colors/sherwin-williams/pure-white-7005" className="text-brand-blue hover:underline">Pure White</Link> and Front Porch. For Repose Gray it lists Eider White, Pavestone and Coral Clay, and its description suggests Eider White as a complementary trim. For Neutral Ground it lists Alabaster, Shell White and Honed Soapstone.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          That last pair is the easiest scheme in the guide. Alabaster is already one of the eight colors, so a Neutral Ground wall with Alabaster trim comes from a single Sherwin-Williams list. The suggestions are the brand&apos;s, not measurements, so hold the trim chip against the wall chip in the room before you commit. The 11.6-point LRV gap between the two is the difference you will see.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which of the eight are easiest to buy at another brand</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          We checked each color&apos;s closest match at six widely sold brands in our database: Behr, Benjamin Moore, Dutch Boy, Farrow &amp; Ball, PPG and Valspar. Alabaster and Neutral Ground have a nearly identical digital match at all six, so either one is easy to buy wherever you shop.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Willowleaf is the hardest to substitute. None of the 12 other brands in our database has a nearly identical match for it. Its closest match anywhere, Valspar Cottage Lattice Green, rates very similar, so sample the substitute beside a Sherwin-Williams chip before you commit.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Naval depends on the brand. <Link href="/colors/dutch-boy/ocean-s-depth-337-7db" className="text-brand-blue hover:underline">Dutch Boy Ocean&apos;s Depth</Link> has the same published hex, #2f3d4c. Farrow &amp; Ball&apos;s closest navy, <Link href="/colors/farrow-ball/hague-blue-30" className="text-brand-blue hover:underline">Hague Blue</Link>, is a visible difference, so do not treat it as a stand-in.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, side by side</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Family in our database</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#edeae0" name="Alabaster" brand="SW 7008" href="/colors/sherwin-williams/alabaster-7008" /></td>
+                <td className="py-2 pr-4">82.2</td>
+                <td className="py-2 pr-4">White</td>
+                <td className="py-2"><Swatch hex="#edebe2" name="Arcade White" brand="Behr" href="/colors/behr/arcade-white-gr-w08" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#e2daca" name="Neutral Ground" brand="SW 7568" href="/colors/sherwin-williams/neutral-ground-7568" /></td>
+                <td className="py-2 pr-4">70.6</td>
+                <td className="py-2 pr-4">Beige</td>
+                <td className="py-2"><Swatch hex="#e3daca" name="Varnished Ivory" brand="Behr" href="/colors/behr/varnished-ivory-mq3-40" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /></td>
+                <td className="py-2 pr-4">58.4</td>
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2"><Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#bccbce" name="Sleepy Blue" brand="SW 6225" href="/colors/sherwin-williams/sleepy-blue-6225" /></td>
+                <td className="py-2 pr-4">57.9</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#bbc9ca" name="Smoke" brand="Benjamin Moore" href="/colors/benjamin-moore/smoke-2122-40" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d1c7b8" name="Accessible Beige" brand="SW 7036" href="/colors/sherwin-williams/accessible-beige-7036" /></td>
+                <td className="py-2 pr-4">57.9</td>
+                <td className="py-2 pr-4">Beige</td>
+                <td className="py-2"><Swatch hex="#cec4b3" name="Oatbran" brand="Valspar" href="/colors/valspar/oatbran-6006-1b" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#bcb7ad" name="Mindful Gray" brand="SW 7016" href="/colors/sherwin-williams/mindful-gray-7016" /></td>
+                <td className="py-2 pr-4">47.6</td>
+                <td className="py-2 pr-4">Gray</td>
+                <td className="py-2"><Swatch hex="#bcb7ad" name="Ghost Writer" brand="PPG" href="/colors/ppg/ghost-writer-1007-3" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#85877b" name="Willowleaf" brand="SW 9649" href="/colors/sherwin-williams/willowleaf-9649" /></td>
+                <td className="py-2 pr-4">23.7</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#808374" name="Cottage Lattice Green" brand="Valspar" href="/colors/valspar/cottage-lattice-green-5003-2a" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#2f3d4c" name="Naval" brand="SW 6244" href="/colors/sherwin-williams/naval-6244" /></td>
+                <td className="py-2 pr-4">4.5</td>
+                <td className="py-2 pr-4">Blue</td>
+                <td className="py-2"><Swatch hex="#2c3c4d" name="North Sea" brand="Benjamin Moore" href="/colors/benjamin-moore/north-sea-cc-932" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The family column is our database&apos;s grouping, which is why Sleepy Blue and Willowleaf appear as neutral rather than blue or green. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See every <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> color for more options, or build a full scheme in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you buy a gallon</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Paint a large sample on the wall you look at from the bed, and check it in the morning and again under your bedside lamps. Because a bedroom is lit mostly by lamps after dark, the lamp bulbs matter as much as the wall color. Check a light pick such as Neutral Ground (LRV 70.6) and a mid pick such as Mindful Gray (LRV 47.6) on the same wall, since the 23-point gap between them is easy to see side by side and hard to judge from memory. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method. For picks sorted by window direction, read <Link href="/blog/best-bedroom-paint-colors" className="text-brand-blue hover:underline">bedroom paint colors by window direction</Link>. For other brands, see the <Link href="/blog/best-benjamin-moore-bedroom-colors" className="text-brand-blue hover:underline">Benjamin Moore bedroom guide</Link> and our list of <Link href="/blog/calming-bedroom-paint-colors" className="text-brand-blue hover:underline">calming bedroom colors</Link>. The full brand overview is in <Link href="/blog/best-sherwin-williams-paint-colors" className="text-brand-blue hover:underline">best Sherwin-Williams paint colors</Link>.
+        </p>
+      </>
+    ),
+  },
+
   /* ──────────────── Bedroom paint colors by window direction (2026-11-03) ──────────────── */
   {
     slug: "best-bedroom-paint-colors",
