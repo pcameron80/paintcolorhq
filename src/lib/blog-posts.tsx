@@ -1504,7 +1504,7 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── The Weirdest Paint Color Names, Measured (2026-11-17) ──────────────── */
+  /* ──────────────── Best Behr Living Room Paint Colors (2027-01-07) ──────────────── */
   {
     slug: "best-behr-living-room-colors",
     title: "Best Behr Living Room Paint Colors",
@@ -1578,13 +1578,13 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Balanced mid-tones for east and west light</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          East and west rooms swing between warm and cool light during the day, so a color that holds a neutral undertone changes least. Both Behr colors below come from the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>, and our <Link href="/blog/best-paint-colors-east-facing-rooms" className="text-brand-blue hover:underline">east-facing rooms guide</Link> covers the morning case in detail.
+          East and west rooms swing between warm and cool light during the day, so a color that holds a neutral undertone changes least. Gratifying Gray is that default. Rustic Taupe is the warm exception, for east-facing rooms only. Both Behr colors below come from the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>, and our <Link href="/blog/best-paint-colors-east-facing-rooms" className="text-brand-blue hover:underline">east-facing rooms guide</Link> covers the morning case in detail.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /> (LRV 58) has a neutral undertone in our data and sits only 3 points below Toasty Gray. Sherwin-Williams <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> is its closest digital match at that brand, and nearly identical.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#a69c91" name="Rustic Taupe" brand="Behr" href="/colors/behr/rustic-taupe-n200-4" /> (LRV 34) has a warm golden undertone and works for a living room with large windows on a west wall, where evening light is warm already. Benjamin Moore <Swatch hex="#a69b8e" name="Ashley Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/ashley-gray-hc-87" /> is a nearly identical digital match.
+          <Swatch hex="#a69c91" name="Rustic Taupe" brand="Behr" href="/colors/behr/rustic-taupe-n200-4" /> (LRV 34) has a warm golden undertone. Use it in an east-facing living room, because Sherwin-Williams says east light turns cool toward evening and a golden undertone offsets that, the same logic as warmth in a north-facing room. Skip it on a west wall, where evening light is already warm and would push it further toward gold. Benjamin Moore <Swatch hex="#a69b8e" name="Ashley Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/ashley-gray-hc-87" /> is a nearly identical digital match.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep Behr colors for very bright rooms</h2>
@@ -1625,16 +1625,16 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2"><Swatch hex="#f6f3e6" name="Capitol White" brand="BM CW-10" href="/colors/benjamin-moore/capitol-white-cw-10" /></td>
               </tr>
               <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#d1ccc0" name="Toasty Gray" brand="Behr N320-2" href="/colors/behr/toasty-gray-n320-2" /></td>
-                <td className="py-2 pr-4">61</td>
-                <td className="py-2 pr-4">Warm (Golden)</td>
-                <td className="py-2"><Swatch hex="#cfcabd" name="Useful Gray" brand="SW 7050" href="/colors/sherwin-williams/useful-gray-7050" /></td>
-              </tr>
-              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#cbd0cd" name="Sparkling Silver" brand="Behr HDC-MD-06G" href="/colors/behr/sparkling-silver-hdc-md-06g" /></td>
                 <td className="py-2 pr-4">62</td>
                 <td className="py-2 pr-4">Cool (Green)</td>
                 <td className="py-2"><Swatch hex="#cfd3cf" name="Sterling" brand="BM 1591" href="/colors/benjamin-moore/sterling-1591" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d1ccc0" name="Toasty Gray" brand="Behr N320-2" href="/colors/behr/toasty-gray-n320-2" /></td>
+                <td className="py-2 pr-4">61</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#cfcabd" name="Useful Gray" brand="SW 7050" href="/colors/sherwin-williams/useful-gray-7050" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#c6d1c4" name="Frosted Sage" brand="Behr N400-2" href="/colors/behr/frosted-sage-n400-2" /></td>
@@ -1686,6 +1686,8 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── The Weirdest Paint Color Names, Measured (2026-11-17) ──────────────── */
   {
     slug: "weirdest-paint-color-names",
     title: "The Weirdest Paint Color Names, Measured",
