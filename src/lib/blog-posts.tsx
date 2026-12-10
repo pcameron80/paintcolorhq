@@ -243,6 +243,167 @@ const blogPosts: BlogPost[] = [
 
   /* ──────────────── How to Choose a Paint Color in Five Steps (2026-12-01) ──────────────── */
   {
+    slug: "best-benjamin-moore-green-paint-colors",
+    title: "Best Benjamin Moore Green Paint Colors",
+    date: "2027-01-05",
+    author: "Philip Cameron",
+    excerpt:
+      "Eight Benjamin Moore greens, from pale sages to deep forest, each with LRV, undertone and a digital match at Behr, PPG, Sherwin-Williams or Valspar.",
+    coverColor: "#B2B8A3",
+    coverImage: "/blog/best-benjamin-moore-green-paint-colors.webp",
+    tags: ["Benjamin Moore", "Green", "Color Family"],
+    faq: [
+      {
+        question: "What is the best Benjamin Moore sage green paint?",
+        answer:
+          "Saybrook Sage (HC-114, LRV 45.5) is our pick for most rooms. It has a cool green undertone and sits at the mid-tone LRV 40 to 50 band, dark enough to read as color on every wall. October Mist (1495, LRV 46.5) is the neutral-undertone alternative, about one LRV point lighter.",
+      },
+      {
+        question: "Which Benjamin Moore sages does the brand itself recommend?",
+        answer:
+          "Benjamin Moore's sage green page names October Mist 1495, Soft Fern 2144-40 and Saybrook Sage HC-114. In our database they measure LRV 46.5, 56.7 and 45.5, so Soft Fern is the lightest of the three by about ten points and the other two are within one point of each other.",
+      },
+      {
+        question: "Is there a Behr or Sherwin-Williams equivalent of Saybrook Sage?",
+        answer:
+          "Behr Environmental (PPU11-09) is a nearly identical digital match to Saybrook Sage. Sherwin-Williams Cascade Green is a very similar digital match, so Behr is the closer of the two. Both are computed from published color data, so confirm any substitute with a physical sample before you buy.",
+      },
+      {
+        question: "What is a dark green from Benjamin Moore that is not bright?",
+        answer:
+          "Vintage Vogue (462, LRV 11.9) is a smoky, gray-leaning dark green with a cool undertone, and Hunter Green (2041-10, LRV 6.4) is a deeper forest green. Benjamin Moore describes Vintage Vogue as usable in place of black or brown. Both sit well below LRV 20, so use them on cabinets, doors or one wall.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Benjamin Moore sage green paint for most rooms is{" "}
+          <Swatch hex="#b2b8a3" name="Saybrook Sage" brand="Benjamin Moore" href="/colors/benjamin-moore/saybrook-sage-hc-114" /> (HC-114, LRV 45.5), a cool-undertone gray-green that is dark enough to read as color on all four walls. This guide sorts eight Benjamin Moore greens from light to dark. The sages and gray-greens come first because that is where most searches land, then the deeper greens for cabinets, doors and accent walls.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How Benjamin Moore greens differ</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore&apos;s sage page says to &quot;look to undertones to differentiate between hues,&quot; and that gray gives a soothing effect while yellow or brown adds earthiness. Our database agrees with the split. Most of the eight colors below sit in our <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray color family</Link>, and only Hunter Green is classed in the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link>. A &quot;sage&quot; is a gray with a green cast, and LRV, the percentage of light a color reflects, tells you how much of it shows. Our guide to <Link href="/blog/best-sage-green-paint-colors" className="text-brand-blue hover:underline">sage greens across all brands</Link> covers the wider field.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Benjamin Moore sage green paint colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Start with Saybrook Sage. At LRV 45.5 it is the middle of the range, and its undertone is classed cool (green) in our database. Behr <Swatch hex="#b0b5a1" name="Environmental" brand="Behr" href="/colors/behr/environmental-ppu11-09" /> is a nearly identical digital match (confirm with a physical sample).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#b7b9a6" name="October Mist" brand="Benjamin Moore" href="/colors/benjamin-moore/october-mist-1495" /> (1495, LRV 46.5) is one LRV point lighter, with a neutral undertone. Benjamin Moore calls it a &quot;gently shaded sage,&quot; and our data fits that, with a neutral undertone. PPG <Swatch hex="#b7b8a5" name="Pine Crush" brand="PPG" href="/colors/ppg/pine-crush-1028-3" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Above LRV 55, sage turns into a green-tinted off-white. <Swatch hex="#c9cbb3" name="Soft Fern" brand="Benjamin Moore" href="/colors/benjamin-moore/soft-fern-2144-40" /> (2144-40, LRV 56.7) is a pale green that Benjamin Moore describes as &quot;misted with gray tones.&quot; Sherwin-Williams <Swatch hex="#cdcdb4" name="Acanthus" brand="Sherwin-Williams" href="/colors/sherwin-williams/acanthus-29" /> is a nearly identical digital match. <Swatch hex="#c0cec3" name="Sage Tint" brand="Benjamin Moore" href="/colors/benjamin-moore/sage-tint-458" /> (458, LRV 57.9) is 1.2 points lighter than Soft Fern and has a neutral undertone. Behr <Swatch hex="#c2d0c5" name="Frosted Jade" brand="Behr" href="/colors/behr/frosted-jade-ppu11-13" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sage does not stop at pastel. <Swatch hex="#a4a085" name="Dry Sage" brand="Benjamin Moore" href="/colors/benjamin-moore/dry-sage-2142-40" /> (2142-40, LRV 34.6) is about eleven LRV points darker than Saybrook Sage, with a neutral undertone. Behr <Swatch hex="#a6a082" name="Cricket" brand="Behr" href="/colors/behr/cricket-ppu9-22" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Deeper greens for doors, cabinets and accent walls</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore suggests <Swatch hex="#7c7766" name="Gloucester Sage" brand="Benjamin Moore" href="/colors/benjamin-moore/gloucester-sage-hc-100" /> (HC-100, LRV 19.3) for exteriors, and describes it as able to &quot;conjure rain-soaked moss.&quot; Our database classes it as a neutral-undertone gray. Sherwin-Williams <Swatch hex="#797869" name="Crooked River" brand="Sherwin-Williams" href="/colors/sherwin-williams/crooked-river-9524" /> is a very similar digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#575e50" name="Vintage Vogue" brand="Benjamin Moore" href="/colors/benjamin-moore/vintage-vogue-462" /> (462, LRV 11.9) has a cool green undertone and sits 7.4 LRV points below Gloucester Sage. Benjamin Moore calls it an &quot;ultra-dark, smoky green&quot; that can replace black or brown. Behr <Swatch hex="#595f53" name="Pastoral" brand="Behr" href="/colors/behr/pastoral-ppu10-20" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#2b463e" name="Hunter Green" brand="Benjamin Moore" href="/colors/benjamin-moore/hunter-green-2041-10" /> (2041-10, LRV 6.4) is the one true green family color here and the darkest by 5.5 points. Benjamin Moore describes it as &quot;full of depth,&quot; and at LRV 6.4 it absorbs nearly all the light that reaches it. Valspar <Swatch hex="#2c4841" name="Peacock House" brand="Valspar" href="/colors/valspar/peacock-house-5010-4" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing a Benjamin Moore green by LRV and undertone</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          LRV decides the job. The 40 to 50 band (Saybrook Sage, October Mist) is for whole rooms. Above 55 (Soft Fern, Sage Tint) the green is a tint, which suits small rooms and ceilings. Below 20 (Gloucester Sage, Vintage Vogue, Hunter Green) the color is a statement, so limit it to cabinets, doors or one wall. Benjamin Moore&apos;s green page advises matching undertones for a cohesive look, so pair a cool-undertone sage with cool whites and a neutral sage with warmer ones. See how a pair looks together in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> or on a wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, and compare two candidates in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore also recommends sampling several sages before you start painting. For the brand&apos;s whites, greiges and navies, see our guide to the <Link href="/blog/best-benjamin-moore-paint-colors" className="text-brand-blue hover:underline">best Benjamin Moore paint colors</Link>, or browse the full <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore color chart</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which rooms suit these greens</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore&apos;s sage page calls sage &quot;beloved for bedrooms, bathrooms,&quot; and spaces that want calm. Our data gives a way to act on that. In a bedroom, a mid-tone such as Saybrook Sage or October Mist at LRV 45.5 and 46.5 are dark enough to read as green on every wall. In a bathroom or small room, the lighter pair, Soft Fern at 56.7 and Sage Tint at 57.9, sits above LRV 55 and reads as a pale tint. For a kitchen island or built-in, go to the deep end and pair Vintage Vogue (LRV 11.9) with a trim white. Our guide to <Link href="/blog/best-bathroom-paint-colors" className="text-brand-blue hover:underline">bathroom paint colors</Link> covers the wet-room details.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Building a two-green scheme</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The gaps between these colors tell you which pairs make a visible step. Saybrook Sage and October Mist are 1.0 LRV point apart, so using both reads as one color. Dry Sage sits 10.9 points below Saybrook Sage, which is enough to separate walls from a built-in or a door. Gloucester Sage is 15.3 points below Dry Sage, and Hunter Green is 5.5 points below Vintage Vogue, so those two deep greens are close enough that you should pick one. Matching undertone helps here too. Saybrook Sage and Vintage Vogue are both cool (green), so they sit together without clashing.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More digital matches at other brands</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          October Mist also has Sherwin-Williams <Link href="/colors/sherwin-williams/softened-green-6177" className="text-brand-blue hover:underline">Softened Green</Link> as a nearly identical digital match. Soft Fern has Valspar <Link href="/colors/valspar/mint-frost-6001-3b" className="text-brand-blue hover:underline">Mint Frost</Link> as a nearly identical digital match. Sage Tint has Sherwin-Williams <Link href="/colors/sherwin-williams/piedmont-9657" className="text-brand-blue hover:underline">Piedmont</Link> as a nearly identical digital match. These are matches by color data, not by name, and a gallon of any of them should be checked against a brush-out of the Benjamin Moore original.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Undertone, family</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c0cec3" name="Sage Tint" brand="BM 458" href="/colors/benjamin-moore/sage-tint-458" /></td>
+                <td className="py-2 pr-4">57.9</td>
+                <td className="py-2 pr-4">Neutral, gray</td>
+                <td className="py-2"><Swatch hex="#c2d0c5" name="Frosted Jade" brand="Behr PPU11-13" href="/colors/behr/frosted-jade-ppu11-13" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c9cbb3" name="Soft Fern" brand="BM 2144-40" href="/colors/benjamin-moore/soft-fern-2144-40" /></td>
+                <td className="py-2 pr-4">56.7</td>
+                <td className="py-2 pr-4">Neutral, neutral</td>
+                <td className="py-2"><Swatch hex="#cdcdb4" name="Acanthus" brand="SW 29" href="/colors/sherwin-williams/acanthus-29" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#b7b9a6" name="October Mist" brand="BM 1495" href="/colors/benjamin-moore/october-mist-1495" /></td>
+                <td className="py-2 pr-4">46.5</td>
+                <td className="py-2 pr-4">Neutral, gray</td>
+                <td className="py-2"><Swatch hex="#b7b8a5" name="Pine Crush" brand="PPG 1028-3" href="/colors/ppg/pine-crush-1028-3" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#b2b8a3" name="Saybrook Sage" brand="BM HC-114" href="/colors/benjamin-moore/saybrook-sage-hc-114" /></td>
+                <td className="py-2 pr-4">45.5</td>
+                <td className="py-2 pr-4">Cool (Green), gray</td>
+                <td className="py-2"><Swatch hex="#b0b5a1" name="Environmental" brand="Behr PPU11-09" href="/colors/behr/environmental-ppu11-09" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#a4a085" name="Dry Sage" brand="BM 2142-40" href="/colors/benjamin-moore/dry-sage-2142-40" /></td>
+                <td className="py-2 pr-4">34.6</td>
+                <td className="py-2 pr-4">Neutral, gray</td>
+                <td className="py-2"><Swatch hex="#a6a082" name="Cricket" brand="Behr PPU9-22" href="/colors/behr/cricket-ppu9-22" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#7c7766" name="Gloucester Sage" brand="BM HC-100" href="/colors/benjamin-moore/gloucester-sage-hc-100" /></td>
+                <td className="py-2 pr-4">19.3</td>
+                <td className="py-2 pr-4">Neutral, gray</td>
+                <td className="py-2"><Swatch hex="#797869" name="Crooked River" brand="SW 9524" href="/colors/sherwin-williams/crooked-river-9524" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#575e50" name="Vintage Vogue" brand="BM 462" href="/colors/benjamin-moore/vintage-vogue-462" /></td>
+                <td className="py-2 pr-4">11.9</td>
+                <td className="py-2 pr-4">Cool (Green), gray</td>
+                <td className="py-2"><Swatch hex="#595f53" name="Pastoral" brand="Behr PPU10-20" href="/colors/behr/pastoral-ppu10-20" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#2b463e" name="Hunter Green" brand="BM 2041-10" href="/colors/benjamin-moore/hunter-green-2041-10" /></td>
+                <td className="py-2 pr-4">6.4</td>
+                <td className="py-2 pr-4">Neutral, green</td>
+                <td className="py-2"><Swatch hex="#2c4841" name="Peacock House" brand="Valspar 5010-4" href="/colors/valspar/peacock-house-5010-4" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, since screens and room light change how paint looks.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "how-to-choose-paint-color",
     title: "How to Choose a Paint Color in Five Steps",
     date: "2026-12-01",
