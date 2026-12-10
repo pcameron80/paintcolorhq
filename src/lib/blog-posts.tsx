@@ -3978,7 +3978,7 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Front door paint colors (2026-10-20) ──────────────── */
+  /* ──────────────── Best Behr Green Paint Colors (2027-01-14) ──────────────── */
   {
     slug: "best-behr-green-paint-colors",
     title: "Best Behr Green Paint Colors",
@@ -4025,10 +4025,10 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Light gray-greens for whole rooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Above LRV 50, a Behr green reads as a tint more than a color. <Swatch hex="#c7cbbe" name="Dynasty Celadon" brand="Behr" href="/colors/behr/dynasty-celadon-ppl-80" /> (PPL-80, LRV 59) has a neutral undertone, and its green channel sits only 4 points above red, so it is the least green of the nine. Sherwin-Williams <Swatch hex="#cbd0c2" name="Frostwork" brand="Sherwin-Williams" href="/colors/sherwin-williams/frostwork-59" /> is a nearly identical digital match (confirm with a physical sample).
+          Above LRV 50, a Behr green reads as a tint more than a color. <Swatch hex="#c7cbbe" name="Dynasty Celadon" brand="Behr" href="/colors/behr/dynasty-celadon-ppl-80" /> (PPL-80, LRV 59) has a neutral undertone and only a faint green cast, so it is the least green of the nine. Sherwin-Williams <Swatch hex="#cbd0c2" name="Frostwork" brand="Sherwin-Williams" href="/colors/sherwin-williams/frostwork-59" /> is a nearly identical digital match (confirm with a physical sample).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#bdc4b6" name="Summer Green" brand="Behr" href="/colors/behr/summer-green-ppu11-11" /> (PPU11-11, LRV 54) is also neutral, but its green channel is 7 points above red, so it shows a little more green at 5 LRV points darker. Benjamin Moore <Swatch hex="#c0c7bc" name="Gray Wisp" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-wisp-1570" /> is a nearly identical digital match.
+          <Swatch hex="#bdc4b6" name="Summer Green" brand="Behr" href="/colors/behr/summer-green-ppu11-11" /> (PPU11-11, LRV 54) is also neutral, but it shows a little more green and is 5 LRV points darker. Benjamin Moore <Swatch hex="#c0c7bc" name="Gray Wisp" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-wisp-1570" /> is a nearly identical digital match.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Mid-tone Behr sage greens</h2>
@@ -4041,18 +4041,18 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Olive greens from LRV 12 to 30</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Olive is a green pulled toward yellow, and the hex shows it. <Swatch hex="#95987e" name="Milkweed Pod" brand="Behr" href="/colors/behr/milkweed-pod-s380-5" /> (S380-5, LRV 30) has a cool (green) undertone label, yet its blue channel is 26 points below green, which is where the olive comes from. Sherwin-Williams <Swatch hex="#989a82" name="Green Onyx" brand="Sherwin-Williams" href="/colors/sherwin-williams/green-onyx-9128" /> is a nearly identical digital match.
+          Olive is a green pulled toward yellow. <Swatch hex="#95987e" name="Milkweed Pod" brand="Behr" href="/colors/behr/milkweed-pod-s380-5" /> (S380-5, LRV 30) has a cool (green) undertone and reads olive, the lightest of the three. Sherwin-Williams <Swatch hex="#989a82" name="Green Onyx" brand="Sherwin-Williams" href="/colors/sherwin-williams/green-onyx-9128" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#656d54" name="Sea Fern" brand="Behr" href="/colors/behr/sea-fern-ecc-38-3" /> (ECC-38-3, LRV 14) is the greener olive of the group, with a cool (green) undertone. Benjamin Moore <Swatch hex="#636e52" name="Alligator Alley" brand="Benjamin Moore" href="/colors/benjamin-moore/alligator-alley-441" /> is a nearly identical digital match. <Swatch hex="#64634d" name="Groundcover" brand="Behr" href="/colors/behr/groundcover-400f-7" /> (400F-7, LRV 12) is labeled neutral, but its red and green channels are within 1 point of each other and blue sits 22 below green, which is the olive cast. Sherwin-Williams <Swatch hex="#65684c" name="Oakmoss" brand="Sherwin-Williams" href="/colors/sherwin-williams/oakmoss-6180" /> is a very similar digital match to it.
+          <Swatch hex="#656d54" name="Sea Fern" brand="Behr" href="/colors/behr/sea-fern-ecc-38-3" /> (ECC-38-3, LRV 14) is the greener olive of the group, with a cool (green) undertone. Benjamin Moore <Swatch hex="#636e52" name="Alligator Alley" brand="Benjamin Moore" href="/colors/benjamin-moore/alligator-alley-441" /> is a nearly identical digital match. <Swatch hex="#64634d" name="Groundcover" brand="Behr" href="/colors/behr/groundcover-400f-7" /> (400F-7, LRV 12) has a neutral undertone and reads as a brown-leaning olive. Sherwin-Williams <Swatch hex="#65684c" name="Oakmoss" brand="Sherwin-Williams" href="/colors/sherwin-williams/oakmoss-6180" /> is a very similar digital match to it.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep Behr greens for doors and cabinets</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#4f604f" name="Hampton Green" brand="Behr" href="/colors/behr/hampton-green-450f-7" /> (450F-7, LRV 11) has a cool (green) undertone and a green channel 17 points above both red and blue, which makes it the cleanest forest green here. Farrow &amp; Ball <Swatch hex="#4c5c4a" name="Beverly" brand="Farrow & Ball" href="/colors/farrow-ball/beverly-310" /> is a nearly identical digital match.
+          <Swatch hex="#4f604f" name="Hampton Green" brand="Behr" href="/colors/behr/hampton-green-450f-7" /> (450F-7, LRV 11) has a cool (green) undertone and leans neither toward yellow nor toward blue, which makes it the cleanest forest green here. Farrow &amp; Ball <Swatch hex="#4c5c4a" name="Beverly" brand="Farrow & Ball" href="/colors/farrow-ball/beverly-310" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#3f5a50" name="Patio Green" brand="Behr" href="/colors/behr/patio-green-ppf-02" /> (PPF-02, LRV 9) is neutral by label, but its blue channel is 17 points above red, so it leans toward blue-green. Benjamin Moore <Swatch hex="#3f5d54" name="Garden Cucumber" brand="Benjamin Moore" href="/colors/benjamin-moore/garden-cucumber-644" /> is a nearly identical digital match. At LRV 9 to 11, both reflect about a tenth of the light that reaches them.
+          <Swatch hex="#3f5a50" name="Patio Green" brand="Behr" href="/colors/behr/patio-green-ppf-02" /> (PPF-02, LRV 9) has a neutral undertone and reads blue-green. Benjamin Moore <Swatch hex="#3f5d54" name="Garden Cucumber" brand="Benjamin Moore" href="/colors/benjamin-moore/garden-cucumber-644" /> is a nearly identical digital match. At LRV 9 to 11, both reflect about a tenth of the light that reaches them.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Nine Behr greens, measured</h2>
@@ -4062,7 +4062,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 pr-4 font-semibold">Undertone in our database</th>
                 <th className="py-2 font-semibold">Digital match at another brand</th>
               </tr>
             </thead>
@@ -4125,15 +4125,12 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+          The undertone column is our database&apos;s grouping of each color into cool, neutral or warm. The descriptions above say how each one reads on a wall. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">When the undertone label and the hex disagree</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Telling close pairs apart</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Use the undertone label to sort, then check the hex before you buy a sample. Three of the nine labels hide something. Milkweed Pod is labeled cool (green) and still reads yellow-green. Groundcover is labeled neutral and reads olive. Patio Green is labeled neutral and reads blue-green. The label is one word for a color that has three channels, and a green can be neutral overall while one channel does the work.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Two close pairs show the effect. Sea Fern (LRV 14) and Groundcover (LRV 12) are only 2 LRV points apart, but Sea Fern has green 8 points above red and Groundcover has red 1 point above green. Sea Fern is the greener wall, and Groundcover is the browner one. Hampton Green (LRV 11) and Patio Green (LRV 9) are also 2 points apart. Hampton Green keeps red and blue level, while Patio Green puts blue 17 above red. Put each pair on the same wall as a sample and the difference shows at once. The nine span LRV 9 to 59, a 50-point range, so LRV alone will not separate neighbors this close.
+          Two pairs in this list sit only 2 LRV points apart, so choose between them by how they read rather than by brightness. Sea Fern (LRV 14) is the greener wall, and Groundcover (LRV 12) is the browner olive. Hampton Green (LRV 11) is a straight forest green, and Patio Green (LRV 9) reads blue-green. Put each pair on the same wall as a sample and the difference shows at once.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing between them</h2>
@@ -4143,6 +4140,8 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Front door paint colors (2026-10-20) ──────────────── */
   {
     slug: "front-door-paint-colors",
     title: "Front Door Paint Colors for Siding and Brick",
