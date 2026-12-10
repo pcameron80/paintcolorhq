@@ -5820,6 +5820,185 @@ const blogPosts: BlogPost[] = [
     ),
   },
   {
+    slug: "best-behr-kitchen-colors",
+    title: "Best Behr Kitchen Paint Colors for Walls",
+    date: "2027-01-26",
+    author: "Philip Cameron",
+    excerpt:
+      "Eight Behr kitchen wall colors sorted by undertone, with LRV, closeness data and a digital match at Sherwin-Williams, Benjamin Moore or Valspar.",
+    coverColor: "#f9efe0",
+    coverImage: "/blog/best-behr-kitchen-colors.webp",
+    tags: ["Behr", "Kitchen", "Guide"],
+    faq: [
+      {
+        question: "What is the best Behr paint color for kitchen walls?",
+        answer:
+          "Marshmallow Whip (M220-1, LRV 87) is our first pick. It is a warm golden off-white that reflects a lot of light, which helps in a kitchen where cabinets cover much of the wall. Cottage White (13, LRV 82) is the slightly deeper option. Both are warm in our data, so check them against your countertop before you commit.",
+      },
+      {
+        question: "How do I match a Behr wall color to my countertop?",
+        answer:
+          "Benjamin Moore advises noting your countertop's undertones when choosing cabinet colors, and we apply the same idea to walls. A creamy countertop suits a warm golden Behr color such as Writer's Parchment (N280-2, LRV 69). A gray or white countertop suits a neutral or cool one such as Seagull Gray (N360-1, LRV 69) or Pensive Sky (710E-2, LRV 68).",
+      },
+      {
+        question: "Does a darker Behr color work on kitchen walls?",
+        answer:
+          "It can on a single wall. Equestrian Green (S410-7, LRV 12) is 75 points darker than Marshmallow Whip, so it absorbs most of the light that reaches it. Use it where the kitchen has strong window light, such as an island wall, and keep the other walls in a light color from this list.",
+      },
+      {
+        question: "Can I find a Sherwin-Williams or Benjamin Moore match for a Behr kitchen color?",
+        answer:
+          "Yes. Cottage White (13) has Sherwin-Williams Medici Ivory (SW 7558) as a nearly identical digital match. Matches come from published color data, so confirm with a physical sample before buying, because kitchen lighting and sheen change how any color reads.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Behr kitchen paint color for walls is <Swatch hex="#f9efe0" name="Marshmallow Whip" brand="Behr" href="/colors/behr/marshmallow-whip-m220-1" /> (M220-1, LRV 87), a warm golden off-white that reflects a lot of light, which matters where cabinets cover much of the wall space. This guide covers wall colors only, sorted by undertone, with an LRV and a digital match at another brand for each of eight picks.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Behr kitchen paint colors start with your countertop</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore tells kitchen painters to take note of their &quot;countertop&apos;s undertones&quot; when choosing cabinet colors, so the finishes read as one scheme. We apply the same idea to walls. Undertone is the hue hiding inside a neutral, and our Behr data labels each color warm golden, neutral, cool green or cool blue. A creamy countertop pairs with a warm wall, and a gray or white one pairs with a neutral or cool wall.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          LRV, the percentage of light a color reflects, is the second filter. Our guide to <Link href="/blog/what-is-lrv-in-paint" className="text-brand-blue hover:underline">LRV in paint</Link> covers the scale. Seven of the eight colors below sit between 58 and 87, because a kitchen wall competes with cabinet fronts and appliances for attention and a lighter wall keeps the room open.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm whites and creams</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          All three colors here have a warm golden undertone in our data, and they differ mainly in lightness. Browse more in the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#f9efe0" name="Marshmallow Whip" brand="Behr" href="/colors/behr/marshmallow-whip-m220-1" /> (LRV 87) is the lightest. Benjamin Moore <Swatch hex="#f8f0e2" name="Woodland Snow" brand="Benjamin Moore" href="/colors/benjamin-moore/woodland-snow-2161-70" /> is a nearly identical digital match (confirm with a physical sample).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#f3e9d6" name="Cottage White" brand="Behr" href="/colors/behr/cottage-white-13" /> (LRV 82) is 5 points deeper, which shows up as a creamier wall beside white cabinets. Sherwin-Williams <Swatch hex="#f3e9d7" name="Medici Ivory" brand="Sherwin-Williams" href="/colors/sherwin-williams/medici-ivory-7558" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#e9d6bd" name="Writer's Parchment" brand="Behr" href="/colors/behr/writers-parchment-n280-2" /> (LRV 69) is 13 points below Cottage White and sits in the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>. It is the pick for a kitchen with a golden countertop or wood floor. Benjamin Moore <Swatch hex="#ebd7be" name="Creamy Satin" brand="Benjamin Moore" href="/colors/benjamin-moore/creamy-satin-1087" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Neutral grays</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Neutral grays suit white or gray countertops, and stone with no obvious color cast. Both Behr colors here have a neutral undertone and sit within 2 LRV points of each other, so the choice is a matter of hue and the matches below. See the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for more.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d9d9d2" name="Seagull Gray" brand="Behr" href="/colors/behr/seagull-gray-n360-1" /> (LRV 69) is the lighter of the pair. Sherwin-Williams <Swatch hex="#dcdcd5" name="Pacific Fog" brand="Sherwin-Williams" href="/colors/sherwin-williams/pacific-fog-9627" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d6d7cf" name="Mortar" brand="Behr" href="/colors/behr/mortar-n380-1" /> (LRV 67) is slightly deeper. Benjamin Moore <Swatch hex="#d4d5cd" name="Gray Owl" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-owl-2137-60" /> is its closest digital match at that brand, and nearly identical.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Cool green and blue</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Cool colors suit a gray or white countertop, and they offset a warm floor or wood tone. Both Behr colors here come from the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue</Link> and gray families.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d5d9d3" name="Pensive Sky" brand="Behr" href="/colors/behr/pensive-sky-710e-2" /> (LRV 68) has a cool green undertone and is the lightest of the cool pair. Benjamin Moore <Swatch hex="#d5d9d3" name="Wickham Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/wickham-gray-hc-171" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#b6cdd3" name="Sonata" brand="Behr" href="/colors/behr/sonata-530e-3" /> (LRV 58) has a cool blue undertone and is 10 points below Pensive Sky. Benjamin Moore <Swatch hex="#b8cfd5" name="Intuition" brand="Benjamin Moore" href="/colors/benjamin-moore/intuition-csp-610" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">One deep wall for strong light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#54654f" name="Equestrian Green" brand="Behr" href="/colors/behr/equestrian-green-s410-7" /> (LRV 12) is the one dark color in this guide, with a cool green undertone. It suits a single wall in a kitchen with good window light, not all four. Benjamin Moore <Swatch hex="#57674f" name="Sweet Basil" brand="Benjamin Moore" href="/colors/benjamin-moore/sweet-basil-455" /> is a nearly identical digital match. Browse the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link> for other depths.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Cabinets are a separate decision</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Cabinet colors follow their own rules, so this guide leaves them out. Our <Link href="/blog/kitchen-cabinet-paint-colors" className="text-brand-blue hover:underline">kitchen cabinet paint colors</Link> guide ranks cabinet whites by measured yellowness, and the <Link href="/blog/best-sherwin-williams-kitchen-colors" className="text-brand-blue hover:underline">Sherwin-Williams kitchen guide</Link> covers cabinets and walls from one brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Reading the eight by LRV</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Two colors sit above 80, Marshmallow Whip at 87 and Cottage White at 82. Five sit in a band from 58 to 69, and Equestrian Green is alone at 12. Inside the 58 to 69 band, the spread is 11 points, so the choice among Writer&apos;s Parchment, Seagull Gray, Mortar, Pensive Sky and Sonata is mostly about undertone and only slightly about brightness.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          If you want a wall and a ceiling or trim from the same list, the LRV gap tells you how visible the edge will be. Marshmallow Whip on trim against Writer&apos;s Parchment walls is an 18 point step, and against Sonata it is 29 points. Against Cottage White it is only 5, which reads as a soft shift between two creams, not a defined line. Our guide to <Link href="/blog/how-to-choose-trim-color" className="text-brand-blue hover:underline">choosing a trim color</Link> goes further, and the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> builds the full scheme.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">If the kitchen opens to another room</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          In an open plan, the wall color carries across the sightline into the next room, so keep the undertone the same in both. A warm golden kitchen wall pairs with a warm golden living room color, and a neutral or cool one with its own kind. Our <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">best Behr paint colors</Link> list shows more Behr options across the house.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#f9efe0" name="Marshmallow Whip" brand="Behr M220-1" href="/colors/behr/marshmallow-whip-m220-1" /></td>
+                <td className="py-2 pr-4">87</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#f8f0e2" name="Woodland Snow" brand="BM 2161-70" href="/colors/benjamin-moore/woodland-snow-2161-70" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#f3e9d6" name="Cottage White" brand="Behr 13" href="/colors/behr/cottage-white-13" /></td>
+                <td className="py-2 pr-4">82</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#f3e9d7" name="Medici Ivory" brand="SW 7558" href="/colors/sherwin-williams/medici-ivory-7558" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#e9d6bd" name="Writer's Parchment" brand="Behr N280-2" href="/colors/behr/writers-parchment-n280-2" /></td>
+                <td className="py-2 pr-4">69</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#ebd7be" name="Creamy Satin" brand="BM 1087" href="/colors/benjamin-moore/creamy-satin-1087" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d9d9d2" name="Seagull Gray" brand="Behr N360-1" href="/colors/behr/seagull-gray-n360-1" /></td>
+                <td className="py-2 pr-4">69</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#dcdcd5" name="Pacific Fog" brand="SW 9627" href="/colors/sherwin-williams/pacific-fog-9627" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d6d7cf" name="Mortar" brand="Behr N380-1" href="/colors/behr/mortar-n380-1" /></td>
+                <td className="py-2 pr-4">67</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#d4d5cd" name="Gray Owl" brand="BM 2137-60" href="/colors/benjamin-moore/gray-owl-2137-60" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d5d9d3" name="Pensive Sky" brand="Behr 710E-2" href="/colors/behr/pensive-sky-710e-2" /></td>
+                <td className="py-2 pr-4">68</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#d5d9d3" name="Wickham Gray" brand="BM HC-171" href="/colors/benjamin-moore/wickham-gray-hc-171" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#b6cdd3" name="Sonata" brand="Behr 530E-3" href="/colors/behr/sonata-530e-3" /></td>
+                <td className="py-2 pr-4">58</td>
+                <td className="py-2 pr-4">Cool (Blue)</td>
+                <td className="py-2"><Swatch hex="#b8cfd5" name="Intuition" brand="BM CSP-610" href="/colors/benjamin-moore/intuition-csp-610" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#54654f" name="Equestrian Green" brand="Behr S410-7" href="/colors/behr/equestrian-green-s410-7" /></td>
+                <td className="py-2 pr-4">12</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#57674f" name="Sweet Basil" brand="BM 455" href="/colors/benjamin-moore/sweet-basil-455" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See all <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr</Link> colors for more options.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a kitchen wall color</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Hold a sample next to the countertop, the backsplash and the cabinet doors, not on a bare wall by itself. Check it again at night under your kitchen lights, when most people see the room. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> previews a wall color digitally, and the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> sizes the order. For the cross-brand view, see <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">best kitchen paint colors</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "best-sherwin-williams-bathroom-colors",
     title: "The Best Sherwin-Williams Bathroom Paint Colors (2026)",
     date: "2026-08-07",
