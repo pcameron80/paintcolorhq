@@ -2746,7 +2746,7 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Bedroom paint colors by window direction (2026-11-03) ──────────────── */
+  /* ──────────────── Best Sherwin-Williams Bedroom Paint Colors (2027-01-12) ──────────────── */
   {
     slug: "best-sherwin-williams-bedroom-colors",
     title: "Best Sherwin-Williams Bedroom Paint Colors",
@@ -2795,13 +2795,13 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft blues and grays</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#bccbce" name="Sleepy Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/sleepy-blue-6225" /> (LRV 57.9) is the pick for a bedroom wall that reads as a real color. Sherwin-Williams says light blues like it are &quot;calming and work well in most spaces.&quot; Benjamin Moore&apos;s <Swatch hex="#bbc9ca" name="Smoke" brand="Benjamin Moore" href="/colors/benjamin-moore/smoke-2122-40" /> is a nearly identical digital match (confirm with a physical sample). Browse more in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link>.
+          <Swatch hex="#bccbce" name="Sleepy Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/sleepy-blue-6225" /> (LRV 57.9) is the pick for a bedroom wall that reads as a real color. Sherwin-Williams says light blues like it are &quot;calming and work well in most spaces.&quot; Its blue is muted enough that our database files it in the <Link href="/colors/family/neutral" className="text-brand-blue hover:underline">neutral family</Link>, not with the blues. Benjamin Moore&apos;s <Swatch hex="#bbc9ca" name="Smoke" brand="Benjamin Moore" href="/colors/benjamin-moore/smoke-2122-40" /> is a nearly identical digital match (confirm with a physical sample).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> (LRV 58.4) is the one to choose when you want no visible blue. Sherwin-Williams says soft grays like it make a &quot;sophisticated and neutral backdrop.&quot; Behr&apos;s <Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (LRV 47.6) is about 11 points darker than Repose Gray, so a bedroom wall in it looks visibly deeper while the color stays in the light-gray range. Sherwin-Williams lists it as a muted green or gray option. PPG&apos;s <Swatch hex="#bcb7ad" name="Ghost Writer" brand="PPG" href="/colors/ppg/ghost-writer-1007-3" /> is a nearly identical digital match. See the full <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for lighter and darker steps.
+          <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (LRV 47.6) is about 11 points darker than Repose Gray, so a bedroom wall in it looks visibly deeper while the color stays in the light-gray range. For a room with cherry wood furniture, Sherwin-Williams suggests a muted green or gray like Mindful Gray. PPG&apos;s <Swatch hex="#bcb7ad" name="Ghost Writer" brand="PPG" href="/colors/ppg/ghost-writer-1007-3" /> is a nearly identical digital match. See the full <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for lighter and darker steps.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm whites and beiges</h2>
@@ -2815,12 +2815,12 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#d1c7b8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (LRV 57.9) is the one Sherwin-Williams points to for a room with dark brown furniture. It sits at the same brightness as Sleepy Blue but reads warm. Valspar&apos;s <Swatch hex="#cec4b3" name="Oatbran" brand="Valspar" href="/colors/valspar/oatbran-6006-1b" /> is a nearly identical digital match. For more warm neutrals, see the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Two colors that come up often for bedrooms are missing here on purpose. <Link href="/blog/sea-salt-sw-6204" className="text-brand-blue hover:underline">Sea Salt</Link> and <Link href="/blog/agreeable-gray-sw-7029" className="text-brand-blue hover:underline">Agreeable Gray</Link> each have their own deep dive.
+          For two other Sherwin-Williams colors often used in bedrooms, read our guides to <Link href="/blog/sea-salt-sw-6204" className="text-brand-blue hover:underline">Sea Salt</Link> and <Link href="/blog/agreeable-gray-sw-7029" className="text-brand-blue hover:underline">Agreeable Gray</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Green and navy for a darker bedroom</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams" href="/colors/sherwin-williams/willowleaf-9649" /> (LRV 23.7) reflects about half the light of Mindful Gray. Sherwin-Williams says a green neutral like it can provide &quot;subtle but refreshing energy,&quot; and it sells the color only in its Designer Color Collection paints. Valspar&apos;s <Swatch hex="#808374" name="Cottage Lattice Green" brand="Valspar" href="/colors/valspar/cottage-lattice-green-5003-2a" /> is a very similar digital match.
+          <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams" href="/colors/sherwin-williams/willowleaf-9649" /> (LRV 23.7) reflects about half the light of Mindful Gray. Sherwin-Williams says a green neutral like it can provide &quot;subtle but refreshing energy,&quot; and says the color is available only in its Designer Color Collection paints. Valspar&apos;s <Swatch hex="#808374" name="Cottage Lattice Green" brand="Valspar" href="/colors/valspar/cottage-lattice-green-5003-2a" /> is a very similar digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#2f3d4c" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" /> (LRV 4.5) is the deepest color in the guide. Sherwin-Williams suggests a bold blue like it for an accent wall, and describes it as a deep blue that brings &quot;meditative serenity.&quot; At 4.5 it reflects very little light, so one wall is easier to live with than four. Benjamin Moore&apos;s <Swatch hex="#2c3c4d" name="North Sea" brand="Benjamin Moore" href="/colors/benjamin-moore/north-sea-cc-932" /> is a nearly identical digital match. Preview it against a lighter wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
@@ -2832,6 +2832,17 @@ const blogPosts: BlogPost[] = [
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           That last pair is the easiest scheme in the guide. Alabaster is already one of the eight colors, so a Neutral Ground wall with Alabaster trim comes from a single Sherwin-Williams list. The suggestions are the brand&apos;s, not measurements, so hold the trim chip against the wall chip in the room before you commit. The 11.6-point LRV gap between the two is the difference you will see.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which of the eight are easiest to buy at another brand</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          We checked each color&apos;s closest match at six widely sold brands in our database: Behr, Benjamin Moore, Dutch Boy, Farrow &amp; Ball, PPG and Valspar. Alabaster and Neutral Ground have a nearly identical digital match at all six, so either one is easy to buy wherever you shop.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Willowleaf is the hardest to substitute. None of the 12 other brands in our database has a nearly identical match for it. Its closest match anywhere, Valspar Cottage Lattice Green, rates very similar, so sample the substitute beside a Sherwin-Williams chip before you commit.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Naval depends on the brand. <Link href="/colors/dutch-boy/ocean-s-depth-337-7db" className="text-brand-blue hover:underline">Dutch Boy Ocean&apos;s Depth</Link> has the same published hex, #2f3d4c. Farrow &amp; Ball&apos;s closest navy, <Link href="/colors/farrow-ball/hague-blue-30" className="text-brand-blue hover:underline">Hague Blue</Link>, is a visible difference, so do not treat it as a stand-in.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, side by side</h2>
@@ -2898,7 +2909,7 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See every <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> color for more options, or build a full scheme in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
+          The family column is our database&apos;s grouping, which is why Sleepy Blue and Willowleaf appear as neutral rather than blue or green. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See every <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> color for more options, or build a full scheme in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you buy a gallon</h2>
@@ -2908,6 +2919,8 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Bedroom paint colors by window direction (2026-11-03) ──────────────── */
   {
     slug: "best-bedroom-paint-colors",
     title: "Bedroom Paint Colors by Window Direction",
