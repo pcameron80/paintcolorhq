@@ -5819,6 +5819,8 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Best Behr Kitchen Paint Colors for Walls (2027-01-26) ──────────────── */
   {
     slug: "best-behr-kitchen-colors",
     title: "Best Behr Kitchen Paint Colors for Walls",
@@ -5843,7 +5845,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "Does a darker Behr color work on kitchen walls?",
         answer:
-          "It can on a single wall. Equestrian Green (S410-7, LRV 12) is 75 points darker than Marshmallow Whip, so it absorbs most of the light that reaches it. Use it where the kitchen has strong window light, such as an island wall, and keep the other walls in a light color from this list.",
+          "It can on a single wall. Equestrian Green (S410-7, LRV 12) is 75 points darker than Marshmallow Whip, so it absorbs most of the light that reaches it. Use it on one wall that gets strong window light, and keep the other walls in a light color from this list.",
       },
       {
         question: "Can I find a Sherwin-Williams or Benjamin Moore match for a Behr kitchen color?",
@@ -5867,7 +5869,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm whites and creams</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          All three colors here have a warm golden undertone in our data, and they differ mainly in lightness. Browse more in the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
+          All three colors here have a warm golden undertone in our data, and they differ mainly in lightness. Marshmallow Whip and Cottage White sit in our <Link href="/colors/family/off-white" className="text-brand-blue hover:underline">off-white family</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#f9efe0" name="Marshmallow Whip" brand="Behr" href="/colors/behr/marshmallow-whip-m220-1" /> (LRV 87) is the lightest. Benjamin Moore <Swatch hex="#f8f0e2" name="Woodland Snow" brand="Benjamin Moore" href="/colors/benjamin-moore/woodland-snow-2161-70" /> is a nearly identical digital match (confirm with a physical sample).
@@ -5892,7 +5894,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Cool green and blue</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Cool colors suit a gray or white countertop, and they offset a warm floor or wood tone. Both Behr colors here come from the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue</Link> and gray families.
+          Cool colors suit a gray or white countertop, and they offset a warm floor or wood tone. Pensive Sky sits in our <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and Sonata in our <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#d5d9d3" name="Pensive Sky" brand="Behr" href="/colors/behr/pensive-sky-710e-2" /> (LRV 68) has a cool green undertone and is the lightest of the cool pair. Benjamin Moore <Swatch hex="#d5d9d3" name="Wickham Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/wickham-gray-hc-171" /> is a nearly identical digital match.
@@ -5993,7 +5995,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a kitchen wall color</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Hold a sample next to the countertop, the backsplash and the cabinet doors, not on a bare wall by itself. Check it again at night under your kitchen lights, when most people see the room. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> previews a wall color digitally, and the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> sizes the order. For the cross-brand view, see <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">best kitchen paint colors</Link>.
+          Hold a sample next to the countertop, the backsplash and the cabinet doors, not on a bare wall by itself. Check it again at night under your kitchen lights. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> previews a wall color digitally, and the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> sizes the order. For the cross-brand view, see <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">best kitchen paint colors</Link>.
         </p>
       </>
     ),
