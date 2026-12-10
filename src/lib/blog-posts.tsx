@@ -4498,6 +4498,169 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
+  /* ──────────────── Best Behr Green Paint Colors (2027-01-14) ──────────────── */
+  {
+    slug: "best-behr-green-paint-colors",
+    title: "Best Behr Green Paint Colors",
+    date: "2027-01-14",
+    author: "Philip Cameron",
+    excerpt:
+      "Nine Behr greens sorted by LRV and undertone, from light gray-greens to deep forest tones, each with its code, LRV and a digital match at another brand.",
+    coverColor: "#B0B7A8",
+    coverImage: "/blog/best-behr-green-paint-colors.webp",
+    tags: ["Behr", "Green", "Color Family"],
+    faq: [
+      {
+        question: "What is the best Behr green paint color?",
+        answer:
+          "Green Tea (ICC-56, LRV 46) is the one to sample first. It is a mid-tone gray-green with a cool (green) undertone, in the middle of the sage range. For a lighter wall, Dynasty Celadon (PPL-80, LRV 59) shows the least green. For a deeper one, Hampton Green (450F-7, LRV 11) is a clear forest green.",
+      },
+      {
+        question: "Is Behr Sage Green a true green or a gray-green?",
+        answer:
+          "Behr Sage Green (ICC-77, LRV 22) is a gray-green. Our database files it in the gray family and gives it a warm (golden) undertone, not a green one. If you want a sage with a cool (green) undertone, Green Tea (ICC-56, LRV 46) and Bitter Sage (N390-4, LRV 34) are the two to compare.",
+      },
+      {
+        question: "What is the Sherwin-Williams equivalent of Behr Green Tea?",
+        answer:
+          "Sherwin-Williams Forever Green (9653) is the closest Sherwin-Williams match to Behr Green Tea (ICC-56) and rates nearly identical as a digital match. It is a match computed from published color data, so confirm with a physical sample before you buy.",
+      },
+      {
+        question: "Which Behr greens are dark enough for a door or cabinets?",
+        answer:
+          "Hampton Green (450F-7, LRV 11) and Patio Green (PPF-02, LRV 9) are the two deepest in this guide. Hampton Green is a cool (green) forest green, and Patio Green leans toward blue. At those LRVs they reflect about a tenth of the light that reaches them, so test a large sample in the room first.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Behr green paint color to sample first is{" "}
+          <Swatch hex="#b0b7a8" name="Green Tea" brand="Behr" href="/colors/behr/green-tea-icc-56" /> (ICC-56, LRV 46), a gray-green with a cool (green) undertone that our database files under gray, not green. This guide sorts nine Behr greens by LRV band and undertone, from light gray-greens to deep forest tones, and gives each one a digital match at another brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Behr green paint colors, sorted by LRV and undertone</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Six of the nine colors below are filed in our <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and three in our <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link>, so a search of the green family alone would miss most of them. Two numbers do the sorting instead. LRV is the percentage of light a color reflects, from 0 for black to 100 for white. Undertone is our database label for the cast under the color, either cool (green), neutral or warm (golden). Under LRV 20 we call a green deep, 20 to 50 mid-tone, and above 50 light. The full range is on the <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr brand page</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Light gray-greens for whole rooms</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Above LRV 50, a Behr green reads as a tint more than a color. <Swatch hex="#c7cbbe" name="Dynasty Celadon" brand="Behr" href="/colors/behr/dynasty-celadon-ppl-80" /> (PPL-80, LRV 59) has a neutral undertone and only a faint green cast, so it is the least green of the nine. Sherwin-Williams <Swatch hex="#cbd0c2" name="Frostwork" brand="Sherwin-Williams" href="/colors/sherwin-williams/frostwork-59" /> is a nearly identical digital match (confirm with a physical sample).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#bdc4b6" name="Summer Green" brand="Behr" href="/colors/behr/summer-green-ppu11-11" /> (PPU11-11, LRV 54) is also neutral, but it shows a little more green and is 5 LRV points darker. Benjamin Moore <Swatch hex="#c0c7bc" name="Gray Wisp" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-wisp-1570" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Mid-tone Behr sage greens</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Between LRV 30 and 50 is what most people mean by sage. <Swatch hex="#b0b7a8" name="Green Tea" brand="Behr" href="/colors/behr/green-tea-icc-56" /> is the lighter of our two picks here, and Sherwin-Williams <Swatch hex="#aab4a7" name="Forever Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/forever-green-9653" /> is a nearly identical digital match. <Swatch hex="#97a18d" name="Bitter Sage" brand="Behr" href="/colors/behr/bitter-sage-n390-4" /> (N390-4, LRV 34) shares the cool (green) undertone and is 12 LRV points deeper, which makes it read as a clearly colored wall rather than a tint. Valspar <Swatch hex="#96a38d" name="Irish Paddock" brand="Valspar" href="/colors/valspar/irish-paddock-5006-4a" /> is a nearly identical digital match to it.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          If you searched for Behr Sage Green, the color with that name is <Swatch hex="#7b8472" name="Sage Green" brand="Behr" href="/colors/behr/sage-green-icc-77" /> (ICC-77, LRV 22). It is deeper than both picks above, and our database gives it a warm (golden) undertone instead of a green one. Our guide to the <Link href="/blog/best-sage-green-paint-colors" className="text-brand-blue hover:underline">best sage green paint colors</Link> compares sages across brands.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Olive greens from LRV 12 to 30</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Olive is a green pulled toward yellow. <Swatch hex="#95987e" name="Milkweed Pod" brand="Behr" href="/colors/behr/milkweed-pod-s380-5" /> (S380-5, LRV 30) has a cool (green) undertone and reads olive, the lightest of the three. Sherwin-Williams <Swatch hex="#989a82" name="Green Onyx" brand="Sherwin-Williams" href="/colors/sherwin-williams/green-onyx-9128" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#656d54" name="Sea Fern" brand="Behr" href="/colors/behr/sea-fern-ecc-38-3" /> (ECC-38-3, LRV 14) is the greener olive of the group, with a cool (green) undertone. Benjamin Moore <Swatch hex="#636e52" name="Alligator Alley" brand="Benjamin Moore" href="/colors/benjamin-moore/alligator-alley-441" /> is a nearly identical digital match. <Swatch hex="#64634d" name="Groundcover" brand="Behr" href="/colors/behr/groundcover-400f-7" /> (400F-7, LRV 12) has a neutral undertone and reads as a brown-leaning olive. Sherwin-Williams <Swatch hex="#65684c" name="Oakmoss" brand="Sherwin-Williams" href="/colors/sherwin-williams/oakmoss-6180" /> is a very similar digital match to it.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep Behr greens for doors and cabinets</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#4f604f" name="Hampton Green" brand="Behr" href="/colors/behr/hampton-green-450f-7" /> (450F-7, LRV 11) has a cool (green) undertone and leans neither toward yellow nor toward blue, which makes it the cleanest forest green here. Farrow &amp; Ball <Swatch hex="#4c5c4a" name="Beverly" brand="Farrow & Ball" href="/colors/farrow-ball/beverly-310" /> is a nearly identical digital match.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#3f5a50" name="Patio Green" brand="Behr" href="/colors/behr/patio-green-ppf-02" /> (PPF-02, LRV 9) has a neutral undertone and reads blue-green. Benjamin Moore <Swatch hex="#3f5d54" name="Garden Cucumber" brand="Benjamin Moore" href="/colors/benjamin-moore/garden-cucumber-644" /> is a nearly identical digital match. At LRV 9 to 11, both reflect about a tenth of the light that reaches them.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Nine Behr greens, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Undertone in our database</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#c7cbbe" name="Dynasty Celadon" brand="Behr PPL-80" href="/colors/behr/dynasty-celadon-ppl-80" /></td>
+                <td className="py-2 pr-4">59</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#cbd0c2" name="Frostwork" brand="SW 59" href="/colors/sherwin-williams/frostwork-59" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#bdc4b6" name="Summer Green" brand="Behr PPU11-11" href="/colors/behr/summer-green-ppu11-11" /></td>
+                <td className="py-2 pr-4">54</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#c0c7bc" name="Gray Wisp" brand="BM 1570" href="/colors/benjamin-moore/gray-wisp-1570" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#b0b7a8" name="Green Tea" brand="Behr ICC-56" href="/colors/behr/green-tea-icc-56" /></td>
+                <td className="py-2 pr-4">46</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#aab4a7" name="Forever Green" brand="SW 9653" href="/colors/sherwin-williams/forever-green-9653" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#97a18d" name="Bitter Sage" brand="Behr N390-4" href="/colors/behr/bitter-sage-n390-4" /></td>
+                <td className="py-2 pr-4">34</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#96a38d" name="Irish Paddock" brand="Valspar 5006-4A" href="/colors/valspar/irish-paddock-5006-4a" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#95987e" name="Milkweed Pod" brand="Behr S380-5" href="/colors/behr/milkweed-pod-s380-5" /></td>
+                <td className="py-2 pr-4">30</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#989a82" name="Green Onyx" brand="SW 9128" href="/colors/sherwin-williams/green-onyx-9128" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#656d54" name="Sea Fern" brand="Behr ECC-38-3" href="/colors/behr/sea-fern-ecc-38-3" /></td>
+                <td className="py-2 pr-4">14</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#636e52" name="Alligator Alley" brand="BM 441" href="/colors/benjamin-moore/alligator-alley-441" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#64634d" name="Groundcover" brand="Behr 400F-7" href="/colors/behr/groundcover-400f-7" /></td>
+                <td className="py-2 pr-4">12</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#65684c" name="Oakmoss" brand="SW 6180" href="/colors/sherwin-williams/oakmoss-6180" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#4f604f" name="Hampton Green" brand="Behr 450F-7" href="/colors/behr/hampton-green-450f-7" /></td>
+                <td className="py-2 pr-4">11</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#4c5c4a" name="Beverly" brand="F&B 310" href="/colors/farrow-ball/beverly-310" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#3f5a50" name="Patio Green" brand="Behr PPF-02" href="/colors/behr/patio-green-ppf-02" /></td>
+                <td className="py-2 pr-4">9</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#3f5d54" name="Garden Cucumber" brand="BM 644" href="/colors/benjamin-moore/garden-cucumber-644" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The undertone column is our database&apos;s grouping of each color into cool, neutral or warm. The descriptions above say how each one reads on a wall. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Telling close pairs apart</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Two pairs in this list sit only 2 LRV points apart, so choose between them by how they read rather than by brightness. Sea Fern (LRV 14) is the greener wall, and Groundcover (LRV 12) is the browner olive. Hampton Green (LRV 11) is a straight forest green, and Patio Green (LRV 9) reads blue-green. Put each pair on the same wall as a sample and the difference shows at once.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing between them</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Start with LRV, because it decides how much of the color the room shows. Then check undertone against your trim and floors, and read <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">understanding paint color undertones</Link> if two picks look alike on screen. Preview a shortlist in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, build a wall, trim and accent set in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>, and follow our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> before you buy a gallon. For Behr picks outside green, see the <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">best Behr paint colors</Link>.
+        </p>
+      </>
+    ),
+  },
+
   /* ──────────────── Front door paint colors (2026-10-20) ──────────────── */
   {
     slug: "front-door-paint-colors",
