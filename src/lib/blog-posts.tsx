@@ -10102,6 +10102,179 @@ const blogPosts: BlogPost[] = [
 
   /* ──────────────── Post 20 (Tier 3 — Trends) ──────────────── */
   {
+    slug: "best-benjamin-moore-exterior-colors",
+    title: "Best Benjamin Moore Exterior House Paint Colors",
+    date: "2027-02-23",
+    author: "Philip Cameron",
+    excerpt:
+      "Nine Benjamin Moore exterior colors from its own body, trim and accent palettes, with LRV, undertone and a digital match at Behr, Valspar or Sherwin-Williams.",
+    coverColor: "#CCC7B9",
+    coverImage: "/blog/best-benjamin-moore-exterior-colors.webp",
+    tags: ["Benjamin Moore", "Exterior", "Guide"],
+    faq: [
+      {
+        question: "What is a good Benjamin Moore exterior color to start with?",
+        answer:
+          "Revere Pewter HC-172 has LRV 55.1, and Benjamin Moore calls it an iconic neutral that bridges warm and cool tones. Its own exterior palette pairs it with Swiss Coffee OC-45 trim, which measures LRV 81.9, a gap of 26.8 points.",
+      },
+      {
+        question: "What trim color does Benjamin Moore pair with dark siding?",
+        answer:
+          "For Black HC-190 siding, Benjamin Moore pairs White OC-151 trim and a Caliente AF-290 accent. For a lighter dark such as Van Courtland Blue HC-145 (LRV 31.5), it pairs a white trim. Black measures LRV 4.6, and both pairings come from Benjamin Moore&apos;s exterior inspiration page, which lists 14 palettes.",
+      },
+      {
+        question: "Is White Dove a good exterior white?",
+        answer:
+          "Benjamin Moore calls White Dove OC-17 one of its most popular hues and a favorite exterior white. It measures LRV 83.2, and our database reads it as neutral. Swiss Coffee OC-45 is close at LRV 81.9, so the two differ by only 1.3 points. Sample both on the siding before choosing.",
+      },
+      {
+        question: "Can I buy a Behr or Sherwin-Williams color instead?",
+        answer:
+          "As a digital match, yes, after a physical sample. Sherwin-Williams Tricorn Black is nearly identical to Black HC-190, and Behr Flint Smoke is nearly identical to Boothbay Gray. A screen cannot show how paint looks on a house in daylight, so confirm with a physical sample before you buy gallons.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Benjamin Moore exterior house paint color to start with is Revere Pewter (HC-172, LRV 55.1), because Benjamin Moore builds a full body, trim and accent palette around it. The nine colors below are grouped by body family (whites, a warm neutral, gray-blues, greens and darks), each with the pairing Benjamin Moore publishes and a digital match at another brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How these Benjamin Moore exterior colors were chosen</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore&apos;s exterior inspiration page lists 14 palettes, each with a body color, a trim or door color and an accent. Every pairing below comes from that page. LRV is the percentage of light a color reflects, from 0 (black) to 100 (pure white), and the gap between body and trim LRV tells you how much contrast to expect. For a cross-brand view of exterior color, see our <Link href="/blog/best-exterior-paint-colors" className="text-brand-blue hover:underline">best exterior paint colors guide</Link>, and for the brand overall, our <Link href="/blog/best-benjamin-moore-paint-colors" className="text-brand-blue hover:underline">best Benjamin Moore paint colors</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A warm neutral body with white trim</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#ccc7b9" name="Revere Pewter" brand="Benjamin Moore" href="/colors/benjamin-moore/revere-pewter-hc-172" /> (LRV 55.1) is described by Benjamin Moore as &quot;an iconic neutral&quot; that bridges warm and cool tones. Its palette uses <Swatch hex="#eeece1" name="Swiss Coffee" brand="Benjamin Moore" href="/colors/benjamin-moore/swiss-coffee-oc-45" /> (LRV 81.9) for trim, 26.8 LRV points lighter than the body, and Copley Gray as the accent. Sherwin-Williams&apos; <Swatch hex="#cdc7b7" name="Simple Stone" brand="Sherwin-Williams" href="/colors/sherwin-williams/simple-stone-9521" /> is the closest match at that brand, nearly identical as a digital match (confirm with a physical sample). Our database files Revere Pewter in the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Swiss Coffee is also a body color on its own. Sherwin-Williams&apos; <Swatch hex="#eeebe1" name="Cotton" brand="Sherwin-Williams" href="/colors/sherwin-williams/cotton-9581" /> is its closest match, nearly identical.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A white for the whole house</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" /> (LRV 83.2) is named by Benjamin Moore as &quot;one of Benjamin Moore&apos;s most popular hues&quot; and a favorite exterior white. It sits 1.3 LRV points above Swiss Coffee, and our database reads it as neutral. Benjamin Moore also pairs it as trim on a dark body. Sherwin-Williams&apos; <Swatch hex="#efece3" name="Cold Foam" brand="Sherwin-Williams" href="/colors/sherwin-williams/cold-foam-9504" /> is a nearly identical digital match. Browse more in the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Gray-blue Benjamin Moore exterior house paint colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore&apos;s line for this group is that grays and blues &quot;make a statement, while keeping it cool.&quot; Two from its list are worth comparing, 11.8 LRV points apart.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#abb3b1" name="Boothbay Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" /> (LRV 43.3) is the lighter one, and our database reads its undertone as cool green, so it sits closer to a green-gray than a blue. Behr&apos;s <Swatch hex="#a8b2b1" name="Flint Smoke" brand="Behr" href="/colors/behr/flint-smoke-730f-4" /> is its closest match at that brand, nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#87999f" name="Van Courtland Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/van-courtland-blue-hc-145" /> (LRV 31.5) reads as cool blue in our data and is the clearer blue-gray. Benjamin Moore pairs it with a white trim and a Classic Burgundy HC-182 accent. Behr&apos;s <Swatch hex="#899da3" name="Shale Gray" brand="Behr" href="/colors/behr/shale-gray-540f-4" /> is a nearly identical digital match. See the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for more.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Muted greens</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#9d9f88" name="Louisburg Green" brand="Benjamin Moore" href="/colors/benjamin-moore/louisburg-green-hc-113" /> (LRV 33.8) is a cool, muted hue crossed with a deep mossy green, according to Benjamin Moore, which pairs it with a Castle Peak Gray door and a Halo accent. Behr&apos;s <Swatch hex="#a0a089" name="Potting Moss" brand="Behr" href="/colors/behr/potting-moss-bxc-82" /> is the closest match at that brand, nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#918a73" name="Hampshire Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/hampshire-gray-hc-101" /> (LRV 25.5) is 8.3 points darker than Louisburg Green. Benjamin Moore calls it an almost-neutral green and a great alternative to charcoal gray, with a Boreal Forest AF-480 accent. Valspar&apos;s <Swatch hex="#938c75" name="Sweet Carolina" brand="Valspar" href="/colors/valspar/sweet-carolina-5008-2a" /> is a nearly identical digital match.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Darks for siding</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#686763" name="Kendall Charcoal" brand="Benjamin Moore" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /> (LRV 14.6) is one of the colors Benjamin Moore lists for dark exteriors. It also uses it as the accent on a Morrel body with Stonington Gray trim. Sherwin-Williams&apos; <Swatch hex="#696863" name="Storm Warning" brand="Sherwin-Williams" href="/colors/sherwin-williams/storm-warning-9555" /> is the closest match at that brand, nearly identical.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#313132" name="Black" brand="Benjamin Moore" href="/colors/benjamin-moore/black-hc-190" /> (LRV 4.6) is 10.0 points darker still. Benjamin Moore pairs it with White OC-151 trim and a Caliente AF-290 accent. Sherwin-Williams&apos; <Swatch hex="#2f2f30" name="Tricorn Black" brand="Sherwin-Williams" href="/colors/sherwin-williams/tricorn-black-6258" /> is nearly identical as a digital match. Benjamin Moore also says black tends to be the most popular paint color for a front door, with green, gray and blue doors as popular alternatives. For door colors on dark and light siding, see our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors guide</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm and cool accents</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore also sorts its suggested exterior accents by temperature. Swiss Coffee OC-45 is on its warm list, alongside Yarmouth Blue HC-150 and Collector&apos;s Item AF-45. That fits the Revere Pewter palette, where Swiss Coffee is the trim, and it means a warm accent is the safer match for the warm-leaning neutrals in this guide.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">What the LRV spread tells you</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The nine colors run from LRV 83.2 (White Dove) down to 4.6 (Black), a spread of 78.6 points. The two warm-neutral and white pairings sit a moderate distance apart, 26.8 points for Revere Pewter and Swiss Coffee. The three mid-tone bodies, Boothbay Gray, Van Courtland Blue and Louisburg Green, land between LRV 31.5 and 43.3, so they read as clearly colored without going dark. Hampshire Gray, Kendall Charcoal and Black are the three that turn a house dark. If you are choosing between two, compare their LRV before their names, because a 10-point difference changes how much a house absorbs and how much its trim stands out.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">All nine, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Family and undertone</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#ccc7b9" name="Revere Pewter" brand="BM HC-172" href="/colors/benjamin-moore/revere-pewter-hc-172" /></td>
+                <td className="py-2 pr-4">55.1</td>
+                <td className="py-2 pr-4">Beige, neutral</td>
+                <td className="py-2"><Swatch hex="#cdc7b7" name="Simple Stone" brand="SW 9521" href="/colors/sherwin-williams/simple-stone-9521" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#eeece1" name="Swiss Coffee" brand="BM OC-45" href="/colors/benjamin-moore/swiss-coffee-oc-45" /></td>
+                <td className="py-2 pr-4">81.9</td>
+                <td className="py-2 pr-4">White, neutral</td>
+                <td className="py-2"><Swatch hex="#eeebe1" name="Cotton" brand="SW 9581" href="/colors/sherwin-williams/cotton-9581" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#EFEEE5" name="White Dove" brand="BM OC-17" href="/colors/benjamin-moore/white-dove-oc-17" /></td>
+                <td className="py-2 pr-4">83.2</td>
+                <td className="py-2 pr-4">White, neutral</td>
+                <td className="py-2"><Swatch hex="#efece3" name="Cold Foam" brand="SW 9504" href="/colors/sherwin-williams/cold-foam-9504" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#abb3b1" name="Boothbay Gray" brand="BM HC-165" href="/colors/benjamin-moore/boothbay-gray-hc-165" /></td>
+                <td className="py-2 pr-4">43.3</td>
+                <td className="py-2 pr-4">Gray, cool (green)</td>
+                <td className="py-2"><Swatch hex="#a8b2b1" name="Flint Smoke" brand="Behr 730F-4" href="/colors/behr/flint-smoke-730f-4" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#87999f" name="Van Courtland Blue" brand="BM HC-145" href="/colors/benjamin-moore/van-courtland-blue-hc-145" /></td>
+                <td className="py-2 pr-4">31.5</td>
+                <td className="py-2 pr-4">Gray, cool (blue)</td>
+                <td className="py-2"><Swatch hex="#899da3" name="Shale Gray" brand="Behr 540F-4" href="/colors/behr/shale-gray-540f-4" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#9d9f88" name="Louisburg Green" brand="BM HC-113" href="/colors/benjamin-moore/louisburg-green-hc-113" /></td>
+                <td className="py-2 pr-4">33.8</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#a0a089" name="Potting Moss" brand="Behr BXC-82" href="/colors/behr/potting-moss-bxc-82" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#918a73" name="Hampshire Gray" brand="BM HC-101" href="/colors/benjamin-moore/hampshire-gray-hc-101" /></td>
+                <td className="py-2 pr-4">25.5</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#938c75" name="Sweet Carolina" brand="Valspar 5008-2A" href="/colors/valspar/sweet-carolina-5008-2a" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#686763" name="Kendall Charcoal" brand="BM HC-166" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /></td>
+                <td className="py-2 pr-4">14.6</td>
+                <td className="py-2 pr-4">Gray, neutral</td>
+                <td className="py-2"><Swatch hex="#696863" name="Storm Warning" brand="SW 9555" href="/colors/sherwin-williams/storm-warning-9555" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#313132" name="Black" brand="BM HC-190" href="/colors/benjamin-moore/black-hc-190" /></td>
+                <td className="py-2 pr-4">4.6</td>
+                <td className="py-2 pr-4">Black, neutral</td>
+                <td className="py-2"><Swatch hex="#2f2f30" name="Tricorn Black" brand="SW 6258" href="/colors/sherwin-williams/tricorn-black-6258" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. See all <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> colors for more options.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Test before you commit</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Preview a body and trim pair on a house photo in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, or build a three-color scheme with the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>. If the house is brick, start with our <Link href="/blog/painted-brick-house-colors" className="text-brand-blue hover:underline">painted brick house colors</Link>. For the trim decision itself, read <Link href="/blog/how-to-choose-trim-color" className="text-brand-blue hover:underline">how to choose a trim color</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "paint-color-trends-2026",
     title: "Paint Color Trends 2026: What the Colors of the Year Show",
     date: "2026-03-13",
