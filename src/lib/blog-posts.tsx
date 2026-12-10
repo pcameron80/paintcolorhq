@@ -9602,7 +9602,7 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Post 16 ──────────────── */
+  /* ──────────────── Shutter Colors for White, Gray, Tan and Beige Houses (2027-02-18) ──────────────── */
   {
     slug: "shutter-colors",
     title: "Shutter Colors for White, Gray, Tan and Beige Houses",
@@ -9627,7 +9627,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What shutter colors go with a tan or beige house?",
         answer:
-          "For tan, Benjamin Moore Monroe Bisque has a b* of 18.0, so blues and greens such as Behr Nocturne Blue (b* -10.7) and Benjamin Moore Hunter Green sit opposite it. For beige, such as Sherwin-Williams Accessible Beige, Benjamin Moore Kendall Charcoal (LRV 14.6) is the softest option at a 43.3-point gap, and Naval leaves the most at 53.4.",
+          "For tan, Benjamin Moore Monroe Bisque has a b* of 18.0, so a blue such as Behr Nocturne Blue (b* -10.7) sits on the opposite side of the yellow-to-blue axis. Benjamin Moore Hunter Green, with an a* of -12.4, is the greenest option. For beige, such as Sherwin-Williams Accessible Beige, Benjamin Moore Kendall Charcoal (LRV 14.6) is the softest option at a 43.3-point gap, and Naval leaves the most at 53.4.",
       },
       {
         question: "How much LRV contrast should shutters have?",
@@ -9672,7 +9672,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Shutter colors for a tan house</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The body is <Swatch hex="#dbcbab" name="Monroe Bisque" brand="Benjamin Moore" href="/colors/benjamin-moore/monroe-bisque-hc-26" /> (HC-26, LRV 58.4, b* 18.0). That b* is more than three times Repose Gray&apos;s, so this is a warm body, and blue or green shutters sit on the opposite side of the axis. <Swatch hex="#334c59" name="Nocturne Blue" brand="Behr" href="/colors/behr/nocturne-blue-hdc-cl-28" /> (HDC-CL-28, LRV 7, b* -10.7) is 51.4 points darker and 28.7 b* points away.
+          The body is <Swatch hex="#dbcbab" name="Monroe Bisque" brand="Benjamin Moore" href="/colors/benjamin-moore/monroe-bisque-hc-26" /> (HC-26, LRV 58.4, b* 18.0). That b* is more than three times Repose Gray&apos;s, so this is a warm body, and a blue shutter sits on the opposite side of the axis. <Swatch hex="#334c59" name="Nocturne Blue" brand="Behr" href="/colors/behr/nocturne-blue-hdc-cl-28" /> (HDC-CL-28, LRV 7, b* -10.7) is 51.4 points darker and 28.7 b* points away.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#2b463e" name="Hunter Green" brand="Benjamin Moore" href="/colors/benjamin-moore/hunter-green-2041-10" /> (2041-10, LRV 6.4) has an a* of -12.4, the greenest in the guide, and a 52.0-point gap. <Swatch hex="#313132" name="Black" brand="Benjamin Moore" href="/colors/benjamin-moore/black-hc-190" /> (HC-190, LRV 4.6) is the neutral choice, 53.8 points darker.
@@ -9711,7 +9711,6 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Shutter color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Family</th>
                 <th className="py-2 pr-4 font-semibold">b*</th>
                 <th className="py-2 font-semibold">Digital match at another brand</th>
               </tr>
@@ -9720,70 +9719,60 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#2f2f30" name="Tricorn Black" brand="SW 6258" href="/colors/sherwin-williams/tricorn-black-6258" /></td>
                 <td className="py-2 pr-4">2.9</td>
-                <td className="py-2 pr-4">Black</td>
                 <td className="py-2 pr-4">-0.6</td>
                 <td className="py-2"><Swatch hex="#2f2f2f" name="Tomcat" brand="Valspar 8006-12G" href="/colors/valspar/tomcat-8006-12g" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#2f3d4c" name="Naval" brand="SW 6244" href="/colors/sherwin-williams/naval-6244" /></td>
                 <td className="py-2 pr-4">4.5</td>
-                <td className="py-2 pr-4">Blue</td>
                 <td className="py-2 pr-4">-11.0</td>
                 <td className="py-2"><Swatch hex="#2c3c4d" name="North Sea" brand="BM CC-932" href="/colors/benjamin-moore/north-sea-cc-932" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#28372f" name="Essex Green" brand="BM HC-188" href="/colors/benjamin-moore/essex-green-hc-188" /></td>
                 <td className="py-2 pr-4">5.6</td>
-                <td className="py-2 pr-4">Neutral</td>
                 <td className="py-2 pr-4">3.0</td>
                 <td className="py-2"><Swatch hex="#324038" name="Roycroft Bottle Green" brand="SW 2847" href="/colors/sherwin-williams/roycroft-bottle-green-2847" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#434341" name="Iron Ore" brand="SW 7069" href="/colors/sherwin-williams/iron-ore-7069" /></td>
                 <td className="py-2 pr-4">5.6</td>
-                <td className="py-2 pr-4">Gray</td>
                 <td className="py-2 pr-4">1.2</td>
                 <td className="py-2"><Swatch hex="#434342" name="Black Suede" brand="Behr S-H-790" href="/colors/behr/black-suede-s-h-790" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#4f5152" name="Cracked Pepper" brand="Behr PPU18-01" href="/colors/behr/cracked-pepper-ppu18-01" /></td>
                 <td className="py-2 pr-4">8</td>
-                <td className="py-2 pr-4">Gray</td>
                 <td className="py-2 pr-4">-0.9</td>
                 <td className="py-2"><Swatch hex="#4c4e50" name="Cheating Heart" brand="BM 1617" href="/colors/benjamin-moore/cheating-heart-1617" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#444c57" name="Hale Navy" brand="BM HC-154" href="/colors/benjamin-moore/hale-navy-hc-154" /></td>
                 <td className="py-2 pr-4">8.4</td>
-                <td className="py-2 pr-4">Gray</td>
                 <td className="py-2 pr-4">-7.6</td>
                 <td className="py-2"><Swatch hex="#434a54" name="Sea Mariner" brand="SW 9640" href="/colors/sherwin-williams/sea-mariner-9640" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#2b463e" name="Hunter Green" brand="BM 2041-10" href="/colors/benjamin-moore/hunter-green-2041-10" /></td>
                 <td className="py-2 pr-4">6.4</td>
-                <td className="py-2 pr-4">Green</td>
                 <td className="py-2 pr-4">1.6</td>
                 <td className="py-2"><Swatch hex="#2c4841" name="Peacock House" brand="Valspar 5010-4" href="/colors/valspar/peacock-house-5010-4" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#334c59" name="Nocturne Blue" brand="Behr HDC-CL-28" href="/colors/behr/nocturne-blue-hdc-cl-28" /></td>
                 <td className="py-2 pr-4">7</td>
-                <td className="py-2 pr-4">Blue</td>
                 <td className="py-2 pr-4">-10.7</td>
                 <td className="py-2"><Swatch hex="#314d58" name="Seaworthy" brand="SW 7620" href="/colors/sherwin-williams/seaworthy-7620" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#686763" name="Kendall Charcoal" brand="BM HC-166" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /></td>
                 <td className="py-2 pr-4">14.6</td>
-                <td className="py-2 pr-4">Gray</td>
                 <td className="py-2 pr-4">2.4</td>
                 <td className="py-2"><Swatch hex="#696863" name="Storm Warning" brand="SW 9555" href="/colors/sherwin-williams/storm-warning-9555" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#313132" name="Black" brand="BM HC-190" href="/colors/benjamin-moore/black-hc-190" /></td>
                 <td className="py-2 pr-4">4.6</td>
-                <td className="py-2 pr-4">Black</td>
                 <td className="py-2 pr-4">-0.6</td>
                 <td className="py-2"><Swatch hex="#2f2f30" name="True Black" brand="Dutch Boy 438-7DB" href="/colors/dutch-boy/true-black-438-7db" /></td>
               </tr>
@@ -9853,6 +9842,7 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+  /* ──────────────── Post 16 ──────────────── */
   {
     slug: "best-dining-room-paint-colors",
     title: "13 Best Dining Room Paint Colors for Every Style (2026)",
