@@ -7455,6 +7455,8 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Best Sherwin-Williams Living Room Paint Colors (2027-02-04) ──────────────── */
   {
     slug: "best-sherwin-williams-living-room-colors",
     title: "Best Sherwin-Williams Living Room Paint Colors",
@@ -7469,7 +7471,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What are the best Sherwin-Williams living room paint colors?",
         answer:
-          "Sherwin-Williams names Dover White, Pure White, Silver Strand, Amazing Gray, Sandbar, Anonymous and Charcoal Blue for living rooms, and shows Wool Skein on a living room wall. By LRV, Dover White (82.5) is the brightest warm white, Wool Skein (62.9) a light beige, Amazing Gray (46.9) a mid gray and Anonymous (19.7) a deep neutral.",
+          "Sherwin-Williams names Dover White, Pure White, Silver Strand, Amazing Gray, Sandbar, Anonymous and Charcoal Blue for living rooms, and shows Wool Skein on a living room wall. By LRV, Dover White (82.5) is the warmer of the two whites, Wool Skein (62.9) a light beige, Amazing Gray (46.9) a mid gray and Anonymous (19.7) a deep neutral.",
       },
       {
         question: "What Sherwin-Williams color brightens a dark living room?",
@@ -7495,15 +7497,15 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Sherwin-Williams living room paint colors by LRV</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          LRV, light reflectance value, is the percentage of light a color reflects, from 0 (black) to 100 (white). A living room usually has the most windows, lamps and furniture in the house, so LRV tells you how much of that light the walls will hand back. The eight colors here fall into three bands. Dover White and Pure White sit above 82. Wool Skein, Silver Strand, Sandbar and Amazing Gray run from 46.9 to 62.9. Anonymous and Charcoal Blue are below 20.
+          LRV, light reflectance value, is the percentage of light a color reflects, from 0 (black) to 100 (white). LRV tells you how much of a room&apos;s window and lamp light the walls hand back. The eight colors here fall into three bands. Dover White and Pure White sit above 82. Wool Skein, Silver Strand, Sandbar and Amazing Gray run from 46.9 to 62.9. Anonymous and Charcoal Blue are below 20.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Every color is one Sherwin-Williams names on its living room pages, its Living Well collection or its inspiration gallery. Hex, LRV and matches come from our database. We chose colors Sherwin-Williams names for living rooms and kept them separate from its bedroom picks, so the two rooms do not share a single swatch. Each color links to its own page for the full list of cross-brand matches.
+          Every color is one Sherwin-Williams names on its living room pages, its Living Well collection or its inspiration gallery. Hex, LRV and matches come from our database. Each color links to its own page for the full list of cross-brand matches.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm whites for dim rooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#f0eadc" name="Dover White" brand="Sherwin-Williams" href="/colors/sherwin-williams/dover-white-6385" /> (LRV 82.5) is the brightest warm white in the guide. Sherwin-Williams says creamy, reflective whites like it &quot;brighten a space&apos;s darkest corners.&quot; Behr&apos;s <Swatch hex="#efeadd" name="Almond Cream" brand="Behr" href="/colors/behr/almond-cream-w-b-710" /> is a nearly identical digital match (confirm with a physical sample).
+          <Swatch hex="#f0eadc" name="Dover White" brand="Sherwin-Williams" href="/colors/sherwin-williams/dover-white-6385" /> (LRV 82.5) is the warmest white in the guide. Sherwin-Williams says creamy, reflective whites like it &quot;brighten a space&apos;s darkest corners.&quot; Behr&apos;s <Swatch hex="#efeadd" name="Almond Cream" brand="Behr" href="/colors/behr/almond-cream-w-b-710" /> is a nearly identical digital match (confirm with a physical sample).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#edece6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> (LRV 83.7) is 1.2 points brighter than Dover White. Sherwin-Williams describes it as a bright white with &quot;the slightest yellow undertone,&quot; so it reads cleaner than Dover White without turning stark. Behr&apos;s <Swatch hex="#ecebe4" name="Melting Icicles" brand="Behr" href="/colors/behr/melting-icicles-bwc-20" /> is a nearly identical digital match. For a longer comparison of Sherwin-Williams whites, read <Link href="/blog/sherwin-williams-white-paint-colors-compared" className="text-brand-blue hover:underline">Sherwin-Williams white paint colors compared</Link>, or browse the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
@@ -7517,7 +7519,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#c8cbc4" name="Silver Strand" brand="Sherwin-Williams" href="/colors/sherwin-williams/silver-strand-7057" /> (LRV 59.0) is the green-gray choice. Sherwin-Williams calls it a green-gray tint that feels &quot;lighter than air.&quot; Behr&apos;s <Swatch hex="#cacec7" name="Silver Setting" brand="Behr" href="/colors/behr/silver-setting-pwl-89" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#cbbfad" name="Sandbar" brand="Sherwin-Williams" href="/colors/sherwin-williams/sandbar-7547" /> (LRV 53.0) sits between the two. Sherwin-Williams groups it with earthy greige tones that bridge cool gray and warm beige. Behr&apos;s <Swatch hex="#ccbfac" name="Bungalow Beige" brand="Behr" href="/colors/behr/bungalow-beige-hdc-ac-10" /> is a nearly identical digital match.
+          <Swatch hex="#cbbfad" name="Sandbar" brand="Sherwin-Williams" href="/colors/sherwin-williams/sandbar-7547" /> (LRV 53.0) is 6.0 points darker than Silver Strand. Sherwin-Williams groups it with earthy greige tones that bridge cool gray and warm beige. Behr&apos;s <Swatch hex="#ccbfac" name="Bungalow Beige" brand="Behr" href="/colors/behr/bungalow-beige-hdc-ac-10" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#beb5a9" name="Amazing Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/amazing-gray-7044" /> (LRV 46.9) is the darkest of the group, 16.0 points below Wool Skein. Sherwin-Williams says its warm green-gray undertones let it work in &quot;just about any setting.&quot; Valspar&apos;s <Swatch hex="#bfb6aa" name="Luxe Gray" brand="Valspar" href="/colors/valspar/luxe-gray-8005-4c" /> is a nearly identical digital match. More options are in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
@@ -7525,7 +7527,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing between the four mid-tones</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The four mid-tones span 16.0 LRV points, in steps of 3.9 (Wool Skein to Silver Strand), 6.0 (Silver Strand to Sandbar) and 6.1 (Sandbar to Amazing Gray). Choose by hue first. Silver Strand is the only green-gray of the four, Wool Skein and Sandbar are the beiges, and Amazing Gray is the deepest. Then choose by how much light the room gets. Wool Skein returns about a third more light than Amazing Gray, which matters in a living room with one small window and matters much less in one with a wall of glass.
+          The four mid-tones span 16.0 LRV points, in steps of 3.9 (Wool Skein to Silver Strand), 6.0 (Silver Strand to Sandbar) and 6.1 (Sandbar to Amazing Gray). Choose by hue first. Silver Strand is the only green-gray of the four, Wool Skein and Sandbar are the beiges, and Amazing Gray is the grayest. Then choose by how much light the room gets. Wool Skein returns about a third more light than Amazing Gray, which matters in a living room with one small window and matters much less in one with a wall of glass.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Trim sets the contrast between wall and woodwork, and the numbers show it. Dover White trim on Wool Skein walls is a 19.6-point gap, while the same trim on Amazing Gray walls is a 35.6-point gap. A bigger gap makes the trim line read sharper, so use the smaller gap if you want a soft edge and the larger one if you want the trim to stand out.
@@ -7536,7 +7538,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#817a6e" name="Anonymous" brand="Sherwin-Williams" href="/colors/sherwin-williams/anonymous-7046" /> (LRV 19.7) is what Sherwin-Williams calls a deep brown neutral for a cozy, inviting feel. It reflects roughly a fifth of the light that hits it, so it works on a wall with good window light. Benjamin Moore&apos;s <Swatch hex="#837c6e" name="River Silt" brand="Benjamin Moore" href="/colors/benjamin-moore/river-silt-csp-180" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#3d4450" name="Charcoal Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/charcoal-blue-2739" /> (LRV 5.7) is the darkest color here. Sherwin-Williams recommends a deep, gray-toned navy like it for a more relaxed and subdued living room. Benjamin Moore&apos;s <Link href="/blog/hale-navy-bm-hc-154" className="text-brand-blue hover:underline">Hale Navy</Link> is a very similar digital match, and the pair is easy to check in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. Try either deep color in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> before you buy.
+          <Swatch hex="#3d4450" name="Charcoal Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/charcoal-blue-2739" /> (LRV 5.7) is the darkest color here. Sherwin-Williams recommends a deep, gray-toned navy like it for a more relaxed and subdued living room. Benjamin Moore&apos;s <Swatch hex="#444c57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> is a very similar digital match, and the pair is easy to check in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. Our <Link href="/blog/hale-navy-bm-hc-154" className="text-brand-blue hover:underline">Hale Navy guide</Link> covers that color on its own. Try either deep color in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> before you buy.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, side by side</h2>
