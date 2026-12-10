@@ -8393,6 +8393,169 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Best Behr Gray Paint Colors (2027-02-02) ──────────────── */
+  {
+    slug: "best-behr-gray-paint-colors",
+    title: "Best Behr Gray Paint Colors",
+    date: "2027-02-02",
+    author: "Philip Cameron",
+    excerpt:
+      "Ten Behr grays split into warm, neutral and cool by the undertone in our database, each with its LRV and a digital match at another brand.",
+    coverColor: "#CBC9C0",
+    coverImage: "/blog/best-behr-gray-paint-colors.webp",
+    tags: ["Behr", "Gray", "Color Family"],
+    faq: [
+      {
+        question: "What is the best Behr gray paint color?",
+        answer:
+          "Gratifying Gray (DC-008, LRV 58) is the one to start with for a light gray that stays neutral. For a warmer light gray, Close Knit (T17-01, LRV 67) has a warm (golden) undertone. For a cooler one, Skyline Steel (750E-3, LRV 52) has a cool (blue) undertone. Sample the one that matches your trim and floors.",
+      },
+      {
+        question: "Are Behr grey paint colors and Behr gray paint colors different?",
+        answer:
+          "No. Grey and gray are two spellings of the same word, and this guide uses the American one. Our database sorts Behr grays by undertone, and in this guide that gives four warm (golden), three neutral and three cool (blue) picks.",
+      },
+      {
+        question: "What is the Sherwin-Williams equivalent of Behr Gratifying Gray?",
+        answer:
+          "Sherwin-Williams Repose Gray (SW 7015) is the closest Sherwin-Williams match to Behr Gratifying Gray (DC-008) and rates nearly identical as a digital match. It is a match computed from published color data, so confirm with a physical sample before you buy a gallon.",
+      },
+      {
+        question: "How can I tell if a Behr gray is warm or cool?",
+        answer:
+          "Check the undertone in our data first, then put a large sample on the wall. A warm gray such as Close Knit or Still Gray leans slightly yellow-brown, and a cool gray such as Skyline Steel, Stargazer or Gray Heather leans blue. Iron Mountain (N520-5) shows no lean either way, which is why it reads as neutral.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          The best Behr gray paint color to start with is <Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr" href="/colors/behr/gratifying-gray-dc-008" /> (DC-008, LRV 58), a light gray that stays neutral. This guide sorts ten Behr grays into warm, neutral and cool by the undertone in our database, then describes how each one reads on a wall, with a digital match at another brand for each.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Behr gray paint colors, warm versus cool</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          A gray is warm or cool because of what is mixed into it, and our database labels that undertone as warm (golden), neutral or cool (blue). The label usually matches what you see. A warm gray leans slightly yellow-brown, a cool gray leans blue, and a neutral gray sits between them. Light grays sit close to that line, so a light neutral such as Gratifying Gray can still look a touch warm next to a cool gray. LRV, the percentage of light a color reflects from 0 for black to 100 for white, tells you how light the wall will be. Our database also labels some Behr grays warm (pink) or cool (violet), and we left those out so each group here points in one clear direction. Browse the whole <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> or the <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr brand page</Link> for more.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Behr grays</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#d5d6cf" name="Close Knit" brand="Behr" href="/colors/behr/close-knit-t17-01" /> (T17-01, LRV 67) is the lightest gray here, with a soft warm cast. Benjamin Moore <Swatch hex="#d4d5cd" name="Gray Owl" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-owl-2137-60" /> is a nearly identical digital match (confirm with a physical sample). <Swatch hex="#cbccc4" name="Paving Stones" brand="Behr" href="/colors/behr/paving-stones-ppf-16" /> (PPF-16, LRV 60) has the same golden undertone at 7 LRV points darker, and Sherwin-Williams <Swatch hex="#cecec6" name="Lattice" brand="Sherwin-Williams" href="/colors/sherwin-williams/lattice-7654" /> is a nearly identical digital match to it.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Two deeper warm grays are <Swatch hex="#aba9a0" name="Still Gray" brand="Behr" href="/colors/behr/still-gray-n360-3" /> (N360-3, LRV 40) and <Swatch hex="#97928c" name="Elephant Skin" brand="Behr" href="/colors/behr/elephant-skin-ppu18-16" /> (PPU18-16, LRV 29). Both lean yellow-brown, and Elephant Skin is 11 LRV points darker, so its brown cast is easier to see. Sherwin-Williams <Swatch hex="#aca79e" name="Dorian Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/dorian-gray-7017" /> is a nearly identical digital match to Still Gray. Valspar <Swatch hex="#958f88" name="Tabby Cat Gray" brand="Valspar" href="/colors/valspar/tabby-cat-gray-8005-1d" /> is a nearly identical digital match to Elephant Skin. If you want the warmth to go further, our <Link href="/blog/best-greige-paint-colors" className="text-brand-blue hover:underline">greige guide</Link> is the next step.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Neutral Behr grays</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Gratifying Gray is labeled neutral, and Sherwin-Williams <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> is a nearly identical digital match to it. <Swatch hex="#acaaa8" name="Cathedral Gray" brand="Behr" href="/colors/behr/cathedral-gray-ppu18-14" /> (PPU18-14, LRV 40) is the better test of what neutral means, because it has the same LRV as Still Gray and a very different cast. It has almost no color cast. Put the two next to each other and the only difference you see is undertone. Benjamin Moore <Swatch hex="#afacab" name="Stormy Monday" brand="Benjamin Moore" href="/colors/benjamin-moore/stormy-monday-2112-50" /> is a nearly identical digital match to Cathedral Gray.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#757574" name="Iron Mountain" brand="Behr" href="/colors/behr/iron-mountain-n520-5" /> (N520-5, LRV 18) takes the idea furthest, with no visible lean toward warm or cool. Sherwin-Williams <Swatch hex="#797978" name="Westchester Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/westchester-gray-2849" /> is a nearly identical digital match. At LRV 18 it suits a cabinet or an accent wall more than a whole room.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Cool Behr grays</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#b9c0c3" name="Skyline Steel" brand="Behr" href="/colors/behr/skyline-steel-750e-3" /> (750E-3, LRV 52) has a cool (blue) undertone and a clear blue lean. Sherwin-Williams <Swatch hex="#b8c0c3" name="Krypton" brand="Sherwin-Williams" href="/colors/sherwin-williams/krypton-6247" /> is a nearly identical digital match. <Swatch hex="#aeb3b6" name="Stargazer" brand="Behr" href="/colors/behr/stargazer-n510-3" /> (N510-3, LRV 45) is 7 LRV points darker, and its blue lean is a little quieter. Benjamin Moore <Swatch hex="#b1b5b8" name="Silent Night" brand="Benjamin Moore" href="/colors/benjamin-moore/silent-night-1613" /> is a nearly identical digital match to Stargazer.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          <Swatch hex="#868791" name="Gray Heather" brand="Behr" href="/colors/behr/gray-heather-ppu16-15" /> (PPU16-15, LRV 24) is the deepest cool gray here, with the strongest blue lean of the three. Valspar <Swatch hex="#888591" name="Horseshoe" brand="Valspar" href="/colors/valspar/horseshoe-8004-48e" /> is a very similar digital match. Test any cool gray in the room before you commit. Our guide to <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">paint color undertones</Link> shows how.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Ten Behr grays, measured</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV</th>
+                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 font-semibold">Digital match at another brand</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#d5d6cf" name="Close Knit" brand="Behr T17-01" href="/colors/behr/close-knit-t17-01" /></td>
+                <td className="py-2 pr-4">67</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#d4d5cd" name="Gray Owl" brand="BM 2137-60" href="/colors/benjamin-moore/gray-owl-2137-60" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#cbccc4" name="Paving Stones" brand="Behr PPF-16" href="/colors/behr/paving-stones-ppf-16" /></td>
+                <td className="py-2 pr-4">60</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#cecec6" name="Lattice" brand="SW 7654" href="/colors/sherwin-williams/lattice-7654" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#cbc9c0" name="Gratifying Gray" brand="Behr DC-008" href="/colors/behr/gratifying-gray-dc-008" /></td>
+                <td className="py-2 pr-4">58</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#b9c0c3" name="Skyline Steel" brand="Behr 750E-3" href="/colors/behr/skyline-steel-750e-3" /></td>
+                <td className="py-2 pr-4">52</td>
+                <td className="py-2 pr-4">Cool (Blue)</td>
+                <td className="py-2"><Swatch hex="#b8c0c3" name="Krypton" brand="SW 6247" href="/colors/sherwin-williams/krypton-6247" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#aeb3b6" name="Stargazer" brand="Behr N510-3" href="/colors/behr/stargazer-n510-3" /></td>
+                <td className="py-2 pr-4">45</td>
+                <td className="py-2 pr-4">Cool (Blue)</td>
+                <td className="py-2"><Swatch hex="#b1b5b8" name="Silent Night" brand="BM 1613" href="/colors/benjamin-moore/silent-night-1613" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#aba9a0" name="Still Gray" brand="Behr N360-3" href="/colors/behr/still-gray-n360-3" /></td>
+                <td className="py-2 pr-4">40</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#aca79e" name="Dorian Gray" brand="SW 7017" href="/colors/sherwin-williams/dorian-gray-7017" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#acaaa8" name="Cathedral Gray" brand="Behr PPU18-14" href="/colors/behr/cathedral-gray-ppu18-14" /></td>
+                <td className="py-2 pr-4">40</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#afacab" name="Stormy Monday" brand="BM 2112-50" href="/colors/benjamin-moore/stormy-monday-2112-50" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#97928c" name="Elephant Skin" brand="Behr PPU18-16" href="/colors/behr/elephant-skin-ppu18-16" /></td>
+                <td className="py-2 pr-4">29</td>
+                <td className="py-2 pr-4">Warm (Golden)</td>
+                <td className="py-2"><Swatch hex="#958f88" name="Tabby Cat Gray" brand="Valspar 8005-1D" href="/colors/valspar/tabby-cat-gray-8005-1d" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#868791" name="Gray Heather" brand="Behr PPU16-15" href="/colors/behr/gray-heather-ppu16-15" /></td>
+                <td className="py-2 pr-4">24</td>
+                <td className="py-2 pr-4">Cool (Blue)</td>
+                <td className="py-2"><Swatch hex="#888591" name="Horseshoe" brand="Valspar 8004-48E" href="/colors/valspar/horseshoe-8004-48e" /></td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><Swatch hex="#757574" name="Iron Mountain" brand="Behr N520-5" href="/colors/behr/iron-mountain-n520-5" /></td>
+                <td className="py-2 pr-4">18</td>
+                <td className="py-2 pr-4">Neutral</td>
+                <td className="py-2"><Swatch hex="#797978" name="Westchester Gray" brand="SW 2849" href="/colors/sherwin-williams/westchester-gray-2849" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">LRV bands and pairs worth sampling together</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The ten span LRV 18 to 67. Four sit above 50 (Close Knit, Paving Stones, Gratifying Gray and Skyline Steel), which makes them the whole-room candidates. Three sit between 30 and 50 (Stargazer, Still Gray and Cathedral Gray). Three are below 30 (Elephant Skin, Gray Heather and Iron Mountain), where the wall reflects less than a third of the light that reaches it.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Three sets belong on the same wall as samples. Paving Stones (LRV 60), Gratifying Gray (LRV 58) and Skyline Steel (LRV 52) run from warm to neutral to cool within 8 LRV points, so what you see is mostly undertone. Still Gray and Cathedral Gray share LRV 40 and differ only in cast. Elephant Skin (LRV 29) and Gray Heather (LRV 24) are the warm and cool versions of a deep gray, 5 points apart.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing a Behr gray for your room</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Pick warm or cool first, then LRV. If you need to buy at a different store, the closest Valspar match is nearly identical for nine of the ten, and Gray Heather is the exception at very similar. The <Link href="/match/behr/to/valspar" className="text-brand-blue hover:underline">Behr to Valspar</Link> chart lists the full set of matches. In the table above, the warm grays fall at LRV 67, 60, 40 and 29, and the cool grays at LRV 52, 45 and 24. That gives you a warm and a cool option in the light range (60 and 52) and in the deep range (29 and 24), so decide the undertone before the lightness. Preview a shortlist in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, and see how a gray sits beside trim and an accent in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>. Our <Link href="/blog/best-gray-paint-colors" className="text-brand-blue hover:underline">best gray paint colors</Link> guide compares grays across brands, and the <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">best Behr paint colors</Link> guide covers Behr beyond gray.
+        </p>
+      </>
+    ),
+  },
   {
     slug: "best-sherwin-williams-paint-colors",
     title: "The Best Sherwin-Williams Paint Colors for Every Room (2026)",
