@@ -10,6 +10,10 @@
  *   npx tsx scripts/blog/render-room-hero.ts --slug=<slug> --room=living-1 \
  *     --walls=#d6d7cf [--accent=#...] [--trim=#...] [--cabinets=#...] [--out-dir=public/blog]
  * The accent wall takes the walls color unless --accent is given.
+ *
+ * main() mirrors prepareScene in src/lib/room-render.ts (coverage, 3x3 median
+ * luminance, per-surface shade scale). Keep the two in step: a change to
+ * prepareScene must be copied here, or heroes will stop matching the visualizer.
  */
 import * as fs from "fs";
 import * as path from "path";
