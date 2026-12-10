@@ -8320,7 +8320,7 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Post 7 ──────────────── */
+  /* ──────────────── Best Behr Bathroom Paint Colors (2027-02-11) ──────────────── */
   {
     slug: "best-behr-bathroom-colors",
     title: "Best Behr Bathroom Paint Colors",
@@ -8335,7 +8335,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the best Behr paint color for a bathroom?",
         answer:
-          "Mortar (N380-1, LRV 67) is the one to sample first. It is a neutral light gray that reflects enough light for a bathroom with a small window or none. For a warmer neutral, Dolphin Fin (790C-3, LRV 59) is the alternative. Both are digital data picks, so test a sample on the wall before you buy.",
+          "Mortar (N380-1, LRV 67) is the one to sample first. It is a neutral light gray that reflects enough light for a bathroom with a small window or none. For a warmer neutral, Dolphin Fin (790C-3, LRV 59) is the alternative. Both are picks from our color data, so test a sample on the wall before you buy.",
       },
       {
         question: "What LRV should a small bathroom color have?",
@@ -8345,7 +8345,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "Are there good dark Behr colors for a bathroom?",
         answer:
-          "Yes, if you want a dark room on purpose. Nocturne Blue (HDC-CL-28, LRV 7) has a cool blue undertone and Hidden Gem (N430-6A, LRV 14) is a deep gray-green. Both absorb most of the light in a small room. Valspar Cadet Song is a nearly identical digital match to Nocturne Blue (confirm with a physical sample).",
+          "Yes, if you want a dark room on purpose. Nocturne Blue (HDC-CL-28, LRV 7) has a cool blue undertone and Hidden Gem (N430-6A, LRV 14) is a deep gray with a green lean. Both absorb most of the light in a small room. Valspar Cadet Song is a nearly identical digital match to Nocturne Blue (confirm with a physical sample).",
       },
       {
         question: "Can I match a Behr bathroom color at another brand?",
@@ -8364,12 +8364,12 @@ const blogPosts: BlogPost[] = [
           Choose by LRV first. LRV is the percentage of light a color reflects, from 0 for black to 100 for pure white, and a bathroom is usually the smallest room with the least daylight. Our <Link href="/blog/small-bathroom-paint-colors" className="text-brand-blue hover:underline">small bathroom guide</Link> recommends LRV 60 or higher with no window and allows mid-tones when there is one. Those thresholds are our recommendation, not a Behr rule.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          This guide covers color only. We do not rate how any paint handles moisture, so check Behr&apos;s product information for finish and formula. Behr is the Home Depot brand, and our <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">best Behr paint colors</Link> guide covers the line across the house. For other brands, see the <Link href="/blog/best-sherwin-williams-bathroom-colors" className="text-brand-blue hover:underline">best Sherwin-Williams bathroom colors</Link> and our general <Link href="/blog/best-bathroom-paint-colors" className="text-brand-blue hover:underline">best bathroom paint colors</Link>.
+          This guide covers color only. We do not rate how any paint handles moisture, so check Behr&apos;s product information for finish and formula. Behr is sold at The Home Depot, and our <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">best Behr paint colors</Link> guide covers the line across the house. For other brands, see the <Link href="/blog/best-sherwin-williams-bathroom-colors" className="text-brand-blue hover:underline">best Sherwin-Williams bathroom colors</Link> and our general <Link href="/blog/best-bathroom-paint-colors" className="text-brand-blue hover:underline">best bathroom paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Light colors for windowless bathrooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#f5f3ed" name="Whisper White" brand="Behr" href="/colors/behr/whisper-white-hdc-md-08" /> (HDC-MD-08, LRV 89) is the brightest color in this guide, with a neutral undertone, 22 LRV points above Mortar. It is the pick for a bathroom with no window and white fixtures. Sherwin-Williams <Swatch hex="#f5f4ee" name="White Snow" brand="Sherwin-Williams" href="/colors/sherwin-williams/white-snow-9541" /> is a nearly identical digital match (confirm with a physical sample). Browse more in the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
+          <Swatch hex="#f5f3ed" name="Whisper White" brand="Behr" href="/colors/behr/whisper-white-hdc-md-08" /> (HDC-MD-08, LRV 89) is the brightest color in this guide, with a neutral undertone. It is the pick for a bathroom with no window and white fixtures. Sherwin-Williams <Swatch hex="#f5f4ee" name="White Snow" brand="Sherwin-Williams" href="/colors/sherwin-williams/white-snow-9541" /> is a nearly identical digital match (confirm with a physical sample). Browse more in the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Mortar sits 22 points below Whisper White, which is the difference between a white room and a light gray one. That gap is enough to show on the wall next to a white vanity or tile. Benjamin Moore <Swatch hex="#d4d5cd" name="Gray Owl" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-owl-2137-60" /> is a nearly identical digital match to Mortar.
@@ -8383,12 +8383,12 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#c6c4c0" name="Silver City" brand="Behr" href="/colors/behr/silver-city-mq2-59" /> (MQ2-59, LRV 57) is neutral, 10 points below Mortar and 2 below Dolphin Fin. It is the one to use when you want a gray that does not lean in either direction. Sherwin-Williams <Swatch hex="#c6c5c1" name="Fortitude" brand="Sherwin-Williams" href="/colors/sherwin-williams/fortitude-9562" /> is a nearly identical digital match. More in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Cool mid-tones for rooms with a window</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Blue-green mid-tones for rooms with a window</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#afbebe" name="Watery" brand="Behr" href="/colors/behr/watery-hdc-ct-26" /> (HDC-CT-26, LRV 49) is a gray that is 18 points darker than Mortar. At that LRV it needs some daylight or good vanity lighting to avoid looking flat. Sherwin-Williams <Swatch hex="#abbebf" name="Rain" brand="Sherwin-Williams" href="/colors/sherwin-williams/rain-6219" /> is a nearly identical digital match.
+          <Swatch hex="#afbebe" name="Watery" brand="Behr" href="/colors/behr/watery-hdc-ct-26" /> (HDC-CT-26, LRV 49) is a gray with a slight blue-green cast in its hex, though our undertone data classes it as neutral. It is 18 points darker than Mortar. At that LRV it needs some daylight or good vanity lighting to avoid looking flat. Sherwin-Williams <Swatch hex="#abbebf" name="Rain" brand="Sherwin-Williams" href="/colors/sherwin-williams/rain-6219" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#a8b2b1" name="Flint Smoke" brand="Behr" href="/colors/behr/flint-smoke-730f-4" /> (730F-4, LRV 43) has a cool green undertone and is the darkest of the mid-tones here. Benjamin Moore <Swatch hex="#a8b3b1" name="Silver Mink" brand="Benjamin Moore" href="/colors/benjamin-moore/silver-mink-1586" /> is a nearly identical digital match. For a wider range of blues, see the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link>.
+          <Swatch hex="#a8b2b1" name="Flint Smoke" brand="Behr" href="/colors/behr/flint-smoke-730f-4" /> (730F-4, LRV 43) has a cool green undertone and is the darkest of the mid-tones here. Benjamin Moore <Swatch hex="#a8b3b1" name="Silver Mink" brand="Benjamin Moore" href="/colors/benjamin-moore/silver-mink-1586" /> is a nearly identical digital match. For greener options, see the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link>.
         </p>
 
         <p className="mt-4 text-gray-700 leading-relaxed">
@@ -8397,7 +8397,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep colors for a dark bathroom</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#596d69" name="Hidden Gem" brand="Behr" href="/colors/behr/hidden-gem-n430-6a" /> (N430-6A, LRV 14) is a dark gray-green, 29 points below Flint Smoke. It is our one green pick, and it works as a powder room color where you want contrast with light fixtures. Sherwin-Williams <Swatch hex="#5e706a" name="Rocky River" brand="Sherwin-Williams" href="/colors/sherwin-williams/rocky-river-6215" /> is a nearly identical digital match.
+          <Swatch hex="#596d69" name="Hidden Gem" brand="Behr" href="/colors/behr/hidden-gem-n430-6a" /> (N430-6A, LRV 14) is a dark gray-green, 29 points below Flint Smoke. Its hex leans green, the most of any color here, though our undertone data classes it as neutral. It works as a powder room color where you want contrast with light fixtures. Sherwin-Williams <Swatch hex="#5e706a" name="Rocky River" brand="Sherwin-Williams" href="/colors/sherwin-williams/rocky-river-6215" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#334c59" name="Nocturne Blue" brand="Behr" href="/colors/behr/nocturne-blue-hdc-cl-28" /> (HDC-CL-28, LRV 7) is the darkest color here, with a cool blue undertone. Valspar <Swatch hex="#334c57" name="Cadet Song" brand="Valspar" href="/colors/valspar/cadet-song-8004-38g" /> is a nearly identical digital match. At LRV 7 it will absorb nearly all the light in a small room, so use it only where the dark look is the goal.
@@ -8410,7 +8410,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Pairing walls with trim</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Whisper White (LRV 89) works as a trim color under the deeper walls because the contrast is large. It is 75 points above Hidden Gem (LRV 14) and 82 points above Nocturne Blue (LRV 7), so the trim reads as a clean edge. Against Mortar the gap is only 22 points, which gives a softer, lower-contrast room. Pick the contrast you want, then confirm it on the wall with a sample board.
+          Whisper White (LRV 89) works as a trim color under the deeper walls because the contrast is large. It is 75 points above Hidden Gem (LRV 14) and 82 points above Nocturne Blue (LRV 7), so the trim reads as a clean edge. Against Mortar the gap is much smaller, which gives a softer, lower-contrast room. Pick the contrast you want, then confirm it on the wall with a sample board.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, side by side</h2>
@@ -8420,7 +8420,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 pr-4 font-semibold">Undertone in our database</th>
                 <th className="py-2 font-semibold">Digital match at another brand</th>
               </tr>
             </thead>
@@ -8477,7 +8477,7 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. The full Behr range is on the <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr brand page</Link>.
+          The undertone column is our database&apos;s classification, which is why Watery and Hidden Gem read as neutral there even though both lean blue-green or green on the wall. Matches are computed from published color data and are digital matches only. Confirm any substitute with a physical sample, and check a pair side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>. The full Behr range is on the <Link href="/brands/behr" className="text-brand-blue hover:underline">Behr brand page</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you buy</h2>
@@ -8487,6 +8487,7 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+  /* ──────────────── Post 7 ──────────────── */
   {
     slug: "how-to-find-perfect-color-match-across-brands",
     modifiedDate: "2026-10-29",
