@@ -6336,93 +6336,95 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Best Benjamin Moore Living Room Paint Colors (2027-01-28) ──────────────── */
   {
     slug: "best-benjamin-moore-living-room-colors",
     title: "Best Benjamin Moore Living Room Paint Colors",
     date: "2027-01-28",
     author: "Philip Cameron",
     excerpt:
-      "Eight Benjamin Moore picks for living rooms, from greige and gray to a deep navy, each with its LRV and a digital match at Behr or Sherwin-Williams.",
-    coverColor: "#dad4c5",
+      "Eight Benjamin Moore picks for living rooms, from light greige to a deep navy, each with its LRV, undertone and a digital match at Behr or Sherwin-Williams.",
+    coverColor: "#dcd4c4",
     coverImage: "/blog/best-benjamin-moore-living-room-colors.webp",
     tags: ["Benjamin Moore", "Living Room", "Guide"],
     faq: [
       {
         question: "What is the best Benjamin Moore color for a living room?",
         answer:
-          "Edgecomb Gray (HC-173, LRV 63.1) is the first color to sample. It is a neutral greige that sits in the middle of the range, light enough for an average room and warm enough to avoid a clinical look. For a cooler room, Gray Owl (2137-60, LRV 64.5) is the alternative.",
+          "Elmira White (HC-84, LRV 64.7) is the first color to sample. Benjamin Moore calls it a light shade of greige, and its undertone in our data is neutral, so it sits well with wood floors and warm lamps. For a cooler room, Wickham Gray (HC-171, LRV 67.9) is the alternative, only 3.2 LRV points lighter.",
       },
       {
         question: "What LRV works best for a living room?",
         answer:
-          "For walls in a living room with at least one decent window, LRV 55 to 70 is the practical range in this guide. Revere Pewter is 55.1, Edgecomb Gray is 63.1 and Pale Oak is 68.6. Below that, Boothbay Gray (43.3) and Hale Navy (8.4) read noticeably darker and suit rooms with more light or a deliberate mood.",
+          "For walls in a living room with at least one decent window, LRV 55 to 70 is the practical range in this guide. Grant Beige is 55.8, Elmira White is 64.7 and Wickham Gray is 67.9. Below that, Pashmina (44.2) and Boothbay Gray (43.3) read noticeably darker, and Hale Navy (8.4) is a deliberate dark room.",
       },
       {
         question: "Can I get a Benjamin Moore living room color at Home Depot?",
         answer:
-          "Benjamin Moore points shoppers to independent local retailers, while Behr is the Home Depot brand. Behr Arid Landscape is a nearly identical digital match to Edgecomb Gray, and Behr Mortar is nearly identical to Gray Owl. These are digital matches only, so confirm with a physical sample before buying.",
+          "Home Depot sells Behr, not Benjamin Moore, so use a digital match. Behr Sonoran Sands is a nearly identical digital match to Elmira White. Behr Yuma Sand is nearly identical to Grant Beige. These are digital matches only, so confirm with a physical sample before buying.",
       },
       {
         question: "Which Benjamin Moore color is best for a dark living room?",
         answer:
-          "Hale Navy (HC-154, LRV 8.4) and Essex Green (HC-188, LRV 5.6) are the two deep options here. At those LRVs they absorb most of the light, so use them in a room you mostly use in the evening, and put them on walls that get some direct light. Sherwin-Williams Sea Mariner is a nearly identical digital match to Hale Navy.",
+          "Hale Navy (HC-154, LRV 8.4) and Essex Green (HC-188, LRV 5.6) are the two deep options here, 2.8 LRV points apart, so the choice between them is hue rather than depth. At those LRVs they absorb most of the light, so use them in a room you mostly use in the evening. Sherwin-Williams Sea Mariner is a nearly identical digital match to Hale Navy.",
       },
     ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The best Benjamin Moore living room paint color to sample first is <Swatch hex="#dad4c5" name="Edgecomb Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" /> (HC-173, LRV 63.1), a neutral greige in the middle of the brightness range. This guide covers eight Benjamin Moore colors, grouped by what they do in a living room, each with its LRV and a digital match at another brand.
+          The best Benjamin Moore living room paint color to sample first is <Swatch hex="#dcd4c4" name="Elmira White" brand="Benjamin Moore" href="/colors/benjamin-moore/elmira-white-hc-84" /> (HC-84, LRV 64.7), a light greige with a neutral undertone. This guide covers eight Benjamin Moore colors, grouped by what they do in a living room, each with its LRV and a digital match at another brand.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to choose Benjamin Moore living room paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Start with LRV, the percentage of light a color reflects, from 0 for black to 100 for pure white. A living room is usually the largest room with the most windows, so it can carry a wider range than a bathroom or bedroom. We recommend LRV 55 to 70 for walls in an average room, and going lower only when the room gets strong light or you want it dark on purpose. That range is our recommendation, not a Benjamin Moore rule.
+          Start with LRV, the percentage of light a color reflects, from 0 for black to 100 for pure white. A living room is usually the largest room with the most windows, so it can carry a wider range than a bathroom or bedroom. We recommend LRV 55 to 70 for walls in an average room, and going lower only when the room gets strong light or you want it dark on purpose. That range is our recommendation, not a Benjamin Moore rule, though Benjamin Moore&apos;s living room page makes the same point from the other side, that light colors reflect natural light &quot;to make the space feel larger and more open.&quot;
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore points shoppers to independent local retailers, so each color below lists a digital match at a brand you may find easier to buy, such as Behr at Home Depot. Our <Link href="/blog/best-benjamin-moore-paint-colors" className="text-brand-blue hover:underline">best Benjamin Moore paint colors</Link> guide covers the whole brand, and <Link href="/blog/best-living-room-paint-colors" className="text-brand-blue hover:underline">best living room paint colors</Link> covers every brand by style.
+          Benjamin Moore sends shoppers to what it calls &quot;your locally owned Benjamin Moore retailer,&quot; so each color below also lists a digital match at a brand you may find easier to buy, such as Behr at Home Depot. Our <Link href="/blog/best-benjamin-moore-paint-colors" className="text-brand-blue hover:underline">best Benjamin Moore paint colors</Link> guide covers the brand&apos;s best-known whites and grays, and <Link href="/blog/best-living-room-paint-colors" className="text-brand-blue hover:underline">best living room paint colors</Link> covers every brand by style. This guide picks different colors from both.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Greiges for the main room</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Greige is the safe call for a living room because it works with wood floors, gray sofas and warm lighting at once. Benjamin Moore describes Edgecomb Gray as &quot;a go-to neutral that can refresh a space,&quot; and its undertone in our data is neutral. Behr <Swatch hex="#dcd6c6" name="Arid Landscape" brand="Behr" href="/colors/behr/arid-landscape-n310-2" /> is a nearly identical digital match to Edgecomb Gray (confirm with a physical sample).
+          Greige is the safe call for a living room because it works with wood floors, gray sofas and warm lighting at once. Benjamin Moore calls Elmira White &quot;a light shade of greige,&quot; and our database places it in the beige family with a neutral undertone. Behr <Swatch hex="#ddd5c6" name="Sonoran Sands" brand="Behr" href="/colors/behr/sonoran-sands-ecc-43-1" /> is a nearly identical digital match to Elmira White (confirm with a physical sample).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ccc7b9" name="Revere Pewter" brand="Benjamin Moore" href="/colors/benjamin-moore/revere-pewter-hc-172" /> (HC-172, LRV 55.1) is 8.0 LRV points darker than Edgecomb Gray, so it reads more grounded and holds up in a room with large windows. Benjamin Moore calls it &quot;a versatile bridge between warm and cool tones.&quot; Sherwin-Williams <Swatch hex="#cdc7b7" name="Simple Stone" brand="Sherwin-Williams" href="/colors/sherwin-williams/simple-stone-9521" /> is the closest match at that brand, and it is nearly identical.
+          <Swatch hex="#cfc6b1" name="Grant Beige" brand="Benjamin Moore" href="/colors/benjamin-moore/grant-beige-hc-83" /> (HC-83, LRV 55.8) is 8.9 LRV points darker than Elmira White, so it reads more grounded and holds up in a room with large windows. Benjamin Moore describes it as &quot;an equal mix of gray and beige tones.&quot; Behr <Swatch hex="#d0c6b0" name="Yuma Sand" brand="Behr" href="/colors/behr/yuma-sand-hdc-nt-18" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ddd9ce" name="Pale Oak" brand="Benjamin Moore" href="/colors/benjamin-moore/pale-oak-oc-20" /> (OC-20, LRV 68.6) is 5.5 points lighter than Edgecomb Gray. Pick it for a living room with little daylight, where the extra brightness does real work. Behr <Swatch hex="#ddd9ce" name="Campfire Ash" brand="Behr" href="/colors/behr/campfire-ash-n320-1" /> has the same hex in our database, a nearly identical digital match. For more warm neutrals, browse the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
+          <Swatch hex="#bcb3a2" name="Pashmina" brand="Benjamin Moore" href="/colors/benjamin-moore/pashmina-af-100" /> (AF-100, LRV 44.2) is the darkest greige here, 11.6 points below Grant Beige. Pick it for a bright room where a lighter greige would wash out, or for one wall behind the sofa. Sherwin-Williams <Swatch hex="#bbb2a0" name="Outrigger" brand="Sherwin-Williams" href="/colors/sherwin-williams/outrigger-9517" /> is a nearly identical digital match. For more warm neutrals, browse the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">A cooler gray</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#d4d5cd" name="Gray Owl" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-owl-2137-60" /> (2137-60, LRV 64.5) is the gray to choose if your sofa and flooring are cool-toned. It is only 1.4 LRV points from Edgecomb Gray, so the difference between them is color, not brightness. Benjamin Moore describes it as &quot;a use-anywhere light gray with a cool, crisp cast.&quot; Behr <Swatch hex="#d6d7cf" name="Mortar" brand="Behr" href="/colors/behr/mortar-n380-1" /> is a nearly identical digital match. See more in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
+          <Swatch hex="#d5d9d3" name="Wickham Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/wickham-gray-hc-171" /> (HC-171, LRV 67.9) is the gray to choose if your sofa and flooring are cool-toned. It is only 3.2 LRV points from Elmira White, so the difference between them is color, not brightness. Benjamin Moore calls it a blue-gray, and our database measures its undertone as cool (green). Behr <Swatch hex="#d5d9d3" name="Misty Coast" brand="Behr" href="/colors/behr/misty-coast-ppu25-13" /> has the same hex in our database, a nearly identical digital match. See more in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link>.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Whites for trim and bright rooms</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">A white for trim and ceilings</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#f3f2e7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85.1) is a soft white with a neutral undertone, useful on trim and ceilings under any of the wall colors above. Behr <Swatch hex="#f4f3e8" name="Daisy Field" brand="Behr" href="/colors/behr/daisy-field-ecc-11-2" /> is a nearly identical digital match. If you want to compare it with the other white options, read <Link href="/blog/benjamin-moore-most-popular-whites" className="text-brand-blue hover:underline">Benjamin Moore&apos;s white paint colors compared</Link> or browse the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
+          <Swatch hex="#f0f1ea" name="White Heron" brand="Benjamin Moore" href="/colors/benjamin-moore/white-heron-oc-57" /> (OC-57, LRV 86.7) is a bright white with a neutral undertone in our data, which Benjamin Moore describes as having &quot;the slightest cool cast.&quot; It sits 22.0 points above Elmira White and 18.8 above Wickham Gray, so it reads as clean contrast on trim and ceilings under either. Behr <Swatch hex="#eff0e9" name="Billowy Down" brand="Behr" href="/colors/behr/billowy-down-780e-1" /> is a nearly identical digital match. To compare it with other whites, read <Link href="/blog/benjamin-moore-most-popular-whites" className="text-brand-blue hover:underline">Benjamin Moore&apos;s white paint colors compared</Link> or browse the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Mid-tone and deep colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#abb3b1" name="Boothbay Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" /> (HC-165, LRV 43.3) is a cool gray with a green undertone, and it is the mid-tone step between the light greiges and the dark colors. At LRV 43.3 it will look noticeably darker than the chip in a room with one small window. Behr <Swatch hex="#a8b2b1" name="Flint Smoke" brand="Behr" href="/colors/behr/flint-smoke-730f-4" /> is a nearly identical digital match.
+          <Swatch hex="#abb3b1" name="Boothbay Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" /> (HC-165, LRV 43.3) is the cool mid-tone. Benjamin Moore calls it a blue-gray, and our database classes its undertone as cool (green). It is only 0.9 points darker than Pashmina, so the two are the same depth with opposite temperature, and your furniture decides between them. At LRV 43.3 it will look noticeably darker than the chip in a room with one small window. Behr <Swatch hex="#a8b2b1" name="Flint Smoke" brand="Behr" href="/colors/behr/flint-smoke-730f-4" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#444c57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8.4) is the navy to use when you want the room dark. Benjamin Moore calls it &quot;a use-anywhere shade of navy,&quot; though at LRV 8.4 we would limit it to rooms with real daylight or a fireplace wall. Sherwin-Williams <Swatch hex="#434a54" name="Sea Mariner" brand="Sherwin-Williams" href="/colors/sherwin-williams/sea-mariner-9640" /> is a nearly identical digital match.
+          <Swatch hex="#444c57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8.4) is the navy to use when you want the room dark. Benjamin Moore calls it &quot;a use-anywhere shade of navy,&quot; though at LRV 8.4 we would limit it to rooms with real daylight or a fireplace wall. Sherwin-Williams <Swatch hex="#434a54" name="Sea Mariner" brand="Sherwin-Williams" href="/colors/sherwin-williams/sea-mariner-9640" /> is a nearly identical digital match. Our <Link href="/blog/hale-navy-bm-hc-154" className="text-brand-blue hover:underline">Hale Navy guide</Link> covers its undertones and coordinating colors.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          If you want a green, make it <Swatch hex="#28372f" name="Essex Green" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" /> (HC-188, LRV 5.6), the darkest color in this guide. Sherwin-Williams <Swatch hex="#324038" name="Roycroft Bottle Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/roycroft-bottle-green-2847" /> is a very similar digital match, which means you should check the pair in person. Deeper colors in a living room suit evening use, so look at them under your lamps, not only in daylight.
+          If you want a green, make it <Swatch hex="#28372f" name="Essex Green" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" /> (HC-188, LRV 5.6), the darkest color in this guide, which Benjamin Moore calls &quot;a nearly black shade of green.&quot; Sherwin-Williams <Swatch hex="#324038" name="Roycroft Bottle Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/roycroft-bottle-green-2847" /> is a very similar digital match, which means you should check the pair in person. Deeper colors in a living room suit evening use, so look at them under your lamps, not only in daylight.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Matching the color to the light</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Light is the variable that changes the most. In a living room with weak daylight, the 13.5 LRV points between Revere Pewter (55.1) and Pale Oak (68.6) decide whether the walls look closed in or open. Pale Oak is the safer choice there, and our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link> explains why cool daylight needs the extra brightness.
+          Light is the variable that changes the most. In a living room with weak daylight, the 12.1 LRV points between Grant Beige (55.8) and Wickham Gray (67.9) decide whether the walls look closed in or open. Wickham Gray or Elmira White is the safer choice there, and our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link> explains why cool daylight needs the extra brightness.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          In a living room with strong, warm light, you can move down to Revere Pewter or Boothbay Gray without losing the room. Cloud White sits 16.5 points above Pale Oak, so it works as the contrast on trim and ceilings, not as a wall color for a room you want to feel settled. The <Link href="/blog/best-paint-colors-south-facing-rooms" className="text-brand-blue hover:underline">south-facing rooms guide</Link> covers the opposite problem.
+          In a living room with strong, warm light, you can move down to Pashmina or Boothbay Gray without losing the room. White Heron belongs on trim and ceilings, not on the walls of a room you want to feel settled. The <Link href="/blog/best-paint-colors-south-facing-rooms" className="text-brand-blue hover:underline">south-facing rooms guide</Link> covers the opposite problem.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The two dark colors are a different decision. Boothbay Gray is 34.9 points above Hale Navy, and Essex Green is only 2.8 points below it, so the real choice between those two is hue, not depth. Pick the hue you want against your furniture. Both need a sample board before you buy a gallon.
+          The two dark colors are a different decision. Essex Green is only 2.8 points below Hale Navy, so the real choice between those two is hue, not depth. Pick the hue you want against your furniture, and paint a sample board of each before you buy a gallon.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">All eight, side by side</h2>
@@ -6432,40 +6434,40 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Undertone</th>
+                <th className="py-2 pr-4 font-semibold">Undertone in our database</th>
                 <th className="py-2 font-semibold">Digital match at another brand</th>
               </tr>
             </thead>
             <tbody className="text-gray-800">
               <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#dad4c5" name="Edgecomb Gray" brand="BM HC-173" href="/colors/benjamin-moore/edgecomb-gray-hc-173" /></td>
-                <td className="py-2 pr-4">63.1</td>
+                <td className="py-2 pr-4"><Swatch hex="#dcd4c4" name="Elmira White" brand="BM HC-84" href="/colors/benjamin-moore/elmira-white-hc-84" /></td>
+                <td className="py-2 pr-4">64.7</td>
                 <td className="py-2 pr-4">Neutral</td>
-                <td className="py-2"><Swatch hex="#dcd6c6" name="Arid Landscape" brand="Behr N310-2" href="/colors/behr/arid-landscape-n310-2" /></td>
+                <td className="py-2"><Swatch hex="#ddd5c6" name="Sonoran Sands" brand="Behr ECC-43-1" href="/colors/behr/sonoran-sands-ecc-43-1" /></td>
               </tr>
               <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#ccc7b9" name="Revere Pewter" brand="BM HC-172" href="/colors/benjamin-moore/revere-pewter-hc-172" /></td>
-                <td className="py-2 pr-4">55.1</td>
+                <td className="py-2 pr-4"><Swatch hex="#cfc6b1" name="Grant Beige" brand="BM HC-83" href="/colors/benjamin-moore/grant-beige-hc-83" /></td>
+                <td className="py-2 pr-4">55.8</td>
                 <td className="py-2 pr-4">Neutral</td>
-                <td className="py-2"><Swatch hex="#cdc7b7" name="Simple Stone" brand="SW 9521" href="/colors/sherwin-williams/simple-stone-9521" /></td>
+                <td className="py-2"><Swatch hex="#d0c6b0" name="Yuma Sand" brand="Behr HDC-NT-18" href="/colors/behr/yuma-sand-hdc-nt-18" /></td>
               </tr>
               <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#ddd9ce" name="Pale Oak" brand="BM OC-20" href="/colors/benjamin-moore/pale-oak-oc-20" /></td>
-                <td className="py-2 pr-4">68.6</td>
+                <td className="py-2 pr-4"><Swatch hex="#bcb3a2" name="Pashmina" brand="BM AF-100" href="/colors/benjamin-moore/pashmina-af-100" /></td>
+                <td className="py-2 pr-4">44.2</td>
                 <td className="py-2 pr-4">Neutral</td>
-                <td className="py-2"><Swatch hex="#ddd9ce" name="Campfire Ash" brand="Behr N320-1" href="/colors/behr/campfire-ash-n320-1" /></td>
+                <td className="py-2"><Swatch hex="#bbb2a0" name="Outrigger" brand="SW 9517" href="/colors/sherwin-williams/outrigger-9517" /></td>
               </tr>
               <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#d4d5cd" name="Gray Owl" brand="BM 2137-60" href="/colors/benjamin-moore/gray-owl-2137-60" /></td>
-                <td className="py-2 pr-4">64.5</td>
-                <td className="py-2 pr-4">Neutral</td>
-                <td className="py-2"><Swatch hex="#d6d7cf" name="Mortar" brand="Behr N380-1" href="/colors/behr/mortar-n380-1" /></td>
+                <td className="py-2 pr-4"><Swatch hex="#d5d9d3" name="Wickham Gray" brand="BM HC-171" href="/colors/benjamin-moore/wickham-gray-hc-171" /></td>
+                <td className="py-2 pr-4">67.9</td>
+                <td className="py-2 pr-4">Cool (Green)</td>
+                <td className="py-2"><Swatch hex="#d5d9d3" name="Misty Coast" brand="Behr PPU25-13" href="/colors/behr/misty-coast-ppu25-13" /></td>
               </tr>
               <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#f3f2e7" name="Cloud White" brand="BM OC-130" href="/colors/benjamin-moore/cloud-white-oc-130" /></td>
-                <td className="py-2 pr-4">85.1</td>
+                <td className="py-2 pr-4"><Swatch hex="#f0f1ea" name="White Heron" brand="BM OC-57" href="/colors/benjamin-moore/white-heron-oc-57" /></td>
+                <td className="py-2 pr-4">86.7</td>
                 <td className="py-2 pr-4">Neutral</td>
-                <td className="py-2"><Swatch hex="#f4f3e8" name="Daisy Field" brand="Behr ECC-11-2" href="/colors/behr/daisy-field-ecc-11-2" /></td>
+                <td className="py-2"><Swatch hex="#eff0e9" name="Billowy Down" brand="Behr 780E-1" href="/colors/behr/billowy-down-780e-1" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#abb3b1" name="Boothbay Gray" brand="BM HC-165" href="/colors/benjamin-moore/boothbay-gray-hc-165" /></td>
@@ -6489,16 +6491,17 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Matches are computed from published color data and are digital matches only, so confirm any substitute with a physical sample. Put two of them next to each other in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>, or see the whole range on the <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore brand page</Link>.
+          Undertones are our database&apos;s measurement, which is why Wickham Gray and Boothbay Gray read cool (green) here while Benjamin Moore calls both blue-grays. Matches are computed from published color data and are digital matches only, so confirm any substitute with a physical sample. Put two of them next to each other in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>, or see the whole range on the <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore brand page</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before you commit</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Preview your top two in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, then paint sample boards and move them around the room through a full day. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method. If the same color is going into a bedroom as well, see the <Link href="/blog/best-benjamin-moore-bedroom-colors" className="text-brand-blue hover:underline">best Benjamin Moore bedroom colors</Link>.
+          Preview your top two in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> or build a wall, trim and accent set in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>, then paint sample boards and move them around the room through a full day. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method. If the same color is going into a bedroom as well, see the <Link href="/blog/best-benjamin-moore-bedroom-colors" className="text-brand-blue hover:underline">best Benjamin Moore bedroom colors</Link>.
         </p>
       </>
     ),
   },
+
   {
     slug: "best-sage-green-paint-colors",
     modifiedDate: "2026-10-31",
