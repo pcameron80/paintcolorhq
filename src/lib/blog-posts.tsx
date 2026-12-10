@@ -1225,22 +1225,22 @@ const blogPosts: BlogPost[] = [
       {
         question: "How long should new brick cure before painting?",
         answer:
-          "It depends on the maker. Benjamin Moore says 30 days and a pH of 10 or less, or 7 days if you seal first with its masonry sealer. Sherwin-Williams&apos;s Loxon primer sheet says masonry should be at least 7 days old, and its acrylic coating sheet says mortar must be cured at least 28 days. The Brick Industry Association says at least 30 days for new or repaired mortar. Sherwin-Williams&apos;s FAQ advises letting new brick weather for a year.",
+          "It depends on the maker. Benjamin Moore says 30 days and a pH of 10 or less, or 7 days if you seal first with its masonry sealer. Sherwin-Williams's Loxon primer sheet says masonry should be at least 7 days old, and its acrylic coating sheet says mortar must be cured at least 28 days. The Brick Industry Association says at least 30 days for new or repaired mortar. Sherwin-Williams's FAQ advises letting new brick weather for a year.",
       },
       {
         question: "What is the minimum temperature for painting brick?",
         answer:
-          "Check the data sheet for your product. Sherwin-Williams Loxon primer, Benjamin Moore Ultra Spec EXT, KEIM Granital and KEIM Soldalit list 40°F. Sherwin-Williams Loxon Acrylic Coating and Benjamin Moore&apos;s elastomeric coating list 50°F, and Romabio limewash lists 55°F. The Brick Industry Association also advises against painting a surface within 5°F of the dew point.",
+          "Check the data sheet for your product. Sherwin-Williams Loxon primer, Benjamin Moore Ultra Spec EXT, KEIM Granital and KEIM Soldalit list 40°F. Sherwin-Williams Loxon Acrylic Coating and Benjamin Moore's elastomeric coating list 50°F, and Romabio limewash lists 55°F. The Brick Industry Association also advises against painting a surface within 5°F of the dew point.",
       },
       {
         question: "Do you need to prime brick before painting?",
         answer:
-          "The makers&apos; systems say yes. Sherwin-Williams&apos;s guide to painting a brick house recommends starting with its Loxon Concrete &amp; Masonry Primer, and Benjamin Moore calls for its masonry sealer when the pH is 10 or more. The Brick Industry Association recommends an alkali-resistant primer or a masonry-designated paint because the mortar&apos;s alkalinity can reduce paint durability.",
+          "The makers' systems say yes. Sherwin-Williams's guide to painting a brick house recommends starting with its Loxon Concrete & Masonry Primer, and Benjamin Moore calls for its masonry sealer when the pH is 10 or more. The Brick Industry Association recommends an alkali-resistant primer or a masonry-designated paint because the mortar's alkalinity can reduce paint durability.",
       },
       {
         question: "Is limewash better than paint on brick?",
         answer:
-          "It depends on the look and the starting surface. According to the Brick Industry Association, limewash is mineral, does not change the brick&apos;s vapor permeability, lasts 5 to 10 years or more and can be recoated without stripping, but it weathers unevenly. Romabio will not guarantee its limewash over acrylic or oil-based paint. Acrylic paint gives a uniform, opaque finish but forms a film and needs repainting over time.",
+          "It depends on the look and the starting surface. According to the Brick Industry Association, limewash is mineral, does not change the brick's vapor permeability, lasts 5 to 10 years or more and can be recoated without stripping, but it weathers unevenly. Romabio will not guarantee its limewash over acrylic or oil-based paint. Acrylic paint gives a uniform, opaque finish but forms a film and needs repainting over time.",
       },
       {
         question: "What color should you paint a brick house?",
