@@ -5177,6 +5177,8 @@ const blogPosts: BlogPost[] = [
       </>
     ),
   },
+
+  /* ──────────────── Best Sherwin-Williams Gray Paint Colors (2027-01-21) ──────────────── */
   {
     slug: "best-sherwin-williams-gray-paint-colors",
     title: "Best Sherwin-Williams Gray Paint Colors",
@@ -5212,7 +5214,7 @@ const blogPosts: BlogPost[] = [
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The best Sherwin-Williams gray paint colors start with <Swatch hex="#cbccc9" name="Passive" brand="Sherwin-Williams" href="/colors/sherwin-williams/passive-7064" /> (SW 7064, LRV 60.1), a light gray that Sherwin-Williams says has &quot;cool blue undertones.&quot; This guide covers nine grays from light to deep, each with its LRV, its undertone in our database and a digital match at Benjamin Moore. Agreeable Gray and Repose Gray have their own guides, so they only appear here as a comparison.
+          The best Sherwin-Williams gray paint colors start with <Swatch hex="#cbccc9" name="Passive" brand="Sherwin-Williams" href="/colors/sherwin-williams/passive-7064" /> (SW 7064, LRV 60.1), a light gray that Sherwin-Williams says has &quot;cool blue undertones.&quot; This guide covers nine grays from light to deep, each with its LRV, its undertone in our database and a digital match at Benjamin Moore. Agreeable Gray already has its own guide, so it and Repose Gray appear here only as a comparison.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How Sherwin-Williams gray paint colors differ</h2>
@@ -5225,37 +5227,37 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Light cool grays for calm rooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Start with Passive. At LRV 60.1 it holds a room open, and its cool lean keeps it from drifting beige in warm light. Its closest Benjamin Moore match is <Swatch hex="#cccecb" name="Perspective" brand="Benjamin Moore" href="/colors/benjamin-moore/perspectivereg-csp-5" />, a nearly identical digital match (confirm with a physical sample).
+          Start with Passive. At LRV 60.1 it holds a room open, and its cool lean keeps it from drifting beige in warm light. At Benjamin Moore, <Swatch hex="#cccecb" name="Perspective" brand="Benjamin Moore" href="/colors/benjamin-moore/perspectivereg-csp-5" /> is a nearly identical digital match (confirm with a physical sample).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#c6caca" name="Gray Screen" brand="Sherwin-Williams" href="/colors/sherwin-williams/gray-screen-7071" /> (SW 7071, LRV 58.5) is 1.6 points darker than Passive. Sherwin-Williams recommends it as a &quot;calm and cooling neutral for bedrooms.&quot; Its closest Benjamin Moore match is <Swatch hex="#c7cccd" name="Pelican Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/pelican-gray-1612" />, nearly identical.
+          <Swatch hex="#c6caca" name="Gray Screen" brand="Sherwin-Williams" href="/colors/sherwin-williams/gray-screen-7071" /> (SW 7071, LRV 58.5) is 1.6 points darker than Passive. Sherwin-Williams recommends it as a &quot;calm and cooling neutral for bedrooms.&quot; If you shop at Benjamin Moore, ask for <Swatch hex="#c7cccd" name="Pelican Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/pelican-gray-1612" />, which rates nearly identical.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Light warm grays that lean greige</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#d6cec3" name="Modern Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/modern-gray-7632" /> (SW 7632, LRV 62.4) is the lightest color here. Sherwin-Williams says it &quot;adapts well to many kinds of lighting.&quot; Benjamin Moore&apos;s <Swatch hex="#d6ccbf" name="Rocking Chair" brand="Benjamin Moore" href="/colors/benjamin-moore/rocking-chair-csp-400" /> is its closest match and is nearly identical.
+          <Swatch hex="#d6cec3" name="Modern Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/modern-gray-7632" /> (SW 7632, LRV 62.4) is the lightest color here. Sherwin-Williams says it &quot;adapts well to many kinds of lighting.&quot; Benjamin Moore&apos;s <Swatch hex="#d6ccbf" name="Rocking Chair" brand="Benjamin Moore" href="/colors/benjamin-moore/rocking-chair-csp-400" /> is nearly identical to it.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#d4ccc3" name="Popular Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/popular-gray-6071" /> (SW 6071, LRV 61.1) sits 1.3 points below Modern Gray. The brand describes it as &quot;warmed by its clay undertone.&quot; Its closest Benjamin Moore match is <Swatch hex="#d3c9be" name="Desert Light" brand="Benjamin Moore" href="/colors/benjamin-moore/desert-light-1004" />, also nearly identical. For more of this warm side of gray, read our <Link href="/blog/best-greige-paint-colors" className="text-brand-blue hover:underline">greige guide</Link>.
+          <Swatch hex="#d4ccc3" name="Popular Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/popular-gray-6071" /> (SW 6071, LRV 61.1) sits 1.3 points below Modern Gray. The brand describes it as &quot;warmed by its clay undertone.&quot; The Benjamin Moore counterpart is <Swatch hex="#d3c9be" name="Desert Light" brand="Benjamin Moore" href="/colors/benjamin-moore/desert-light-1004" />, which also rates nearly identical. For more of this warm side of gray, read our <Link href="/blog/best-greige-paint-colors" className="text-brand-blue hover:underline">greige guide</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Mid-tone grays for living rooms and kitchens</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#c6c0b6" name="Colonnade Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/colonnade-gray-7641" /> (SW 7641, LRV 53.1) is the gentlest step down from the light grays. Sherwin-Williams calls it a muted stone gray for a kitchen or living room. Benjamin Moore&apos;s <Swatch hex="#c6c2b9" name="Cumulus Cloud" brand="Benjamin Moore" href="/colors/benjamin-moore/cumulus-cloud-1550" /> is its closest match and is nearly identical.
+          <Swatch hex="#c6c0b6" name="Colonnade Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/colonnade-gray-7641" /> (SW 7641, LRV 53.1) is the gentlest step down from the light grays. Sherwin-Williams calls it a muted stone gray for a kitchen or living room. For a Benjamin Moore store, <Swatch hex="#c6c2b9" name="Cumulus Cloud" brand="Benjamin Moore" href="/colors/benjamin-moore/cumulus-cloud-1550" /> is the nearly identical option.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (SW 7016, LRV 47.6) is 5.5 points darker than Colonnade Gray, which is enough to read as a deliberate color instead of a backdrop. Its closest Benjamin Moore match is <Swatch hex="#beb9ae" name="Thunder" brand="Benjamin Moore" href="/colors/benjamin-moore/thunder-af-685" />, nearly identical.
+          <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (SW 7016, LRV 47.6) is 5.5 points darker than Colonnade Gray, which is enough to read as a deliberate color instead of a backdrop. <Swatch hex="#beb9ae" name="Thunder" brand="Benjamin Moore" href="/colors/benjamin-moore/thunder-af-685" /> covers it at Benjamin Moore and rates nearly identical.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#aca79e" name="Dorian Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/dorian-gray-7017" /> (SW 7017, LRV 38.9) is the only warm undertone in the set, and Sherwin-Williams cites its &quot;warm brown undertones.&quot; It drops 8.7 points from Mindful Gray. Benjamin Moore&apos;s <Swatch hex="#b0a89c" name="Upper West Side" brand="Benjamin Moore" href="/colors/benjamin-moore/upper-west-side-csp-70" /> is its closest match and is nearly identical.
+          <Swatch hex="#aca79e" name="Dorian Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/dorian-gray-7017" /> (SW 7017, LRV 38.9) is the only warm undertone in the set, and Sherwin-Williams cites its &quot;warm brown undertones.&quot; It drops 8.7 points from Mindful Gray. Benjamin Moore&apos;s <Swatch hex="#b0a89c" name="Upper West Side" brand="Benjamin Moore" href="/colors/benjamin-moore/upper-west-side-csp-70" /> still rates nearly identical, though it is the loosest of the nine pairings.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep grays for cabinets and accent walls</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#a0a5a7" name="Network Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/network-gray-7073" /> (SW 7073, LRV 37.2) is within 1.7 points of Dorian Gray in lightness but leans cool, which Sherwin-Williams confirms by calling it a cool medium gray. Choose between them by undertone, not depth. Its closest Benjamin Moore match is <Swatch hex="#9ba0a3" name="Delray Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/delray-gray-1614" />, nearly identical.
+          <Swatch hex="#a0a5a7" name="Network Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/network-gray-7073" /> (SW 7073, LRV 37.2) is within 1.7 points of Dorian Gray in lightness but leans cool, which Sherwin-Williams confirms by calling it a cool medium gray. Choose between them by undertone, not depth. On the Benjamin Moore side, <Swatch hex="#9ba0a3" name="Delray Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/delray-gray-1614" /> rates nearly identical.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#7f8486" name="Software" brand="Sherwin-Williams" href="/colors/sherwin-williams/software-7074" /> (SW 7074, LRV 22.7) is the darkest pick, 14.5 points below Network Gray. Sherwin-Williams calls it a &quot;deep, charcoal gray&quot; and suggests it for a well-lit bedroom. Its closest Benjamin Moore match is <Swatch hex="#808588" name="Englewood Cliffs" brand="Benjamin Moore" href="/colors/benjamin-moore/englewood-cliffs-1607" />, nearly identical.
+          <Swatch hex="#7f8486" name="Software" brand="Sherwin-Williams" href="/colors/sherwin-williams/software-7074" /> (SW 7074, LRV 22.7) is the darkest pick, 14.5 points below Network Gray. Sherwin-Williams calls it a &quot;deep, charcoal gray&quot; and suggests it for a well-lit bedroom. <Swatch hex="#808588" name="Englewood Cliffs" brand="Benjamin Moore" href="/colors/benjamin-moore/englewood-cliffs-1607" /> is its Benjamin Moore equivalent, nearly identical by our measure.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Where Agreeable Gray and Repose Gray fit</h2>
@@ -5281,8 +5283,8 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Undertone</th>
-                <th className="py-2 pr-4 font-semibold">Family</th>
+                <th className="py-2 pr-4 font-semibold">Undertone in our database</th>
+                <th className="py-2 pr-4 font-semibold">Family in our database</th>
                 <th className="py-2 font-semibold">Digital match at Benjamin Moore</th>
               </tr>
             </thead>
@@ -5354,12 +5356,12 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Every match above is a digital match computed from published color data, so confirm any substitute with a physical sample. Browse all <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> or <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> colors, or put two grays side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
+          The undertone and family columns are our database&apos;s grouping, which is why Passive and Gray Screen show a neutral undertone even though Sherwin-Williams describes both as blue-leaning. Every match above is a digital match computed from published color data, so confirm any substitute with a physical sample. Browse all <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams</Link> or <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> colors, or put two grays side by side in the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Testing a gray before you buy</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Gray shifts more with light than any other neutral, so paint a large sample and watch it at three times of day. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, and the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> shows a shortlist on a sample room first. For a wider look at the brand, see the <Link href="/blog/best-sherwin-williams-paint-colors" className="text-brand-blue hover:underline">best Sherwin-Williams paint colors</Link>.
+          Paint a large sample of each finalist and look at it at three times of day. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, and the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> shows a shortlist on a sample room first. For a wider look at the brand, see the <Link href="/blog/best-sherwin-williams-paint-colors" className="text-brand-blue hover:underline">best Sherwin-Williams paint colors</Link>.
         </p>
       </>
     ),
