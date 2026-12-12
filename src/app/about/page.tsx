@@ -279,8 +279,7 @@ export default function AboutPage() {
                 supplies list go to Amazon. Paint Color HQ is an Amazon
                 Associate and earns a commission on qualifying purchases made
                 through those links, at no extra cost to you. Links to ECOS
-                Paints, on color pages and in the nursery color guide, are
-                affiliate links through Awin, and Paint Color HQ earns a
+                Paints in the nursery color guide are affiliate links through Awin, and Paint Color HQ earns a
                 commission on purchases made through them, also at no extra
                 cost to you. Other links to paint brands and paint stores are
                 not affiliate links.

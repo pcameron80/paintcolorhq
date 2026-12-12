@@ -33,9 +33,6 @@
 // Note: Sherwin-Williams has no consumer affiliate program (own stores) — its
 // brand link stays plain and Samplize captures that purchase intent instead.
 
-import { HEAD_COLOR_PUSH } from "./head-colors";
-import { displayColorNumber } from "./text";
-
 export interface SampleLink {
   label: string;
   url: string;
@@ -43,8 +40,6 @@ export interface SampleLink {
   affiliate: boolean;
   /** render as the prominent primary CTA */
   primary?: boolean;
-  /** set when the page's disclosure has to name this program */
-  program?: "ecos";
 }
 
 interface SampleInfo {
@@ -103,27 +98,12 @@ export function getAmazonSearchUrl(query: string): string {
 
 /**
  * Awin deep link to a page on ecospaints.net. `clickref` names the surface
- * ("nursery-guide", "color-page") so Awin reports split sales by placement.
+ * ("nursery-guide") so Awin reports split sales by placement.
  * ECOS's program terms require a visible FTC disclosure naming ECOS and Awin on
  * every page that carries one of these links.
  */
 export function getEcosAwinUrl(destination: string, clickref: string): string {
   return `https://www.awin1.com/cread.php?awinmid=${ECOS_AWIN_MERCHANT_ID}&awinaffid=${AWIN_PUBLISHER_ID}&ued=${encodeURIComponent(destination)}&clickref=${encodeURIComponent(clickref)}`;
-}
-
-/**
- * ECOS's color-match page with its form opened and filled in for one color. Any
- * cm_ parameter opens the form, and a color with no number leaves that field out.
- * cm_number is the number as the brand prints it, never a hex value.
- */
-function getEcosColorMatchUrl(info: SampleInfo): string {
-  const params = new URLSearchParams({ cm_brand: info.brandName, cm_name: info.colorName });
-  const code = info.colorNumber?.trim();
-  if (code) {
-    const printed = displayColorNumber(info.brandSlug, code);
-    params.set("cm_number", info.brandSlug === "sherwin-williams" ? `SW ${printed}` : printed);
-  }
-  return `https://ecospaints.net/color-matching?${params}`;
 }
 
 /**
@@ -178,18 +158,9 @@ export function getSampleLinks(info: SampleInfo): SampleLink[] {
     affiliate: true,
   });
 
-  // Head-color page bodies are frozen until 2026-11-27: delete this line after that date.
-  if (HEAD_COLOR_PUSH.includes(`${info.brandSlug}/${info.colorSlug}`)) return links;
-
-  // ECOS Paints free color match (Awin, 8%), added 2026-11-09. Last in the list,
-  // so never the hero CTA. The link opens ECOS's form with this color filled in.
-  // Kill rule: remove if it draws under 10 clicks in its first 30 days.
-  links.push({
-    label: `Have ECOS Paints match ${info.colorName}`,
-    url: getEcosAwinUrl(getEcosColorMatchUrl(info), "color-page"),
-    affiliate: true,
-    program: "ecos",
-  });
+  // ECOS Paints' color-match link was removed from color pages on 2026-12-12:
+  // 6 clicks and no sales in its first 30 days, under the 10-click kill rule.
+  // ECOS stays in the nursery color guide (getEcosAwinUrl, clickref "nursery-guide").
 
   return links;
 }
