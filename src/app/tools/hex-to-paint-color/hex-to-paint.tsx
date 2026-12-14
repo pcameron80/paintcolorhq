@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { closenessLabel } from "@/lib/closeness";
-import { formatLrv, hexToRgbString, lrvSourceLabel, parseColorInput } from "@/lib/color-input";
+import { formatLrv, hexToRgbString, parseColorInput } from "@/lib/color-input";
 import { trackToolEngagement } from "@/lib/analytics";
 import type { HexNearestBrandResult } from "@/lib/hex-nearest";
 
@@ -17,7 +17,6 @@ interface ApiResult {
     colorSlug: string;
     deltaE: number;
     lrv: number | null;
-    lrvSource: "manufacturer" | "computed" | null;
   } | null;
 }
 
@@ -36,7 +35,6 @@ function fromApi(results: ApiResult[]): HexNearestBrandResult[] {
           hex: r.match.hex,
           deltaE: r.match.deltaE,
           lrv: r.match.lrv,
-          lrvSource: r.match.lrvSource,
         }
       : null,
   }));
@@ -191,9 +189,6 @@ export function HexToPaint({
                   <span className="hidden sm:block text-sm text-on-surface">{closenessLabel(match.deltaE)}</span>
                   <span className="hidden sm:block text-right text-sm text-on-surface">
                     {formatLrv(match.lrv) ?? "n/a"}
-                    {lrvSourceLabel(match.lrv, match.lrvSource) && (
-                      <span className="block text-[11px] text-on-surface-variant">{lrvSourceLabel(match.lrv, match.lrvSource)}</span>
-                    )}
                   </span>
                 </Link>
               ) : (

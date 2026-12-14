@@ -6,14 +6,14 @@ const FAMILIES = ["white", "gray", "blue"];
 
 test("defaults: all four brands, full range, highest first", () => {
   assert.deepEqual(parseLrvFilters({}, FAMILIES), {
-    brand: null, family: null, min: 0, max: 100, sort: "high", publishedOnly: false,
+    brand: null, family: null, min: 0, max: 100, sort: "high",
   });
 });
 
 test("reads valid filters", () => {
   assert.deepEqual(
-    parseLrvFilters({ brand: "behr", family: "white", min: "85", max: "94.5", sort: "low", published: "1" }, FAMILIES),
-    { brand: "behr", family: "white", min: 85, max: 94.5, sort: "low", publishedOnly: true },
+    parseLrvFilters({ brand: "behr", family: "white", min: "85", max: "94.5", sort: "low" }, FAMILIES),
+    { brand: "behr", family: "white", min: 85, max: 94.5, sort: "low" },
   );
 });
 

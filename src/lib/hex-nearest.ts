@@ -2,7 +2,6 @@ import { supabase } from "@/lib/supabase";
 import { getAllBrands } from "@/lib/queries";
 import { hexToRgb, rgbToLab, deltaE2000 } from "@/lib/color-utils";
 import type { Lab } from "@/lib/color-utils";
-import type { LrvSourceLabel } from "@/lib/color-input";
 
 // The closest CURRENT color in each brand for one hex. Backs the
 // /tools/hex-to-paint-color page and /api/hex-nearest.
@@ -15,10 +14,6 @@ import type { LrvSourceLabel } from "@/lib/color-input";
 // Until migration 015 is applied the v2 RPC 404s (PGRST202). Then this falls
 // back to v1, refines a larger pool, and reads availability for the top few
 // per brand in one extra query so the result is still current colors only.
-//
-// LRV source (migration 017 colors.lrv_source) is read in one batched query
-// for the 13 winners. Before 017 is applied the column does not exist (42703);
-// the source is then left unknown and the UI shows the LRV with no label.
 
 export interface HexNearestMatch {
   brandName: string;
@@ -30,7 +25,6 @@ export interface HexNearestMatch {
   hex: string;
   deltaE: number;
   lrv: number | null;
-  lrvSource: LrvSourceLabel;
 }
 
 export interface HexNearestBrandResult {
@@ -88,10 +82,9 @@ interface Scored {
   deltaE: number;
 }
 
-// Module-scoped capability flags: once a call proves the v2 RPC or the
-// lrv_source column is missing, stop asking for it in this instance.
+// Module-scoped capability flag: once a call proves the v2 RPC is missing,
+// stop asking for it in this instance.
 let v2Missing = false;
-let lrvSourceMissing = false;
 
 function num(value: number | string | null | undefined): number | null {
   if (value == null) return null;
@@ -132,42 +125,18 @@ function isMissingFunction(error: unknown): boolean {
   return code === "PGRST202" || code === "42883";
 }
 
-function isMissingColumn(error: unknown): boolean {
-  return (error as { code?: string } | null)?.code === "42703";
-}
-
-interface ColorMeta {
-  availability: string | null;
-  lrvSource: LrvSourceLabel;
-}
-
-async function readMeta(ids: string[]): Promise<Map<string, ColorMeta>> {
-  const out = new Map<string, ColorMeta>();
+// v1 fallback only: the v1 RPC returns every availability, so read it for the
+// shortlisted ids in one query.
+async function readAvailability(ids: string[]): Promise<Map<string, string | null>> {
+  const out = new Map<string, string | null>();
   if (ids.length === 0) return out;
-  const unique = [...new Set(ids)];
-
-  if (!lrvSourceMissing) {
-    const { data, error } = await supabase.from("colors").select("id, availability, lrv_source").in("id", unique);
-    if (!error) {
-      for (const r of (data ?? []) as { id: string; availability: string | null; lrv_source: string | null }[]) {
-        const src = r.lrv_source === "manufacturer" || r.lrv_source === "computed" ? r.lrv_source : null;
-        out.set(r.id, { availability: r.availability, lrvSource: src });
-      }
-      return out;
-    }
-    if (!isMissingColumn(error)) throw error;
-    lrvSourceMissing = true;
-  }
-
-  const { data, error } = await supabase.from("colors").select("id, availability").in("id", unique);
+  const { data, error } = await supabase.from("colors").select("id, availability").in("id", [...new Set(ids)]);
   if (error) throw error;
-  for (const r of (data ?? []) as { id: string; availability: string | null }[]) {
-    out.set(r.id, { availability: r.availability, lrvSource: null });
-  }
+  for (const r of (data ?? []) as { id: string; availability: string | null }[]) out.set(r.id, r.availability);
   return out;
 }
 
-function toMatch(s: Scored, meta: ColorMeta | undefined): HexNearestMatch {
+function toMatch(s: Scored): HexNearestMatch {
   return {
     brandName: s.row.brand_name,
     brandSlug: s.row.brand_slug,
@@ -178,7 +147,6 @@ function toMatch(s: Scored, meta: ColorMeta | undefined): HexNearestMatch {
     hex: s.row.hex,
     deltaE: Number(s.deltaE.toFixed(2)),
     lrv: num(s.row.lrv),
-    lrvSource: meta?.lrvSource ?? null,
   };
 }
 
@@ -216,25 +184,24 @@ export async function findNearestPerBrand(hex: string): Promise<HexNearestBrandR
   if (pools) {
     // v2 path: every row is already current, the winner is the top CIEDE2000.
     const winners = pools.map((rows) => score(input, rows)[0] ?? null);
-    const meta = await readMeta(winners.filter((w): w is Scored => w != null).map((w) => w.row.id));
     return brands.map((br, i) => ({
       brandName: br.name,
       brandSlug: br.slug,
-      match: winners[i] ? toMatch(winners[i]!, meta.get(winners[i]!.row.id)) : null,
+      match: winners[i] ? toMatch(winners[i]!) : null,
     }));
   }
 
   // v1 fallback: refine, then check availability for the top few per brand.
   const v1 = await Promise.all(brands.map((br) => poolFor(input, br.slug, "v1")));
   const shortlists = v1.map((rows) => score(input, rows).slice(0, FALLBACK_CHECK));
-  const meta = await readMeta(shortlists.flat().map((s) => s.row.id));
+  const availability = await readAvailability(shortlists.flat().map((s) => s.row.id));
   return brands.map((br, i) => {
     // A color with no availability value predates migration 012 and is current.
-    const best = shortlists[i].find((s) => (meta.get(s.row.id)?.availability ?? "current") === "current");
+    const best = shortlists[i].find((s) => (availability.get(s.row.id) ?? "current") === "current");
     return {
       brandName: br.name,
       brandSlug: br.slug,
-      match: best ? toMatch(best, meta.get(best.row.id)) : null,
+      match: best ? toMatch(best) : null,
     };
   });
 }

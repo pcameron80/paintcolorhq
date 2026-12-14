@@ -1,15 +1,9 @@
 import { supabase } from "@/lib/supabase";
 import { getAllBrands } from "@/lib/queries";
-import type { LrvSourceLabel } from "@/lib/color-input";
 
 // Data for /tools/lrv-finder: current colors from the four brands whose LRVs
-// we hold as manufacturer-published values (MP-50 chain), filtered by LRV
+// we hold as manufacturer-published values, filtered by LRV
 // range, brand and family.
-//
-// lrv_source comes from migration 017. Until it is applied the column does
-// not exist (42703); the query is retried without it, sources are unknown,
-// and `sourceKnown` is false so the page hides the published-only filter and
-// prints no Published/Estimated label rather than guess.
 
 export const LRV_FINDER_BRANDS = [
   { slug: "sherwin-williams", name: "Sherwin-Williams" },
@@ -31,7 +25,6 @@ export interface LrvFilters {
   min: number; // inclusive, 0-100
   max: number; // inclusive, 0-100
   sort: "high" | "low";
-  publishedOnly: boolean;
 }
 
 export interface LrvFinderColor {
@@ -41,7 +34,6 @@ export interface LrvFinderColor {
   hex: string;
   colorNumber: string | null;
   lrv: number;
-  lrvSource: LrvSourceLabel;
   family: string | null;
   brandName: string;
   brandSlug: string;
@@ -50,7 +42,6 @@ export interface LrvFinderColor {
 export interface LrvFinderResult {
   colors: LrvFinderColor[];
   total: number;
-  sourceKnown: boolean;
 }
 
 function clampLrv(raw: string | undefined, fallback: number): number {
@@ -76,7 +67,6 @@ export function parseLrvFilters(
     min,
     max,
     sort: params.sort === "low" ? "low" : "high",
-    publishedOnly: params.published === "1",
   };
 }
 
@@ -87,50 +77,34 @@ interface Row {
   hex: string;
   color_number: string | null;
   lrv: number | string;
-  lrv_source?: string | null;
   color_family: string | null;
   brand: { name: string; slug: string } | { name: string; slug: string }[] | null;
 }
-
-let lrvSourceMissing = false;
 
 export async function findColorsByLrv(filters: LrvFilters): Promise<LrvFinderResult> {
   const brands = await getAllBrands();
   const wanted = filters.brand ? [filters.brand] : LRV_FINDER_BRANDS.map((b) => b.slug as string);
   const brandIds = brands.filter((b) => wanted.includes(b.slug)).map((b) => b.id);
-  if (brandIds.length === 0) return { colors: [], total: 0, sourceKnown: !lrvSourceMissing };
+  if (brandIds.length === 0) return { colors: [], total: 0 };
 
-  const run = (withSource: boolean) => {
-    const fields = `id, name, slug, hex, color_number, lrv, ${withSource ? "lrv_source, " : ""}color_family, brand:brand_id (name, slug)`;
-    let q = supabase
-      .from("colors")
-      .select(fields, { count: "exact" })
-      .in("brand_id", brandIds)
-      .eq("availability", "current")
-      .not("lrv", "is", null)
-      .gte("lrv", filters.min)
-      .lte("lrv", filters.max);
-    if (filters.family) q = q.eq("color_family", filters.family);
-    if (withSource && filters.publishedOnly) q = q.eq("lrv_source", "manufacturer");
-    return q
-      .order("lrv", { ascending: filters.sort === "low" })
-      .order("name")
-      .order("id")
-      .limit(FETCH_LIMIT);
-  };
-
-  let sourceKnown = !lrvSourceMissing;
-  let { data, error, count } = await run(sourceKnown);
-  if (error && sourceKnown && (error as { code?: string }).code === "42703") {
-    lrvSourceMissing = true;
-    sourceKnown = false;
-    ({ data, error, count } = await run(false));
-  }
+  let q = supabase
+    .from("colors")
+    .select("id, name, slug, hex, color_number, lrv, color_family, brand:brand_id (name, slug)", { count: "exact" })
+    .in("brand_id", brandIds)
+    .eq("availability", "current")
+    .not("lrv", "is", null)
+    .gte("lrv", filters.min)
+    .lte("lrv", filters.max);
+  if (filters.family) q = q.eq("color_family", filters.family);
+  const { data, error, count } = await q
+    .order("lrv", { ascending: filters.sort === "low" })
+    .order("name")
+    .order("id")
+    .limit(FETCH_LIMIT);
   if (error) throw error;
 
   const all = ((data ?? []) as unknown as Row[]).map((r): LrvFinderColor => {
     const brand = Array.isArray(r.brand) ? r.brand[0] : r.brand;
-    const src = r.lrv_source === "manufacturer" || r.lrv_source === "computed" ? r.lrv_source : null;
     return {
       id: r.id,
       name: r.name,
@@ -138,7 +112,6 @@ export async function findColorsByLrv(filters: LrvFilters): Promise<LrvFinderRes
       hex: r.hex,
       colorNumber: r.color_number,
       lrv: Number(r.lrv),
-      lrvSource: sourceKnown ? src : null,
       family: r.color_family,
       brandName: brand?.name ?? "",
       brandSlug: brand?.slug ?? "",
@@ -157,5 +130,5 @@ export async function findColorsByLrv(filters: LrvFilters): Promise<LrvFinderRes
     if (colors.length === LRV_FINDER_LIMIT) break;
   }
 
-  return { colors, total: count ?? colors.length, sourceKnown };
+  return { colors, total: count ?? colors.length };
 }

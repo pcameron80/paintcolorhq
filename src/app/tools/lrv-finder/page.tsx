@@ -6,7 +6,7 @@ import { AdSenseScript } from "@/components/adsense-script";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { TrackToolOpen } from "@/components/track-tool-open";
 import { getAllColorFamilies } from "@/lib/queries";
-import { formatLrv, lrvSourceLabel } from "@/lib/color-input";
+import { formatLrv } from "@/lib/color-input";
 import {
   findColorsByLrv,
   parseLrvFilters,
@@ -58,7 +58,6 @@ function presetHref(p: (typeof PRESETS)[number], f: LrvFilters): string {
   q.set("min", String(p.min));
   q.set("max", String(p.max));
   if (p.sort) q.set("sort", p.sort);
-  if (f.publishedOnly) q.set("published", "1");
   return `/tools/lrv-finder?${q.toString()}`;
 }
 
@@ -77,7 +76,7 @@ const FAQ = [
   },
   {
     q: "Where do these LRV values come from?",
-    a: "Values marked Published match the LRV the manufacturer lists for that color. Values marked Estimated are calculated from the color's hex value and can differ from the manufacturer's figure. The finder covers current Sherwin-Williams, Benjamin Moore, Behr and Dutch Boy colors.",
+    a: "The finder covers current Sherwin-Williams, Benjamin Moore, Behr and Dutch Boy colors, the four brands whose manufacturer-published LRVs we hold. A few stored values are still calculated from the color's hex value and can differ slightly from the manufacturer's figure, so confirm on the brand's own chip before you choose a trim white or a ceiling color.",
   },
   {
     q: "Why does LRV matter for trim and walls?",
@@ -94,7 +93,7 @@ export default async function LrvFinderPage({ searchParams }: Props) {
   const params = flatten(await searchParams);
   const families = await getAllColorFamilies();
   const filters = parseLrvFilters(params, families.map((f) => f.slug));
-  const { colors, total, sourceKnown } = await findColorsByLrv(filters);
+  const { colors, total } = await findColorsByLrv(filters);
   const familyName = new Map(families.map((f) => [f.slug, f.name]));
 
   const selectClass =
@@ -177,12 +176,6 @@ export default async function LrvFinderPage({ searchParams }: Props) {
               </select>
             </label>
             <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
-              {sourceKnown && (
-                <label className="flex items-center gap-2 text-sm text-on-surface">
-                  <input type="checkbox" name="published" value="1" defaultChecked={filters.publishedOnly} className="h-4 w-4" />
-                  Published values only
-                </label>
-              )}
               <button type="submit" className="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:opacity-90">
                 Show colors
               </button>
@@ -210,7 +203,6 @@ export default async function LrvFinderPage({ searchParams }: Props) {
           {colors.length > 0 && (
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {colors.map((c) => {
-                const source = lrvSourceLabel(c.lrv, c.lrvSource);
                 return (
                   <li key={c.id}>
                     <Link
@@ -226,7 +218,7 @@ export default async function LrvFinderPage({ searchParams }: Props) {
                       </span>
                       <span className="shrink-0 text-right">
                         <span className="block font-headline text-xl font-bold text-on-surface">{formatLrv(c.lrv)}</span>
-                        <span className="block text-[11px] text-on-surface-variant">{source ? `LRV, ${source.toLowerCase()}` : "LRV"}</span>
+                        <span className="block text-[11px] text-on-surface-variant">LRV</span>
                       </span>
                     </Link>
                   </li>

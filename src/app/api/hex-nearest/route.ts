@@ -51,7 +51,6 @@ export async function GET(request: NextRequest) {
           deltaE: match.deltaE,
           closeness: closenessLabel(match.deltaE),
           lrv: match.lrv,
-          lrvSource: match.lrvSource,
         }
       : null,
   }));

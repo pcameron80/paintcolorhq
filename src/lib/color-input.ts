@@ -34,8 +34,6 @@ export function hexToRgbString(hex: string): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export type LrvSourceLabel = "manufacturer" | "computed" | null;
-
 /**
  * LRV for display: one decimal, trailing ".0" dropped (92.6, 90, 8.4).
  * Returns null when there is no LRV.
@@ -46,20 +44,4 @@ export function formatLrv(lrv: number | string | null | undefined): string | nul
   if (!Number.isFinite(n)) return null;
   const rounded = Math.round(n * 10) / 10;
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-}
-
-/**
- * Short label for where an LRV came from (migration 017 colors.lrv_source).
- * A NULL LRV gets no label whatever lrv_source says (migration 017 NULL
- * contract). An unknown source (column not yet applied) also gets no label,
- * so a published value is never mislabeled as an estimate.
- */
-export function lrvSourceLabel(
-  lrv: number | string | null | undefined,
-  source: LrvSourceLabel | undefined,
-): "Published" | "Estimated" | null {
-  if (formatLrv(lrv) == null) return null;
-  if (source === "manufacturer") return "Published";
-  if (source === "computed") return "Estimated";
-  return null;
 }

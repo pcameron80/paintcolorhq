@@ -6,12 +6,13 @@ import { AdSenseScript } from "@/components/adsense-script";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { findNearestPerBrand } from "@/lib/hex-nearest";
 import { parseColorInput } from "@/lib/color-input";
+import { moreBrands } from "@/lib/site-facts";
 import { HexToPaint } from "./hex-to-paint";
 
 const PAGE_URL = "https://www.paintcolorhq.com/tools/hex-to-paint-color";
 const TITLE = "Hex to Paint Color: Match a Hex or RGB Code to 13 Paint Brands";
 const DESCRIPTION =
-  "Enter a hex or RGB code and get the closest current paint color from Sherwin-Williams, Benjamin Moore, Behr and 10 more brands, with closeness and LRV.";
+  `Enter a hex or RGB code and get the closest current paint color from Sherwin-Williams, Benjamin Moore, Behr and ${moreBrands(3)} more brands, with closeness and LRV.`;
 
 // The server-rendered example: a warm mid-gray, the kind of screen color a
 // designer hands over for a wall.
@@ -56,7 +57,7 @@ const FAQ = [
   },
   {
     q: "What does the LRV column mean?",
-    a: "LRV, or light reflectance value, is the share of light a paint reflects, from 0 for black to 100 for pure white. It tells you how light the color will feel in a room. Values marked Published come from the manufacturer; values marked Estimated are calculated from the color's hex value.",
+    a: "LRV, or light reflectance value, is the share of light a paint reflects, from 0 for black to 100 for pure white. It tells you how light the color will feel in a room. Where a brand publishes an LRV we show its figure, and a few stored values are still calculated from the color's hex value, so treat LRV as a guide and check the manufacturer's chip.",
   },
   {
     q: "Are retired colors included?",
