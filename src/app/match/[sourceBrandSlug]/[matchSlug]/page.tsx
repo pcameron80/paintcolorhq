@@ -164,7 +164,7 @@ export default async function MatchPage({ params }: PageProps) {
   // the color page's shoppingCtas: Samplize sample first (only when a live product
   // page is confirmed), then the brand's affiliate big-box if it has one, else its
   // own color page. Each placement gets its own Samplize sid so CJ Insights can
-  // tell these clicks from color-page ones. Amazon and ECOS links are not used here.
+  // tell these clicks from color-page ones. Amazon links are not used here.
   const matched = bestMatch.match_color;
   const sampleLinks = getSampleLinks({
     brandSlug: matched.brand.slug, colorSlug: matched.slug, brandName: targetBrand.name, colorName: matched.name,
