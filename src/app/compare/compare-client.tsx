@@ -264,7 +264,7 @@ function ColorSearchInput({
         onKeyDown={handleKeyDown}
         onFocus={() => { if (results.length > 0) setOpen(true); }}
         placeholder="Search by name, number, or hex..."
-        className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+        className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-outline focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
       />
       <div role="status" aria-live="polite" className="sr-only">{announcement}</div>
 
@@ -532,9 +532,9 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
       {otherPairs.length > 0 && (
         <div className="mt-12">
           <h2 className="font-headline text-2xl font-bold tracking-tight text-on-surface">
-            {color1 && color2 ? "Other popular comparisons" : "Popular comparisons"}
+            {color1 && color2 ? "More comparisons to try" : "Comparisons to try"}
           </h2>
-          <p className="mt-2 mb-6 text-sm text-on-surface-variant">Colors people often decide between. Open one to see the side-by-side verdict.</p>
+          <p className="mt-2 mb-6 text-sm text-on-surface-variant">Open one to see the side-by-side verdict.</p>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {otherPairs.map(([a, b]) => (
               <li key={`${a.id}-${b.id}`}>

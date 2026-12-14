@@ -4,6 +4,9 @@
 // elements and classes more than doubled the page weight (Behr has ~5,700
 // colors). Plain <a>, not next/link, so the page does not prefetch thousands.
 
+import { Fragment, type ReactNode } from "react";
+import { adBeforeGroup } from "@/lib/a-z-ad";
+
 interface IndexColor {
   name: string;
   slug: string;
@@ -20,7 +23,9 @@ function letterOf(name: string): string {
 
 const anchorOf = (l: string) => (l === "#" ? "other" : l.toLowerCase());
 
-export function BrandColorIndex({ brandSlug, colors }: { brandSlug: string; colors: IndexColor[] }) {
+// `ad` is the page's one ad unit: before the middle letter on long lists,
+// after the list on short ones (adBeforeGroup), never two in a row.
+export function BrandColorIndex({ brandSlug, colors, ad }: { brandSlug: string; colors: IndexColor[]; ad?: ReactNode }) {
   // A name shared by two colors gets its number, so each link is distinct.
   const nameCount = new Map<string, number>();
   for (const c of colors) nameCount.set(c.name, (nameCount.get(c.name) ?? 0) + 1);
@@ -32,6 +37,7 @@ export function BrandColorIndex({ brandSlug, colors }: { brandSlug: string; colo
     groups.get(l)!.push(c);
   }
   const letters = [...groups.keys()].sort((a, b) => (a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b)));
+  const adAt = ad ? adBeforeGroup(letters.map((l) => groups.get(l)!.length)) : -1;
 
   return (
     <section className="px-6 md:px-12 pb-20">
@@ -44,8 +50,10 @@ export function BrandColorIndex({ brandSlug, colors }: { brandSlug: string; colo
           ))}
         </nav>
         <div className="space-y-10">
-          {letters.map((l) => (
-            <div key={l} id={anchorOf(l)} className="scroll-mt-32">
+          {letters.map((l, i) => (
+            <Fragment key={l}>
+            {i === adAt && ad}
+            <div id={anchorOf(l)} className="scroll-mt-32">
               <h2 className="font-headline text-2xl font-bold text-on-surface border-b border-outline-variant/20 pb-2">
                 {l === "#" ? "Numbers and symbols" : l} <span className="ml-1 text-sm font-normal text-on-surface-variant">({groups.get(l)!.length})</span>
               </h2>
@@ -59,7 +67,9 @@ export function BrandColorIndex({ brandSlug, colors }: { brandSlug: string; colo
                 }}
               />
             </div>
+            </Fragment>
           ))}
+          {ad && adAt === -1 && ad}
         </div>
       </div>
     </section>

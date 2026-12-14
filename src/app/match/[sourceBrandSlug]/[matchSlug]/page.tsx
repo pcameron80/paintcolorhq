@@ -1,10 +1,10 @@
+import { AdUnit } from "@/components/ad-unit";
 import { extractVariantSuffix, isMatchIndexable } from "@/lib/indexing";
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getBrandBySlug } from "@/lib/queries";
 import sitemapSnapshot from "@/generated/sitemap.json";
@@ -14,6 +14,8 @@ import { affiliatizeRetailer, getSampleLinks, getSamplizeProductLink } from "@/l
 import { getRetailerLinks, isAffiliateRetailer } from "@/lib/retailer-links";
 import { formatLrv, lrvGapSentence, lrvLightnessGap, usableLrv } from "@/lib/lrv-gap";
 import { isMatchTitleTestPair, matchTestDescription, matchTestTitle } from "@/lib/match-title-test";
+import { urbanist } from "@/lib/redesign-font";
+import "@/app/redesign.css";
 
 export const revalidate = 2592000; // 30d — static color/match/brand data; redeploys pick up data changes
 
@@ -204,6 +206,7 @@ export default async function MatchPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-surface">
       <Header />
+      <div className={`pch-color ${urbanist.variable}`}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.paintcolorhq.com" },
         { "@type": "ListItem", position: 2, name: sourceColor.name, item: `https://www.paintcolorhq.com/colors/${sourceColor.brand.slug}/${sourceColor.slug}` },
@@ -317,6 +320,10 @@ export default async function MatchPage({ params }: PageProps) {
               </Link>
             </div>
 
+            {/* The page's one ad: right under the result (the two swatches), so it
+                shows without much scrolling. */}
+            <AdUnit slot="matchAfterResult" inline className="mb-12" />
+
             {/* Methodology — gives match pages real, extractable prose (they were
                 ~70 words to content/AI extractors) grounded in the actual pair. */}
             <article id="match-methodology" className="max-w-3xl mb-12 text-on-surface-variant leading-relaxed">
@@ -397,7 +404,7 @@ export default async function MatchPage({ params }: PageProps) {
       </main>
 
       <TrackPage eventName="page_view_enriched" params={{ page_type: "match", source_brand: sourceColor.brand.name, target_brand: targetBrand.name }} />
-      <AdSenseScript />
+      </div>
       <Footer />
     </div>
   );

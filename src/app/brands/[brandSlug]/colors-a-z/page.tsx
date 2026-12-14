@@ -5,6 +5,7 @@ import { unstable_cache } from "next/cache";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BrandColorIndex } from "@/components/brand-color-index";
+import { AdUnit } from "@/components/ad-unit";
 import { TrackPage } from "@/components/track-page";
 import { getBrandBySlug, getAllBrands, getBrandColorIndex } from "@/lib/queries";
 import { getBrandContent } from "@/lib/brand-content";
@@ -91,7 +92,7 @@ export default async function BrandColorsAtoZPage({ params }: PageProps) {
           </p>
         </div>
       </section>
-      <BrandColorIndex brandSlug={brandSlug} colors={colors} />
+      <BrandColorIndex brandSlug={brandSlug} colors={colors} ad={<AdUnit slot="brandAtoZ" inline />} />
       </main>
       <Footer />
     </div>

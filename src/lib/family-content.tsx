@@ -11,15 +11,15 @@ const content: Record<string, FamilyContent> = {
     intro: (
       <div className="mt-4 space-y-3 text-gray-700 leading-relaxed">
         <p>
-          White is the most popular paint color category — and the hardest to get right. Every white
+          White is the hardest paint color category to get right. Every white
           has an undertone: warm whites lean cream or yellow, cool whites lean blue or gray, and true
           whites sit in between. The wrong white against your trim, tile, or countertops creates a
           jarring clash that&apos;s hard to pinpoint but easy to feel.
         </p>
         <p>
-          Designer favorites like Benjamin Moore White Dove (soft, slightly warm), Sherwin-Williams Pure White (warm),
-          and Benjamin Moore Chantilly Lace (crisp, close to neutral) dominate for good reason — they&apos;re
-          versatile across lighting conditions. Use the undertone filter below to narrow your search
+          Benjamin Moore White Dove (LRV 83, soft), Sherwin-Williams Pure White (LRV 84) and Benjamin
+          Moore Chantilly Lace (LRV 90, crisp) show the range: the higher the LRV, the brighter and
+          starker the white reads. Use the undertone filter below to narrow your search
           to warm, cool, or neutral whites.
         </p>
       </div>
@@ -34,7 +34,7 @@ const content: Record<string, FamilyContent> = {
           <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">
             definitive white paint guide
           </Link>{" "}
-          for detailed breakdowns of every popular white, or use the{" "}
+          for detailed breakdowns of well-known whites, or use the{" "}
           <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link> to
           see the exact Delta E difference between any two whites.
         </p>
@@ -53,9 +53,8 @@ const content: Record<string, FamilyContent> = {
           beige).
         </p>
         <p>
-          The most popular grays today are warm — Sherwin-Williams Agreeable Gray and Benjamin Moore
-          Edgecomb Gray lead the pack because their brown undertones prevent the cold, sterile
-          feeling that pure grays can create. Filter by undertone below to find grays that match your
+          Sherwin-Williams Agreeable Gray (LRV 60) and Benjamin Moore Edgecomb Gray (LRV 63) are light
+          grays with a hint of beige, which keeps them from the cold feel of a pure gray. Filter by undertone below to find grays that match your
           room&apos;s lighting and style.
         </p>
       </div>
@@ -87,10 +86,9 @@ const content: Record<string, FamilyContent> = {
           sophisticated neutrals that work in virtually any room.
         </p>
         <p>
-          Popular picks include Benjamin Moore Hale Navy (deep and rich), Sherwin-Williams Sleepy Blue
-          (soft and calming), and Benjamin Moore Quiet Moments (a blue-green-gray chameleon). Navy
-          blues have been a top choice for front doors and cabinetry, while muted powder blues are
-          trending in bedrooms and nurseries.
+          Benjamin Moore Hale Navy is a deep navy, Sherwin-Williams Sleepy Blue a soft light blue, and
+          Benjamin Moore Quiet Moments a blue-green-gray. Navy is used for front doors and cabinetry,
+          and muted powder blues for bedrooms and nurseries.
         </p>
       </div>
     ),
@@ -120,9 +118,7 @@ const content: Record<string, FamilyContent> = {
       <div className="mt-4 space-y-3 text-gray-700 leading-relaxed">
         <p>
           Green has moved from accent color to main event in a lot of homes. From soft sage kitchens to deep forest
-          accent walls, every shade of green is surging in popularity. The movement is driven by
-          biophilic design — the idea that incorporating nature into interiors improves well-being.
-          Green connects a room to the outdoors without requiring a single plant.
+          accent walls, green covers a wide range of rooms. Green connects a room to the outdoors without requiring a single plant.
         </p>
         <p>
           Sage and muted greens like Benjamin Moore Saybrook Sage and Sherwin-Williams Softened Green
@@ -162,17 +158,14 @@ const content: Record<string, FamilyContent> = {
     intro: (
       <div className="mt-4 space-y-3 text-gray-700 leading-relaxed">
         <p>
-          Beige is back, and it never really left. After a decade of gray dominance, warm beige and
-          greige (gray-beige) tones have reclaimed their place as the go-to neutral for whole-home
-          color. Modern beiges are more sophisticated than the builder-beige of the 2000s: they&apos;re
-          warmer, more nuanced, and often carry subtle gray or taupe undertones that keep them feeling
-          current.
+          Beige and greige (gray-beige) are the warm neutrals used for whole-home color. Many current
+          beiges carry a gray or taupe undertone, which keeps them from the yellow cast of older
+          builder beige.
         </p>
         <p>
           Sherwin-Williams Accessible Beige and Benjamin Moore Edgecomb Gray (technically a greige)
-          are the two most popular warm neutrals in residential design. They work with virtually any
-          decor style, from farmhouse to modern, and adapt gracefully to different lighting
-          conditions.
+          are two well-known examples. Check either one against your floors and fixed finishes in both
+          daylight and lamplight before committing.
         </p>
       </div>
     ),
@@ -205,7 +198,7 @@ const content: Record<string, FamilyContent> = {
           aggressive or overly bright.
         </p>
         <p>
-          Popular warm reds include{" "}
+          Warm reds to compare include{" "}
           <Link href="/colors/sherwin-williams/fireworks-6867" className="text-brand-blue hover:underline">
             Sherwin-Williams Fireworks
           </Link>{" "}
@@ -213,7 +206,7 @@ const content: Record<string, FamilyContent> = {
           <Link href="/colors/benjamin-moore/caliente-af-290" className="text-brand-blue hover:underline">
             Benjamin Moore Caliente
           </Link>{" "}
-          (a designer favorite with warm depth), and{" "}
+          (a deep, warm red), and{" "}
           <Link href="/colors/behr/red-pepper-ppu2-02" className="text-brand-blue hover:underline">
             Behr Red Pepper
           </Link>{" "}
@@ -350,9 +343,8 @@ const content: Record<string, FamilyContent> = {
         <p>
           Purple occupies a unique space in home design — it can be soothing, dramatic, or playful
           depending on the shade. Light lavenders create dreamy, restful bedrooms. Deep plums and
-          eggplant tones add theatrical richness to dining rooms and libraries. And the increasingly
-          popular purple-grays serve as sophisticated alternatives to standard gray, adding depth
-          without being obviously purple.
+          eggplant tones suit dining rooms and libraries. Purple-grays work as an alternative to
+          standard gray, adding depth without being obviously purple.
         </p>
         <p>
           Benjamin Moore Shadow (a moody, near-black plum) makes a stunning accent wall.
@@ -457,7 +449,7 @@ const content: Record<string, FamilyContent> = {
           with your trim, cabinetry, or fixed finishes.
         </p>
         <p>
-          The most popular off-whites include{" "}
+          Well-known off-whites include{" "}
           <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">
             Benjamin Moore White Dove
           </Link>{" "}
@@ -486,7 +478,7 @@ const content: Record<string, FamilyContent> = {
           <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">
             white paint guide
           </Link>{" "}
-          for detailed breakdowns of every popular off-white, or use the{" "}
+          for detailed breakdowns of well-known off-whites, or use the{" "}
           <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link> to
           see how close two off-whites are. Our{" "}
           <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">
@@ -518,8 +510,8 @@ const content: Record<string, FamilyContent> = {
           <Link href="/colors/benjamin-moore/wrought-iron-2124-10" className="text-brand-blue hover:underline">
             Benjamin Moore Wrought Iron
           </Link>{" "}
-          is an extremely popular off-black with subtle charcoal warmth that&apos;s more forgiving
-          than a jet black. Black pairs with everything — it&apos;s the ultimate anchor for{" "}
+          is an off-black with a charcoal warmth that is more forgiving than a jet black. Black pairs
+          with almost anything, and anchors{" "}
           <Link href="/colors/family/white" className="text-brand-blue hover:underline">white</Link>,{" "}
           <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray</Link>, and
           any accent color.
@@ -616,7 +608,7 @@ const content: Record<string, FamilyContent> = {
           look that some lighter neutrals create.
         </p>
         <p>
-          Sherwin-Williams Whole Wheat is a popular mid-tone tan with golden warmth. Benjamin Moore
+          Sherwin-Williams Whole Wheat is a mid-tone tan with golden warmth. Benjamin Moore
           Bridgewater Tan offers a sandy, approachable neutral that works throughout an entire home.
           Behr Sculptor Clay bridges tan and terracotta for a southwestern-inspired palette. Tan
           colors pair beautifully with turquoise accents, warm wood floors, iron hardware, and
@@ -661,8 +653,8 @@ const content: Record<string, FamilyContent> = {
         </p>
         <p>
           These in-between colors are often the most versatile in your home. Sherwin-Williams
-          Agreeable Gray (the single most popular paint color in America) lives in this neutral
-          territory — it&apos;s a greige that shifts between gray and beige depending on the light.
+          Agreeable Gray (LRV 60) lives in this neutral territory: a greige that shifts between gray
+          and beige depending on the light.
           Benjamin Moore Revere Pewter offers similar chameleon-like flexibility. When you&apos;re
           painting an open floor plan, a whole-home neutral from this family keeps rooms connected
           while allowing individual spaces to express personality through accent colors, textiles,
@@ -752,7 +744,7 @@ const FAMILY_ANCHORS: Record<string, string> = {
   pink:
     "Today's pinks lean soft and grown-up: a barely-there blush like Benjamin Moore First Light (LRV 76) reads almost neutral rather than sweet.",
   "off-white":
-    "Off-whites carry a faint greige that keeps them from reading stark — Snowbound (LRV 83) and the softer Classic Gray (LRV 74) are the go-to's when a pure white feels too clinical.",
+    "Off-whites carry a faint greige that keeps them from reading stark. Snowbound (LRV 83) and the softer Classic Gray (LRV 74) are options when a pure white feels too clinical.",
   black:
     "Tricorn Black (LRV 3) is the true, neutral black for crisp trim and doors; a softer near-black like Behr Cracked Pepper (LRV 8) gives the same drama with a touch of warmth.",
   brown:
@@ -760,7 +752,7 @@ const FAMILY_ANCHORS: Record<string, string> = {
   tan:
     "A warm, classic tan like Benjamin Moore Manchester Tan (LRV 63) is the safe, light earth-tone that pairs with almost any wood or stone.",
   neutral:
-    "Agreeable Gray (LRV 60) is the most popular true-neutral greige in the US for a reason — it holds steady across north, south, and lamplight without committing to warm or cool.",
+    "Agreeable Gray (LRV 60) is a true-neutral greige that holds steady across north light, south light and lamplight without committing to warm or cool.",
 };
 
 export function getFamilyAnchor(slug: string): string | null {

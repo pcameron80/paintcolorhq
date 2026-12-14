@@ -71,12 +71,18 @@ const GTAG_INIT = `
   // Added 2026-11-08: 1280x1600 on any OS (a rendering crawler that reports no
   // browser or OS, so it cannot be firewalled safely) and Linux at 1536x960.
   // Windows at 1536x960 stays untagged because real laptops use that size.
+  // Added 2026-12-11: a phone fleet that reports 375x812 on every OS with a
+  // zeroed Chrome version. Real iOS Chrome sends a full version, iOS Safari has
+  // no Chrome token, and no other real Chrome uses that size. The firewall
+  // refuses its requests and GA4 still counts it. No backslashes in the regex:
+  // this template literal would strip them.
   var sr = screen.width + 'x' + screen.height;
   var ua = navigator.userAgent;
   var isBot = navigator.webdriver === true ||
     sr === '1280x1600' ||
     (/Windows/.test(ua) && ['1280x1200', '800x600', '600x800', '1600x1600'].indexOf(sr) !== -1) ||
-    (/Linux/.test(ua) && !/Android/.test(ua) && ['1440x900', '1536x960'].indexOf(sr) !== -1);
+    (/Linux/.test(ua) && !/Android/.test(ua) && ['1440x900', '1536x960'].indexOf(sr) !== -1) ||
+    (sr === '375x812' && /(Chrome|CriOS)[/][0-9]+[.]0[.]0[.]0/.test(ua));
   var trafficType = isInternal ? 'internal' : isBot ? 'bot' : null;
   gtag('config', 'G-056NR93JLK', trafficType ? { traffic_type: trafficType } : {});
 `;

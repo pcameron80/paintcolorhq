@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ad-unit";
 import { parseCatalogSearch, catalogCanonical, type CatalogSearch } from "@/lib/catalog-pagination";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -7,19 +8,22 @@ import { Footer } from "@/components/footer";
 import { ColorCard } from "@/components/color-card";
 import { BrandColorLibrary } from "@/components/brand-color-library";
 import { getBrandBySlug, getColorsBySlugList, getColorsByBrand, getAllBrands, getCrossBrandMatches } from "@/lib/queries";
-import { getCachedColorsByBrandCount, getBrandFamilyCounts, getBrandUndertoneCounts } from "@/lib/brand-count-cache";
+import { getCachedColorsByBrandCount, getBrandFamilyCounts, getBrandUndertoneCounts, getCachedBrandLrvRange } from "@/lib/brand-count-cache";
 import { RETIRED_MATCH_TOOLTIP } from "@/lib/availability";
 import { PREMIUM_ALTERNATIVES } from "@/lib/premium-alternatives";
 import { closenessLabel } from "@/lib/closeness";
 import { getBrandContent, BrandCotyNote } from "@/lib/brand-content";
 import { BRAND_ORG_DATA } from "@/lib/brand-org-data";
 import { POPULAR_COLOR_SLUGS, MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
-import { AdSenseScript } from "@/components/adsense-script";
 import { TrackPage } from "@/components/track-page";
 import { ColorLinkEnhancer } from "@/components/color-link-enhancer";
 import { matchPairsForBrand, type MatchPair } from "@/lib/match-pairs";
 import { getPostsByBrand } from "@/lib/blog-posts";
+import { BrandEntryPoints } from "@/components/brand-entry-points";
+import { brandLede, rankFamilies, mostViewedCandidates, mostViewedWindowLabel, pickMostViewed, brandCotyPicks } from "@/lib/brand-entry";
 import Image from "next/image";
+import { urbanist } from "@/lib/redesign-font";
+import "@/app/redesign.css";
 
 export const revalidate = 2592000; // 30d — static color/match/brand data; redeploys pick up data changes
 
@@ -33,7 +37,9 @@ interface PageProps {
   searchParams: Promise<CatalogSearch>;
 }
 
-const BRAND_TITLE_TEST = new Set(["sherwin-williams", "benjamin-moore"]);
+// Valspar added 2026-12-03 (Philip's OK on the 2026-11-26 Bing read): third
+// test brand, judged against the remaining controls for 4 weeks.
+const BRAND_TITLE_TEST = new Set(["sherwin-williams", "benjamin-moore", "valspar"]);
 
 const PER_PAGE = 60;
 
@@ -139,7 +145,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
 
   const unfiltered = !family && !undertone;
   const [colors, filteredCount, totalCount, popularColors, allBrands, familyCounts, undertoneCounts] = await Promise.all([
-    getColorsByBrand(brand.id, { limit: perPage, offset: (page - 1) * perPage, family, undertone }),
+    getColorsByBrand(brand.id, { limit: perPage, offset: (page - 1) * perPage, family, undertone, chart: true }),
     getCachedColorsByBrandCount(brand.id, { family, undertone }),
     getCachedColorsByBrandCount(brand.id),
     // Single batched query replaces N parallel getColorBySlug round-trips
@@ -193,6 +199,32 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     .filter((b): b is NonNullable<typeof b> => Boolean(b))
     .map((b) => ({ slug: b.slug, name: b.name }));
 
+  // Entry points above the library: page 1 unfiltered only, so the ~439
+  // paginated and filtered copies do not repeat them. Everything here is our
+  // own data (family counts, LRV range, Plausible views, the verified Color of
+  // the Year list); named collections are not in our data and are left out.
+  const entry = page === 1 && unfiltered;
+  const cotyPicks = entry ? brandCotyPicks(brandSlug) : [];
+  const [lrvRange, viewedCandidates, cotyColors] = entry
+    ? await Promise.all([
+        getCachedBrandLrvRange(brand.id),
+        getColorsBySlugList(brandSlug, mostViewedCandidates(brandSlug)),
+        getColorsBySlugList(brandSlug, cotyPicks.flatMap((c) => (c.pick.colorSlug ? [c.pick.colorSlug] : []))),
+      ])
+    : [null, [], []];
+  const mostViewed = entry ? pickMostViewed(mostViewedCandidates(brandSlug), viewedCandidates) : [];
+  const cotyTiles = cotyPicks.map(({ year, pick }) => ({
+    year,
+    name: pick.name,
+    code: pick.code,
+    colorSlug: pick.colorSlug,
+    hex: cotyColors.find((c) => c.slug === pick.colorSlug)?.hex ?? null,
+  }));
+  const familyTiles = entry
+    ? rankFamilies(familyCounts).map((f) => ({ ...f, hex: FAMILIES.find((x) => x.name === f.name)!.hex, border: FAMILIES.find((x) => x.name === f.name)!.border }))
+    : [];
+  const lede = entry ? brandLede({ brandName: brand.name, total: totalCount, lrv: lrvRange, families: rankFamilies(familyCounts) }) : "";
+
   // Hide chips that would lead to an empty listing; keep the active one so
   // its selected state still shows.
   const families = FAMILIES.filter((f) => f.name === family || (familyCounts[f.name] ?? 0) > 0);
@@ -209,18 +241,26 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
   const brandFaqs: { q: string; a: string }[] = [
     {
       q: `How many ${brand.name} paint colors are there?`,
-      a: `${brand.name} has ${totalCount.toLocaleString()} paint colors catalogued on Paint Color HQ, each with its exact hex code, RGB values, LRV (light reflectance value), and undertone. You can filter the full ${brand.name} color chart by color family or undertone, and open any color to see its closest cross-brand matches — the equivalent shade in Sherwin-Williams, Benjamin Moore, Behr, and other catalogued brands.`,
+      a: `${brand.name} has ${totalCount.toLocaleString()} paint colors catalogued on Paint Color HQ, each with its exact hex code, RGB values, LRV (light reflectance value), and undertone. You can filter the full ${brand.name} color chart by color family or undertone, and open any color to see its closest cross-brand matches: the equivalent shade in Sherwin-Williams, Benjamin Moore, Behr, and other catalogued brands.`,
     },
-    ...(popularColors.length >= 3
+    // No popularity claim without a source: page 1 names the colors with the
+    // most pageviews on this site (Plausible, our own traffic, not sales);
+    // other pages fall back to the curated well-known list, labeled as such.
+    ...(mostViewed.length >= 3
       ? [{
-          q: `What are the most popular ${brand.name} paint colors?`,
-          a: `Selected ${brand.name} colors on Paint Color HQ include ${popularColors.slice(0, 3).map((c) => c.name).join(", ")}. Each links to a detail page with its hex code, LRV, undertone, and the closest matching shades in other brands, so you can compare them side by side before you buy.`,
+          q: `Which ${brand.name} colors are viewed most on Paint Color HQ?`,
+          a: `From ${mostViewedWindowLabel()}, the most viewed ${brand.name} colors on Paint Color HQ were ${mostViewed.slice(0, 3).map((c) => c.name).join(", ")}. That ranking is our own page traffic, not sales data. Each color page lists its hex code, LRV, undertone and the closest matching shades in other brands.`,
         }]
-      : []),
+      : popularColors.length >= 3
+        ? [{
+            q: `Which ${brand.name} colors are a good place to start?`,
+            a: `Well-known ${brand.name} colors on Paint Color HQ include ${popularColors.slice(0, 3).map((c) => c.name).join(", ")}. Each links to a detail page with its hex code, LRV, undertone, and the closest matching shades in other brands, so you can compare them side by side before you buy.`,
+          }]
+        : []),
     ...(matchTargetNames.length >= 2
       ? [{
           q: `Can I match ${brand.name} colors to other brands?`,
-          a: `Yes — every ${brand.name} color has its closest equivalents in ${matchTargetNames.join(", ")}, and ${allBrands.length} brands in total, computed with the CIEDE2000 color-difference formula. That's the ISO standard for how similar two colors look to the human eye, rather than matching by name or code, so it's the reliable way to get a ${brand.name} look in whatever brand your local store carries.`,
+          a: `Yes. Every ${brand.name} color has its closest equivalents in ${matchTargetNames.join(", ")}, and ${allBrands.length} brands in total, computed with the CIEDE2000 color-difference formula. That's the ISO standard for how similar two colors look to the human eye, rather than matching by name or code, so it's the reliable way to get a ${brand.name} look in whatever brand your local store carries.`,
         }]
       : []),
   ];
@@ -230,9 +270,11 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
     <div className="min-h-screen bg-surface">
       <TrackPage eventName="page_view_enriched" params={{ page_type: "brand", color_brand: brandSlug }} />
       <Header />
+      <div className={`pch-color ${urbanist.variable}`}>
+      <main id="main-content">
 
       {/* Brand Hero */}
-      <section className="relative pt-24 px-6 md:px-12 py-20 overflow-hidden">
+      <section className="relative pt-24 px-6 md:px-12 pb-12 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <nav className="mb-8 text-sm text-on-surface-variant">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
@@ -255,7 +297,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
               </span>
             )}
           </h1>
-          <p className="text-lg text-on-surface-variant max-w-xl mb-10 leading-relaxed">{subtitle}</p>
+          <p className={`text-lg text-on-surface-variant max-w-xl leading-relaxed ${lede ? "mb-4" : "mb-10"}`}>{subtitle}</p>
+          {lede && <p className="text-base text-on-surface-variant max-w-xl mb-10 leading-relaxed">{lede}</p>}
           <div className="flex flex-wrap gap-4">
             <Link href="#colors" className="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-xl font-headline font-bold text-base shadow-lg shadow-primary/20">
               Explore Colors
@@ -279,11 +322,22 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         </div>
       </section>
 
+      {entry && (
+        <BrandEntryPoints
+          brandSlug={brandSlug}
+          brandName={brand.name}
+          mostViewed={mostViewed}
+          mostViewedWindow={mostViewedWindowLabel()}
+          coty={cotyTiles}
+          families={familyTiles}
+        />
+      )}
+
       {alternatives.length > 0 && (
         <section id="alternatives" className="pb-20 px-6 md:px-12 scroll-mt-20">
           <div className="max-w-7xl mx-auto">
             <h2 className="font-headline text-3xl font-bold tracking-tight text-on-surface">
-              Popular {brand.name} colors in other brands
+              Well-known {brand.name} colors in other brands
             </h2>
             <p className="mt-2 mb-8 text-on-surface-variant max-w-3xl leading-relaxed">
               The closest digital match to each color in {alternativeTargets.join(", ").replace(/, ([^,]*)$/, " and $1")}. Matches are calculated from color data, so confirm with a physical sample before you buy.
@@ -337,6 +391,10 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         </section>
       )}
 
+      {/* Under the brand's answer (its top alternatives), above the full chart.
+          The grid's own in-feed row sits 20 rows further down. */}
+      {alternatives.length > 0 && <AdUnit slot="brandAfterAlternatives" />}
+
       <section id="colors" className="py-24 px-6 md:px-12 bg-surface-container-low scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <div className="mb-10">
@@ -359,6 +417,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
           />
         </div>
       </section>
+
+      <AdUnit slot="brandAfterGrid" />
 
       {/* Editorial Content */}
       {brandContent?.intro && (
@@ -446,7 +506,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       {/* Crawlable server-rendered color library */}
 
 
-      {/* Popular Colors / Brand Details */}
+      {/* Brand details */}
       {brandContent?.details && (
         <section className="py-16 px-6 md:px-12 bg-tertiary-fixed">
           <div className="max-w-7xl mx-auto">
@@ -502,10 +562,13 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         );
       })()}
 
+      {/* Only when a section separates it from the after-grid unit. */}
+      {brandFaqs.length > 0 && (brandContent?.intro || brandContent?.details || matchTargets.length > 0) && <AdUnit slot="brandBeforeFaq" />}
+
       {/* FAQ — rendered visibly (JSON-LD-only FAQ gets ignored) + FAQPage schema below */}
       {brandFaqs.length > 0 && (
         <section className="max-w-4xl mx-auto px-6 md:px-12 py-16">
-          <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-8">{brand.name} colors — frequently asked</h2>
+          <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-8">{brand.name} colors FAQ</h2>
           <div className="space-y-3">
             {brandFaqs.map((f) => (
               <details key={f.q} className="group rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-5">
@@ -550,7 +613,8 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         })),
       }} />}
 
-      <AdSenseScript />
+      </main>
+      </div>
       <Footer />
     </div>
   );
