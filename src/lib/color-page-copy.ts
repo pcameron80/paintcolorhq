@@ -4,9 +4,9 @@
 // the page does.
 //
 // Every builder takes `isHead`. The 13 head colors (head-colors.ts) keep their
-// pre-MP-40 strings byte for byte until their read: the `isHead` branches below
-// are copies of the old page code, em dashes, "a estimated" and all. Do not
-// "fix" them; B-34 removes the guard.
+// pre-MP-40 wording: the `isHead` branches below are copies of the old page
+// code. Their read ended 2026-11-27, so punctuation and grammar fixes are fine;
+// B-34 removes the guard entirely.
 
 import { REVIEWED_COLOR_PAGES } from "./color-review";
 import { closenessLabelLower, closenessTier } from "./closeness";
@@ -134,7 +134,7 @@ export function buildColorFaq(color: ColorWithBrand, matches: CrossBrandMatchWit
     }
   }
   if (lrv != null) {
-    // Head-color pages keep the old "a estimated lightness value" sentence.
+    // Head-color pages keep their own shorter "lightness value" sentence.
     const dash = ", ";
     const lrvBand =
       lrv >= 70 ? `a light, reflective color that bounces plenty of light back into a room${dash}well-suited to north-facing spaces, hallways, and smaller rooms that need to feel brighter`
@@ -144,7 +144,7 @@ export function buildColorFaq(color: ColorWithBrand, matches: CrossBrandMatchWit
     faqItems.push({
       question: `What is the LRV of ${color.name}?`,
       answer: isHead
-        ? `${color.name} has a estimated lightness value of ${lrv.toFixed(1)}, on a scale where 0 is pure black and 100 is pure white. That makes it ${lrvBand}.`
+        ? `${color.name} has an estimated lightness value of ${lrv.toFixed(1)}, on a scale where 0 is pure black and 100 is pure white. That makes it ${lrvBand}.`
         : `${color.name} has an estimated light reflectance value (LRV) of ${lrv.toFixed(1)}, on a scale where 0 is pure black and 100 is pure white. That makes it ${lrvBand}.`,
     });
   }
