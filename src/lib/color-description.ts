@@ -144,7 +144,7 @@ function generateLegacyMetaDescription(color: ColorWithBrand): string {
   const compareTo = TOP_BRANDS_FOR_COMPARE.filter((b) => b.name !== color.brand.name).slice(0, 3).map((b) => b.name);
   const compareList = `${compareTo.join(", ")}, and 10 more`;
 
-  const result = `${color.brand.name} ${color.name}${colorNum} — ${family}${lrvPart}${undertonePart}. Compare matches across ${compareList}.`;
+  const result = `${color.brand.name} ${color.name}${colorNum}: ${family}${lrvPart}${undertonePart}. Compare matches across ${compareList}.`;
 
   if (result.length <= 160) return result;
   const trimmed = result.slice(0, 157);
