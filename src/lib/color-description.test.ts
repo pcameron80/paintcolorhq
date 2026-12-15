@@ -111,9 +111,9 @@ test("meta drops 'and N more' when nothing is left and names only brands with a 
   assert.doesNotMatch(none, /Compare matches across/);
 });
 
-test("meta uses a colon, not an em dash, and the legacy text keeps its dash", () => {
+test("meta uses a colon, not an em dash, and neither does the legacy text", () => {
   assert.doesNotMatch(generateMetaDescription(color(), perBrand(["Behr", 1])), /—/);
-  assert.match(generateMetaDescription(color(), [], { legacy: true }), /\(7029\) — gray, LRV 60, neutral undertone\. Compare matches across Benjamin Moore, Behr, PPG, and 10 more\./);
+  assert.match(generateMetaDescription(color(), [], { legacy: true }), /\(7029\): gray, LRV 60, neutral undertone\. Compare matches across Benjamin Moore, Behr, PPG, and 10 more\./);
 });
 
 test("capMeta keeps a description with former-name and variant suffixes at 160 or fewer", () => {

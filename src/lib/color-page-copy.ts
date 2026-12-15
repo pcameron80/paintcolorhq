@@ -4,9 +4,9 @@
 // the page does.
 //
 // Every builder takes `isHead`. The 13 head colors (head-colors.ts) keep their
-// pre-MP-40 strings byte for byte until their read: the `isHead` branches below
-// are copies of the old page code, em dashes, "a estimated" and all. Do not
-// "fix" them; B-34 removes the guard.
+// pre-MP-40 wording: the `isHead` branches below are copies of the old page
+// code. Their read ended 2026-11-27, so punctuation and grammar fixes are fine;
+// B-34 removes the guard entirely.
 
 import { REVIEWED_COLOR_PAGES } from "./color-review";
 import { closenessLabelLower, closenessTier } from "./closeness";
@@ -118,7 +118,7 @@ export function buildColorFaq(color: ColorWithBrand, matches: CrossBrandMatchWit
       const topList = matches.slice(0, 3).map((m) => `${m.match_color.name} by ${m.match_color.brand.name} (${closenessPhrase(Number(m.delta_e_score))})`).join(", ");
       faqItems.push({
         question,
-        answer: `The closest cross-brand equivalents to ${color.name} are ${topList} — the best options for getting ${color.name}'s look from a brand your local store carries. Confirm with a physical sample, since sheen and lighting shift the final result.`,
+        answer: `The closest cross-brand equivalents to ${color.name} are ${topList}, the best options for getting ${color.name}'s look from a brand your local store carries. Confirm with a physical sample, since sheen and lighting shift the final result.`,
       });
     } else {
       const picks = faqMatchPicks(matches);
@@ -134,9 +134,8 @@ export function buildColorFaq(color: ColorWithBrand, matches: CrossBrandMatchWit
     }
   }
   if (lrv != null) {
-    // Head-color pages keep the frozen pre-push wording (em dashes and the old
-    // "a estimated lightness value" sentence) until their read date.
-    const dash = isHead ? " — " : ", ";
+    // Head-color pages keep their own shorter "lightness value" sentence.
+    const dash = ", ";
     const lrvBand =
       lrv >= 70 ? `a light, reflective color that bounces plenty of light back into a room${dash}well-suited to north-facing spaces, hallways, and smaller rooms that need to feel brighter`
       : lrv >= 50 ? `a mid-light color${dash}bright enough for living areas yet soft enough for bedrooms, and adaptable across most lighting conditions`
@@ -145,7 +144,7 @@ export function buildColorFaq(color: ColorWithBrand, matches: CrossBrandMatchWit
     faqItems.push({
       question: `What is the LRV of ${color.name}?`,
       answer: isHead
-        ? `${color.name} has a estimated lightness value of ${lrv.toFixed(1)}, on a scale where 0 is pure black and 100 is pure white — that makes it ${lrvBand}.`
+        ? `${color.name} has an estimated lightness value of ${lrv.toFixed(1)}, on a scale where 0 is pure black and 100 is pure white. That makes it ${lrvBand}.`
         : `${color.name} has an estimated light reflectance value (LRV) of ${lrv.toFixed(1)}, on a scale where 0 is pure black and 100 is pure white. That makes it ${lrvBand}.`,
     });
   }
@@ -163,7 +162,7 @@ export function buildPinDescription(color: ColorWithBrand, isHead: boolean): str
   const familyHashtag = color.color_family
     ? ` #${color.color_family.toLowerCase().replace(/[^a-z0-9]/g, "")}paint`
     : "";
-  const dash = isHead ? " —" : ":";
+  const dash = ":";
   const code = isHead
     ? (color.color_number ? ` (${color.color_number})` : "")
     : (codeForCopy(color, false) ? ` (${displayColorNumber(color.brand.slug, color.color_number!)})` : "");

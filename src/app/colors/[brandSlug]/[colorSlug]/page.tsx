@@ -120,10 +120,9 @@ function isLightColor(hex: string): boolean {
   return l > 55;
 }
 
-// Descriptions use a colon, not an em dash; head-color pages keep the dash
-// during their push.
-async function resolveHarmonies(color: Awaited<ReturnType<typeof getColorBySlug>> & {}, legacy: boolean) {
-  const sep = legacy ? " \u2014 " : ": ";
+// Descriptions use a colon, not an em dash.
+async function resolveHarmonies(color: Awaited<ReturnType<typeof getColorBySlug>> & {}) {
+  const sep = ": ";
   const hex = color.hex;
   const [h, s, l] = hexToHsl(hex);
   const rawHarmonies = [
@@ -310,7 +309,7 @@ export default async function ColorPage({ params }: PageProps) {
         return { ...first, href };
       })()
     : null;
-  const harmonies = await resolveHarmonies(color, isHeadColor);
+  const harmonies = await resolveHarmonies(color);
   const light = compactMobile ? prefersDarkText(color.hex) : isLightColor(color.hex);
   const textClass = light ? "text-on-surface" : "text-on-primary";
   // Ordinary pages drop the muted tint and opacity: both failed 4.5:1 on mid-tones.
@@ -745,7 +744,7 @@ export default async function ColorPage({ params }: PageProps) {
       {moreFromFamily.length > 0 && color.color_family && (
         <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
           <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight">More {color.color_family} colors from other brands</h2>
-          <p className="mt-2 text-sm text-on-surface-variant">Cross-brand colors in the {color.color_family} family{isHeadColor ? " \u2014 " : ": "}useful when you want a similar look from a different brand.</p>
+          <p className="mt-2 text-sm text-on-surface-variant">Cross-brand colors in the {color.color_family} family: useful when you want a similar look from a different brand.</p>
           <div className={railClass}>
             {moreFromFamily.map((c) => <div key={c.id} className={railItemClass}><ColorCard name={c.name} hex={c.hex} brandName={c.brand.name} brandSlug={c.brand.slug} colorSlug={c.slug} colorNumber={c.color_number} /></div>)}
           </div>
@@ -760,7 +759,7 @@ export default async function ColorPage({ params }: PageProps) {
       {faqItems.length > 0 && (
         <section className={`bg-surface-container-low ${secPad} px-6 md:px-12`}>
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-8">{color.name}{isHeadColor ? " \u2014 " : ": "}Frequently Asked Questions</h2>
+            <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-8">{color.name}: Frequently Asked Questions</h2>
             <div className="space-y-4">
               {faqItems.map((item, i) => (
                 <details key={i} className="group bg-surface-container-lowest rounded-xl border border-outline-variant/10">
@@ -806,17 +805,17 @@ export default async function ColorPage({ params }: PageProps) {
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${compactMobile ? "gap-1 md:gap-6" : "gap-6"}`}>
           <Link href="/blog/how-to-find-perfect-color-match-across-brands" className={readCardClass}>
             <p className="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">How to Match Paint Colors Across Brands</p>
-            <p className={descClass + " leading-relaxed"}>The science behind Delta E and CIEDE2000{isHeadColor ? " \u2014 " : ": "}find a Behr equivalent of any Sherwin-Williams shade, or a Benjamin Moore alternative when your store is out of stock.</p>
+            <p className={descClass + " leading-relaxed"}>The science behind Delta E and CIEDE2000: find a Behr equivalent of any Sherwin-Williams shade, or a Benjamin Moore alternative when your store is out of stock.</p>
           </Link>
           {color.undertone ? (
             <Link href="/blog/understanding-paint-color-undertones" className={readCardClass}>
               <p className="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Understanding Paint Color Undertones</p>
-              <p className={descClass + " leading-relaxed"}>{isHeadColor ? <>Why {color.name}&apos;s {color.undertone.toLowerCase()} undertone matters more than its surface color — and how to read undertones in any paint chip.</> : "How to read undertones in any paint chip, and why they matter more than the surface color."}</p>
+              <p className={descClass + " leading-relaxed"}>{isHeadColor ? <>Why {color.name}&apos;s {color.undertone.toLowerCase()} undertone matters more than its surface color, and how to read undertones in any paint chip.</> : "How to read undertones in any paint chip, and why they matter more than the surface color."}</p>
             </Link>
           ) : (
             <Link href="/blog/paint-sheen-guide" className={readCardClass}>
               <p className="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Paint Sheen Guide</p>
-              <p className={descClass + " leading-relaxed"}>Flat, eggshell, satin, or semi-gloss{isHeadColor ? " \u2014 the" : ": the"} right finish for {color.name} depends on the room. Here&apos;s how to choose.</p>
+              <p className={descClass + " leading-relaxed"}>Flat, eggshell, satin, or semi-gloss: the right finish for {color.name} depends on the room. Here&apos;s how to choose.</p>
             </Link>
           )}
         </div>
