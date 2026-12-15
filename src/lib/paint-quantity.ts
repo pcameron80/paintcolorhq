@@ -130,3 +130,73 @@ export function roomSizeTable(sqftPerGal: number, ceilingSqftPerGal: number): Ro
     };
   });
 }
+
+/**
+ * The top of the interior wall range printed in the page's coverage answer
+ * (350 to 450 sq ft per gallon, one coat, smooth primed drywall). The low end
+ * is GENERIC_RATE.interior; the calculator always plans with the low end.
+ */
+export const INTERIOR_HIGH_SQFT_PER_GAL = 450;
+
+/** US liquid measures: 1 gallon is 3.785 liters; a square meter is 10.764 sq ft. */
+export const LITERS_PER_GALLON = 3.785411784;
+export const SQFT_PER_SQM = 10.7639104;
+
+export interface CanRow {
+  label: string;
+  gallons: number;
+  fluidOunces: number;
+  liters: number;
+  /** One coat, low and high end of the range, rounded to the nearest 5 sq ft. */
+  oneCoatLow: number;
+  oneCoatHigh: number;
+  /** Two coats at the planning (low) rate. */
+  twoCoatsLow: number;
+}
+
+const CAN_SIZES: Array<[string, number]> = [
+  ["Pint", 1 / 8],
+  ["Quart", 1 / 4],
+  ["Gallon", 1],
+  ["5-gallon pail", 5],
+];
+
+function round5(n: number): number {
+  return Math.round(n / 5) * 5;
+}
+
+/** Coverage per can size, from the same per-gallon range the page cites. */
+export function canSizeTable(lowSqftPerGal: number, highSqftPerGal: number): CanRow[] {
+  return CAN_SIZES.map(([label, gallons]) => ({
+    label,
+    gallons,
+    fluidOunces: Math.round(gallons * 128),
+    liters: Math.round(gallons * LITERS_PER_GALLON * 100) / 100,
+    oneCoatLow: round5(gallons * lowSqftPerGal),
+    oneCoatHigh: round5(gallons * highSqftPerGal),
+    twoCoatsLow: round5((gallons * lowSqftPerGal) / 2),
+  }));
+}
+
+/** Square meters per liter for a sq ft per gallon rate, to one decimal. */
+export function sqmPerLiter(sqftPerGal: number): number {
+  return Math.round((sqftPerGal / SQFT_PER_SQM / LITERS_PER_GALLON) * 10) / 10;
+}
+
+export interface AreaRow {
+  sqft: number;
+  oneCoat: string;
+  twoCoats: string;
+}
+
+/** Wall areas people search for by number ("how much paint for 1,500 sq ft"). */
+export const AREA_SIZES = [100, 250, 500, 1000, 1500, 2000];
+
+/** Cans to buy for a given paintable area, one and two coats. */
+export function areaTable(sqftPerGal: number): AreaRow[] {
+  return AREA_SIZES.map((sqft) => ({
+    sqft,
+    oneCoat: formatCans(gallonsAndQuarts(rawGallons(sqft, 1, sqftPerGal))),
+    twoCoats: formatCans(gallonsAndQuarts(rawGallons(sqft, 2, sqftPerGal))),
+  }));
+}
