@@ -74,3 +74,29 @@ test("every coverage row is sourced, dated and sane", () => {
   }
   assert.equal(formatRange(COVERAGE_PRODUCTS[0]), "350 to 400");
 });
+
+test("can sizes: quart, gallon and 5-gallon coverage at 350 to 450", async () => {
+  const { canSizeTable } = await import("./paint-quantity");
+  const rows = canSizeTable(350, 450);
+  const by = Object.fromEntries(rows.map((r) => [r.label, r]));
+  assert.deepEqual([by["Gallon"].oneCoatLow, by["Gallon"].oneCoatHigh, by["Gallon"].twoCoatsLow], [350, 450, 175]);
+  assert.deepEqual([by["Quart"].oneCoatLow, by["Quart"].oneCoatHigh, by["Quart"].fluidOunces], [90, 115, 32]);
+  assert.deepEqual([by["5-gallon pail"].oneCoatLow, by["5-gallon pail"].oneCoatHigh], [1750, 2250]);
+  assert.equal(by["Gallon"].liters, 3.79);
+  assert.equal(by["Pint"].fluidOunces, 16);
+});
+
+test("metric rate: 350 to 450 sq ft per gallon is 8.6 to 11.0 m2 per liter", async () => {
+  const { sqmPerLiter } = await import("./paint-quantity");
+  assert.equal(sqmPerLiter(350), 8.6);
+  assert.equal(sqmPerLiter(450), 11);
+});
+
+test("area table: 1,500 sq ft at 350 is 4 gallons + 2 quarts for one coat, 9 gallons for two", async () => {
+  const { areaTable } = await import("./paint-quantity");
+  const rows = areaTable(350);
+  const r1500 = rows.find((r) => r.sqft === 1500)!;
+  assert.equal(r1500.oneCoat, "4 gallons + 2 quarts");
+  assert.equal(r1500.twoCoats, "9 gallons");
+  assert.equal(rows.find((r) => r.sqft === 100)!.oneCoat, "2 quarts");
+});
