@@ -6758,9 +6758,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-benjamin-moore-bedroom-colors",
-    title: "The Best Benjamin Moore Bedroom Paint Colors (2026)",
+    title: "The Best Benjamin Moore Bedroom Paint Colors (2027)",
     date: "2026-08-14",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best Benjamin Moore bedroom paint colors (restful greiges, soft grays, muted blues and greens, plus a deep navy feature wall), each with its LRV and closest match.",
@@ -7031,9 +7031,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-sherwin-williams-bathroom-colors",
-    title: "The Best Sherwin-Williams Bathroom Paint Colors (2026)",
+    title: "The Best Sherwin-Williams Bathroom Paint Colors (2027)",
     date: "2026-08-07",
-    modifiedDate: "2026-11-08",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best Sherwin-Williams bathroom paint colors (spa-like greens and blues plus clean neutrals), each with its LRV and its closest cross-brand match.",
@@ -7108,9 +7108,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-black-paint-colors",
-    title: "The Best Black Paint Colors for Doors, Trim & Walls (2026)",
+    title: "The Best Black Paint Colors for Doors, Trim & Walls (2027)",
     date: "2026-07-31",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best black paint colors for front doors, trim, cabinets, and walls (true black, soft black, and blue-black), each with its LRV and closest cross-brand match.",
@@ -7208,8 +7208,8 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-beige-paint-colors",
-    modifiedDate: "2026-10-31",
-    title: "The Best Beige & Warm Neutral Paint Colors (2026)",
+    modifiedDate: "2026-12-15",
+    title: "The Best Beige & Warm Neutral Paint Colors (2027)",
     date: "2026-07-24",
     author: "Philip Cameron",
     excerpt:
@@ -7282,7 +7282,7 @@ const blogPosts: BlogPost[] = [
         <p className="mt-2 text-gray-700 leading-relaxed">
           The same limit applies. Of the five Benjamin Moore beiges here, Manchester Tan (HC-81) has a nearly identical match in the most other brands, 11, including Sherwin-Williams Warm Oats. Pale Oak, Bleeker Beige and Maritime White follow at 10 each.
         </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What color is replacing beige in 2026?</h3>
+        <h3 className="mt-6 text-xl font-semibold text-gray-900">What color is replacing beige in 2027?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
           The brands&apos; own picks do not name a new beige. Six of the seven 2027 Colors of the Year are deep colors at LRV 26 or below, from Dunn-Edwards <Link href="/colors/dunn-edwards/french-press-coffee-debn07" className="text-brand-blue hover:underline">French Press Coffee</Link> (LRV 6) to Valspar <Link href="/colors/valspar/cottage-door-8004-38e" className="text-brand-blue hover:underline">Cottage Door</Link> (LRV 26); the one light pick, Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2), is a pale yellow-green. Two of the 2026 picks were warm neutrals in beige&apos;s range: Sherwin-Williams <Link href="/colors/sherwin-williams/universal-khaki-6150" className="text-brand-blue hover:underline">Universal Khaki</Link> (LRV 40.6) and Dutch Boy <Link href="/colors/dutch-boy/melodious-ivory-313-2db" className="text-brand-blue hover:underline">Melodious Ivory</Link> (LRV 61.8). Every pick is on our <Link href="/color-of-the-year" className="text-brand-blue hover:underline">Color of the Year hub</Link>.
         </p>
@@ -7458,9 +7458,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-gray-paint-colors",
-    title: "The Best Gray Paint Colors for Every Room (2026)",
+    title: "The Best Gray Paint Colors for Every Room (2027)",
     date: "2026-07-17",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best true gray paint colors, light to charcoal: each with its LRV, undertone, and closest cross-brand match, plus a guide to choosing gray by room light.",
@@ -7714,8 +7714,8 @@ const blogPosts: BlogPost[] = [
 
   {
     slug: "best-sage-green-paint-colors",
-    modifiedDate: "2026-10-31",
-    title: "The Best Sage Green Paint Colors for Every Room (2026)",
+    modifiedDate: "2026-12-15",
+    title: "The Best Sage Green Paint Colors for Every Room (2027)",
     date: "2026-07-10",
     author: "Philip Cameron",
     excerpt:
@@ -7975,9 +7975,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-dutch-boy-paint-colors",
-    title: "10 Best Dutch Boy Paint Colors (2026)",
+    title: "10 Best Dutch Boy Paint Colors (2027)",
     date: "2026-07-03",
-    modifiedDate: "2026-11-09",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "10 Dutch Boy picks, from Swan White to Ocean's Depth, each with its LRV and closest Sherwin-Williams or Behr match. Plus where to buy it (hint: Menards).",
@@ -8068,9 +8068,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-greige-paint-colors",
-    title: "The Best Greige Paint Colors for Every Room (2026)",
+    title: "The Best Greige Paint Colors for Every Room (2027)",
     date: "2026-06-26",
-    modifiedDate: "2026-10-31",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "Ten greige paint colors, from Agreeable Gray to Revere Pewter, with each one's LRV, measured warmth, warm or cool lean and closest SW, BM and Behr match.",
@@ -8081,7 +8081,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "Which greige paint color should I start with?",
         answer:
-          "Sherwin-Williams Agreeable Gray (SW 7029, LRV 60.1) is our first pick: a light greige with low yellowness (b* 5.7) and a neutral undertone. Benjamin Moore Wish and Behr Toasty Gray are its closest matches, both nearly identical.",
+          "Sherwin-Williams Agreeable Gray (SW 7029, LRV 60.1) is our first pick: a light greige with low yellowness (b* 5.7) and a neutral undertone. Benjamin Moore Wish and Behr Tranquil Gray are its closest matches, both nearly identical.",
       },
       {
         question: "What color is greige?",
@@ -8139,7 +8139,7 @@ const blogPosts: BlogPost[] = [
         <p className="mt-2 text-gray-700 leading-relaxed">
           We have no sales data, so we cannot rank greiges by popularity. What we can measure: Agreeable Gray, Worldly Gray, Edgecomb Gray and Pale Oak each have a nearly identical match in every brand where we list a match (10 each), and Manchester Tan in 11.
         </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What are the best Sherwin-Williams greige colors in 2026?</h3>
+        <h3 className="mt-6 text-xl font-semibold text-gray-900">What are the best Sherwin-Williams greige colors in 2027?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
           Agreeable Gray (SW 7029, LRV 60.1) first. Then, from coolest to warmest: Repose Gray (SW 7015, LRV 58.4), Worldly Gray (SW 7043, LRV 57.1), Accessible Beige (SW 7036, LRV 57.9), and the deeper Balanced Beige (SW 7037, LRV 45.7) and Perfect Greige (SW 6073, LRV 41.7).
         </p>
@@ -8147,9 +8147,9 @@ const blogPosts: BlogPost[] = [
         <p className="mt-2 text-gray-700 leading-relaxed">
           The brands&apos; own picks do not name a new greige. Six of the seven 2027 Colors of the Year are deep colors at LRV 26 or below, and the seventh, Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2), is a pale yellow-green. None of the 2026 picks is a greige either: Sherwin-Williams <Link href="/colors/sherwin-williams/universal-khaki-6150" className="text-brand-blue hover:underline">Universal Khaki</Link> (LRV 40.6) is deeper and more yellow than any greige here.
         </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">Is greige out in 2026?</h3>
+        <h3 className="mt-6 text-xl font-semibold text-gray-900">Is greige out in 2027?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
-          We do not measure fashion. What we can report is the brands&apos; picks: of the eight 2026 Colors of the Year, only Dutch Boy <Link href="/colors/dutch-boy/melodious-ivory-313-2db" className="text-brand-blue hover:underline">Melodious Ivory</Link> (LRV 61.8) is as light as the benchmark greiges in this guide, which run from LRV 55 to 69. Every pick is on our <Link href="/color-of-the-year" className="text-brand-blue hover:underline">Color of the Year hub</Link>.
+          We do not measure fashion. What we can report is the brands&apos; picks: none of the seven 2027 Colors of the Year falls in the LRV 55 to 69 range of the benchmark greiges in this guide. Six sit at LRV 26 or below, and Sherwin-Williams Celery is lighter, at LRV 71.2. Every pick is on our <Link href="/color-of-the-year" className="text-brand-blue hover:underline">Color of the Year hub</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">What color is greige, measured</h2>
@@ -8187,7 +8187,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">5.7</td>
                 <td className="py-2 pr-4">Same brand</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/wish-af-680" className="text-brand-blue hover:underline">Wish</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/behr/toasty-gray-n320-2" className="text-brand-blue hover:underline">Toasty Gray</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/tranquil-gray-dc-007" className="text-brand-blue hover:underline">Tranquil Gray</Link> (nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#ccc7b9" name="Revere Pewter" brand="BM HC-172" href="/colors/benjamin-moore/revere-pewter-hc-172" /></td>
@@ -8312,9 +8312,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-benjamin-moore-paint-colors",
-    title: "The Best Benjamin Moore Paint Colors for Every Room (2026)",
+    title: "The Best Benjamin Moore Paint Colors for Every Room (2027)",
     date: "2026-06-17",
-    modifiedDate: "2026-11-08",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best Benjamin Moore paint colors (whites, greiges, grays, a blue-green, and a navy), each with its LRV and its closest match at Home Depot or Sherwin-Williams.",
@@ -8558,9 +8558,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-sherwin-williams-paint-colors",
-    title: "The Best Sherwin-Williams Paint Colors for Every Room (2026)",
+    title: "The Best Sherwin-Williams Paint Colors for Every Room (2027)",
     date: "2026-06-13",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best Sherwin-Williams paint colors (whites, greiges, grays, a navy, and blacks), each with its LRV and its closest match in the brand you can buy.",
@@ -8650,9 +8650,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 0 (newest) ──────────────── */
   {
     slug: "best-behr-paint-colors",
-    title: "13 Best Behr Paint Colors (2026)",
+    title: "13 Best Behr Paint Colors (2027)",
     date: "2026-06-10",
-    modifiedDate: "2026-11-09",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "13 Behr picks, from Swiss Coffee to Hidden Gem, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
@@ -8663,7 +8663,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What are the best Behr paint colors?",
         answer:
-          "Swiss Coffee (12) is the warm white to start with. Polar Bear (75), Whisper White (HDC-MD-08), and Ultra Pure White (UPW) round out the whites; Sculptor Clay (PPU5-08) is the go-to greige and Silver City (MQ2-59) the reliable light gray. Watery (HDC-CT-26) leads the blues, and Hidden Gem (N430-6A) is the 2026 Color of the Year.",
+          "Swiss Coffee (12) is the warm white to start with. Polar Bear (75), Whisper White (HDC-MD-08), and Ultra Pure White (UPW) round out the whites; Sculptor Clay (PPU5-08) is the go-to greige and Silver City (MQ2-59) the reliable light gray. Watery (HDC-CT-26) leads the blues, Hidden Gem (N430-6A) was the 2026 Color of the Year, and Grounded (T27-01) is the 2027 pick.",
       },
       {
         question: "Where can I buy Behr paint?",
@@ -8761,9 +8761,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-ppg-paint-colors",
-    title: "15 Best PPG Paint Colors (2026)",
+    title: "15 Best PPG Paint Colors (2027)",
     date: "2026-06-07",
-    modifiedDate: "2026-11-09",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "15 PPG picks, from Commercial White to Night Watch, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
@@ -8774,7 +8774,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What are the best PPG paint colors?",
         answer:
-          "PPG's whole-home neutral to start with is Whiskers (1025-3), a warm greige. For whites, Commercial White (1025-1) is the clean pick and Antique White (1024-2) the warm cream. Gray Stone (1009-4) leads the true grays, Chinese Porcelain (1160-6) is the deep blue, and Secret Safari (1110-4) is PPG's global 2026 Color of the Year.",
+          "PPG's whole-home neutral to start with is Whiskers (1025-3), a warm greige. For whites, Commercial White (1025-1) is the clean pick and Antique White (1024-2) the warm cream. Gray Stone (1009-4) leads the true grays, Chinese Porcelain (1160-6) is the deep blue, Secret Safari (1110-4) was PPG's global 2026 Color of the Year, and Artifact (PPG10-16) is the 2027 pick from Glidden and Pittsburgh Paints.",
       },
       {
         question: "Where can I buy PPG paint?",
@@ -8881,9 +8881,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-dunn-edwards-paint-colors",
-    title: "14 Best Dunn-Edwards Paint Colors (2026)",
+    title: "14 Best Dunn-Edwards Paint Colors (2027)",
     date: "2026-06-03",
-    modifiedDate: "2026-11-09",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "14 Dunn-Edwards picks, from Swiss Coffee to Midnight Garden, each with its LRV and closest Sherwin-Williams, Benjamin Moore and Behr match.",
@@ -8894,7 +8894,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What are the best Dunn-Edwards paint colors?",
         answer:
-          "Dunn-Edwards' warm neutrals to start with are Crisp Muslin (DE6212) and Fine Grain (DE6213). For whites, Whisper (DEW340) is the bright pick, Milk Glass (DEW358) the designer trim white, and Swiss Coffee (DEW341) the warm creamy classic. Fossil (DE6225) and Foggy Day (DE6226) lead the grays, and Midnight Garden (DE5657) is the 2026 Color of the Year.",
+          "Dunn-Edwards' warm neutrals to start with are Crisp Muslin (DE6212) and Fine Grain (DE6213). For whites, Whisper (DEW340) is the bright pick, Milk Glass (DEW358) the designer trim white, and Swiss Coffee (DEW341) the warm creamy classic. Fossil (DE6225) and Foggy Day (DE6226) lead the grays, Midnight Garden (DE5657) was the 2026 Color of the Year, and French Press Coffee (DEBN07) is the 2027 pick.",
       },
       {
         question: "Where can I buy Dunn-Edwards paint?",
@@ -9156,9 +9156,9 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-valspar-paint-colors",
-    title: "16 Best Valspar Paint Colors (2026)",
+    title: "16 Best Valspar Paint Colors (2027)",
     date: "2026-05-31",
-    modifiedDate: "2026-11-09",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "16 Valspar picks, from Ultra White to Renew Blue, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
@@ -9262,7 +9262,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Valspar Colors of the Year</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Valspar&apos;s recent Colors of the Year skew calm and nature-led: <strong>2024</strong> was <Swatch hex="#99B6B3" name="Renew Blue" brand="Valspar" href="/colors/valspar/renew-blue-8003-37d" /> (8003-37D), a grayed sea-green blue; <strong>2025</strong> was <Swatch hex="#0F456E" name="Encore" brand="Valspar" href="/colors/valspar/encore-8002-45g" />, a deep blue with a hint of violet that works beautifully on trim and built-ins; and <strong>2026</strong> is <Swatch hex="#7C7F70" name="Warm Eucalyptus" brand="Valspar" href="/colors/valspar/warm-eucalyptus-8004-28f" /> (8004-28F, sold as Sage Slate at independent retailers), a restorative green-gray.
+          Valspar&apos;s recent Colors of the Year skew calm and nature-led: <strong>2024</strong> was <Swatch hex="#99B6B3" name="Renew Blue" brand="Valspar" href="/colors/valspar/renew-blue-8003-37d" /> (8003-37D), a grayed sea-green blue; <strong>2025</strong> was <Swatch hex="#0F456E" name="Encore" brand="Valspar" href="/colors/valspar/encore-8002-45g" />, a deep blue with a hint of violet that works beautifully on trim and built-ins; and <strong>2026</strong> was <Swatch hex="#7C7F70" name="Warm Eucalyptus" brand="Valspar" href="/colors/valspar/warm-eucalyptus-8004-28f" /> (8004-28F, sold as Sage Slate at independent retailers), a restorative green-gray.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           For 2027, Valspar named 
@@ -10515,9 +10515,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 8 ──────────────── */
   {
     slug: "best-white-paint-colors-guide",
-    title: "The 15 Best White Paint Colors for Every Room (2026)",
+    title: "The 15 Best White Paint Colors for Every Room (2027)",
     date: "2025-11-06",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "White is the hardest paint color to choose. This guide ranks 15 warm, cool, and true whites from top brands with room-by-room advice.",
@@ -10848,9 +10848,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 11 ──────────────── */
   {
     slug: "best-bathroom-paint-colors",
-    title: "12 Best Bathroom Paint Colors That Handle Humidity (2026)",
+    title: "12 Best Bathroom Paint Colors That Handle Humidity (2027)",
     date: "2026-03-05",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best bathroom paint colors: spa blues, warm earth tones, and dramatic jewel shades, with finish advice for humid rooms.",
@@ -10863,7 +10863,7 @@ const blogPosts: BlogPost[] = [
           Choosing the best bathroom paint colors means balancing two things: a shade you love and a formulation that survives daily steam, splashes, and humidity swings. Get it wrong and you end up with peeling, mildew, or a color that looked great on the swatch but washes out under vanity lighting.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Below you&apos;ll find 12 designer-approved bathroom paint colors for 2026, organized by mood, plus the finish, formulation, and lighting advice that keeps them looking fresh for years. Every color links to its full profile so you can preview it in our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> before buying a sample.
+          Below you&apos;ll find 12 designer-approved bathroom paint colors, organized by mood, plus the finish, formulation, and lighting advice that keeps them looking fresh for years. Every color links to its full profile so you can preview it in our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> before buying a sample.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Why Bathroom Paint Is Different</h2>
@@ -12054,12 +12054,12 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 16 ──────────────── */
   {
     slug: "best-dining-room-paint-colors",
-    title: "13 Best Dining Room Paint Colors for Every Style (2026)",
+    title: "13 Best Dining Room Paint Colors for Every Style (2027)",
     date: "2026-02-12",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
-      "The best dining room paint colors for 2026: bold jewel tones, warm earth tones, and elegant neutrals with hex codes and pairing tips.",
+      "The best dining room paint colors: bold jewel tones, warm earth tones, and elegant neutrals with hex codes and pairing tips.",
     coverColor: "#5A4A5E",
     coverImage: "/blog/best-dining-room-paint-colors.webp",
     tags: ["Dining Room", "Design", "Entertaining", "2026"],
@@ -12194,9 +12194,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 17 (Tier 3 — Brand-Specific) ──────────────── */
   {
     slug: "best-sherwin-williams-kitchen-colors",
-    title: "15 Best Sherwin-Williams Paint Colors for Kitchens (2026)",
+    title: "15 Best Sherwin-Williams Paint Colors for Kitchens (2027)",
     date: "2026-02-26",
-    modifiedDate: "2026-11-12",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "15 Sherwin-Williams kitchen colors for cabinets, walls and islands, with measured cabinet whites, data-sheet finish figures and lighting advice.",
@@ -13850,9 +13850,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Pillar — Best Blue Paint Colors ──────────────── */
   {
     slug: "best-blue-paint-colors",
-    title: "The Best Blue Paint Colors for Every Room (2026)",
+    title: "The Best Blue Paint Colors for Every Room (2027)",
     date: "2026-05-13",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "Fourteen designer-favorite blues ranked by undertone, LRV, and room application, from airy sky blues to dramatic naval. Every pick verified against our 26,000+ color database with cross-brand matches.",
