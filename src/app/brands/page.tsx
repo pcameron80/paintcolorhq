@@ -172,7 +172,7 @@ export default async function BrandsPage() {
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-4">Prefer to browse by color?</h2>
           <p className="text-on-surface-variant mb-8 max-w-lg mx-auto">
-            Explore colors organized by family — whites, grays, blues, greens, and more across all brands.
+            Explore colors organized by family: whites, grays, blues, greens, and more across all brands.
           </p>
           <Link
             href="/colors"

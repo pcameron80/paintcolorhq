@@ -111,7 +111,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const colorsWord = brandHasPaintWord ? "colors" : "paint colors";
   const baseDescription = inTitleTest
     ? `Every ${brand.name} color on one page, A to Z, with hex code, LRV and undertone. Open any color for its closest ${compareTo.join(", ").replace(/, ([^,]*)$/, " and $1")} match.`
-    : `The complete ${brand.name} color chart — all ${count} ${colorsWord} with hex codes, LRV & undertones, plus matches to ${compareTo.join(", ")} & more.`;
+    : `The complete ${brand.name} color chart: all ${count} ${colorsWord} with hex codes, LRV & undertones, plus matches to ${compareTo.join(", ")} & more.`;
   const description = pageSuffix ? `${pageSuffix}: ${baseDescription}` : baseDescription;
   const brandContent = getBrandContent(brandSlug);
   const shouldNoindex = !brandContent;
@@ -402,7 +402,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
               All {totalCount.toLocaleString()} {brand.name} Colors
             </h2>
             <p className="mt-2 text-on-surface-variant max-w-2xl leading-relaxed">
-              The complete {brand.name} color chart — every shade with its hex code, LRV, and undertone. Filter by family or search, and open any color for its cross-brand matches.
+              The complete {brand.name} color chart: every shade with its hex code, LRV, and undertone. Filter by family or search, and open any color for its cross-brand matches.
             </p>
             <p className="mt-3">
               <Link href={`/brands/${brandSlug}/colors-a-z`} className="text-primary font-bold text-sm underline-offset-4 hover:underline">
@@ -587,7 +587,7 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "CollectionPage",
         name: `${brand.name} Color Chart`,
-        description: `The complete ${brand.name} color chart — all ${totalCount.toLocaleString()} ${brand.name} colors with hex codes, RGB values, LRV, and cross-brand matches.`,
+        description: `The complete ${brand.name} color chart: all ${totalCount.toLocaleString()} ${brand.name} colors with hex codes, RGB values, LRV, and cross-brand matches.`,
         url: `https://www.paintcolorhq.com/brands/${brand.slug}`,
         breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://www.paintcolorhq.com" },
