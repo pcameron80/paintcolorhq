@@ -10,7 +10,14 @@ import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { getAmazonSearchUrl } from "@/lib/affiliate";
 import { ogDefaults } from "@/lib/og";
 import { COVERAGE_PRODUCTS, GENERIC_RATE, formatRange, type CoverageSurface } from "@/lib/paint-coverage";
-import { roomSizeTable } from "@/lib/paint-quantity";
+import {
+  INTERIOR_HIGH_SQFT_PER_GAL,
+  SQFT_PER_SQM,
+  areaTable,
+  canSizeTable,
+  roomSizeTable,
+  sqmPerLiter,
+} from "@/lib/paint-quantity";
 
 /** Inline Amazon link for the guide prose — sponsored, opens in a new tab. */
 function AmazonLink({ query, children }: { query: string; children: React.ReactNode }) {
@@ -65,8 +72,39 @@ const COVERAGE_ANSWER =
 
 const ROOM_ROWS = roomSizeTable(GENERIC_RATE.interior, GENERIC_RATE.interior);
 
+const LOW = GENERIC_RATE.interior;
+const HIGH = INTERIOR_HIGH_SQFT_PER_GAL;
+const CAN_ROWS = canSizeTable(LOW, HIGH);
+const AREA_ROWS = areaTable(LOW);
+const can = (label: string) => CAN_ROWS.find((r) => r.label === label)!;
+const fmt = (n: number) => n.toLocaleString("en-US");
+const QUART = can("Quart");
+const PAIL = can("5-gallon pail");
+const GALLON = can("Gallon");
+const AREA_1500 = AREA_ROWS.find((r) => r.sqft === 1500)!;
+const SQM_LOW = Math.round(LOW / SQFT_PER_SQM);
+const SQM_HIGH = Math.round(HIGH / SQFT_PER_SQM);
+
+const LEDE = `A gallon of interior paint covers about ${fmt(LOW)} to ${fmt(HIGH)} sq ft of wall in one coat, a quart about ${QUART.oneCoatLow} to ${QUART.oneCoatHigh} sq ft, and a 5-gallon pail about ${fmt(PAIL.oneCoatLow)} to ${fmt(PAIL.oneCoatHigh)} sq ft. Most walls take two coats, so plan on half that area.`;
+
 const FAQS: Array<{ q: string; a: string }> = [
   { q: "How much does a gallon of paint cover?", a: COVERAGE_ANSWER },
+  {
+    q: "How much does a quart of paint cover?",
+    a: `A quart is a quarter gallon (${QUART.fluidOunces} fl oz), so it covers about ${QUART.oneCoatLow} to ${QUART.oneCoatHigh} sq ft in one coat, or about ${QUART.twoCoatsLow} sq ft at two coats. That is enough for a door, a small vanity wall or a set of cabinet drawers, not a room.`,
+  },
+  {
+    q: "How much does a 5-gallon bucket of paint cover?",
+    a: `About ${fmt(PAIL.oneCoatLow)} to ${fmt(PAIL.oneCoatHigh)} sq ft in one coat, or about ${fmt(PAIL.twoCoatsLow)} sq ft at two coats. Exterior paint covers less per gallon on rough siding, so plan on ${fmt(5 * GENERIC_RATE.exterior)} sq ft per pail outside.`,
+  },
+  {
+    q: "How much paint do I need for 1,500 square feet?",
+    a: `For 1,500 sq ft of wall at ${LOW} sq ft per gallon: ${AREA_1500.oneCoat} for one coat, ${AREA_1500.twoCoats} for two. Measure the wall area, not the floor area: a 1,500 sq ft house has far more wall than floor.`,
+  },
+  {
+    q: "How much paint is in a gallon can?",
+    a: `A US gallon is ${GALLON.fluidOunces} fl oz, 4 quarts or ${GALLON.liters} liters. In metric, ${fmt(LOW)} to ${fmt(HIGH)} sq ft per gallon works out to ${sqmPerLiter(LOW)} to ${sqmPerLiter(HIGH)} square meters per liter, so a gallon covers about ${SQM_LOW} to ${SQM_HIGH} square meters in one coat.`,
+  },
   {
     q: "How many gallons for a 12x12 room?",
     a: "A 12x12 ft room with 8 ft ceilings has 384 sq ft of wall. Take off one door (21 sq ft) and two windows (30 sq ft) and 333 sq ft is left to paint. Two coats is 666 sq ft, which at 350 sq ft per gallon is 1.90 gallons, so buy 2 gallons.",
@@ -127,6 +165,7 @@ export default function PaintCalculatorPage() {
           <h1>
             Paint Calculator
           </h1>
+          <p className="mt-4 max-w-[70ch] text-lg leading-relaxed text-on-surface-variant">{LEDE}</p>
         </div>
       </section>
 
@@ -199,6 +238,47 @@ export default function PaintCalculatorPage() {
         </div>
       </section>
 
+      {/* Coverage by can size, from the same range as the answer above */}
+      <section className="py-16 px-6 md:px-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-4">
+            Coverage by can size: pint, quart, gallon and 5-gallon pail
+          </h2>
+          <p className="text-on-surface-variant leading-relaxed mb-6">
+            Interior wall paint at {fmt(LOW)} to {fmt(HIGH)} sq ft per gallon, one coat on
+            smooth, primed drywall. The two-coat column uses the low end, the rate the
+            calculator plans with.
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-outline-variant/30">
+            <table className="w-full min-w-[480px] text-left text-sm">
+              <caption className="sr-only">Paint coverage by can size</caption>
+              <thead className="bg-surface-container-low text-on-surface">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Can</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Holds</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">One coat</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Two coats</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-outline-variant/20 text-on-surface-variant">
+                {CAN_ROWS.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row" className="px-4 py-3 font-medium text-on-surface">{r.label}</th>
+                    <td className="px-4 py-3">{fmt(r.fluidOunces)} fl oz ({r.liters} L)</td>
+                    <td className="px-4 py-3 whitespace-nowrap">{fmt(r.oneCoatLow)} to {fmt(r.oneCoatHigh)} sq ft</td>
+                    <td className="px-4 py-3 whitespace-nowrap">about {fmt(r.twoCoatsLow)} sq ft</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-outline">
+            In metric: {sqmPerLiter(LOW)} to {sqmPerLiter(HIGH)} square meters per liter, so a
+            gallon covers about {SQM_LOW} to {SQM_HIGH} square meters in one coat.
+          </p>
+        </div>
+      </section>
+
       {/* Gallons by room size */}
       <section className="py-16 px-6 md:px-12 bg-surface-container-low/40">
         <div className="max-w-4xl mx-auto">
@@ -228,6 +308,41 @@ export default function PaintCalculatorPage() {
                     <td className="px-4 py-3">{r.paintableArea} sq ft</td>
                     <td className="px-4 py-3">{r.wallGallons} {r.wallGallons === 1 ? "gallon" : "gallons"}</td>
                     <td className="px-4 py-3">{r.ceilingGallons} {r.ceilingGallons === 1 ? "gallon" : "gallons"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Gallons by wall area */}
+      <section className="py-16 px-6 md:px-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-4">
+            How much paint for 500, 1,000 or 1,500 square feet
+          </h2>
+          <p className="text-on-surface-variant leading-relaxed mb-6">
+            Cans to buy for a given area of wall at {LOW} sq ft per gallon, rounded up to the
+            cheapest mix of gallons and quarts. Use wall area, not floor area.
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-outline-variant/30">
+            <table className="w-full min-w-[420px] text-left text-sm">
+              <caption className="sr-only">Paint needed by wall area</caption>
+              <thead className="bg-surface-container-low text-on-surface">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Wall area</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">One coat</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Two coats</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-outline-variant/20 text-on-surface-variant">
+                {AREA_ROWS.map((r) => (
+                  <tr key={r.sqft}>
+                    <th scope="row" className="px-4 py-3 font-medium text-on-surface">{fmt(r.sqft)} sq ft</th>
+                    <td className="px-4 py-3">{r.oneCoat}</td>
+                    <td className="px-4 py-3">{r.twoCoats}</td>
                   </tr>
                 ))}
               </tbody>
