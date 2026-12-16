@@ -28,11 +28,11 @@ const TOTAL = fmt(study.totals.colors);
 const BRAND_COUNT = study.totals.brands;
 
 export const metadata: Metadata = {
-  title: "Paint Color Statistics (2026): 13 Brands by the Numbers",
+  title: "Paint Color Statistics: 13 Brands by the Numbers",
   description: `How many paint colors exist? Data on ${TOTAL} colors across ${BRAND_COUNT} brands: duplication, originality, how light whites and grays really are, and Color of the Year LRVs.`,
   alternates: { canonical: "https://www.paintcolorhq.com/paint-color-statistics" },
   openGraph: {
-    title: "Paint Color Statistics (2026)",
+    title: "Paint Color Statistics: 13 Brands by the Numbers",
     description: `${TOTAL} paint colors across ${BRAND_COUNT} brands: cross-brand duplication, palette originality, how light colors named white and gray are by their brands' published LRV, Color of the Year LRVs, and where brands crowd the color wheel.`,
     type: "website",
     url: "https://www.paintcolorhq.com/paint-color-statistics",
@@ -248,7 +248,7 @@ export default function PaintColorStatisticsPage() {
             </nav>
             <span className="text-primary font-bold text-xs uppercase tracking-widest">Data</span>
             <h1 className="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter text-on-surface leading-[0.9] mt-2 mb-6">
-              Paint color statistics (2026)
+              Paint color statistics
             </h1>
             <p className="text-lg text-on-surface-variant leading-relaxed max-w-2xl">
               How many paint colors exist, how much brands copy each other, which palette is the most original, and how light colors named white or gray are by their brands&apos; published LRV. We compiled the figures from {TOTAL} named colors across {BRAND_COUNT} brands. Every figure comes from a dated, reproducible run of one of our two studies ({AS_OF === STATS_AS_OF ? `both ${AS_OF}` : `${AS_OF} and ${STATS_AS_OF}`}), and the per-brand table is <a href={CSV_PATH} className="text-primary hover:underline underline-offset-4" download>free to download as a CSV</a>.
