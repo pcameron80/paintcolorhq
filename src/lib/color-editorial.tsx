@@ -1,5 +1,6 @@
 import { seaSaltFacts } from "./color-facts";
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 /**
  * Curated, hand-written editorial for high-demand colors — genuine review depth
@@ -42,6 +43,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         want the same look without a Sherwin-Williams store, Behr Toasty Gray and Benjamin Moore
         Wish are nearly identical, and Valspar Heritage Gray is a nearly identical match at Lowe&apos;s.
       </p>
+      <p>Side by side: <Link href="/blog/agreeable-gray-vs-repose-gray" className="text-primary underline">Agreeable Gray vs Repose Gray</Link> and <Link href="/blog/agreeable-gray-vs-accessible-beige" className="text-primary underline">Agreeable Gray vs Accessible Beige</Link>.</p>
     </>
   ),
   "sherwin-williams/repose-gray-7015": (
@@ -60,6 +62,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         whole-house pick. The closest cross-brand matches are Benjamin Moore Apparition and PPG
         Swirling Smoke, both nearly identical on the wall.
       </p>
+      <p>Side by side: <Link href="/blog/agreeable-gray-vs-repose-gray" className="text-primary underline">Agreeable Gray vs Repose Gray</Link>.</p>
     </>
   ),
   "sherwin-williams/accessible-beige-7036": (
@@ -88,6 +91,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         earthy palette beautifully, terracotta, olive, aged brass. The nearest matches in other
         brands are Behr Shoreline Haze and PPG Synchronicity, both nearly identical.
       </p>
+      <p>Side by side: <Link href="/blog/agreeable-gray-vs-accessible-beige" className="text-primary underline">Agreeable Gray vs Accessible Beige</Link>.</p>
     </>
   ),
   "sherwin-williams/alabaster-7008": (
@@ -117,6 +121,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         the trim white that pairs with it most naturally. Benjamin Moore Dune White is its nearly identical
         cross-brand match.
       </p>
+      <p>Side by side: <Link href="/blog/shoji-white-vs-alabaster" className="text-primary underline">Shoji White vs Alabaster</Link>.</p>
     </>
   ),
   "sherwin-williams/sea-salt-6204": (
@@ -284,6 +289,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         soft, so commit to the warm-white direction throughout rather than mixing. In north light it
         reads its cleanest; in warm light it gently glows.
       </p>
+      <p>Side by side: <Link href="/blog/white-dove-vs-swiss-coffee" className="text-primary underline">White Dove vs Swiss Coffee</Link>.</p>
     </>
   ),
   "benjamin-moore/revere-pewter-hc-172": (
@@ -855,6 +861,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         room consistent. It&apos;s most forgiving in soft, natural light. Behr Crisp Linen is a
         nearly identical cross-brand match, with Benjamin Moore Etiquette close behind.
       </p>
+      <p>Side by side: <Link href="/blog/shoji-white-vs-alabaster" className="text-primary underline">Shoji White vs Alabaster</Link>.</p>
     </>
   ),
   "sherwin-williams/modern-gray-7632": (
@@ -2346,6 +2353,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         Coffee (DEW341) sits far higher at LRV 91.1. Order by code (OC-45), not by name. Compare
         physical samples before substituting any match.
       </p>
+      <p>Side by side: <Link href="/blog/white-dove-vs-swiss-coffee" className="text-primary underline">White Dove vs Swiss Coffee</Link>.</p>
     </>
   ),
   "sherwin-williams/natural-linen-9109": (
