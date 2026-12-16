@@ -9924,12 +9924,12 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 4 ──────────────── */
   {
     slug: "best-kitchen-paint-colors-2025",
-    title: "The 14 Best Kitchen Paint Colors for 2026",
+    title: "The 14 Best Kitchen Paint Colors for 2027",
     date: "2026-02-19",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
-      "From crisp whites to moody greens, the 2026 kitchen paint colors that hold up in real kitchens, with LRV values and finish tips.",
+      "From crisp whites to moody greens, the kitchen paint colors that hold up in real kitchens, with LRV values and finish tips.",
     coverColor: "#4A5D4F",
     coverImage: "/blog/best-kitchen-paint-colors-2025.webp",
     tags: ["Kitchen", "2026", "Design", "Cabinets"],
@@ -11281,9 +11281,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 13 ──────────────── */
   {
     slug: "best-home-office-paint-colors",
-    title: "Best Home Office Paint Colors for Productivity in 2026",
+    title: "Best Home Office Paint Colors for Productivity in 2027",
     date: "2026-02-05",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "The best paint colors for home office productivity, from calming blues and greens to deeper muted shades, picked for focus, mood, and video call appearance.",
@@ -11521,9 +11521,9 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 15 ──────────────── */
   {
     slug: "best-nursery-paint-colors",
-    title: "13 Best Nursery Paint Colors for 2026 (Gender-Neutral Picks That Last)",
+    title: "13 Best Nursery Paint Colors for 2027 (Gender-Neutral Picks That Last)",
     date: "2026-01-29",
-    modifiedDate: "2026-11-08",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "13 gender-neutral nursery paint colors in soft greens, dusty blues, warm whites and muted pinks, with LRVs, cross-brand matches and what to check on the label.",
@@ -11586,11 +11586,11 @@ const blogPosts: BlogPost[] = [
         <p className="mt-2 text-gray-700 leading-relaxed">
           Soft greens, grayed blues, warm whites and muted pinks. Our first picks are Benjamin Moore Saybrook Sage (HC-114, LRV 45.5) for color and White Dove (OC-17, LRV 83.2) for a light neutral; Quiet Moments (1563, LRV 60.7) is the blue-green-gray option, and First Light (2102-70, LRV 75.9) the palest pink.
         </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What are the trendy nursery colors for 2026?</h3>
+        <h3 className="mt-6 text-xl font-semibold text-gray-900">What are the trendy nursery colors for 2027?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
-          We do not track trends, but we can report the brands&apos; 2026 picks. Most are deep: six of the eight are LRV 41 or below. The two lightest are Dutch Boy <Link href="/colors/dutch-boy/melodious-ivory-313-2db" className="text-brand-blue hover:underline">Melodious Ivory</Link> (LRV 61.8), a warm ivory light enough for all four walls, and PPG <Link href="/colors/ppg/secret-safari-1110-4" className="text-brand-blue hover:underline">Secret Safari</Link> (LRV 48.5), a strong yellow-green (b* 43.2) better kept to one wall; Sherwin-Williams <Link href="/colors/sherwin-williams/universal-khaki-6150" className="text-brand-blue hover:underline">Universal Khaki</Link> (LRV 40.6) suits an accent wall.
+          We do not track trends, but we can report the brands&apos; 2027 picks. Six of the seven are LRV 26 or below, too dark for all four walls of a small room. The one light pick is Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2), a pale yellow-green that can go on every wall.
         </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What color is replacing beige in 2026?</h3>
+        <h3 className="mt-6 text-xl font-semibold text-gray-900">What color is replacing beige in 2027?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
           No brand named a new beige. Six of the seven 2027 Colors of the Year are deep colors at LRV 26 or below, and the seventh, Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2), is a pale yellow-green. Our <Link href="/blog/best-beige-paint-colors" className="text-brand-blue hover:underline">beige guide</Link> has the full answer and the beiges that still suit a nursery.
         </p>
@@ -12417,12 +12417,12 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 19 (Tier 3 — Brand-Specific) ──────────────── */
   {
     slug: "best-behr-colors-for-bedrooms",
-    title: "9 Best Behr Paint Colors for Bedrooms (2026 Picks)",
+    title: "9 Best Behr Paint Colors for Bedrooms",
     date: "2026-01-22",
-    modifiedDate: "2026-11-08",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
-      "The best Behr bedroom paint colors for 2026: calming blues, soft greens, and warm neutrals with LRVs, Behr's paint lines and cross-brand matches.",
+      "The best Behr bedroom paint colors: calming blues, soft greens, and warm neutrals with LRVs, Behr's paint lines and cross-brand matches.",
     coverColor: "#B5C4CB",
     coverImage: "/blog/best-behr-colors-for-bedrooms.webp",
     tags: ["Behr", "Bedroom", "Budget", "2026"],
@@ -13576,7 +13576,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-paint-colors-east-facing-rooms",
     title: "The Best Paint Colors for East-Facing Rooms",
     date: "2025-12-26",
-    modifiedDate: "2026-10-31",
+    modifiedDate: "2026-12-15",
     author: "Philip Cameron",
     excerpt:
       "East-facing rooms get direct morning sun and cool afternoon light. Thirteen colors that hold up in both, with LRV, measured warmth and SW, BM and Behr matches.",
@@ -13633,7 +13633,7 @@ const blogPosts: BlogPost[] = [
         <p className="mt-2 text-gray-700 leading-relaxed">
           A bedroom gets most of its daylight use in the morning, when east light is strongest and warmest, so cooler or balanced colors work: Quiet Moments (BM 1563), Sea Salt (SW 6204) or Stonington Gray (BM HC-170), all LRV 59 to 64. For a warmer bedroom, Balboa Mist is the balanced choice.
         </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What color is replacing gray in 2026?</h3>
+        <h3 className="mt-6 text-xl font-semibold text-gray-900">What color is replacing gray in 2027?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
           The brands&apos; picks do not name a new light gray. Six of the seven 2027 Colors of the Year are deep colors at LRV 26 or below, and the seventh, Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2), is a pale yellow-green. The two blue-leaning picks, Glidden <Link href="/colors/ppg/artifact-10-16" className="text-brand-blue hover:underline">Artifact</Link> (LRV 20.3) and Valspar <Link href="/colors/valspar/cottage-door-8004-38e" className="text-brand-blue hover:underline">Cottage Door</Link> (LRV 26), are deep blue-leaning colors, not whole-room grays. For an east-facing room that would have been gray, Balboa Mist and Agreeable Gray are the warmer, light alternatives in this guide.
         </p>
