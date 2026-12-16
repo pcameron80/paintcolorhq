@@ -215,6 +215,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "Shoji White (SW 7042) is 7.9 LRV points darker than Alabaster (SW 7008) and a little yellower. The measurements, Sherwin-Williams' wording and cross-brand matches.",
     coverColor: "#e6dfd3",
+    coverImage: "/blog/shoji-white-vs-alabaster.webp",
     tags: ["Comparison", "White Paint", "Sherwin-Williams"],
     faq: [
       {
@@ -334,6 +335,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "Agreeable Gray (SW 7029) and Repose Gray (SW 7015) rate nearly identical. Agreeable Gray is a touch lighter, yellower and redder. The numbers and cross-brand matches.",
     coverColor: "#d1cbc1",
+    coverImage: "/blog/agreeable-gray-vs-repose-gray.webp",
     tags: ["Comparison", "Gray", "Sherwin-Williams"],
     faq: [
       {
@@ -454,6 +456,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "Accessible Beige (SW 7036) measures 3 b* units yellower than Agreeable Gray (SW 7029) at nearly the same LRV. The numbers, Sherwin-Williams' wording and matches.",
     coverColor: "#d1c7b8",
+    coverImage: "/blog/agreeable-gray-vs-accessible-beige.webp",
     tags: ["Comparison", "Beige", "Sherwin-Williams"],
     faq: [
       {
@@ -571,6 +574,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "White Dove (OC-17) and Swiss Coffee (OC-45) rate nearly identical; Swiss Coffee is a touch yellower and darker. Benjamin Moore's LRVs, wording and cross-brand matches.",
     coverColor: "#EFEEE5",
+    coverImage: "/blog/white-dove-vs-swiss-coffee.webp",
     tags: ["Comparison", "White Paint", "Benjamin Moore"],
     faq: [
       {
