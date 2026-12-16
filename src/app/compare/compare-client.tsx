@@ -18,10 +18,13 @@ export interface PairColor {
   brandName: string;
 }
 
+/** Two colors plus, when one exists, the blog post that compares them in full. */
+export type PopularPair = [PairColor, PairColor, string?];
+
 interface CompareClientProps {
   initialColor1: ColorWithBrand | null;
   initialColor2: ColorWithBrand | null;
-  popularPairs: [PairColor, PairColor][];
+  popularPairs: PopularPair[];
 }
 
 /** Popular pairs shown under a result; the empty tool shows the full list. */
@@ -536,7 +539,7 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
           </h2>
           <p className="mt-2 mb-6 text-sm text-on-surface-variant">Open one to see the side-by-side verdict.</p>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {otherPairs.map(([a, b]) => (
+            {otherPairs.map(([a, b, guide]) => (
               <li key={`${a.id}-${b.id}`}>
                 <TrackedLink
                   href={`/compare?color1=${a.id}&color2=${b.id}`}
@@ -553,6 +556,11 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
                     <span className="block text-xs text-on-surface-variant">{a.brandName === b.brandName ? a.brandName : `${a.brandName} vs ${b.brandName}`}</span>
                   </span>
                 </TrackedLink>
+                {guide && (
+                  <Link href={guide} className="mt-1 ml-1 inline-block text-xs font-semibold text-primary hover:underline">
+                    Full comparison: {a.name} vs {b.name}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

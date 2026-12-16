@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { getColorById, getColorsBySlugList } from "@/lib/queries";
-import { CompareClient, type PairColor } from "./compare-client";
+import { CompareClient, type PairColor, type PopularPair } from "./compare-client";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { SamplizeOffer } from "@/components/samplize-offer";
 import { CLOSENESS_LABELS } from "@/lib/closeness";
@@ -46,10 +46,13 @@ function JsonLd({ data }: { data: object }) {
 // visits that landed on bare /compare left without comparing (Plausible,
 // 2026-10-20 to 23). These are the head-term pairs people decide between.
 // Slugs verified against the colors table 2026-10-23.
-const POPULAR_PAIRS: [string, string][] = [
-  ["sherwin-williams/agreeable-gray-7029", "sherwin-williams/accessible-beige-7036"],
+// The optional third entry is the blog post that measures that pair in full.
+const POPULAR_PAIRS: [string, string, string?][] = [
+  ["sherwin-williams/agreeable-gray-7029", "sherwin-williams/accessible-beige-7036", "/blog/agreeable-gray-vs-accessible-beige"],
   ["benjamin-moore/white-dove-oc-17", "sherwin-williams/alabaster-7008"],
-  ["sherwin-williams/repose-gray-7015", "sherwin-williams/agreeable-gray-7029"],
+  ["sherwin-williams/repose-gray-7015", "sherwin-williams/agreeable-gray-7029", "/blog/agreeable-gray-vs-repose-gray"],
+  ["sherwin-williams/shoji-white-7042", "sherwin-williams/alabaster-7008", "/blog/shoji-white-vs-alabaster"],
+  ["benjamin-moore/white-dove-oc-17", "benjamin-moore/swiss-coffee-oc-45", "/blog/white-dove-vs-swiss-coffee"],
   ["benjamin-moore/chantilly-lace-2121-70", "sherwin-williams/pure-white-7005"],
   ["benjamin-moore/revere-pewter-hc-172", "benjamin-moore/edgecomb-gray-hc-173"],
   ["benjamin-moore/hale-navy-hc-154", "sherwin-williams/naval-6244"],
@@ -82,9 +85,9 @@ const SEARCHED_MATCHES: [string, string][] = [
 
 // One query per brand instead of one per color: the list now renders under a
 // result too, so it loads on every visit, not only on the empty tool.
-async function loadPopularPairs(): Promise<[PairColor, PairColor][]> {
+async function loadPopularPairs(): Promise<PopularPair[]> {
   const slugsByBrand = new Map<string, Set<string>>();
-  for (const key of POPULAR_PAIRS.flat()) {
+  for (const key of POPULAR_PAIRS.flatMap(([a, b]) => [a, b])) {
     const [brand, slug] = key.split("/");
     if (!slugsByBrand.has(brand)) slugsByBrand.set(brand, new Set());
     slugsByBrand.get(brand)!.add(slug);
@@ -99,10 +102,10 @@ async function loadPopularPairs(): Promise<[PairColor, PairColor][]> {
       }
     }),
   );
-  return POPULAR_PAIRS.flatMap(([a, b]) => {
+  return POPULAR_PAIRS.flatMap(([a, b, guide]) => {
     const ca = found.get(a);
     const cb = found.get(b);
-    return ca && cb ? [[ca, cb] as [PairColor, PairColor]] : [];
+    return ca && cb ? [[ca, cb, guide] as PopularPair] : [];
   });
 }
 

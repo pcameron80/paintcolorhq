@@ -3,6 +3,8 @@ import { type ReactNode } from "react";
 import Link from "next/link";
 import { isLive, canRender } from "./blog-publish";
 import { getEcosAwinUrl } from "./affiliate";
+import { closenessLabel } from "./closeness";
+import { hexToRgb, rgbToLab, deltaE2000 } from "./color-utils";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -72,10 +74,611 @@ function Swatch({ hex, name, brand, href }: { hex: string; name: string; brand?:
 }
 
 /* ------------------------------------------------------------------ */
+/*  Pair comparison helpers ("X vs Y" posts, 2026-12-16)               */
+/* ------------------------------------------------------------------ */
+
+/** The /compare verdict for two hexes: same CIEDE2000 math, same three labels. */
+function pairVerdict(hexA: string, hexB: string): ReturnType<typeof closenessLabel> {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  return closenessLabel(deltaE2000(rgbToLab(a.r, a.g, a.b), rgbToLab(b.r, b.g, b.b)));
+}
+
+/**
+ * Slot for Philip's own photo of both samples on one wall. No stock or
+ * generated images go here. With no src it renders nothing on production and
+ * a dashed placeholder on preview/dev, so the slot is visible in review only.
+ */
+function PairPhotoSlot({ src, alt, caption, brief }: { src?: string; alt: string; caption: string; brief: string }) {
+  if (src) {
+    return (
+      <figure className="my-8">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} width={1200} height={800} loading="lazy" className="w-full rounded-xl border border-gray-200" />
+        <figcaption className="mt-2 text-sm text-gray-500">{caption}</figcaption>
+      </figure>
+    );
+  }
+  if (process.env.VERCEL_ENV === "production") return null;
+  return (
+    <div className="my-8 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 p-4 text-sm text-amber-900">
+      <strong>Photo slot (shows on preview only):</strong> {brief}
+    </div>
+  );
+}
+
+interface PairSpec {
+  name: string;
+  brand: string;
+  code: string;
+  hex: string;
+  lrv: string;
+  l: string;
+  a: string;
+  b: string;
+  href: string;
+  officialHref: string;
+}
+
+function PairSpecTable({ colors }: { colors: [PairSpec, PairSpec] }) {
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full text-sm border-collapse">
+        <thead>
+          <tr className="text-left text-gray-500 border-b border-gray-200">
+            <th className="py-2 pr-4 font-semibold">Color</th>
+            <th className="py-2 pr-4 font-semibold">Code</th>
+            <th className="py-2 pr-4 font-semibold">Hex</th>
+            <th className="py-2 pr-4 font-semibold">LRV</th>
+            <th className="py-2 pr-4 font-semibold">L*</th>
+            <th className="py-2 pr-4 font-semibold">a*</th>
+            <th className="py-2 pr-4 font-semibold">b*</th>
+            <th className="py-2 font-semibold">Manufacturer page</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-800">
+          {colors.map((c) => (
+            <tr key={c.code} className="border-b border-gray-100">
+              <td className="py-2 pr-4"><Swatch hex={c.hex} name={c.name} brand={c.brand} href={c.href} /></td>
+              <td className="py-2 pr-4 whitespace-nowrap">{c.code}</td>
+              <td className="py-2 pr-4 font-mono">{c.hex}</td>
+              <td className="py-2 pr-4">{c.lrv}</td>
+              <td className="py-2 pr-4">{c.l}</td>
+              <td className="py-2 pr-4">{c.a}</td>
+              <td className="py-2 pr-4">{c.b}</td>
+              <td className="py-2">
+                <a href={c.officialHref} target="_blank" rel="noopener" className="text-brand-blue hover:underline">{c.brand}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+interface PairEquivalent {
+  brand: string;
+  name: string;
+  code: string;
+  hex: string;
+  colorHref: string;
+  matchHref: string;
+  deltaE: number;
+}
+
+/** Rank-1 rows from cross_brand_matches, one per target brand, for each color of the pair. */
+function PairEquivalentsTable({ rows }: { rows: Array<{ source: string; matches: PairEquivalent[] }> }) {
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full text-sm border-collapse">
+        <thead>
+          <tr className="text-left text-gray-500 border-b border-gray-200">
+            <th className="py-2 pr-4 font-semibold">Original</th>
+            <th className="py-2 pr-4 font-semibold">Brand</th>
+            <th className="py-2 pr-4 font-semibold">Closest color</th>
+            <th className="py-2 font-semibold">Verdict</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-800">
+          {rows.flatMap(({ source, matches }) =>
+            matches.map((m) => (
+              <tr key={`${source}-${m.brand}`} className="border-b border-gray-100">
+                <td className="py-2 pr-4 whitespace-nowrap">{source}</td>
+                <td className="py-2 pr-4">
+                  <Link href={m.matchHref} className="text-brand-blue hover:underline">{m.brand}</Link>
+                </td>
+                <td className="py-2 pr-4"><Swatch hex={m.hex} name={m.name} brand={m.code} href={m.colorHref} /></td>
+                <td className="py-2 whitespace-nowrap">{closenessLabel(m.deltaE)}</td>
+              </tr>
+            )),
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const PAIR_LINK = "text-brand-blue hover:underline";
+
+/* ------------------------------------------------------------------ */
 /*  Posts                                                               */
 /* ------------------------------------------------------------------ */
 
 const blogPosts: BlogPost[] = [
+  /* ──────────────── Shoji White vs Alabaster (2026-12-16) ──────────────── */
+  {
+    slug: "shoji-white-vs-alabaster",
+    title: "Shoji White vs Alabaster: LRV, Undertones and Which to Pick",
+    date: "2026-12-16",
+    author: "Philip Cameron",
+    excerpt:
+      "Shoji White (SW 7042) is 7.9 LRV points darker than Alabaster (SW 7008) and a little yellower. The measurements, Sherwin-Williams' wording and cross-brand matches.",
+    coverColor: "#e6dfd3",
+    tags: ["Comparison", "White Paint", "Sherwin-Williams"],
+    faq: [
+      {
+        question: "Is Shoji White darker than Alabaster?",
+        answer:
+          "Yes. Shoji White (SW 7042) has an LRV of 74.3 and Alabaster (SW 7008) an LRV of 82.2, so Alabaster reflects 7.9 more percentage points of light. On LAB lightness (L*) Shoji White measures 89.1 against Alabaster's 92.7. Lightness is the biggest single difference between the two.",
+      },
+      {
+        question: "Which is warmer, Shoji White or Alabaster?",
+        answer:
+          "Shoji White, on the numbers. Its b* (the yellow axis) is 6.7 against Alabaster's 5.2, and its a* is 0.3 against Alabaster's -0.7, so it sits slightly further toward yellow and red. Sherwin-Williams describes Shoji White as a warm, creamy white that borders on greige, and Alabaster as a soft, warm but balanced white.",
+      },
+      {
+        question: "Are Shoji White and Alabaster close enough to swap?",
+        answer: `Our comparison rates them ${pairVerdict("#e6dfd3", "#edeae0").toLowerCase()} on CIEDE2000, not nearly identical. The gap is mostly lightness: Shoji White is the darker of the two by 7.9 LRV points. On adjoining walls, or as touch-up paint, the difference will be easy to see. This is a digital comparison, so confirm with physical samples before choosing.`,
+      },
+      {
+        question: "Is the Alabaster in Shoji White vs Alabaster the Benjamin Moore color?",
+        answer: `Almost always it is Sherwin-Williams Alabaster (SW 7008), because Shoji White is a Sherwin-Williams color and people compare it within the same fan deck. Benjamin Moore sells a different Alabaster (876, hex #f3f0e9, LRV 85.1). It is lighter than both Sherwin-Williams colors. Our comparison rates it ${pairVerdict("#f3f0e9", "#edeae0").toLowerCase()} to Sherwin-Williams Alabaster and ${pairVerdict("#f3f0e9", "#e6dfd3").toLowerCase()} to Shoji White.`,
+      },
+      {
+        question: "What is the closest Benjamin Moore color to Shoji White?",
+        answer:
+          "Benjamin Moore Etiquette (AF-50, hex #e6e1d6) is the closest Benjamin Moore color to Shoji White in our database and rates nearly identical. For Alabaster (SW 7008), the closest Benjamin Moore color is Glacier White (OC-37), also nearly identical. Both are digital matches, so check a physical sample before buying.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          <Swatch hex="#e6dfd3" name="Shoji White" brand="SW 7042" href="/colors/sherwin-williams/shoji-white-7042" /> and <Swatch hex="#edeae0" name="Alabaster" brand="SW 7008" href="/colors/sherwin-williams/alabaster-7008" /> rate <strong>{pairVerdict("#e6dfd3", "#edeae0").toLowerCase()}</strong> on the CIEDE2000 scale our <Link href="/compare?color1=868bf1ed-90f1-48a2-81b9-0c12c0b31457&color2=355ff048-6b5e-4aa6-b4a4-ee66055068ec" className={PAIR_LINK}>comparison tool</Link> uses, and the difference is mostly lightness. Shoji White has an LRV of 74.3 and Alabaster 82.2, so Alabaster bounces back 7.9 more points of light. Shoji White is also slightly yellower and redder in its measured values, which matches Sherwin-Williams&apos; own words: it calls Shoji White a &quot;warm, creamy white that borders on greige&quot; and Alabaster a &quot;soft, warm but balanced white.&quot; Choose Alabaster when you want the brighter white; choose Shoji White when you want a white that reads heavier and closer to greige. This is a digital match, so confirm with a physical sample of each.
+        </p>
+
+        <PairPhotoSlot
+          alt="Sherwin-Williams Shoji White and Alabaster samples side by side on one wall"
+          caption="Shoji White (left) and Alabaster (right) on the same wall, morning and evening."
+          brief="Philip's own photo of Shoji White and Alabaster samples side by side on one wall, in morning and evening light. No stock or generated images."
+        />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The numbers</h2>
+        <PairSpecTable
+          colors={[
+            { name: "Shoji White", brand: "Sherwin-Williams", code: "SW 7042", hex: "#e6dfd3", lrv: "74.3", l: "89.1", a: "0.3", b: "6.7", href: "/colors/sherwin-williams/shoji-white-7042", officialHref: "https://www.sherwin-williams.com/en-us/color/color-family/white-paint-colors/sw7042-shoji-white" },
+            { name: "Alabaster", brand: "Sherwin-Williams", code: "SW 7008", hex: "#edeae0", lrv: "82.2", l: "92.7", a: "-0.7", b: "5.2", href: "/colors/sherwin-williams/alabaster-7008", officialHref: "https://www.sherwin-williams.com/en-us/color/color-family/white-paint-colors/sw7008-alabaster" },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          LRV (light reflectance value) runs from 0 for black to 100 for a perfect white. Both LRVs match Sherwin-Williams&apos; published figures (74.345 and 82.215). L*, a* and b* are LAB values: L* is lightness, a* runs from green (negative) to red (positive) and b* from blue (negative) to yellow (positive). Sherwin-Williams files both colors in its white family.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How close they are</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The verdict is {pairVerdict("#e6dfd3", "#edeae0").toLowerCase()}, one step short of nearly identical. Three measured gaps make it up. Shoji White is 3.6 L* units darker, which is the largest share. It is 1.5 b* units yellower. And it is 1.0 a* unit further toward red, since Alabaster sits just on the green side of zero and Shoji White just on the red side. In practice, that means these two will not pass for each other on adjoining walls, and a Shoji White touch-up on an Alabaster wall would show. Digital values are not wet paint, so put physical samples of both on the wall before you decide.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Undertones, in Sherwin-Williams&apos; words</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams pitches the two differently. Shoji White is for when &quot;you want it light but cozy,&quot; described as &quot;this warm, creamy white that borders on greige.&quot; Alabaster is for &quot;the brightness of a white without sacrificing a warm coziness,&quot; described as a &quot;soft, warm but balanced white.&quot; Both descriptions say warm. The difference is that Sherwin-Williams calls Shoji White creamy and near-greige, and Alabaster balanced. The measurements agree with that order: Shoji White carries more yellow and a little more red, and it is darker, which is the direction that pushes a white toward greige.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams also names a coordinating white for Shoji White: <Swatch hex="#edece6" name="Pure White" brand="SW 7005" href="/colors/sherwin-williams/pure-white-7005" />. For Alabaster it lists two coordinating colors instead of a white, Townhall Tan (SW 7690) and Dakota Wheat (SW 9023).
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">North-facing and south-facing light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams does not say how either color behaves by window direction, so this section sticks to what the values show. A north-facing room gets indirect light all day, and LRV decides how much of it a wall hands back: Alabaster at 82.2 returns noticeably more than Shoji White at 74.3, so in a dim north room Shoji White will look the darker and grayer of the two. A south-facing room gets strong, warm direct light. That light adds warmth to both colors, and Shoji White has more yellow (b* 6.7 against 5.2) and more red (a* 0.3 against -0.7) for it to work on. Whether that reads as creamy or as greige on your wall is the question the photo above is meant to answer, and the reason to test samples on the wall you are painting.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which to pick</h2>
+        <ul className="mt-4 list-disc pl-6 space-y-2 text-gray-700">
+          <li><strong>Pick Alabaster</strong> if the room is short on light or you want the walls to read white rather than off-white. Its LRV of 82.2 is the higher of the two.</li>
+          <li><strong>Pick Shoji White</strong> if you want a white that reads heavier and creamier, the look Sherwin-Williams describes as bordering on greige. Expect less reflected light at LRV 74.3.</li>
+          <li><strong>Using both?</strong> The 7.9-point LRV gap is large enough that Shoji White walls with Alabaster trim will show a clear step. If you want the trim to read as a separate white, that gap helps; if you want the two to blend, it does not.</li>
+        </ul>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Closest Benjamin Moore, Behr and Valspar colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The closest color in each brand, from our cross-brand match data. Each brand name opens the full match page for that color. These are digital matches: confirm with a physical sample before buying.
+        </p>
+        <PairEquivalentsTable
+          rows={[
+            {
+              source: "Shoji White",
+              matches: [
+                { brand: "Benjamin Moore", name: "Etiquette", code: "AF-50", hex: "#e6e1d6", colorHref: "/colors/benjamin-moore/etiquette-af-50", matchHref: "/match/sherwin-williams/shoji-white-7042-to-benjamin-moore", deltaE: 1.01 },
+                { brand: "Behr", name: "Crisp Linen", code: "MQ3-13", hex: "#e6dfd2", colorHref: "/colors/behr/crisp-linen-mq3-13", matchHref: "/match/sherwin-williams/shoji-white-7042-to-behr", deltaE: 0.44 },
+                { brand: "Valspar", name: "Totten's Inlet", code: "7006-9", hex: "#e8e2d6", colorHref: "/colors/valspar/tottens-inlet-7006-9", matchHref: "/match/sherwin-williams/shoji-white-7042-to-valspar", deltaE: 0.8 },
+              ],
+            },
+            {
+              source: "Alabaster",
+              matches: [
+                { brand: "Benjamin Moore", name: "Glacier White", code: "OC-37", hex: "#eceae0", colorHref: "/colors/benjamin-moore/glacier-white-oc-37", matchHref: "/match/sherwin-williams/alabaster-7008-to-benjamin-moore", deltaE: 0.49 },
+                { brand: "Behr", name: "Arcade White", code: "GR-W08", hex: "#edebe2", colorHref: "/colors/behr/arcade-white-gr-w08", matchHref: "/match/sherwin-williams/alabaster-7008-to-behr", deltaE: 0.6 },
+                { brand: "Valspar", name: "Polar White", code: "7003-16", hex: "#f0ede2", colorHref: "/colors/valspar/polar-white-7003-16", matchHref: "/match/sherwin-williams/alabaster-7008-to-valspar", deltaE: 0.76 },
+              ],
+            },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          One naming trap: Benjamin Moore sells its own <Swatch hex="#f3f0e9" name="Alabaster" brand="BM 876" href="/colors/benjamin-moore/alabaster-876" />, a different color (LRV 85.1). Our comparison rates it {pairVerdict("#f3f0e9", "#edeae0").toLowerCase()} to Sherwin-Williams Alabaster and {pairVerdict("#f3f0e9", "#e6dfd3").toLowerCase()} to Shoji White, and it is lighter than both, so order by code, not by name.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More white comparisons</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Alabaster against Greek Villa, Creamy, Dover White and White Duck is measured in <Link href="/blog/sherwin-williams-white-paint-colors-compared" className={PAIR_LINK}>Sherwin-Williams whites compared</Link>. Alabaster against Benjamin Moore White Dove, and 15 other well-known whites, is in <Link href="/blog/famous-white-paints-compared" className={PAIR_LINK}>famous white paints compared</Link>. To check any other pair, use the <Link href="/compare" className={PAIR_LINK}>color comparison tool</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  /* ──────────────── Agreeable Gray vs Repose Gray (2026-12-16) ──────────────── */
+  {
+    slug: "agreeable-gray-vs-repose-gray",
+    title: "Agreeable Gray vs Repose Gray: The Measured Difference",
+    date: "2026-12-16",
+    author: "Philip Cameron",
+    excerpt:
+      "Agreeable Gray (SW 7029) and Repose Gray (SW 7015) rate nearly identical. Agreeable Gray is a touch lighter, yellower and redder. The numbers and cross-brand matches.",
+    coverColor: "#d1cbc1",
+    tags: ["Comparison", "Gray", "Sherwin-Williams"],
+    faq: [
+      {
+        question: "What is the difference between Agreeable Gray and Repose Gray?",
+        answer: `They rate ${pairVerdict("#d1cbc1", "#ccc9c0").toLowerCase()} on CIEDE2000, so the difference is small. Agreeable Gray (SW 7029, LRV 60.1) is slightly lighter than Repose Gray (SW 7015, LRV 58.4), slightly yellower (b* 5.7 against 4.9) and on the red side of a* (0.3 against Repose Gray's -0.6). Sherwin-Williams says Agreeable Gray has a beige undertone and calls Repose Gray a light gray with soothing warmth.`,
+      },
+      {
+        question: "Is Repose Gray cooler than Agreeable Gray?",
+        answer:
+          "On the measurements, yes, slightly. Repose Gray has less yellow (b* 4.9 against 5.7) and sits just on the green side of a* (-0.6), while Agreeable Gray sits on the red side (0.3). Both are still on the yellow side of neutral, which is why Sherwin-Williams describes both with the word warmth.",
+      },
+      {
+        question: "Which is lighter, Agreeable Gray or Repose Gray?",
+        answer:
+          "Agreeable Gray. Our database lists LRV 60.1 for Agreeable Gray and 58.4 for Repose Gray. Sherwin-Williams publishes 60.4 and 58.2. Either way the gap is about 2 points, which is small next to the gap between most paint colors people compare.",
+      },
+      {
+        question: "What trim white does Sherwin-Williams pair with Agreeable Gray and Repose Gray?",
+        answer:
+          "Sherwin-Williams names Incredible White (SW 7028) as the coordinating white for Agreeable Gray and Eider White (SW 7014) for Repose Gray. Its Repose Gray description says to pair it with Eider White for a complementary trim.",
+      },
+      {
+        question: "What is the Benjamin Moore equivalent of Agreeable Gray and Repose Gray?",
+        answer:
+          "In our cross-brand data, Benjamin Moore Wish (AF-680) is the closest color to Agreeable Gray and Benjamin Moore Apparition (860) is the closest to Repose Gray. Both rate nearly identical. They are digital matches, so check physical samples before switching brands.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="SW 7029" href="/colors/sherwin-williams/agreeable-gray-7029" /> and <Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /> rate <strong>{pairVerdict("#d1cbc1", "#ccc9c0").toLowerCase()}</strong> in our <Link href="/compare?color1=8f85e8f3-9acb-4d81-9bdf-0137a8dab91f&color2=be98cf81-4ded-4882-84fb-5d2da4a16f98" className={PAIR_LINK}>comparison tool</Link>, so the choice comes down to small shifts. Agreeable Gray is slightly lighter (LRV 60.1 against 58.4), slightly yellower, and sits on the red side of the green-red axis, where Repose Gray sits on the green side. Sherwin-Williams says Agreeable Gray has &quot;a beige undertone&quot; and calls Repose Gray a &quot;light gray&quot; with &quot;soothing warmth.&quot; If you want the warmer, more beige of the two, it is Agreeable Gray; if you want the one that reads closer to plain gray, it is Repose Gray. Both are digital values, so confirm with physical samples on your wall.
+        </p>
+
+        <PairPhotoSlot
+          alt="Sherwin-Williams Agreeable Gray and Repose Gray samples side by side on one wall"
+          caption="Agreeable Gray (left) and Repose Gray (right) on the same wall, morning and evening."
+          brief="Philip's own photo of Agreeable Gray and Repose Gray samples side by side on one wall, in morning and evening light. No stock or generated images."
+        />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The numbers</h2>
+        <PairSpecTable
+          colors={[
+            { name: "Agreeable Gray", brand: "Sherwin-Williams", code: "SW 7029", hex: "#d1cbc1", lrv: "60.1", l: "81.9", a: "0.3", b: "5.7", href: "/colors/sherwin-williams/agreeable-gray-7029", officialHref: "https://www.sherwin-williams.com/en-us/color/color-family/neutral-paint-colors/sw7029-agreeable-gray" },
+            { name: "Repose Gray", brand: "Sherwin-Williams", code: "SW 7015", hex: "#ccc9c0", lrv: "58.4", l: "81.0", a: "-0.6", b: "4.9", href: "/colors/sherwin-williams/repose-gray-7015", officialHref: "https://www.sherwin-williams.com/en-us/color/color-family/neutral-paint-colors/sw7015-repose-gray" },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The LRVs are the ones on our color pages. Sherwin-Williams publishes 60.4 for Agreeable Gray and 58.2 for Repose Gray; the 0.2 to 0.3 point differences do not change anything in this comparison. Sherwin-Williams files both colors in its neutral family, and each one appears in the other&apos;s list of similar colors on Sherwin-Williams&apos; site.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How close they are</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The verdict is {pairVerdict("#d1cbc1", "#ccc9c0").toLowerCase()}, which is the closest of the three verdicts. No single gap dominates. Agreeable Gray is 0.9 L* units lighter, 0.9 a* units further toward red and 0.9 b* units further toward yellow. Each of those is small on its own, and together they point the same way: Agreeable Gray is the slightly warmer, slightly lighter color. That is why people find these two hard to tell apart on a chip and still have a preference once both are on a wall. Nearly identical on digital values is not a guarantee on paint, so sample both before you buy gallons.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Undertones, in Sherwin-Williams&apos; words</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams calls Agreeable Gray &quot;our best-selling paint color&quot; and says: &quot;With a beige undertone, this gray exudes a subtle warmth.&quot; For Repose Gray it writes: &quot;Tranquil tones and soothing warmth make this light gray a great choice in almost any space.&quot; So Sherwin-Williams names a beige undertone for Agreeable Gray and does not name one for Repose Gray, though it uses the word warmth for both. The measured values line up with that: both have positive b* (yellow side), and Agreeable Gray has more of it plus a slight red lean.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The coordinating whites differ too. Sherwin-Williams pairs Agreeable Gray with <Swatch hex="#e3ded7" name="Incredible White" brand="SW 7028" href="/colors/sherwin-williams/incredible-white-7028" /> and Repose Gray with <Swatch hex="#e2ded8" name="Eider White" brand="SW 7014" href="/colors/sherwin-williams/eider-white-7014" />, and the Repose Gray description names Eider White as the trim.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">North-facing and south-facing light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams does not describe either color by window direction, so here is what the values support. A north-facing room gets cool, indirect light. In that light the color with more yellow and red has more warmth to offset it, and that is Agreeable Gray (b* 5.7, a* 0.3 against Repose Gray&apos;s 4.9 and -0.6). Repose Gray, with less yellow and a slight green lean, has less to offset a cool light. A south-facing room gets warm direct light that adds yellow to both, so the difference between them may matter less there than in a north room. Because the measured gap is small in every direction, the honest answer is that your own light decides it, which is why the photo above shows both colors on one wall at two times of day.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which to pick</h2>
+        <ul className="mt-4 list-disc pl-6 space-y-2 text-gray-700">
+          <li><strong>Pick Agreeable Gray</strong> if you want the warmer of the two, the one Sherwin-Williams says has a beige undertone, or a slightly lighter wall.</li>
+          <li><strong>Pick Repose Gray</strong> if Agreeable Gray looks too beige in your room and you want the one that measures closer to plain gray.</li>
+          <li><strong>Mixing them?</strong> They rate nearly identical, so using one in a hallway and the other in the next room will not read as a deliberate change. Pick one.</li>
+        </ul>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Closest Benjamin Moore, Behr and Valspar colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The closest color in each brand, from our cross-brand match data. Each brand name opens the full match page. These are digital matches: confirm with a physical sample before buying.
+        </p>
+        <PairEquivalentsTable
+          rows={[
+            {
+              source: "Agreeable Gray",
+              matches: [
+                { brand: "Benjamin Moore", name: "Wish", code: "AF-680", hex: "#d0cbc3", colorHref: "/colors/benjamin-moore/wish-af-680", matchHref: "/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore", deltaE: 0.91 },
+                { brand: "Behr", name: "Tranquil Gray", code: "DC-007", hex: "#d0cbc0", colorHref: "/colors/behr/tranquil-gray-dc-007", matchHref: "/match/sherwin-williams/agreeable-gray-7029-to-behr", deltaE: 0.8 },
+                { brand: "Valspar", name: "Heritage Gray", code: "7007-24", hex: "#d1cbc1", colorHref: "/colors/valspar/heritage-gray-7007-24", matchHref: "/match/sherwin-williams/agreeable-gray-7029-to-valspar", deltaE: 0.01 },
+              ],
+            },
+            {
+              source: "Repose Gray",
+              matches: [
+                { brand: "Benjamin Moore", name: "Apparition", code: "860", hex: "#cdc9bf", colorHref: "/colors/benjamin-moore/apparition-860", matchHref: "/match/sherwin-williams/repose-gray-7015-to-benjamin-moore", deltaE: 0.58 },
+                { brand: "Behr", name: "Gratifying Gray", code: "DC-008", hex: "#cbc9c0", colorHref: "/colors/behr/gratifying-gray-dc-008", matchHref: "/match/sherwin-williams/repose-gray-7015-to-behr", deltaE: 0.51 },
+                { brand: "Valspar", name: "Wet Concrete", code: "8006-2C", hex: "#d0cabf", colorHref: "/colors/valspar/wet-concrete-8006-2c", matchHref: "/match/sherwin-williams/repose-gray-7015-to-valspar", deltaE: 1.55 },
+              ],
+            },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Valspar Heritage Gray shares Agreeable Gray&apos;s published hex value.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More on these colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Agreeable Gray against Sherwin-Williams&apos; beige neighbor is covered in <Link href="/blog/agreeable-gray-vs-accessible-beige" className={PAIR_LINK}>Agreeable Gray vs Accessible Beige</Link>. The single-color guide is <Link href="/blog/agreeable-gray-sw-7029" className={PAIR_LINK}>Agreeable Gray (SW 7029)</Link>, and the wider field is in <Link href="/blog/best-gray-paint-colors" className={PAIR_LINK}>the best gray paint colors</Link>.
+        </p>
+      </>
+    ),
+  },
+
+  /* ──────────────── Agreeable Gray vs Accessible Beige (2026-12-16) ──────────────── */
+  {
+    slug: "agreeable-gray-vs-accessible-beige",
+    title: "Agreeable Gray vs Accessible Beige: Gray or Beige, Measured",
+    date: "2026-12-16",
+    author: "Philip Cameron",
+    excerpt:
+      "Accessible Beige (SW 7036) measures 3 b* units yellower than Agreeable Gray (SW 7029) at nearly the same LRV. The numbers, Sherwin-Williams' wording and matches.",
+    coverColor: "#d1c7b8",
+    tags: ["Comparison", "Beige", "Sherwin-Williams"],
+    faq: [
+      {
+        question: "What is the difference between Agreeable Gray and Accessible Beige?",
+        answer: `They rate ${pairVerdict("#d1cbc1", "#d1c7b8").toLowerCase()} on CIEDE2000. The main difference is yellow: Accessible Beige (SW 7036) has a b* of 8.8 against Agreeable Gray's 5.7. Accessible Beige is also slightly darker (LRV 57.9 against 60.1) and slightly redder (a* 0.9 against 0.3). Sherwin-Williams describes Agreeable Gray as a gray with a beige undertone and Accessible Beige as a beige with undertones of gray.`,
+      },
+      {
+        question: "Is Accessible Beige warmer than Agreeable Gray?",
+        answer:
+          "Yes, on the measurements. Accessible Beige carries more yellow (b* 8.8 against 5.7) and slightly more red (a* 0.9 against 0.3). Sherwin-Williams uses the word warm for both: it says Agreeable Gray exudes a subtle warmth and that Accessible Beige can give a space a warm, snug feel.",
+      },
+      {
+        question: "Which is lighter, Agreeable Gray or Accessible Beige?",
+        answer:
+          "Agreeable Gray. Our database lists LRV 60.1 for Agreeable Gray and 57.9 for Accessible Beige; Sherwin-Williams publishes 60.4 and 57.7. The gap is a little over 2 points, so lightness is not what separates them. Yellowness is.",
+      },
+      {
+        question: "Can I use Agreeable Gray and Accessible Beige in the same house?",
+        answer:
+          "Yes. They rate very similar rather than nearly identical, and their LRVs are about 2 points apart, so they sit at the same depth with a visible shift from gray-beige to beige. Sherwin-Williams lists them as separate colors in its neutral family with different coordinating whites: Incredible White (SW 7028) for Agreeable Gray and Aesthetic White (SW 7035) for Accessible Beige.",
+      },
+      {
+        question: "What is the Benjamin Moore equivalent of Accessible Beige?",
+        answer:
+          "In our cross-brand data the closest Benjamin Moore color to Accessible Beige is Inukshuk (CC-460), which rates nearly identical. For Agreeable Gray it is Wish (AF-680), also nearly identical. Both are digital matches, so test a physical sample before switching brands.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="SW 7029" href="/colors/sherwin-williams/agreeable-gray-7029" /> and <Swatch hex="#d1c7b8" name="Accessible Beige" brand="SW 7036" href="/colors/sherwin-williams/accessible-beige-7036" /> rate <strong>{pairVerdict("#d1cbc1", "#d1c7b8").toLowerCase()}</strong> in our <Link href="/compare?color1=8f85e8f3-9acb-4d81-9bdf-0137a8dab91f&color2=e00e5874-300b-42b5-85d8-c88de5f6c44c" className={PAIR_LINK}>comparison tool</Link>, and what separates them is yellow. Accessible Beige measures about 3 b* units yellower than Agreeable Gray, while their LRVs are only about 2 points apart (57.9 against 60.1). Sherwin-Williams frames them as mirror images: Agreeable Gray is a gray &quot;with a beige undertone,&quot; and Accessible Beige is a beige with &quot;undertones of gray.&quot; Choose Agreeable Gray if you want the room to read gray first; choose Accessible Beige if you want it to read beige. Both are digital values, so confirm with physical samples.
+        </p>
+
+        <PairPhotoSlot
+          alt="Sherwin-Williams Agreeable Gray and Accessible Beige samples side by side on one wall"
+          caption="Agreeable Gray (left) and Accessible Beige (right) on the same wall, morning and evening."
+          brief="Philip's own photo of Agreeable Gray and Accessible Beige samples side by side on one wall, in morning and evening light. No stock or generated images."
+        />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The numbers</h2>
+        <PairSpecTable
+          colors={[
+            { name: "Agreeable Gray", brand: "Sherwin-Williams", code: "SW 7029", hex: "#d1cbc1", lrv: "60.1", l: "81.9", a: "0.3", b: "5.7", href: "/colors/sherwin-williams/agreeable-gray-7029", officialHref: "https://www.sherwin-williams.com/en-us/color/color-family/neutral-paint-colors/sw7029-agreeable-gray" },
+            { name: "Accessible Beige", brand: "Sherwin-Williams", code: "SW 7036", hex: "#d1c7b8", lrv: "57.9", l: "80.7", a: "0.9", b: "8.8", href: "/colors/sherwin-williams/accessible-beige-7036", officialHref: "https://www.sherwin-williams.com/en-us/color/color-family/neutral-paint-colors/sw7036-accessible-beige" },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The LRVs are the ones on our color pages. Sherwin-Williams publishes 60.4 for Agreeable Gray and 57.7 for Accessible Beige, which moves the gap from 2.2 to 2.7 points and changes nothing else here. Sherwin-Williams files both colors in its neutral family. Our own color data puts Agreeable Gray in the gray family and Accessible Beige in the beige family.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How close they are</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The verdict is {pairVerdict("#d1cbc1", "#d1c7b8").toLowerCase()}, a step further apart than <Link href="/blog/agreeable-gray-vs-repose-gray" className={PAIR_LINK}>Agreeable Gray and Repose Gray</Link>, which rate nearly identical. The gap is lopsided. Accessible Beige is 3.0 b* units yellower, which accounts for most of the difference. It is also 1.2 L* units darker and 0.6 a* units redder. The two have almost the same depth, so in a room they will not look lighter and darker so much as grayer and beiger. That is a visible change on adjoining walls. As with any digital comparison, check physical samples before you commit.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Undertones, in Sherwin-Williams&apos; words</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams on Agreeable Gray: &quot;Our best-selling paint color is the perfect complement to just about anything. With a beige undertone, this gray exudes a subtle warmth.&quot; On Accessible Beige: &quot;Unlike many beiges, this color has undertones of gray that can give your space a warm, snug feel. Pair with earthy tones.&quot; Each is described as the other&apos;s undertone, which is the whole reason this comparison comes up. The measurements decide which side each lands on: Accessible Beige has more yellow and more red, so it is the beige, and Agreeable Gray is the gray.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams names <Swatch hex="#e3ded7" name="Incredible White" brand="SW 7028" href="/colors/sherwin-williams/incredible-white-7028" /> as the coordinating white for Agreeable Gray and <Swatch hex="#e3ddd3" name="Aesthetic White" brand="SW 7035" href="/colors/sherwin-williams/aesthetic-white-7035" /> for Accessible Beige.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">North-facing and south-facing light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Sherwin-Williams does not describe either color by window direction, so this is what the values support. A north-facing room gets cool, indirect light, and with LRVs about 2 points apart both colors return about the same amount of it. The difference you will see there is warmth: Accessible Beige brings more yellow and red into a cool room (b* 8.8 and a* 0.9 against 5.7 and 0.3). A south-facing room gets warm direct light that adds yellow to both, so Accessible Beige, which starts yellower, has the further to go toward reading tan or golden. Where exactly each lands on your wall is what the morning and evening photo above is for.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which to pick</h2>
+        <ul className="mt-4 list-disc pl-6 space-y-2 text-gray-700">
+          <li><strong>Pick Agreeable Gray</strong> if the room should read gray with some warmth, or it already gets warm light and you do not want it pushed further toward beige.</li>
+          <li><strong>Pick Accessible Beige</strong> if you want a beige that Sherwin-Williams says is grayed down, and the room can take more yellow.</li>
+          <li><strong>Both in one house?</strong> Their LRVs are within about 2 points, so they can sit in adjoining rooms at the same depth. The shift will show; that is a choice, not a mistake.</li>
+        </ul>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Closest Benjamin Moore, Behr and Valspar colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The closest color in each brand, from our cross-brand match data. Each brand name opens the full match page. These are digital matches: confirm with a physical sample before buying.
+        </p>
+        <PairEquivalentsTable
+          rows={[
+            {
+              source: "Agreeable Gray",
+              matches: [
+                { brand: "Benjamin Moore", name: "Wish", code: "AF-680", hex: "#d0cbc3", colorHref: "/colors/benjamin-moore/wish-af-680", matchHref: "/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore", deltaE: 0.91 },
+                { brand: "Behr", name: "Tranquil Gray", code: "DC-007", hex: "#d0cbc0", colorHref: "/colors/behr/tranquil-gray-dc-007", matchHref: "/match/sherwin-williams/agreeable-gray-7029-to-behr", deltaE: 0.8 },
+                { brand: "Valspar", name: "Heritage Gray", code: "7007-24", hex: "#d1cbc1", colorHref: "/colors/valspar/heritage-gray-7007-24", matchHref: "/match/sherwin-williams/agreeable-gray-7029-to-valspar", deltaE: 0.01 },
+              ],
+            },
+            {
+              source: "Accessible Beige",
+              matches: [
+                { brand: "Benjamin Moore", name: "Inukshuk", code: "CC-460", hex: "#cec5b6", colorHref: "/colors/benjamin-moore/inukshuk-cc-460", matchHref: "/match/sherwin-williams/accessible-beige-7036-to-benjamin-moore", deltaE: 0.74 },
+                { brand: "Behr", name: "Shoreline Haze", code: "MQ6-31", hex: "#d0c7b8", colorHref: "/colors/behr/shoreline-haze-mq6-31", matchHref: "/match/sherwin-williams/accessible-beige-7036-to-behr", deltaE: 0.51 },
+                { brand: "Valspar", name: "Oatbran", code: "6006-1B", hex: "#cec4b3", colorHref: "/colors/valspar/oatbran-6006-1b", matchHref: "/match/sherwin-williams/accessible-beige-7036-to-valspar", deltaE: 1.17 },
+              ],
+            },
+          ]}
+        />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More on these colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          If Agreeable Gray is the one you are leaning toward, <Link href="/blog/agreeable-gray-vs-repose-gray" className={PAIR_LINK}>Agreeable Gray vs Repose Gray</Link> covers its cooler neighbor. The single-color guides are <Link href="/blog/agreeable-gray-sw-7029" className={PAIR_LINK}>Agreeable Gray (SW 7029)</Link> and <Link href="/blog/accessible-beige-sw-7036" className={PAIR_LINK}>Accessible Beige (SW 7036)</Link>, and <Link href="/blog/best-greige-paint-colors" className={PAIR_LINK}>the best greige paint colors</Link> covers colors that sit between gray and beige.
+        </p>
+      </>
+    ),
+  },
+
+  /* ──────────────── White Dove vs Swiss Coffee (2026-12-16) ──────────────── */
+  {
+    slug: "white-dove-vs-swiss-coffee",
+    title: "White Dove vs Swiss Coffee: Benjamin Moore Whites Compared",
+    date: "2026-12-16",
+    author: "Philip Cameron",
+    excerpt:
+      "White Dove (OC-17) and Swiss Coffee (OC-45) rate nearly identical; Swiss Coffee is a touch yellower and darker. Benjamin Moore's LRVs, wording and cross-brand matches.",
+    coverColor: "#EFEEE5",
+    tags: ["Comparison", "White Paint", "Benjamin Moore"],
+    faq: [
+      {
+        question: "What is the difference between White Dove and Swiss Coffee?",
+        answer: `They rate ${pairVerdict("#EFEEE5", "#eeece1").toLowerCase()} on CIEDE2000. Swiss Coffee (OC-45) is slightly yellower (b* 5.6 against White Dove's 4.5) and slightly darker (Benjamin Moore publishes LRV 81.91 against 83.16). Their a* values are the same, so neither leans further toward green or red. Benjamin Moore calls White Dove a classic, softly shaded white and Swiss Coffee a white with just the right amount of warmth.`,
+      },
+      {
+        question: "Is Swiss Coffee warmer than White Dove?",
+        answer:
+          "Slightly, on the measurements. Swiss Coffee's b* (the yellow axis) is 5.6 against White Dove's 4.5, and their a* values are identical at -1.2. Benjamin Moore's own description of Swiss Coffee mentions warmth; its White Dove description does not.",
+      },
+      {
+        question: "Which is brighter, White Dove or Swiss Coffee?",
+        answer:
+          "White Dove. Benjamin Moore publishes an LRV of 83.16 for White Dove and 81.91 for Swiss Coffee, a gap of 1.25 points. That is a small difference, smaller than the gap between most whites people compare.",
+      },
+      {
+        question: "Is Behr Swiss Coffee the same as Benjamin Moore Swiss Coffee?",
+        answer:
+          "No. Behr Swiss Coffee (12, hex #f1ede0, LRV 84) is a different color from Benjamin Moore Swiss Coffee (OC-45, hex #eeece1, LRV 81.91). They rate nearly identical in our comparison, but Behr's is lighter. Order by color code, not by name.",
+      },
+      {
+        question: "What is the Sherwin-Williams equivalent of White Dove and Swiss Coffee?",
+        answer:
+          "In our cross-brand data, Sherwin-Williams Cold Foam (SW 9504) is the closest color to White Dove and Sherwin-Williams Cotton (SW 9581) is the closest to Swiss Coffee. Both rate nearly identical. They are digital matches, so check a physical sample before switching brands.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          <Swatch hex="#EFEEE5" name="White Dove" brand="BM OC-17" href="/colors/benjamin-moore/white-dove-oc-17" /> and <Swatch hex="#eeece1" name="Swiss Coffee" brand="BM OC-45" href="/colors/benjamin-moore/swiss-coffee-oc-45" /> rate <strong>{pairVerdict("#EFEEE5", "#eeece1").toLowerCase()}</strong> in our <Link href="/compare?color1=2c655797-9532-4c5a-bd20-7d3aaf3df999&color2=05871ee2-9f9e-4539-b564-c8645b010e4e" className={PAIR_LINK}>comparison tool</Link>. Swiss Coffee is a little yellower and a little darker: Benjamin Moore publishes LRV 81.91 for Swiss Coffee and 83.16 for White Dove. Benjamin Moore describes White Dove as a &quot;classic, softly shaded white&quot; and Swiss Coffee as having &quot;just the right amount of warmth,&quot; and it lists Swiss Coffee among the colors similar to White Dove on its own site. Choose White Dove for the slightly brighter, less yellow white; choose Swiss Coffee if you want a touch more warmth. They are this close on digital values, so confirm with physical samples on your wall.
+        </p>
+
+        <PairPhotoSlot
+          alt="Benjamin Moore White Dove and Swiss Coffee samples side by side on one wall"
+          caption="White Dove (left) and Swiss Coffee (right) on the same wall, morning and evening."
+          brief="Philip's own photo of White Dove and Swiss Coffee samples side by side on one wall, in morning and evening light. No stock or generated images."
+        />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The numbers</h2>
+        <PairSpecTable
+          colors={[
+            { name: "White Dove", brand: "Benjamin Moore", code: "OC-17", hex: "#EFEEE5", lrv: "83.2", l: "94.0", a: "-1.2", b: "4.5", href: "/colors/benjamin-moore/white-dove-oc-17", officialHref: "https://www.benjaminmoore.com/en-us/paint-colors/color/oc-17/white-dove" },
+            { name: "Swiss Coffee", brand: "Benjamin Moore", code: "OC-45", hex: "#eeece1", lrv: "81.9", l: "93.3", a: "-1.2", b: "5.6", href: "/colors/benjamin-moore/swiss-coffee-oc-45", officialHref: "https://www.benjaminmoore.com/en-us/paint-colors/color/oc-45/swiss-coffee" },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          LRVs are Benjamin Moore&apos;s published values (83.16 and 81.91), rounded. Benjamin Moore puts both colors in its Off-White Collection.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How close they are</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The verdict is {pairVerdict("#EFEEE5", "#eeece1").toLowerCase()}, the closest of the three verdicts, and the gap has one main direction. Swiss Coffee is 1.1 b* units yellower. It is also 0.7 L* units darker. On a*, the green-red axis, the two are the same. So the whole difference is a small step toward yellow and a smaller step toward darker. That is why the pair is hard to separate on small chips and why the choice usually comes down to how much warmth you want. A digital verdict is not a wet-paint guarantee, and on trim or touch-ups even a small gap can show, so sample both.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Undertones, in Benjamin Moore&apos;s words</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore on White Dove: &quot;Unerring style defines this classic, softly shaded white. Light and luminous, it is a favorite choice for moldings and trim.&quot; On Swiss Coffee: &quot;An essential white paint color with just the right amount of warmth.&quot; Benjamin Moore names no undertone for either. The only temperature word in either description is warmth, and it is in the Swiss Coffee one. The measured values match that: Swiss Coffee has the higher b*, the yellow side. Both have the same slightly negative a*, so neither carries more red or pink than the other.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">North-facing and south-facing light</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Benjamin Moore does not describe either color by window direction, so this sticks to what the values show. In a north-facing room, with cool indirect light, White Dove&apos;s higher LRV (83.16) returns slightly more light, and Swiss Coffee&apos;s extra yellow gives it a little more warmth against the cool cast. In a south-facing room, warm direct light adds yellow to both, and Swiss Coffee starts with more of it. The measured gap is small in every direction, which is why the photo above shows both on one wall at two times of day rather than relying on a chip.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which to pick</h2>
+        <ul className="mt-4 list-disc pl-6 space-y-2 text-gray-700">
+          <li><strong>Pick White Dove</strong> if you want the brighter, less yellow of the two, or you are painting trim and moldings, the use Benjamin Moore names for it.</li>
+          <li><strong>Pick Swiss Coffee</strong> if White Dove looks too plain in your light and you want the one Benjamin Moore describes as warmer.</li>
+          <li><strong>Walls in one, trim in the other?</strong> They rate nearly identical, so the trim will barely separate from the wall. If you want contrast, pick a trim white with a bigger LRV gap.</li>
+        </ul>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Closest Sherwin-Williams, Behr and Valspar colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The closest color in each brand, from our cross-brand match data. Each brand name opens the full match page. These are digital matches: confirm with a physical sample before buying.
+        </p>
+        <PairEquivalentsTable
+          rows={[
+            {
+              source: "White Dove",
+              matches: [
+                { brand: "Sherwin-Williams", name: "Cold Foam", code: "SW 9504", hex: "#efece3", colorHref: "/colors/sherwin-williams/cold-foam-9504", matchHref: "/match/benjamin-moore/white-dove-oc-17-to-sherwin-williams", deltaE: 1.04 },
+                { brand: "Behr", name: "Harmonious White", code: "DC-013", hex: "#eeede4", colorHref: "/colors/behr/harmonious-white-dc-013", matchHref: "/match/benjamin-moore/white-dove-oc-17-to-behr", deltaE: 0.21 },
+                { brand: "Valspar", name: "Paramount White", code: "7006-22", hex: "#ecece4", colorHref: "/colors/valspar/paramount-white-7006-22", matchHref: "/match/benjamin-moore/white-dove-oc-17-to-valspar", deltaE: 0.74 },
+              ],
+            },
+            {
+              source: "Swiss Coffee",
+              matches: [
+                { brand: "Sherwin-Williams", name: "Cotton", code: "SW 9581", hex: "#eeebe1", colorHref: "/colors/sherwin-williams/cotton-9581", matchHref: "/match/benjamin-moore/swiss-coffee-oc-45-to-sherwin-williams", deltaE: 0.76 },
+                { brand: "Behr", name: "Ivory Mist", code: "750C-1", hex: "#f1eee2", colorHref: "/colors/behr/ivory-mist-750c-1", matchHref: "/match/benjamin-moore/swiss-coffee-oc-45-to-behr", deltaE: 0.72 },
+                { brand: "Valspar", name: "Polar White", code: "7003-16", hex: "#f0ede2", colorHref: "/colors/valspar/polar-white-7003-16", matchHref: "/match/benjamin-moore/swiss-coffee-oc-45-to-valspar", deltaE: 0.55 },
+              ],
+            },
+          ]}
+        />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Watch the name. Behr sells its own <Swatch hex="#f1ede0" name="Swiss Coffee" brand="Behr 12" href="/colors/behr/swiss-coffee-12" /> (LRV 84) and Valspar sells a <Swatch hex="#f2f0ea" name="Swiss Coffee" brand="Valspar 7002-16" href="/colors/valspar/swiss-coffee-7002-16" /> (LRV 87.1). Neither is Benjamin Moore&apos;s OC-45. Behr&apos;s rates {pairVerdict("#f1ede0", "#eeece1").toLowerCase()} to it but runs lighter, so order by code, not by name.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More white comparisons</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          White Dove against Sherwin-Williams Alabaster, plus 15 other well-known whites, is measured in <Link href="/blog/famous-white-paints-compared" className={PAIR_LINK}>famous white paints compared</Link>. Benjamin Moore&apos;s other popular whites are in <Link href="/blog/benjamin-moore-most-popular-whites" className={PAIR_LINK}>Benjamin Moore&apos;s most popular whites</Link>. To check any other pair, use the <Link href="/compare" className={PAIR_LINK}>color comparison tool</Link>.
+        </p>
+      </>
+    ),
+  },
+
   /* ──────────────── Best Paint Colors for South-Facing Rooms (2026-12-03) ──────────────── */
   {
     slug: "best-paint-colors-south-facing-rooms",
@@ -2666,7 +3269,7 @@ const blogPosts: BlogPost[] = [
         </p>
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Shoji White vs Alabaster</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#e6dfd3" name="Shoji White" brand="SW 7042" href="/colors/sherwin-williams/shoji-white-7042" /> (LRV 74.3) and <Swatch hex="#edeae0" name="Alabaster" brand="SW 7008" href="/colors/sherwin-williams/alabaster-7008" /> (LRV 82.2) rate very similar. Sherwin-Williams describes Shoji White as a &quot;warm, creamy white that borders on greige,&quot; and Alabaster as a &quot;soft, warm but balanced white.&quot; The measurements show where the two part ways: Shoji White is 3.6 L* units darker, about 1.5 b* units yellower and about 1.0 a* units toward red. We cannot measure &quot;greige&quot; from a hex, but darker and slightly more yellow is the direction that makes Shoji White the more likely of the two to read as greige. Alabaster is the brighter choice, and with an LRV 7.9 points higher it will make a dim room feel lighter. Run the pair in the <Link href="/compare?color1=868bf1ed-90f1-48a2-81b9-0c12c0b31457&color2=355ff048-6b5e-4aa6-b4a4-ee66055068ec" className="text-brand-blue hover:underline">comparison tool</Link>.
+          <Swatch hex="#e6dfd3" name="Shoji White" brand="SW 7042" href="/colors/sherwin-williams/shoji-white-7042" /> (LRV 74.3) and <Swatch hex="#edeae0" name="Alabaster" brand="SW 7008" href="/colors/sherwin-williams/alabaster-7008" /> (LRV 82.2) rate very similar. Sherwin-Williams describes Shoji White as a &quot;warm, creamy white that borders on greige,&quot; and Alabaster as a &quot;soft, warm but balanced white.&quot; The measurements show where the two part ways: Shoji White is 3.6 L* units darker, about 1.5 b* units yellower and about 1.0 a* units toward red. We cannot measure &quot;greige&quot; from a hex, but darker and slightly more yellow is the direction that makes Shoji White the more likely of the two to read as greige. Alabaster is the brighter choice, and with an LRV 7.9 points higher it will make a dim room feel lighter. Run the pair in the <Link href="/compare?color1=868bf1ed-90f1-48a2-81b9-0c12c0b31457&color2=355ff048-6b5e-4aa6-b4a4-ee66055068ec" className="text-brand-blue hover:underline">comparison tool</Link>, or read the full <Link href="/blog/shoji-white-vs-alabaster" className="text-brand-blue hover:underline">Shoji White vs Alabaster</Link> comparison, with cross-brand matches for both.
         </p>
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Greek Villa vs Alabaster</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
@@ -5917,7 +6520,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Accessible Beige vs. Agreeable Gray</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          This is the comparison people actually search for, because the two colors look almost like twins on a fan deck. The difference comes down to which side of the beige-greige line each one lands on. <Swatch hex="#d1c7b8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (SW 7036, LRV 57.9, neutral) sits in our <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link> and leans warm: it is the cozier of the two. <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60.1, neutral) sits in our <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and reads as a true greige, a touch lighter and a step more gray. Both are classed neutral, so neither one throws a strong cast, and the LRV gap is small. Pick Accessible Beige when you want a room to feel warmer and softer; pick Agreeable Gray when you want it slightly lighter and cooler. If you are torn between the two, our roundup of the <Link href="/blog/best-greige-paint-colors" className="text-brand-blue hover:underline">best greige paint colors</Link> covers where each one wins.
+          This is the comparison people actually search for, because the two colors look almost like twins on a fan deck. The difference comes down to which side of the beige-greige line each one lands on. <Swatch hex="#d1c7b8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (SW 7036, LRV 57.9, neutral) sits in our <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link> and leans warm: it is the cozier of the two. <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60.1, neutral) sits in our <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and reads as a true greige, a touch lighter and a step more gray. Both are classed neutral, so neither one throws a strong cast, and the LRV gap is small. Pick Accessible Beige when you want a room to feel warmer and softer; pick Agreeable Gray when you want it slightly lighter and cooler. If you are torn between the two, <Link href="/blog/agreeable-gray-vs-accessible-beige" className="text-brand-blue hover:underline">Agreeable Gray vs Accessible Beige</Link> measures the difference, and our roundup of the <Link href="/blog/best-greige-paint-colors" className="text-brand-blue hover:underline">best greige paint colors</Link> covers where each one wins.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Accessible Beige in Every Brand: The Closest Matches</h2>
@@ -5997,7 +6600,7 @@ const blogPosts: BlogPost[] = [
           These two are easy to confuse, because <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> and <Swatch hex="#ccc9c0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" /> are both light Sherwin-Williams greige-grays and they look nearly the same on a chip. The measurable difference in our database is light: Agreeable Gray sits at LRV 60.1, Repose Gray at LRV 58.4, so Agreeable reads a hair lighter. Both are classified neutral undertone. The practical difference is warmth: Agreeable Gray carries more beige and reads as a true greige, while Repose Gray reads cleaner and a touch cooler, closer to a true light gray.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Pick Agreeable Gray if you want warmth, a cozier whole-home neutral, or a color that holds up in cool north light. Pick Repose Gray if you want a crisper, more modern gray, or your room already runs warm and you don&apos;t want it tipping beige. If you&apos;re stuck between the two, put them side by side in our <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>: the difference is real but subtle, and seeing them together settles it faster than a paint chip does.
+          Pick Agreeable Gray if you want warmth, a cozier whole-home neutral, or a color that holds up in cool north light. Pick Repose Gray if you want a crisper, more modern gray, or your room already runs warm and you don&apos;t want it tipping beige. If you&apos;re stuck between the two, put them side by side in our <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>: the difference is real but subtle, and seeing them together settles it faster than a paint chip does. The full measured breakdown is in <Link href="/blog/agreeable-gray-vs-repose-gray" className="text-brand-blue hover:underline">Agreeable Gray vs Repose Gray</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Agreeable Gray in Every Brand</h2>
@@ -6337,6 +6940,8 @@ const blogPosts: BlogPost[] = [
           formula: the same trap as &ldquo;Antique White,&rdquo; which eight brands sell under
           that exact name. (More of these in our{" "}
           <Link href="/paint-color-statistics" className="text-brand-blue hover:underline">paint color statistics</Link>.)
+          Benjamin Moore&apos;s Swiss Coffee against its own White Dove is measured in{" "}
+          <Link href="/blog/white-dove-vs-swiss-coffee" className="text-brand-blue hover:underline">White Dove vs Swiss Coffee</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Whitest White You Can Buy</h2>
