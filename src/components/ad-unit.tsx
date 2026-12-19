@@ -9,6 +9,7 @@ import {
 } from "@/lib/consent";
 import {
   AD_FLUID_MIN_HEIGHT,
+  AD_LAZY_ROOT_MARGIN,
   AD_SLOTS,
   AD_UNIT_MIN_HEIGHT,
   ADSENSE_CLIENT,
@@ -42,13 +43,24 @@ declare global {
 // Display units render at an exact size (adPresentation): 300x250 on phones,
 // 336x280 on tablets and desktops, inside the same 280 px box, so no ad grows
 // past its box. The width is read once, when the unit is first shown.
+//
+// Lazy: the <ins> mounts, and adsbygoogle is pushed, only once the box comes
+// within about one viewport of the screen (AD_LAZY_ROOT_MARGIN). Until then the
+// box holds its full reserved height, so nothing moves when the ad arrives.
+// Mounting the <ins> late, rather than pushing late, matters: push({}) fills
+// the first unfilled <ins> on the page, so an <ins> left waiting lower down
+// would be filled out of turn. Why: deep units had 12-20% viewability in the
+// 2026-12-05..18 read; units nobody scrolls to cost a request and an
+// impression with almost no chance of being seen.
 export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotName; inline?: boolean; className?: string }) {
   const unit: AdSlot = AD_SLOTS[slot];
   const reserved = RESERVED_SLOTS.has(slot);
   const [show, setShow] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
+  const [near, setNear] = useState(false);
   const pushed = useRef(false);
+  const boxRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const allowedHere = !!unit.id && adSensePageAllowed(window.location.hostname, window.location.pathname);
@@ -72,14 +84,35 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
   }, [unit.id]);
 
   useEffect(() => {
-    if (!show || pushed.current) return;
+    if (!show || near) return;
+    const el = boxRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      // No observer (very old browsers): load on the next frame, as before lazy-loading.
+      const id = requestAnimationFrame(() => setNear(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: AD_LAZY_ROOT_MARGIN },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [show, near]);
+
+  useEffect(() => {
+    if (!show || !near || pushed.current) return;
     pushed.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
       // A failed push leaves the reserved box empty; nothing else depends on it.
     }
-  }, [show]);
+  }, [show, near]);
 
   const wrapper = `ad-unit ${inline ? "" : "max-w-7xl mx-auto px-6 md:px-12 py-8"} ${className}`;
 
@@ -97,11 +130,15 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
 
   return (
     <aside
+      ref={boxRef}
       aria-label="Advertisement"
       className={wrapper}
     >
       <p className="mb-2 text-[11px] uppercase tracking-widest text-on-surface-variant">Advertisement</p>
-      {p.exact ? (
+      {!near ? (
+        // Same height as the filled box below, held until the unit is near the screen.
+        <div style={{ minHeight: p.exact ? AD_UNIT_MIN_HEIGHT : AD_FLUID_MIN_HEIGHT }} />
+      ) : p.exact ? (
         // Exact size per AdSense's documented method: width and height set on
         // the <ins> itself, no data-ad-format or data-full-width-responsive.
         <div style={{ minHeight: AD_UNIT_MIN_HEIGHT }}>

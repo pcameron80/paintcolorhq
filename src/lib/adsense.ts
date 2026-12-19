@@ -45,7 +45,6 @@ const TOOLS = "5979168991"; // "tools"
 export const AD_SLOTS = {
   colorAfterAnswer: { id: COLOR_A, kind: "display" },
   colorAfterMatches: { id: COLOR_A, kind: "display" },
-  colorBeforeSimilar: { id: COLOR_B, kind: "display" },
   colorBeforeFaq: { id: COLOR_B, kind: "display" },
   brandAfterAlternatives: { id: BRAND, kind: "display" },
   brandAfterGrid: { id: BRAND, kind: "display" },
@@ -59,7 +58,6 @@ export const AD_SLOTS = {
   blogBeforeTools: { id: BLOG, kind: "display" },
   inspirationAfterPalette: { id: BLOG, kind: "display" },
   matchAfterResult: { id: MATCH, kind: "display" },
-  matchTableInFeed: { id: "6605854951", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "match table infeed"
   matchAfterFaq: { id: MATCH, kind: "display" },
   searchAfterResults: { id: SEARCH, kind: "display" },
   brandAtoZ: { id: BRAND, kind: "display" },
@@ -75,6 +73,9 @@ export type AdSlotName = keyof typeof AD_SLOTS;
 export const AD_UNIT_MIN_HEIGHT = 280;
 /** Reserved height for in-feed (fluid) rows. */
 export const AD_FLUID_MIN_HEIGHT = 150;
+/** An in-page unit loads once its box is within about one viewport of the
+ *  screen (IntersectionObserver rootMargin; percentages are of the viewport). */
+export const AD_LAZY_ROOT_MARGIN = "100% 0px 100% 0px";
 
 /** Slots whose box is reserved from the server render, so the content under
  *  them never moves when the ad loads: the high units, plus the hub units.
