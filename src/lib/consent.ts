@@ -84,7 +84,11 @@ export function fetchConsentRegion(): Promise<"regulated" | "other"> {
       const res = await fetch("/api/geo", { cache: "no-store" });
       if (res.ok) {
         const { country } = (await res.json()) as { country: string | null };
-        region = country && !REGULATED_REGIONS.includes(country) ? "other" : "regulated";
+        // Only a real two-letter code outside the list counts as "other"; a
+        // missing, malformed or placeholder code (XX, T1 for Tor) stays
+        // regulated, as the comment above promises (code review 2026-12-20).
+        const known = !!country && /^[A-Z]{2}$/.test(country) && country !== "XX";
+        region = known && !REGULATED_REGIONS.includes(country) ? "other" : "regulated";
       }
     } catch {}
     try {

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/build-match-data.ts && tsx scripts/build-sitemap-data.ts && tsx scripts/build-search-words.ts",
+    "prebuild": "tsx scripts/build-match-data.ts && MATCH_DATA_DIR=public/match-data tsx scripts/build-sitemap-data.ts && tsx scripts/build-search-words.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

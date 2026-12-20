@@ -357,6 +357,11 @@ export default function PaintCalculatorPage() {
           <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-8">
             What You Actually Need to Paint a Room: Supplies, Specs, and Where the 350 Rule Bends
           </h2>
+          {/* Before the first Amazon link, not after it (code review 2026-12-20). */}
+          <p className="text-sm text-outline -mt-4 mb-8">
+            Some supply links below go to Amazon search results. As an Amazon Associate,
+            Paint Color HQ earns from qualifying purchases, at no extra cost to you.
+          </p>
           <div className="space-y-10 text-on-surface-variant leading-relaxed">
             <div>
               <h3 className="font-headline text-xl font-bold text-on-surface mb-3">
@@ -483,10 +488,6 @@ export default function PaintCalculatorPage() {
               </p>
             </div>
 
-            <p className="text-sm text-outline">
-              Some supply links above go to Amazon search results. As an Amazon Associate,
-              Paint Color HQ earns from qualifying purchases, at no extra cost to you.
-            </p>
           </div>
         </div>
       </section>
