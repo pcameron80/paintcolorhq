@@ -611,6 +611,24 @@ export function ColorIdentifier() {
               No close paint matches found for this color.
             </p>
           )}
+          {matches.length > 1 && (
+            <p className="mt-6 text-sm text-gray-600">
+              Torn between the top two?{" "}
+              <Link
+                href={`/compare?color1=${matches[0].id}&color2=${matches[1].id}`}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    cta_label: "identifier_compare_top_two",
+                    color_name: matches[0].name,
+                    color_brand: matches[0].brandSlug,
+                  })
+                }
+                className="font-semibold text-blue-700 hover:underline"
+              >
+                Compare {matches[0].name} and {matches[1].name} side by side
+              </Link>
+            </p>
+          )}
           {matches.length > 0 && (
             <p className="mt-4 text-sm text-gray-600">
               Want one option from every brand?{" "}

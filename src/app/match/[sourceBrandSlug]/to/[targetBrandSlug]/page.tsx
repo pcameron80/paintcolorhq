@@ -56,6 +56,17 @@ function pairCountAnswer(sourceName: string, targetName: string, closeCount: num
   return [lead, list, caveat].filter(Boolean).join(" ");
 }
 
+/**
+ * Title test started 2026-12-20: "X to Y Paint Color Converter" on three
+ * listings, because "sherwin williams to behr color converter" (18.6% CTR) and
+ * "sherwin williams to valspar color converter" (25%) out-click the
+ * "equivalent colors" wording. Controls keep the old title: valspar>sherwin-williams,
+ * sherwin-williams>benjamin-moore, benjamin-moore>sherwin-williams. Read about
+ * 2027-01-17 (GSC CTR at matched position). Title and description only; the H1
+ * and schema are unchanged.
+ */
+const CONVERTER_TITLE_TEST = new Set(["sherwin-williams>behr", "sherwin-williams>valspar", "behr>sherwin-williams"]);
+
 export async function generateStaticParams() {
   const params: { sourceBrandSlug: string; targetBrandSlug: string }[] = [];
   for (const source of MAJOR_BRANDS) for (const target of MAJOR_BRANDS) if (source !== target) params.push({ sourceBrandSlug: source, targetBrandSlug: target });
@@ -67,8 +78,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (sourceBrandSlug === targetBrandSlug) return { title: "Brand Match Not Found" };
   const [sourceBrand, targetBrand] = await Promise.all([getBrandBySlug(sourceBrandSlug), getBrandBySlug(targetBrandSlug)]);
   if (!sourceBrand || !targetBrand) return { title: "Brand Match Not Found" };
-  const title = `${sourceBrand.name} to ${targetBrand.name} Equivalent Colors`;
-  const description = `Switching from ${sourceBrand.name} to ${targetBrand.name}? Find the closest matching colors between the two brands.`;
+  const converter = CONVERTER_TITLE_TEST.has(`${sourceBrandSlug}>${targetBrandSlug}`);
+  const title = converter
+    ? `${sourceBrand.name} to ${targetBrand.name} Paint Color Converter`
+    : `${sourceBrand.name} to ${targetBrand.name} Equivalent Colors`;
+  const description = converter
+    ? `Convert ${sourceBrand.name} paint colors to their closest ${targetBrand.name} equivalents, with a plain-language closeness rating for each match.`
+    : `Switching from ${sourceBrand.name} to ${targetBrand.name}? Find the closest matching colors between the two brands.`;
   const url = `https://www.paintcolorhq.com/match/${sourceBrandSlug}/to/${targetBrandSlug}`;
   const shouldIndex = MAJOR_BRANDS.includes(sourceBrandSlug) && MAJOR_BRANDS.includes(targetBrandSlug);
   return { title, description, alternates: { canonical: url }, ...(!shouldIndex && { robots: { index: false } }), openGraph: { title, description, url } };
