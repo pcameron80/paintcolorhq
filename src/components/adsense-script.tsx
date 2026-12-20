@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import {
   CONSENT_CHANGE_EVENT,
+  CONSENT_STORAGE_KEY,
   adsAllowed,
   fetchConsentRegion,
   getStoredConsent,
@@ -26,12 +27,14 @@ export function AdSenseScript() {
   useEffect(() => {
     if (!adSensePageAllowed(window.location.hostname, window.location.pathname)) return;
     let active = true;
-    // The latest consent answer. A queued inject rechecks it, so declining
-    // between the check and the idle callback stops the script loading.
-    let allowed = false;
+    // The visitor's region, once known. A queued inject rereads consent with
+    // it, so a Decline here or in another tab between the check and the idle
+    // callback stops the script loading (Codex reviews #27, #31).
+    let region: Awaited<ReturnType<typeof fetchConsentRegion>> | null = null;
 
     function inject() {
-      if (!active || !allowed || document.querySelector("script[data-adsense]")) return;
+      if (!active || region === null || !adsAllowed(getStoredConsent(), region)) return;
+      if (document.querySelector("script[data-adsense]")) return;
       const s = document.createElement("script");
       s.async = true;
       s.src = ADSENSE_SRC;
@@ -49,18 +52,21 @@ export function AdSenseScript() {
     }
 
     async function check() {
-      const region = await fetchConsentRegion();
-      allowed = adsAllowed(getStoredConsent(), region);
-      if (!active || !allowed) return;
+      region = await fetchConsentRegion();
+      if (!active || !adsAllowed(getStoredConsent(), region)) return;
       if (document.readyState === "complete") whenIdle();
       else window.addEventListener("load", whenIdle, { once: true });
     }
 
+    // A choice made in another tab arrives as a storage event.
+    const onStorage = (e: StorageEvent) => { if (e.key === CONSENT_STORAGE_KEY) check(); };
     check();
     window.addEventListener(CONSENT_CHANGE_EVENT, check);
+    window.addEventListener("storage", onStorage);
     return () => {
       active = false;
       window.removeEventListener(CONSENT_CHANGE_EVENT, check);
+      window.removeEventListener("storage", onStorage);
       window.removeEventListener("load", whenIdle);
     };
   }, []);

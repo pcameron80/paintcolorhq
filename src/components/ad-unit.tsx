@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CONSENT_CHANGE_EVENT,
+  CONSENT_STORAGE_KEY,
   adsAllowed,
   fetchConsentRegion,
   getStoredConsent,
@@ -83,11 +84,15 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
         setBlocked(true);
       }
     }
+    // A choice made in another tab arrives as a storage event (Codex review #31).
+    const onStorage = (e: StorageEvent) => { if (e.key === CONSENT_STORAGE_KEY) check(); };
     check();
     window.addEventListener(CONSENT_CHANGE_EVENT, check);
+    window.addEventListener("storage", onStorage);
     return () => {
       active = false;
       window.removeEventListener(CONSENT_CHANGE_EVENT, check);
+      window.removeEventListener("storage", onStorage);
     };
   }, [unit.id]);
 
