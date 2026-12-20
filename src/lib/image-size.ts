@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+// Runtime-safe image sizes. This module must not import node:fs: a page that
+// imports it would make Next trace all of public/ (match data included) into
+// that page's function. Reading files lives in image-size-fs.ts.
 import IMAGE_SIZES from "./image-sizes.json";
 
 /** Width and height from a WebP file's header, or null if it is not a WebP. */
@@ -16,15 +17,6 @@ export function webpSize(buf: Uint8Array): { width: number; height: number } | n
     return { width: (v & 0x3fff) + 1, height: ((v >>> 14) & 0x3fff) + 1 };
   }
   return null;
-}
-
-/** Size of a WebP under public/, read at build time. Null if missing or unreadable. */
-export function publicImageSize(publicPath: string): { width: number; height: number } | null {
-  try {
-    return webpSize(readFileSync(join(process.cwd(), "public", publicPath)));
-  } catch {
-    return null;
-  }
 }
 
 /**

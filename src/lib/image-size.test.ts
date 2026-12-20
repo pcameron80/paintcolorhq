@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { knownImageSize, publicImageSize } from "./image-size";
+import { knownImageSize } from "./image-size";
+import { publicImageSize } from "./image-size-fs";
 import { getAllPosts } from "./blog-posts";
 
 test("publicImageSize reads the real size of the default share image", () => {

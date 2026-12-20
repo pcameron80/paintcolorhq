@@ -4,7 +4,7 @@
 // replacing a cover; src/lib/image-size.test.ts fails while it is stale.
 import { writeFileSync } from "node:fs";
 import { getAllPosts } from "../src/lib/blog-posts";
-import { publicImageSize } from "../src/lib/image-size";
+import { publicImageSize } from "../src/lib/image-size-fs";
 
 const paths = ["/og-image.webp", "/logo.webp", ...getAllPosts().flatMap((p) => (p.coverImage ? [p.coverImage] : []))];
 const out: Record<string, { width: number; height: number }> = {};
