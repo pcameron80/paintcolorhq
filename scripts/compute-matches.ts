@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { deltaE2000 } from "./lib/color-utils";
+import { roundDeltaE } from "../src/lib/closeness";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -194,7 +195,7 @@ function main() {
           allMatches.push({
             source_color_id: srcId,
             match_color_id: `${colors[t.index].brand_slug}/${colors[t.index].slug}`,
-            delta_e_score: Math.round(t.deltaE * 100) / 100,
+            delta_e_score: roundDeltaE(t.deltaE),
             rank: rank + 1,
           });
         }

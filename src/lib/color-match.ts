@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { hexToRgb, rgbToLab, deltaE2000 } from "@/lib/color-utils";
+import { roundDeltaE } from "@/lib/closeness";
 import type { Lab } from "@/lib/color-utils";
 import type { ColorAvailability } from "@/lib/types";
 import { pickBestPerBrand, missingBigThree } from "@/lib/best-per-brand";
@@ -107,6 +108,13 @@ async function nearestCandidates(
 }
 
 function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolean): PaintMatch[] {
+  // Sort on the unrounded score: two candidates that round to the same
+  // 2-decimal value used to keep RPC order, not true order.
+  const rawScore = new Map<PaintMatch, number>();
+  const keep = (m: PaintMatch, raw: number): PaintMatch => {
+    rawScore.set(m, raw);
+    return m;
+  };
   const scored = candidates.map((c): PaintMatch => {
     const labL = num(c.lab_l);
     const labA = num(c.lab_a);
@@ -116,6 +124,7 @@ function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolea
         ? { L: labL, a: labA, b: labBVal }
         : rgbToLab(c.rgb_r, c.rgb_g, c.rgb_b);
 
+    const raw = deltaE2000(inputLab, candidateLab);
     const base: PaintMatch = {
       id: c.id,
       name: c.name,
@@ -124,18 +133,18 @@ function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolea
       brandSlug: c.brand_slug,
       colorSlug: c.slug,
       colorNumber: c.color_number,
-      deltaE: Number(deltaE2000(inputLab, candidateLab).toFixed(2)),
+      deltaE: roundDeltaE(raw),
     };
 
     if (!paid) {
       // Additive and free tier only. A current color's object is unchanged.
       if (c.availability === "retired" || c.availability === "discontinued") {
-        return { ...base, availability: c.availability };
+        return keep({ ...base, availability: c.availability }, raw);
       }
-      return base;
+      return keep(base, raw);
     }
     // Paid-only color-science fields.
-    return {
+    return keep({
       ...base,
       lab: {
         L: Number(candidateLab.L.toFixed(2)),
@@ -146,10 +155,10 @@ function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolea
       undertone: c.undertone ?? null,
       lrv: num(c.lrv),
       colorFamily: c.color_family ?? null,
-    };
+    }, raw);
   });
 
-  scored.sort((a, b) => a.deltaE - b.deltaE);
+  scored.sort((a, b) => (rawScore.get(a) ?? a.deltaE) - (rawScore.get(b) ?? b.deltaE));
   return scored;
 }
 
