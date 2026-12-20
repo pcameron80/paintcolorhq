@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { Children, isValidElement, type ReactNode } from "react";
 import type { Metadata } from "next";
@@ -17,6 +18,7 @@ import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { TrackedLink } from "@/components/tracked-link";
 import { getColorBySlug } from "@/lib/queries";
 import { withMidArticle } from "@/lib/mid-article";
+import { knownImageSize } from "@/lib/image-size";
 
 // ISR: re-render hourly so a scheduled post becomes reachable on its date
 // (and 404s before it). dynamicParams (default true) renders not-yet-prebuilt
@@ -56,11 +58,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 // Share image for og:image, twitter:image and BlogPosting.image. Posts without
 // a cover use the site's default card rather than emitting no image at all.
-// The default is 1200x800 on disk; covers are generated at 1200x630.
+// Sizes come from the build-time table in src/lib/image-sizes.json: most covers are 1200x630 but
+// some are not, and the default card is 1200x800.
 function shareImage(post: { coverImage?: string }) {
-  return post.coverImage
-    ? { url: `https://www.paintcolorhq.com${post.coverImage}`, width: 1200, height: 630 }
-    : { url: "https://www.paintcolorhq.com/og-image.webp", width: 1200, height: 800 };
+  const path = post.coverImage ?? "/og-image.webp";
+  const size = knownImageSize(path) ?? { width: 1200, height: 630 };
+  return { url: `https://www.paintcolorhq.com${path}`, ...size };
 }
 
 function formatDate(dateStr: string) {
@@ -69,7 +72,7 @@ function formatDate(dateStr: string) {
 
 // JSON-LD helper — content is server-generated from trusted static data only
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 // Reuse explicitly authored swatch data; never infer a paint from a photo.
@@ -325,7 +328,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         author: post.author === FOUNDER_PERSON.name
           ? { ...FOUNDER_PERSON, worksFor: ORG_REF }
           : { "@type": "Person", name: post.author },
-        publisher: { ...ORG_REF, logo: { "@type": "ImageObject", url: "https://www.paintcolorhq.com/logo.webp", width: 600, height: 60 } },
+        publisher: { ...ORG_REF, logo: { "@type": "ImageObject", url: "https://www.paintcolorhq.com/logo.webp", width: 981, height: 229 } },
       }} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "BreadcrumbList",

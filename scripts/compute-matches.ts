@@ -109,6 +109,14 @@ function main() {
   );
   console.log(`Loaded ${colors.length} colors`);
 
+  // A null Lab value would become 0 in the typed arrays below and score as
+  // black. Stop instead of seeding matches from it.
+  const badLab = colors.filter((c) => ![c.lab_l, c.lab_a, c.lab_b_val].every((v) => typeof v === "number" && Number.isFinite(v)));
+  if (badLab.length > 0) {
+    console.error(`${badLab.length} colors have missing Lab values, e.g. ${badLab.slice(0, 5).map((c) => `${c.brand_slug}/${c.slug}`).join(", ")}`);
+    process.exit(1);
+  }
+
   // Group colors by brand
   const brandGroups = new Map<string, number[]>();
   for (let i = 0; i < colors.length; i++) {

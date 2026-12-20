@@ -87,6 +87,10 @@ export const AFFILIATE_ENABLED = Boolean(
   SAMPLIZE_PREFIX || AMAZON_TAG || HOMEDEPOT_PREFIX || LOWES_PREFIX || ACE_PREFIX
 );
 
+/** True when a non-Amazon program (Samplize or a store) is configured, so
+ *  copy that says those links are plain must not be shown. */
+export const STORE_AFFILIATE_ENABLED = Boolean(SAMPLIZE_PREFIX || HOMEDEPOT_PREFIX || LOWES_PREFIX || ACE_PREFIX);
+
 /**
  * Tagged Amazon search link. Search links (not ASINs) by design — product
  * listings churn, searches don't, so these never rot. Used by the color-page

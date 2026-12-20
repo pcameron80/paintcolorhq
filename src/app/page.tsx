@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { Metadata } from "next";
 import { Urbanist } from "next/font/google";
 import Image from "next/image";
@@ -126,7 +127,7 @@ function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unkno
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
     />
   );
 }

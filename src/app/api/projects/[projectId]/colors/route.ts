@@ -47,7 +47,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   }
 }
 
-export async function DELETE(request: NextRequest) {
+export async function DELETE(request: NextRequest, { params }: RouteParams) {
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -55,7 +55,12 @@ export async function DELETE(request: NextRequest) {
   if (!user)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+  const { projectId } = await params;
   const { projectColorId } = await request.json();
-  await removeColorFromProject(supabase, projectColorId);
+  if (!projectColorId || typeof projectColorId !== "string")
+    return NextResponse.json({ error: "projectColorId is required" }, { status: 400 });
+  const removed = await removeColorFromProject(supabase, projectId, projectColorId);
+  if (!removed)
+    return NextResponse.json({ error: "Color not found in this project" }, { status: 404 });
   return NextResponse.json({ success: true });
 }

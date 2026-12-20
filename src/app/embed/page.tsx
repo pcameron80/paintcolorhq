@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 
 // JSON-LD helper - server-generated from trusted static values.
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 const EMBED_SNIPPET = `<iframe src="https://www.paintcolorhq.com/embed/match"

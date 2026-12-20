@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -65,7 +66,7 @@ function capitalize(s: string): string {
 
 // JSON-LD helper — content is server-generated from trusted database values only
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export default async function ColorFamilyPage({ params }: PageProps) {

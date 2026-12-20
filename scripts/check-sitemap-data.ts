@@ -41,6 +41,13 @@ async function main() {
   const deadPopular = MATCH_SHARD_SOURCE_COLORS
     .map(({ brandSlug, colorSlug }) => `${brandSlug}/${colorSlug}`)
     .filter((key) => !live.has(key) || (live.get(key) ?? "current") !== "current");
+  // A URL that next.config.ts redirects must never be listed: Google treats a
+  // redirecting sitemap URL as an error. 547 were in a stale local snapshot in
+  // 2026-12 (none live); this keeps it that way.
+  const redirectSources = new Set(Object.keys(JSON.parse(await readFile("src/data/color-redirects.json", "utf8"))));
+  const redirected = urls.filter((u: string) => redirectSources.has(u));
+  console.log(JSON.stringify({ redirected: redirected.length }));
+  if (redirected.length) throw new Error(`Sitemap lists ${redirected.length} redirected color URL(s), e.g. ${redirected.slice(0, 5).join(", ")}`);
   console.log(JSON.stringify({ catalogRows: total, eligible: expected.size, sitemap: actual.size, excluded: total - expected.size, duplicates, missing: missing.length, extra: extra.length, popular: MATCH_SHARD_SOURCE_COLORS.length, deadPopular }));
   if (deadPopular.length) throw new Error(`MATCH_SHARD_SOURCE_COLORS has ${deadPopular.length} slug(s) that are missing, not indexable or not current: ${deadPopular.join(", ")}`);
   if (duplicates || missing.length || extra.length) throw new Error("Sitemap/catalog mismatch");

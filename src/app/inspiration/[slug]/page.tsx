@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -50,7 +51,7 @@ function textColor(hex: string): string {
 
 // JSON-LD helper — content is server-generated from trusted database values only
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export default async function InspirationDetailPage({ params, searchParams }: PageProps) {
