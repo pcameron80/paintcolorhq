@@ -491,6 +491,8 @@ export default function PaintCalculatorPage() {
         </div>
       </section>
 
+      <AdUnit slot="toolBeforeFaq" />
+
       {/* Visible FAQ: the same questions and answers as the FAQPage JSON-LD */}
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">

@@ -32,20 +32,25 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  // If still not found, try a LIKE search on the slug
+  // If still not found, try a LIKE search on the slug minus its last segment
+  // (usually a color number). Only an unambiguous hit counts: a one-segment
+  // slug used to search ILIKE '%%', return the brand's first color and cache
+  // that wrong swatch for 30 days (code review 2026-12-20).
   if (!color) {
-    const { data } = await supabase
-      .from("colors")
-      .select("hex, brands!inner(slug)")
-      .eq("brands.slug", brand)
-      .ilike("slug", `%${slug.split("-").slice(0, -1).join("-")}%`)
-      .limit(1)
-      .single();
-    if (data?.hex) {
-      return NextResponse.json(
-        { hex: data.hex },
-        { headers: { "Cache-Control": FOUND_CACHE } }
-      );
+    const stem = slug.split("-").slice(0, -1).join("-");
+    if (stem.length >= 3) {
+      const { data } = await supabase
+        .from("colors")
+        .select("hex, brands!inner(slug)")
+        .eq("brands.slug", brand)
+        .ilike("slug", `%${stem}%`)
+        .limit(2);
+      if (data?.length === 1 && data[0].hex) {
+        return NextResponse.json(
+          { hex: data[0].hex },
+          { headers: { "Cache-Control": FOUND_CACHE } }
+        );
+      }
     }
   }
 
