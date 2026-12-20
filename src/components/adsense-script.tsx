@@ -26,9 +26,12 @@ export function AdSenseScript() {
   useEffect(() => {
     if (!adSensePageAllowed(window.location.hostname, window.location.pathname)) return;
     let active = true;
+    // The latest consent answer. A queued inject rechecks it, so declining
+    // between the check and the idle callback stops the script loading.
+    let allowed = false;
 
     function inject() {
-      if (!active || document.querySelector("script[data-adsense]")) return;
+      if (!active || !allowed || document.querySelector("script[data-adsense]")) return;
       const s = document.createElement("script");
       s.async = true;
       s.src = ADSENSE_SRC;
@@ -47,7 +50,8 @@ export function AdSenseScript() {
 
     async function check() {
       const region = await fetchConsentRegion();
-      if (!active || !adsAllowed(getStoredConsent(), region)) return;
+      allowed = adsAllowed(getStoredConsent(), region);
+      if (!active || !allowed) return;
       if (document.readyState === "complete") whenIdle();
       else window.addEventListener("load", whenIdle, { once: true });
     }

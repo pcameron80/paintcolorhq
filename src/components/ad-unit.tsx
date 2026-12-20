@@ -71,9 +71,17 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
       const ok = allowedHere && region !== null && adsAllowed(getStoredConsent(), region);
       if (ok) {
         setViewportWidth(window.innerWidth);
+        setBlocked(false);
         setShow(true);
+      } else {
+        // Declining after accepting takes down this unit too, and units further
+        // down the page no longer mount (code review 2026-12-20). A later Accept
+        // starts the unit over.
+        pushed.current = false;
+        setNear(false);
+        setShow(false);
+        setBlocked(true);
       }
-      else setBlocked(true);
     }
     check();
     window.addEventListener(CONSENT_CHANGE_EVENT, check);

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { AdSenseScript } from "@/components/adsense-script";
+import { AdUnit } from "@/components/ad-unit";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { TrackToolOpen } from "@/components/track-tool-open";
 import { getAllColorFamilies } from "@/lib/queries";
@@ -229,6 +229,8 @@ export default async function LrvFinderPage({ searchParams }: Props) {
         </div>
       </section>
 
+      <AdUnit slot="toolAfterIntro" />
+
       <section className="py-16 px-4 sm:px-6 md:px-12 bg-surface-container-low/40">
         <div className="max-w-3xl mx-auto space-y-10 text-on-surface-variant leading-relaxed">
           <div>
@@ -257,6 +259,8 @@ export default async function LrvFinderPage({ searchParams }: Props) {
             </p>
           </div>
 
+          <AdUnit slot="toolBeforeFaq" />
+
           <div>
             <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight mb-6">
               Questions
@@ -275,7 +279,6 @@ export default async function LrvFinderPage({ searchParams }: Props) {
         </div>
       </section>
 
-      <AdSenseScript />
       <Footer />
     </div>
   );
