@@ -5555,7 +5555,7 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── How long to wait between coats (2026-10-15) ──────────────── */
   {
     slug: "how-many-coats-of-paint",
-    title: "How Long to Wait Between Coats of Paint",
+    title: "How Long Between Coats of Paint? Recoat Times for 16 Paints",
     date: "2026-10-15",
     author: "Philip Cameron",
     excerpt:
@@ -6325,7 +6325,7 @@ const blogPosts: BlogPost[] = [
   {
     slug: "sea-salt-sw-6204",
     modifiedDate: "2026-10-29",
-    title: "Sea Salt (SW 6204): Undertones, Coordinating Colors & Cross-Brand Matches",
+    title: "Sea Salt SW 6204: LRV 63.3, Undertone and Matches",
     date: "2026-09-11",
     author: "Philip Cameron",
     excerpt:
@@ -6473,11 +6473,11 @@ const blogPosts: BlogPost[] = [
   {
     slug: "accessible-beige-sw-7036",
     modifiedDate: "2026-10-11",
-    title: "Accessible Beige (SW 7036): Undertones, Coordinating Colors & Cross-Brand Matches",
+    title: "Accessible Beige SW 7036: LRV 57.9, Undertone and Matches",
     date: "2026-08-28",
     author: "Philip Cameron",
     excerpt:
-      "Accessible Beige (SW 7036): its exact LRV and undertone, how it differs from Agreeable Gray, its closest cross-brand matches, and the colors that pair with it.",
+      "Accessible Beige (SW 7036) is LRV 57.9 with a neutral undertone: how it differs from Agreeable Gray, its matches at other brands, and what pairs with it.",
     coverColor: "#d1c7b8",
     coverImage: "/blog/accessible-beige-sw-7036.webp",
     tags: ["Deep Dive", "Beige", "Sherwin-Williams"],
@@ -6547,11 +6547,11 @@ const blogPosts: BlogPost[] = [
   {
     slug: "agreeable-gray-sw-7029",
     modifiedDate: "2026-10-29",
-    title: "Agreeable Gray (SW 7029): Undertones, Coordinating Colors & Cross-Brand Matches",
+    title: "Agreeable Gray SW 7029: LRV 60.1, Undertone and Matches",
     date: "2026-08-21",
     author: "Philip Cameron",
     excerpt:
-      "Agreeable Gray (SW 7029) is a warm greige at LRV 60. Its undertones, coordinating colors, cross-brand matches, and how it differs from Repose Gray.",
+      "Agreeable Gray (SW 7029) is a greige at LRV 60.1 with a neutral undertone: how it differs from Repose Gray, its matches at other brands, and what pairs with it.",
     coverColor: "#d1cbc1",
     coverImage: "/blog/agreeable-gray-sw-7029.webp",
     tags: ["Deep Dive", "Gray", "Sherwin-Williams"],
@@ -6815,12 +6815,12 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "famous-white-paints-compared",
-    title: "Alabaster vs. White Dove and 15 Other Famous Whites, Measured",
+    title: "White Dove vs Alabaster and 15 Other Famous Whites, Measured",
     date: "2026-07-03",
     modifiedDate: "2026-10-29",
     author: "Philip Cameron",
     excerpt:
-      "We measured the 17 most-searched white paints with CIEDE2000. On the brands' published values, Alabaster and White Dove rate nearly identical, and a Behr staple is a near-perfect twin of a Benjamin Moore classic.",
+      "17 famous white paints measured with CIEDE2000. On published values, Alabaster and White Dove rate nearly identical, as do Behr Swiss Coffee and BM Cloud White.",
     coverColor: "#EFEEE5",
     tags: ["Data", "Design"],
     faq: [
