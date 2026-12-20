@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrackPage } from "@/components/track-page";
-import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getBrandBySlug } from "@/lib/queries";
+import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getCrossBrandMatchesToBrand, getBrandBySlug } from "@/lib/queries";
 import sitemapSnapshot from "@/generated/sitemap.json";
 import colorRedirects from "@/data/color-redirects.json";
 import { closenessLabel } from "@/lib/closeness";
@@ -60,8 +60,10 @@ async function redirectRenamedSource(sourceBrandSlug: string, colorSlug: string,
   if (!newSlug || (brandSlug === sourceBrandSlug && newSlug === colorSlug)) return;
   const canonical = await getColorBySlug(brandSlug, newSlug);
   if (!canonical) return;
-  const matches = await getCrossBrandMatches(canonical.id);
-  if (!matches.some((m) => m.match_color.brand.slug === targetBrandSlug)) return;
+  const target = await getBrandBySlug(targetBrandSlug);
+  if (!target) return;
+  const matches = await getCrossBrandMatchesToBrand(canonical.id, target);
+  if (matches.length === 0) return;
   permanentRedirect(`/match/${brandSlug}/${newSlug}-to-${targetBrandSlug}`);
 }
 
@@ -87,7 +89,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!sourceColor && targetBrand) await redirectRenamedSource(sourceBrandSlug, parsed.colorSlug, parsed.targetBrandSlug);
   if (!sourceColor || !targetBrand) return { title: "Match Not Found" };
   const allMatches = await getCrossBrandMatches(sourceColor.id);
-  const best = allMatches.find((m) => m.match_color.brand.slug === parsed.targetBrandSlug);
+  const brandMatches = await getCrossBrandMatchesToBrand(sourceColor.id, targetBrand, allMatches);
+  const best = brandMatches[0];
   const note = best ? deltaELabel(Number(best.delta_e_score)) : "Digital match";
   const url = `https://www.paintcolorhq.com/match/${sourceBrandSlug}/${parsed.colorSlug}-to-${parsed.targetBrandSlug}`;
   const variant = extractVariantSuffix(parsed.colorSlug, sourceColor.color_number);
@@ -108,8 +111,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const testDescription = best && isMatchTitleTestPair(sourceBrandSlug, matchSlug)
     ? matchTestDescription(
         sourceColor.brand.name, sourceColor.name, sourceColor.color_number, targetBrand.name,
-        allMatches
-          .filter((m) => m.match_color.brand.slug === parsed.targetBrandSlug)
+        brandMatches
           .map((m) => ({ name: m.match_color.name, colorNumber: m.match_color.color_number, deltaE: Number(m.delta_e_score) })),
       )
     : null;
@@ -139,7 +141,7 @@ export default async function MatchPage({ params }: PageProps) {
   if (!sourceColor || !targetBrand) notFound();
 
   const allMatches = await getCrossBrandMatches(sourceColor.id);
-  const targetMatches = allMatches.filter((m) => m.match_color.brand.slug === parsed.targetBrandSlug);
+  const targetMatches = await getCrossBrandMatchesToBrand(sourceColor.id, targetBrand, allMatches);
   const bestMatch = targetMatches[0];
 
   if (!bestMatch) notFound();
