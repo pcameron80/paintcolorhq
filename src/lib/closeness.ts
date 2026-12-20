@@ -11,6 +11,21 @@
 export const NEARLY_IDENTICAL_MAX = 2;
 export const VERY_SIMILAR_MAX = 5;
 
+/**
+ * Delta E to 2 decimals without crossing a label boundary. Plain rounding
+ * turned a true 1.996 into 2.00, which reads "Very similar" instead of
+ * "Nearly identical" (and 4.996 into 5.00); 3,767 stored pairs sat at exactly
+ * 2.00 (code review 2026-12-20). Values just under a boundary round down to
+ * 1.99 / 4.99, so the stored or displayed number always gets the true label.
+ */
+export function roundDeltaE(deltaE: number): number {
+  const rounded = Math.round(deltaE * 100) / 100;
+  for (const edge of [NEARLY_IDENTICAL_MAX, VERY_SIMILAR_MAX]) {
+    if (deltaE < edge && rounded >= edge) return edge - 0.01;
+  }
+  return rounded;
+}
+
 export type ClosenessLabel = "Nearly identical" | "Very similar" | "Visible difference";
 /** The three labels, closest first, for copy that names them all. */
 export const CLOSENESS_LABELS: readonly ClosenessLabel[] = ["Nearly identical", "Very similar", "Visible difference"];
