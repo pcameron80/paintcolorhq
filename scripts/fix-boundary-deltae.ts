@@ -66,18 +66,40 @@ async function rowsAt(score: number): Promise<Row[]> {
   }
 }
 
-async function write(changes: { id: string; score: number }[]) {
+/**
+ * Each update names the score it expects to find, so a row that changed
+ * since the scan (a reseed, a partial earlier run) is left alone and reported,
+ * and the count is of rows actually updated, not rows planned.
+ */
+async function write(changes: { id: string; expect: number; score: number }[]) {
+  let updated = 0;
+  const conflicts: string[] = [];
   for (const [i, c] of changes.entries()) {
-    const { error } = await supabase.from("cross_brand_matches").update({ delta_e_score: c.score }).eq("id", c.id);
-    if (error) throw new Error(`update ${c.id} failed after ${i} rows: ${error.message}`);
+    const { data, error } = await supabase
+      .from("cross_brand_matches")
+      .update({ delta_e_score: c.score })
+      .eq("id", c.id)
+      .eq("delta_e_score", c.expect)
+      .select("id");
+    if (error) throw new Error(`update ${c.id} failed after ${i} rows (${updated} updated): ${error.message}`);
+    if (data?.length === 1) updated++;
+    else conflicts.push(c.id);
+  }
+  return { updated, conflicts };
+}
+
+function report(r: { updated: number; conflicts: string[] }) {
+  console.log(`Updated ${r.updated} rows.`);
+  if (r.conflicts.length) {
+    console.log(`${r.conflicts.length} rows skipped: score no longer as expected or row gone, e.g. ${r.conflicts.slice(0, 5).join(", ")}`);
   }
 }
 
 async function main() {
   if (REVERT) {
     const backup = JSON.parse(fs.readFileSync(REVERT, "utf8")) as { changes: Change[] };
-    await write(backup.changes.map((c) => ({ id: c.id, score: c.from })));
-    console.log(`Reverted ${backup.changes.length} rows from ${REVERT}`);
+    console.log(`Reverting from ${REVERT}`);
+    report(await write(backup.changes.map((c) => ({ id: c.id, expect: c.to, score: c.from }))));
     return;
   }
 
@@ -110,8 +132,7 @@ async function main() {
   const file = path.join(dir, `boundary-deltae-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
   fs.writeFileSync(file, JSON.stringify({ createdAt: new Date().toISOString(), changes }, null, 1));
   console.log(`Backup: ${file}`);
-  await write(changes.map((c) => ({ id: c.id, score: c.to })));
-  console.log(`Updated ${changes.length} rows.`);
+  report(await write(changes.map((c) => ({ id: c.id, expect: c.from, score: c.to }))));
 }
 
 main().catch((e) => {
