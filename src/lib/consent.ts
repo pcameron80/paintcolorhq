@@ -28,9 +28,11 @@ export const REGULATED_REGIONS = [
   "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
 ];
 
-// The latest choice made in this page session. When storage is blocked the
+// Fallback for a choice that could not be saved. When storage is blocked the
 // write below fails, so readers would see null and treat a Decline as no
 // answer; this keeps the choice for the rest of the visit (Codex review #27).
+// It is set only when the write fails, so with working storage a choice made
+// in another tab still wins (Codex review #29).
 let sessionChoice: StoredConsent = null;
 
 export function getStoredConsent(): StoredConsent {
@@ -58,11 +60,12 @@ export function adsAllowed(stored: StoredConsent, region: ConsentRegion): boolea
 }
 
 export function setStoredConsent(value: "granted" | "denied") {
-  sessionChoice = value;
   try {
     localStorage.setItem(CONSENT_STORAGE_KEY, value);
+    sessionChoice = null;
   } catch {
     // Storage blocked: the choice still applies for this page view.
+    sessionChoice = value;
   }
   const state = value === "granted" ? "granted" : "denied";
   window.gtag?.("consent", "update", {
