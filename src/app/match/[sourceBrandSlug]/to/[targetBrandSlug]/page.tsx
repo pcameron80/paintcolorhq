@@ -64,6 +64,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { sourceBrandSlug, targetBrandSlug } = await params;
+  if (sourceBrandSlug === targetBrandSlug) return { title: "Brand Match Not Found" };
   const [sourceBrand, targetBrand] = await Promise.all([getBrandBySlug(sourceBrandSlug), getBrandBySlug(targetBrandSlug)]);
   if (!sourceBrand || !targetBrand) return { title: "Brand Match Not Found" };
   const title = `${sourceBrand.name} to ${targetBrand.name} Equivalent Colors`;
@@ -80,6 +81,9 @@ function JsonLd({ data }: { data: object }) {
 
 export default async function BrandToBrandMatchPage({ params }: PageProps) {
   const { sourceBrandSlug, targetBrandSlug } = await params;
+  // A brand has no cross-brand matches against itself, so /match/behr/to/behr
+  // was a thin, indexable page (code review 2026-12-20).
+  if (sourceBrandSlug === targetBrandSlug) notFound();
   const [sourceBrand, targetBrand] = await Promise.all([getBrandBySlug(sourceBrandSlug), getBrandBySlug(targetBrandSlug)]);
   if (!sourceBrand || !targetBrand) notFound();
 

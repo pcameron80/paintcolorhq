@@ -28,8 +28,16 @@ export const REGULATED_REGIONS = [
   "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
 ];
 
+// Fallback for a choice that could not be saved. When storage is blocked the
+// write below fails, so readers would see null and treat a Decline as no
+// answer; this keeps the choice for the rest of the visit (Codex review #27).
+// It is set only when the write fails, so with working storage a choice made
+// in another tab still wins (Codex review #29).
+let sessionChoice: StoredConsent = null;
+
 export function getStoredConsent(): StoredConsent {
   if (typeof window === "undefined") return null;
+  if (sessionChoice) return sessionChoice;
   try {
     const v = localStorage.getItem(CONSENT_STORAGE_KEY);
     return v === "granted" || v === "denied" ? v : null;
@@ -54,8 +62,10 @@ export function adsAllowed(stored: StoredConsent, region: ConsentRegion): boolea
 export function setStoredConsent(value: "granted" | "denied") {
   try {
     localStorage.setItem(CONSENT_STORAGE_KEY, value);
+    sessionChoice = null;
   } catch {
     // Storage blocked: the choice still applies for this page view.
+    sessionChoice = value;
   }
   const state = value === "granted" ? "granted" : "denied";
   window.gtag?.("consent", "update", {
@@ -66,6 +76,26 @@ export function setStoredConsent(value: "granted" | "denied") {
   });
   window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: value }));
 }
+
+// Assigned ISO 3166-1 alpha-2 codes (249) plus XK, which geo providers use
+// for Kosovo. Anything else is treated as unknown, which is regulated.
+const ISO_COUNTRIES: ReadonlySet<string> = new Set(
+  `
+  AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE
+  BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD
+  CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM
+  DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF
+  GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU
+  ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN
+  KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME
+  MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA
+  NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM
+  PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI
+  SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK
+  TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI
+  VN VU WF WS XK YE YT ZA ZM ZW
+  `.trim().split(/\s+/),
+);
 
 let regionPromise: Promise<"regulated" | "other"> | null = null;
 
@@ -84,7 +114,12 @@ export function fetchConsentRegion(): Promise<"regulated" | "other"> {
       const res = await fetch("/api/geo", { cache: "no-store" });
       if (res.ok) {
         const { country } = (await res.json()) as { country: string | null };
-        region = country && !REGULATED_REGIONS.includes(country) ? "other" : "regulated";
+        // Only an assigned ISO 3166-1 code outside the list counts as "other";
+        // a missing, malformed or placeholder code (XX, ZZ, T1 for Tor, UK)
+        // stays regulated, as the comment above promises (code review
+        // 2026-12-20, Codex review #28).
+        const known = typeof country === "string" && ISO_COUNTRIES.has(country);
+        region = known && !REGULATED_REGIONS.includes(country) ? "other" : "regulated";
       }
     } catch {}
     try {

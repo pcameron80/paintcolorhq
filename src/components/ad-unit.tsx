@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CONSENT_CHANGE_EVENT,
+  CONSENT_STORAGE_KEY,
   adsAllowed,
   fetchConsentRegion,
   getStoredConsent,
@@ -71,15 +72,27 @@ export function AdUnit({ slot, inline = false, className = "" }: { slot: AdSlotN
       const ok = allowedHere && region !== null && adsAllowed(getStoredConsent(), region);
       if (ok) {
         setViewportWidth(window.innerWidth);
+        setBlocked(false);
         setShow(true);
+      } else {
+        // Declining after accepting takes down this unit too, and units further
+        // down the page no longer mount (code review 2026-12-20). A later Accept
+        // starts the unit over.
+        pushed.current = false;
+        setNear(false);
+        setShow(false);
+        setBlocked(true);
       }
-      else setBlocked(true);
     }
+    // A choice made in another tab arrives as a storage event (Codex review #31).
+    const onStorage = (e: StorageEvent) => { if (e.key === CONSENT_STORAGE_KEY) check(); };
     check();
     window.addEventListener(CONSENT_CHANGE_EVENT, check);
+    window.addEventListener("storage", onStorage);
     return () => {
       active = false;
       window.removeEventListener(CONSENT_CHANGE_EVENT, check);
+      window.removeEventListener("storage", onStorage);
     };
   }, [unit.id]);
 
