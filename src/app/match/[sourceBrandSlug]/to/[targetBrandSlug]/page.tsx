@@ -174,7 +174,7 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
                 <span className="text-right text-[10px] font-bold uppercase tracking-widest text-outline">Match Quality</span>
               </div>
               <div className="divide-y divide-outline-variant/10">
-                {matches.map((m, i) => {
+                {matches.map((m) => {
                   const { label, className } = getDeltaELabel(m.deltaE);
                   return (
                     <Fragment key={`${m.source.id}-${m.match.id}`}>
@@ -214,7 +214,6 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
                         <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-xs font-bold ${className}`}>{label}</span>
                       </div>
                     </Link>
-                    {i === 14 && matches.length > 20 && <div className="px-4 sm:px-6 py-4"><AdUnit slot="matchTableInFeed" inline /></div>}
                     </Fragment>
                   );
                 })}

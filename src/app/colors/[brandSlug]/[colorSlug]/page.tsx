@@ -726,8 +726,6 @@ export default async function ColorPage({ params }: PageProps) {
         </div>
       </section>
 
-      <AdUnit slot="colorBeforeSimilar" />
-
       {/* Similar Colors */}
       {similarColors.length > 0 && (
         <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
@@ -751,8 +749,8 @@ export default async function ColorPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Only when a rail sits between this and the unit above, so two ads
-          never stack. */}
+      {/* Only when a Similar or family rail renders above it. The unit that
+          sat before Similar was removed 2026-12-19 (17% viewability). */}
       {(similarColors.length > 0 || (moreFromFamily.length > 0 && color.color_family)) && faqItems.length > 0 && <AdUnit slot="colorBeforeFaq" />}
 
       {/* FAQ */}
