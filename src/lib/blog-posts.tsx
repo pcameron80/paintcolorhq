@@ -10540,7 +10540,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "From crisp whites to moody greens, the kitchen paint colors that hold up in real kitchens, with LRV values and finish tips.",
     coverColor: "#4A5D4F",
-    coverImage: "/blog/best-kitchen-paint-colors-2025.webp",
+    coverImage: "/blog/best-kitchen-paint-colors-2025-v2.webp",
     tags: ["Kitchen", "2026", "Design", "Cabinets"],
     content: () => (
       <>
@@ -10730,7 +10730,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "Create a serene retreat with these designer-approved bedroom paint colors: soft blues, warm neutrals, and muted greens that promote relaxation.",
     coverColor: "#8BA7B0",
-    coverImage: "/blog/calming-bedroom-paint-colors.webp",
+    coverImage: "/blog/calming-bedroom-paint-colors-v2.webp",
     tags: ["Bedroom", "Design", "Relaxation"],
     content: () => (
       <>
@@ -12810,7 +12810,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "15 Sherwin-Williams kitchen colors for cabinets, walls and islands, with measured cabinet whites, data-sheet finish figures and lighting advice.",
     coverColor: "#6B7C6E",
-    coverImage: "/blog/best-sherwin-williams-kitchen-colors.webp",
+    coverImage: "/blog/best-sherwin-williams-kitchen-colors-v2.webp",
     tags: ["Sherwin-Williams", "Kitchen", "Design", "Cabinets"],
     content: () => (
       <>
@@ -13472,7 +13472,7 @@ const blogPosts: BlogPost[] = [
     excerpt:
       "A head-to-head comparison of Sherwin-Williams and Benjamin Moore: matched color pairs, paint lines, cabinets, exteriors, where to buy, and how to work out what a project costs.",
     coverColor: "#C4B8A2",
-    coverImage: "/blog/sherwin-williams-vs-benjamin-moore.webp",
+    coverImage: "/blog/sherwin-williams-vs-benjamin-moore-v2.webp",
     tags: ["Brands", "Comparison", "Buying Guide"],
     faq: [
       {

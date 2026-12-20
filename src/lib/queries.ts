@@ -255,6 +255,49 @@ export async function getCrossBrandMatches(
   return (data ?? []) as unknown as CrossBrandMatchWithColor[];
 }
 
+/**
+ * Best-first matches for one target brand. The published match data keeps
+ * each color's overall 50 closest rows, so a brand whose 5 rows all fall
+ * outside them is missing from it, and the match page used to 404 for a valid
+ * pair (code review 2026-12-20). The payload rows are used when the brand is
+ * there; otherwise its rows come straight from cross_brand_matches.
+ */
+export async function getCrossBrandMatchesToBrand(
+  colorId: string,
+  target: { id: string; slug: string },
+  published?: CrossBrandMatchWithColor[],
+): Promise<CrossBrandMatchWithColor[]> {
+  const all = published ?? (await getCrossBrandMatches(colorId));
+  const inPayload = all.filter((m) => m.match_color.brand.slug === target.slug);
+  if (inPayload.length > 0) return inPayload;
+
+  const { data, error } = await supabase
+    .from("cross_brand_matches")
+    .select(`
+      id,
+      delta_e_score,
+      match_color:match_color_id!inner (
+        id,
+        name,
+        slug,
+        hex,
+        availability,
+        brand_id,
+        brand:brand_id (
+          name,
+          slug
+        )
+      )
+    `)
+    .eq("source_color_id", colorId)
+    .eq("match_color.brand_id", target.id)
+    .order("delta_e_score", { ascending: true })
+    .limit(5);
+
+  if (error) throw error;
+  return (data ?? []) as unknown as CrossBrandMatchWithColor[];
+}
+
 function getMatchDataBaseUrl(): string | null {
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;

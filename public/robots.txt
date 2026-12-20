@@ -5,6 +5,9 @@ Disallow: /dashboard/
 Disallow: /auth/
 Disallow: /admin
 Disallow: /stats/
+# /api/og renders the swatch image used as og:image and in JSON-LD on color
+# and match pages, so Googlebot must be able to fetch it.
+Allow: /api/og
 Disallow: /api/
 # Parametric tool URLs are combinatorial (unbounded) and have no SEO value.
 # Bare /tools/palette-generator and /tools/room-visualizer landing pages stay
