@@ -3156,14 +3156,14 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Shoji White vs Alabaster and Other SW Whites (2026-11-10) ──────────────── */
+  /* ──────────────── Sherwin-Williams Whites Compared: 7 Pairs (2026-11-10) ──────────────── */
   {
     slug: "sherwin-williams-white-paint-colors-compared",
-    title: "Shoji White vs Alabaster and Other SW Whites",
+    title: "Sherwin-Williams Whites Compared: 7 Pairs Measured",
     date: "2026-11-10",
     author: "Philip Cameron",
     excerpt:
-      "Seven Sherwin-Williams white pairs measured: a closeness verdict, the LRV gap and the color direction that separates each, from Alabaster to Shoji White.",
+      "Seven Sherwin-Williams white pairs measured, from Greek Villa against Alabaster to Pure White against Snowbound: closeness, LRV gap and color direction.",
     coverColor: "#edeae0",
     coverImage: "/blog/sherwin-williams-white-paint-colors-compared.webp",
     tags: ["Guide", "White Paint", "Cross-Brand Matching"],
@@ -3202,7 +3202,7 @@ const blogPosts: BlogPost[] = [
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          <Link href="/colors/sherwin-williams/shoji-white-7042" className="text-brand-blue hover:underline">Shoji White</Link> and <Link href="/colors/sherwin-williams/alabaster-7008" className="text-brand-blue hover:underline">Alabaster</Link> rate very similar on Sherwin-Williams&apos; published color values, and the biggest difference is lightness, not color. Shoji White reflects 74.3 percent of light against Alabaster&apos;s 82.2, so it is the darker of the two by almost 8 LRV points, and it measures slightly yellower. <Link href="/colors/sherwin-williams/greek-villa-7551" className="text-brand-blue hover:underline">Greek Villa</Link> is the opposite case: it rates nearly identical to Alabaster. Below, seven Sherwin-Williams white pairs get a closeness verdict, the LRV gap and the direction that separates them.
+          <Link href="/colors/sherwin-williams/shoji-white-7042" className="text-brand-blue hover:underline">Shoji White</Link> and <Link href="/colors/sherwin-williams/alabaster-7008" className="text-brand-blue hover:underline">Alabaster</Link> rate very similar on Sherwin-Williams&apos; published color values, and the biggest difference is lightness, not color. Shoji White reflects 74.3 percent of light against Alabaster&apos;s 82.2, so it is the darker of the two by almost 8 LRV points, and it measures slightly yellower. <Link href="/colors/sherwin-williams/greek-villa-7551" className="text-brand-blue hover:underline">Greek Villa</Link> is the opposite case: it rates nearly identical to Alabaster. For Shoji White and Alabaster on their own, with cross-brand matches for both, read the full <Link href="/blog/shoji-white-vs-alabaster" className="text-brand-blue hover:underline">Shoji White vs Alabaster</Link> comparison. Below, seven Sherwin-Williams white pairs get a closeness verdict, the LRV gap and the direction that separates them.
         </p>
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How the pairs were measured</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
