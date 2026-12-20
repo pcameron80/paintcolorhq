@@ -28,8 +28,14 @@ export const REGULATED_REGIONS = [
   "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
 ];
 
+// The latest choice made in this page session. When storage is blocked the
+// write below fails, so readers would see null and treat a Decline as no
+// answer; this keeps the choice for the rest of the visit (Codex review #27).
+let sessionChoice: StoredConsent = null;
+
 export function getStoredConsent(): StoredConsent {
   if (typeof window === "undefined") return null;
+  if (sessionChoice) return sessionChoice;
   try {
     const v = localStorage.getItem(CONSENT_STORAGE_KEY);
     return v === "granted" || v === "denied" ? v : null;
@@ -52,6 +58,7 @@ export function adsAllowed(stored: StoredConsent, region: ConsentRegion): boolea
 }
 
 export function setStoredConsent(value: "granted" | "denied") {
+  sessionChoice = value;
   try {
     localStorage.setItem(CONSENT_STORAGE_KEY, value);
   } catch {
