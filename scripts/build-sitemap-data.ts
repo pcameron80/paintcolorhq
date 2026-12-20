@@ -39,7 +39,11 @@ async function main() {
     if (localDir) {
       try {
         return JSON.parse(await readFile(resolve(localDir, `${id}.json`), "utf8")) as CrossBrandMatchWithColor[];
-      } catch { /* not generated for this color: fall back */ }
+      } catch (e) {
+        // Only a missing file falls back; a corrupt or unreadable payload
+        // stops the build rather than reading production (Codex review #28).
+        if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+      }
     }
     return getCrossBrandMatches(id);
   }
