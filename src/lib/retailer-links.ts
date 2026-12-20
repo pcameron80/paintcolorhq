@@ -63,8 +63,10 @@ const SW_FAMILY_MAP: Record<string, string> = {
 
 const BRAND_LINKS: Record<string, RetailerConfig[]> = {
   behr: [
+    // No color number, no color page: skip rather than link the bare
+    // ColorDetailView path (code review 2026-12-20).
     { name: "Behr", url: (i) =>
-      `https://www.behr.com/consumer/ColorDetailView/${i.colorNumber ?? ""}` },
+      i.colorNumber ? `https://www.behr.com/consumer/ColorDetailView/${i.colorNumber}` : "" },
     { name: "Home Depot", url: (i) =>
       `https://www.homedepot.com/s/${encodeURIComponent(`Behr ${i.colorName} paint`)}` },
   ],
@@ -89,7 +91,7 @@ const BRAND_LINKS: Record<string, RetailerConfig[]> = {
   "sherwin-williams": [
     { name: "Sherwin-Williams", url: (i) => {
       const num = i.colorNumber ?? "";
-      if (SHERWIN_WILLIAMS_NOT_FOUND.has(num)) return "";
+      if (!num || SHERWIN_WILLIAMS_NOT_FOUND.has(num)) return "";
       const family = SHERWIN_WILLIAMS_OVERRIDES[num] ?? SW_FAMILY_MAP[i.colorFamily ?? "neutral"] ?? "neutral";
       const slug = slugify(i.colorName);
       return `https://www.sherwin-williams.com/en-us/color/color-family/${family}-paint-colors/SW${num}-${slug}`;
@@ -98,6 +100,7 @@ const BRAND_LINKS: Record<string, RetailerConfig[]> = {
   "benjamin-moore": [
     { name: "Benjamin Moore", url: (i) => {
       const num = (i.colorNumber ?? "").toLowerCase();
+      if (!num) return "";
       const slug = slugify(i.colorName);
       return `https://www.benjaminmoore.com/en-us/paint-colors/color/${num}/${slug}`;
     }},

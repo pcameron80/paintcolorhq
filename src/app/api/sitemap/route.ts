@@ -72,16 +72,12 @@ ${sitemapNames
       },
     });
   } catch {
-    // Return minimal sitemap if DB not available
-    const fallback = `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${BASE_URL}/sitemap/pages.xml</loc>
-  </sitemap>
-</sitemapindex>`;
-
-    return new NextResponse(fallback, {
-      headers: { "Content-Type": "application/xml" },
+    // A 200 with only pages.xml told crawlers every other sitemap was gone.
+    // A 503 with Retry-After keeps the last good index in their hands until
+    // the database answers again (code review 2026-12-20).
+    return new NextResponse("Sitemap index temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "600", "Cache-Control": "no-store" },
     });
   }
 }
