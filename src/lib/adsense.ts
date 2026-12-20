@@ -43,17 +43,17 @@ const SEARCH = "6024447206"; // "search"
 const TOOLS = "5979168991"; // "tools"
 
 export const AD_SLOTS = {
-  colorAfterAnswer: { id: COLOR_A, kind: "display" },
+  colorAfterAnswer: { id: "7970127266", kind: "display" }, // "paintcolorhq color after answer", own unit since 2026-12-20
   colorAfterMatches: { id: COLOR_A, kind: "display" },
   colorBeforeFaq: { id: COLOR_B, kind: "display" },
   brandAfterAlternatives: { id: BRAND, kind: "display" },
   brandAfterGrid: { id: BRAND, kind: "display" },
-  brandBeforeFaq: { id: BRAND, kind: "display" },
+  brandBeforeFaq: { id: "6657045593", kind: "display" }, // "paintcolorhq brand before faq", own unit since 2026-12-20
   colorGridInFeed: { id: "4869926448", kind: "in-feed", layoutKey: "-fb+5w+4e-db+86" }, // "brand grid infeed", brand + family grids
   // Both used the fluid "blog in-article" unit (4609412856) until 2026-12-05.
   // Fluid in-article ads cannot take an exact size and served 280 to 812 px
   // tall, so these are display units at the exact sizes below.
-  blogMidArticle: { id: BLOG, kind: "display" },
+  blogMidArticle: { id: "3751167308", kind: "display" }, // "paintcolorhq blog mid article", own unit since 2026-12-20
   blogAfterArticle: { id: BLOG, kind: "display" },
   blogBeforeTools: { id: BLOG, kind: "display" },
   inspirationAfterPalette: { id: BLOG, kind: "display" },
