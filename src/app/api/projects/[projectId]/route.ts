@@ -24,6 +24,8 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
   const project = await updateProject(supabase, projectId, {
     name: name.trim(),
   });
+  if (!project)
+    return NextResponse.json({ error: "Project not found" }, { status: 404 });
   return NextResponse.json({ project });
 }
 
@@ -36,6 +38,8 @@ export async function DELETE(_request: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { projectId } = await params;
-  await deleteProject(supabase, projectId);
+  const deleted = await deleteProject(supabase, projectId);
+  if (!deleted)
+    return NextResponse.json({ error: "Project not found" }, { status: 404 });
   return NextResponse.json({ success: true });
 }

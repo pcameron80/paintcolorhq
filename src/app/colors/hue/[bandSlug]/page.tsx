@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -55,18 +56,24 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const { page } = parseHueBandSearch(await searchParams);
   const url = hueBandCanonical(bandSlug, page);
   const named = featuredMembers(band, colors).slice(0, 3).map((c) => c.name);
-  const title = `${band.name} Paint Colors from Every Brand`;
-  const description = `${colors.length.toLocaleString()} ${band.phrase} paint colors from ${brands.length} brands, including ${named.join(", ")}. Hex codes and closest matches in other brands.`;
+  // Page 2+ get their own title and description so the page-N URLs do not
+  // repeat page 1 (same pattern as brand pages). Page 1 output is unchanged.
+  const totalPages = Math.max(1, Math.ceil(colors.length / HUE_BAND_PER_PAGE));
+  const pageSuffix = page > 1 && page <= totalPages ? `Page ${page} of ${totalPages}` : "";
+  const baseTitle = `${band.name} Paint Colors from Every Brand`;
+  const baseDescription = `${colors.length.toLocaleString()} ${band.phrase} paint colors from ${brands.length} brands, including ${named.join(", ")}. Hex codes and closest matches in other brands.`;
+  const title = pageSuffix ? `${baseTitle} - ${pageSuffix}` : baseTitle;
+  const description = pageSuffix ? `${pageSuffix}: ${baseDescription}` : baseDescription;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, images: [{ url: "/og-image.webp", width: 1200, height: 630 }] },
+    openGraph: { title, description, url, images: [{ url: "/og-image.webp", width: 1200, height: 800 }] },
   };
 }
 
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 function ColorLink({ c }: { c: HueBandColor }) {

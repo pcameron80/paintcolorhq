@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
@@ -41,13 +42,13 @@ const techArticleJsonLd = {
     "Methodology behind 26,000+ cross-brand paint color matches: CIEDE2000 color science, the matching pipeline, data sources, Delta E thresholds, and known limitations.",
   url: "https://www.paintcolorhq.com/methodology",
   mainEntityOfPage: { "@type": "WebPage", "@id": "https://www.paintcolorhq.com/methodology" },
-  image: { "@type": "ImageObject", url: "https://www.paintcolorhq.com/og-image.webp", width: 1200, height: 630 },
+  image: { "@type": "ImageObject", url: "https://www.paintcolorhq.com/og-image.webp", width: 1200, height: 800 },
   datePublished: METHODOLOGY_PUBLISHED,
   dateModified: METHODOLOGY_UPDATED,
   author: FOUNDER_PERSON,
   publisher: {
     ...ORG_REF,
-    logo: { "@type": "ImageObject", url: "https://www.paintcolorhq.com/logo.webp", width: 600, height: 60 },
+    logo: { "@type": "ImageObject", url: "https://www.paintcolorhq.com/logo.webp", width: 981, height: 229 },
   },
   proficiencyLevel: "Expert",
   keywords: ["CIEDE2000", "Delta E", "paint color matching", "color science", "color difference"],
@@ -67,8 +68,8 @@ export default function MethodologyPage() {
     <div className={`flex min-h-screen flex-col bg-surface ${urbanist.variable}`}>
       <Header />
 
-      <script type="application/ld+json">{JSON.stringify(techArticleJsonLd)}</script>
-      <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(techArticleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd) }} />
 
       <main id="main-content" className="flex-1 pch-page pch-tool pch-doc">
         <section className="pch-dochead">

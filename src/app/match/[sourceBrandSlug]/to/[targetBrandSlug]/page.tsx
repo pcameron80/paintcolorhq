@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { Fragment } from "react";
 import { Metadata } from "next";
@@ -74,7 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 // JSON-LD helper - all content is server-generated from trusted database values
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export default async function BrandToBrandMatchPage({ params }: PageProps) {

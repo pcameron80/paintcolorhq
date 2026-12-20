@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { ColorDecisionGuide } from "@/components/color-decision-guide";
 import { extractVariantSuffix, isColorIndexable } from "@/lib/indexing";
@@ -31,7 +32,7 @@ import { POPULAR_COLOR_SLUGS, MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { matchPairsForColor } from "@/lib/match-pairs";
 import { COTY_BY_COLOR } from "@/lib/color-of-the-year";
 import { formerNameFor } from "@/lib/former-names";
-import { closenessLabel } from "@/lib/closeness";
+import { closenessLabel, closenessTier } from "@/lib/closeness";
 import { availabilityStatus, RETIRED_MATCH_TOOLTIP } from "@/lib/availability";
 import { findHueBand } from "@/lib/hue-bands";
 import { HEAD_COLOR_PUSH } from "@/lib/head-colors";
@@ -196,7 +197,7 @@ async function redirectRenamedSlug(brandSlug: string, colorSlug: string): Promis
 
 // JSON-LD helper — content is server-generated from trusted database values only
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export default async function ColorPage({ params }: PageProps) {
@@ -298,6 +299,12 @@ export default async function ColorPage({ params }: PageProps) {
     }),
     ...sampleLinks.filter((l) => !l.primary).map((l) => ({ key: l.label, href: l.url, label: l.label, sponsored: true })),
   ];
+  // Whether any shopping link besides Amazon is affiliate-wrapped right now
+  // (Samplize or a store prefix set in Vercel). The disclosure says so only
+  // when it is true, so it never claims those links are plain once one isn't.
+  const otherAffiliateLinks =
+    sampleLinks.some((l) => l.primary && l.affiliate) ||
+    buyRetailerLinks.some((l) => affiliatizeRetailer(l.url).affiliate);
   // Phone sample action under the brand strip: the same first CTA that leads
   // "Get this color". A Samplize primary gets its own SID so CJ Insights can
   // tell this placement from the lower one; retailer links have no SID.
@@ -610,7 +617,9 @@ export default async function ColorPage({ params }: PageProps) {
                   )}
                   {AFFILIATE_ENABLED && (
                     <p className="mt-4 text-xs text-on-surface-variant">
-                      Amazon links are affiliate links. As an Amazon Associate, Paint Color HQ earns from qualifying purchases, at no extra cost to you. Other sample and store links are not affiliate links.
+                      {otherAffiliateLinks
+                        ? "Amazon links and some sample and store links on this page are affiliate links, and Paint Color HQ earns a commission on qualifying purchases at no extra cost to you. As an Amazon Associate, Paint Color HQ earns from qualifying purchases."
+                        : "Amazon links are affiliate links. As an Amazon Associate, Paint Color HQ earns from qualifying purchases, at no extra cost to you. Other sample and store links are not affiliate links."}
                     </p>
                   )}
                 </div>
@@ -867,7 +876,7 @@ export default async function ColorPage({ params }: PageProps) {
         // related DefinedTerms so the cross-brand graph stays machine-readable.
         ...(matches.length > 0 && {
           mentions: matches
-            .filter((m) => Number(m.delta_e_score) < 2)
+            .filter((m) => closenessTier(Number(m.delta_e_score)) === "nearly-identical")
             .slice(0, 5)
             .map((m) => ({
               "@type": "DefinedTerm",

@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -80,7 +81,7 @@ const FAQS = [
 
 // JSON-LD helper - all content is server-generated from trusted static values
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export default async function MatchHubPage() {

@@ -1,3 +1,5 @@
+import { jsonLd } from "@/lib/json-ld";
+
 export interface Faq {
   q: string;
   a: string;
@@ -20,7 +22,7 @@ export function ToolFaq({
   hidden?: string[];
 }) {
   const visible = faqs.filter((f) => !hidden.includes(f.q));
-  const jsonLd = {
+  const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -32,7 +34,7 @@ export function ToolFaq({
   return (
     <section className="py-16 px-6 md:px-12">
       {/* Static, server-generated content only */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
       <div className="max-w-4xl mx-auto">
         <h2 className="font-headline text-3xl font-bold text-on-surface tracking-tight mb-8">
           {title}

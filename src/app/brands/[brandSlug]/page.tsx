@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { parseCatalogSearch, catalogCanonical, type CatalogSearch } from "@/lib/catalog-pagination";
 import { Metadata } from "next";
@@ -120,13 +121,13 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     description,
     alternates: { canonical: url },
     ...(shouldNoindex && { robots: { index: false, follow: true } }),
-    openGraph: { title, description, url, images: [{ url: "/og-image.webp", width: 1200, height: 630 }] },
+    openGraph: { title, description, url, images: [{ url: "/og-image.webp", width: 1200, height: 800 }] },
   };
 }
 
 // JSON-LD helper — content is server-generated from trusted database values only
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export default async function BrandPage({ params, searchParams }: PageProps) {
@@ -588,14 +589,15 @@ export default async function BrandPage({ params, searchParams }: PageProps) {
         "@context": "https://schema.org", "@type": "CollectionPage",
         name: `${brand.name} Color Chart`,
         description: `The complete ${brand.name} color chart: all ${totalCount.toLocaleString()} ${brand.name} colors with hex codes, RGB values, LRV, and cross-brand matches.`,
-        url: `https://www.paintcolorhq.com/brands/${brand.slug}`,
+        // Page N's own URL and list positions, so page 2 does not claim page 1's.
+        url: catalogCanonical(brand.slug, { page, family, undertone }),
         breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://www.paintcolorhq.com" },
           { "@type": "ListItem", position: 2, name: "Brands", item: "https://www.paintcolorhq.com/brands" },
           { "@type": "ListItem", position: 3, name: brand.name, item: `https://www.paintcolorhq.com/brands/${brand.slug}` },
         ]},
-        mainEntity: { "@type": "ItemList", numberOfItems: totalCount,
-          itemListElement: colors.map((color, i) => ({ "@type": "ListItem", position: i + 1, url: `https://www.paintcolorhq.com/colors/${brand.slug}/${color.slug}`, name: color.name })),
+        mainEntity: { "@type": "ItemList", numberOfItems: family || undertone ? filteredCount : totalCount,
+          itemListElement: colors.map((color, i) => ({ "@type": "ListItem", position: (page - 1) * perPage + i + 1, url: `https://www.paintcolorhq.com/colors/${brand.slug}/${color.slug}`, name: color.name })),
         },
       }} />
       {orgData && <JsonLd data={{

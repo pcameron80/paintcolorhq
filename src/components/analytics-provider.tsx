@@ -64,9 +64,12 @@ export function AnalyticsProvider() {
         rel: link.getAttribute("rel"),
       });
       if (outbound) {
-        // Nearest heading, kept from the old handler for continuity.
-        const section = link.closest("section, article, main, [class*=retailer]");
-        const colorName = section?.querySelector("h1, h2")?.textContent?.trim() || undefined;
+        // The color the link is for: an explicit data-color-name on the link
+        // or an ancestor, else the page's h1 on a color page. The old
+        // nearest-heading guess recorded section titles such as "Where to buy".
+        const tagged = link.closest("[data-color-name]")?.getAttribute("data-color-name")?.trim();
+        const onColorPage = /^\/colors\/(?!family\/|hue\/)[^/]+\/[^/]+\/?$/.test(window.location.pathname);
+        const colorName = tagged || (onColorPage ? document.querySelector("main h1")?.textContent?.trim() : undefined) || undefined;
         trackRetailerClick({ ...outbound, color_name: colorName });
       }
     }

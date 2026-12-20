@@ -1,3 +1,5 @@
+import { STORE_AFFILIATE_ENABLED } from "@/lib/affiliate";
+import { jsonLd } from "@/lib/json-ld";
 import { CATALOG_BRANDS, BRAND_COUNT } from "@/lib/catalog-stats";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
 
 // JSON-LD helper - all content is server-generated from trusted static values
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 function labFor(hex: string) {
@@ -281,8 +283,10 @@ export default function AboutPage() {
                 through those links, at no extra cost to you. Links to ECOS
                 Paints in the nursery color guide are affiliate links through Awin, and Paint Color HQ earns a
                 commission on purchases made through them, also at no extra
-                cost to you. Other links to paint brands and paint stores are
-                not affiliate links.
+                cost to you.{" "}
+                {STORE_AFFILIATE_ENABLED
+                  ? "Some sample and paint store links are also affiliate links, and Paint Color HQ earns a commission on purchases made through them at no extra cost to you. Links to paint brands' own sites are not affiliate links."
+                  : "Other links to paint brands and paint stores are not affiliate links."}
               </p>
               <p>
                 No paint brand pays for placement in match results. Match

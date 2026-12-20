@@ -55,10 +55,12 @@ export async function getProjectById(
     `
     )
     .eq("id", projectId)
-    .single();
+    .maybeSingle();
 
-  if (error) return null;
-  return data as unknown as ProjectWithColors;
+  // Missing (or not the user's, under RLS) is null, so the page can 404.
+  // A database error throws, so it shows as an error rather than a 404.
+  if (error) throw error;
+  return (data as unknown as ProjectWithColors | null) ?? null;
 }
 
 export async function createProject(
@@ -85,27 +87,43 @@ export async function updateProject(
   supabase: SupabaseClient,
   projectId: string,
   fields: { name?: string; description?: string | null }
-): Promise<Project> {
+): Promise<Project | null> {
   const { data, error } = await supabase
     .from("projects")
     .update(fields)
     .eq("id", projectId)
     .select()
-    .single();
+    .maybeSingle();
 
   if (error) throw error;
   return data;
 }
 
+/** Returns false when no project was deleted (missing or not the user's). */
 export async function deleteProject(
   supabase: SupabaseClient,
   projectId: string
-): Promise<void> {
-  const { error } = await supabase
+): Promise<boolean> {
+  const { data, error } = await supabase
     .from("projects")
     .delete()
-    .eq("id", projectId);
+    .eq("id", projectId)
+    .select("id");
 
+  if (error) throw error;
+  return (data ?? []).length > 0;
+}
+
+/**
+ * Bump a project's updated_at after its colors change. The projects trigger
+ * only fires on an UPDATE of the projects row itself, so adding or removing a
+ * color would otherwise leave the dashboard order stale.
+ */
+async function touchProject(supabase: SupabaseClient, projectId: string): Promise<void> {
+  const { error } = await supabase
+    .from("projects")
+    .update({ updated_at: new Date().toISOString() })
+    .eq("id", projectId);
   if (error) throw error;
 }
 
@@ -122,19 +140,27 @@ export async function addColorToProject(
     .single();
 
   if (error) throw error;
+  await touchProject(supabase, projectId);
   return data;
 }
 
+/** Returns false when the color is not in that project. */
 export async function removeColorFromProject(
   supabase: SupabaseClient,
+  projectId: string,
   projectColorId: string
-): Promise<void> {
-  const { error } = await supabase
+): Promise<boolean> {
+  const { data, error } = await supabase
     .from("project_colors")
     .delete()
-    .eq("id", projectColorId);
+    .eq("id", projectColorId)
+    .eq("project_id", projectId)
+    .select("id");
 
   if (error) throw error;
+  if ((data ?? []).length === 0) return false;
+  await touchProject(supabase, projectId);
+  return true;
 }
 
 export async function addColorsToProjectBatch(
@@ -154,6 +180,7 @@ export async function addColorsToProjectBatch(
     .select();
 
   if (error) throw error;
+  if ((data ?? []).length > 0) await touchProject(supabase, projectId);
   return data ?? [];
 }
 

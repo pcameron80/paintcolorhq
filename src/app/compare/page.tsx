@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { AdUnit } from "@/components/ad-unit";
 import { Metadata } from "next";
 import { Header } from "@/components/header";
@@ -39,7 +40,7 @@ const INTRO = "Compare any two paint colors side by side with hex codes, RGB val
 
 // JSON-LD helper - all content is server-generated from trusted static values
 function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 // Shown on the empty tool so a visitor can see a result in one click. Most

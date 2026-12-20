@@ -32,10 +32,9 @@ export async function GET(request: NextRequest) {
       return response;
     }
 
-    // Redirect with error details for debugging
-    return NextResponse.redirect(
-      `${origin}/?auth_error=${encodeURIComponent(error.message)}`
-    );
+    // Log the provider's message; keep it out of the URL.
+    console.error("auth code exchange failed", error.message);
+    return NextResponse.redirect(`${origin}/?auth_error=exchange_failed`);
   }
 
   return NextResponse.redirect(`${origin}/?auth_error=no_code`);

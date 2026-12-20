@@ -28,10 +28,8 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     const added = await addColorsToProjectBatch(supabase, projectId, colors);
     return NextResponse.json({ added, count: added.length }, { status: 201 });
   } catch (error: unknown) {
-    const err = error as { message?: string };
-    return NextResponse.json(
-      { error: err?.message ?? "Failed to add colors" },
-      { status: 500 }
-    );
+    // Log the database error; send the client a generic message.
+    console.error("project color batch insert failed", error);
+    return NextResponse.json({ error: "Failed to add colors" }, { status: 500 });
   }
 }
