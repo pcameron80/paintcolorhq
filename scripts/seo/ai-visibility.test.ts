@@ -1,6 +1,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { citedDomain, cleanUrl, parseAnswer } from "./ai-visibility";
+import { citedDomain, cleanUrl, parseAnswer, report } from "./ai-visibility";
+
+test("a failed provider is called out above the results, a healthy one is not", () => {
+  const good = parseAnswer("perplexity", [], 0.006);
+  const geminiOk = parseAnswer("gemini", [], 0.03);
+  const geminiBad = { ...geminiOk, cost: 0, ok: false, error: "40501 Invalid Field: 'model_name'." };
+  const run = (...gemini: (typeof good)[]) =>
+    report(
+      {
+        date: "2026-12-26",
+        platforms: ["perplexity", "gemini"],
+        questions: gemini.map((g, i) => ({ id: `q${i}`, category: "c", question: `q${i}`, target: "/", answers: [good, g] })),
+        cost: 0.01,
+      },
+      null,
+    );
+
+  const failed = run(geminiBad, geminiBad);
+  assert.ok(failed.includes("**PROVIDER FAILED: gemini, 2/2 calls failed.** 40501 Invalid Field: 'model_name'."));
+  assert.ok(failed.indexOf("PROVIDER FAILED") < failed.indexOf("## Cited"));
+  assert.ok(!failed.includes("FAILED: perplexity"));
+  assert.ok(run(geminiBad, geminiOk).includes("PARTIAL FAILURE: gemini, 1/2 calls failed."));
+  assert.doesNotMatch(run(geminiOk, geminiOk), /PROVIDER FAILED|PARTIAL FAILURE/);
+});
 
 test("Gemini grounding redirects use the title as the domain", () => {
   assert.equal(citedDomain("https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZ", "www.matchthatpaint.com"), "matchthatpaint.com");
