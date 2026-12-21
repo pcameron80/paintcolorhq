@@ -194,7 +194,7 @@ export default async function DiscontinuedPage({ searchParams }: { searchParams:
     },
     {
       q: "What is the difference between retired and discontinued?",
-      a: "Retired means the brand has taken the color out of its current palette but it can still be bought by code, so we keep it in match lists and label it. Discontinued means it can no longer be bought, so we leave it out of match lists and point to the closest current colors from other brands instead.",
+      a: "Retired means the brand has taken the color out of its current palette but it can still be bought by code, so we keep it in match lists and label it. Discontinued means it can no longer be bought, so we leave it out of match lists and point to the closest colors from other brands instead.",
     },
     {
       q: "How do I find the closest match to a retired or discontinued color?",
@@ -218,7 +218,7 @@ export default async function DiscontinuedPage({ searchParams }: { searchParams:
           "@type": "CollectionPage",
           name: "Retired and Discontinued Paint Colors",
           description:
-            "Retired and discontinued paint colors from major brands, each linked to its closest current cross-brand match.",
+            "Retired and discontinued paint colors from major brands, each linked to its closest cross-brand match.",
           url: CANONICAL,
           mainEntity: {
             "@type": "ItemList",
@@ -388,7 +388,7 @@ export default async function DiscontinuedPage({ searchParams }: { searchParams:
                   <div>
                     <h2 className="font-headline text-3xl font-bold tracking-tight text-on-surface mb-2">Discontinued colors</h2>
                     <p className="text-on-surface-variant leading-relaxed mb-10">
-                      The brand no longer sells these. Open any color to see the closest current colors from other brands.
+                      The brand no longer sells these. Open any color to see the closest colors from other brands.
                     </p>
                     <div className="space-y-14">
                       {discontinued.map((group) => (
@@ -401,7 +401,7 @@ export default async function DiscontinuedPage({ searchParams }: { searchParams:
                   <div>
                     <h2 className="font-headline text-3xl font-bold tracking-tight text-on-surface mb-2">Retired colors you can still buy</h2>
                     <p className="text-on-surface-variant leading-relaxed mb-10">
-                      Grouped by brand. The brand has retired these from its current palette, but they can still be bought by code. Open any color to see how, and its closest current matches.
+                      Grouped by brand. The brand has retired these from its current palette, but they can still be bought by code. Open any color to see how, and its closest matches.
                     </p>
                     <div className="space-y-14">
                       {retired.map((group) => (
