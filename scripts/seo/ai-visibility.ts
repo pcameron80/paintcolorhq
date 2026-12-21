@@ -44,7 +44,7 @@ type Platform = "chatgpt" | "perplexity" | "gemini";
 const PLATFORMS: Record<Platform, { path: string; body: Record<string, unknown>; estimate: number }> = {
   chatgpt: { path: "chat_gpt", body: { model_name: "gpt-5.4-mini", web_search: true, web_search_country_iso_code: "US" }, estimate: 0.035 },
   perplexity: { path: "perplexity", body: { model_name: "sonar" }, estimate: 0.008 },
-  gemini: { path: "gemini", body: { model_name: "gemini-3.5-flash", web_search: true }, estimate: 0.035 },
+  gemini: { path: "gemini", body: { model_name: "gemini-4-hydrogen", web_search: true }, estimate: 0.035 },
 };
 
 type Question = { id: string; category: string; question: string; target: string };
@@ -156,6 +156,12 @@ export function report(snap: Snapshot, prev: Snapshot | null): string {
   const ok = (q: Snapshot["questions"][number], p: Platform) => q.answers.find((a) => a.platform === p && a.ok);
   lines.push(`# AI visibility, ${snap.date}`, "");
   lines.push(`${snap.questions.length} questions, ${snap.platforms.join(", ")}. Cost $${snap.cost.toFixed(2)}.`, "");
+  for (const p of snap.platforms) {
+    const errors = snap.questions.flatMap((q) => q.answers.filter((a) => a.platform === p && !a.ok).map((a) => a.error ?? "unknown error"));
+    if (!errors.length) continue;
+    const scope = errors.length === snap.questions.length ? "PROVIDER FAILED" : "PARTIAL FAILURE";
+    lines.push(`**${scope}: ${p}, ${errors.length}/${snap.questions.length} calls failed.** ${[...new Set(errors)].slice(0, 3).join("; ")}`, "");
+  }
 
   lines.push("## Cited (a paintcolorhq.com link in the answer)", "", "| Platform | Cited | Named in text | Previous |", "|---|---|---|---|");
   for (const p of snap.platforms) {
