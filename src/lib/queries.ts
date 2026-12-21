@@ -2,6 +2,7 @@ import { NEARLY_IDENTICAL_MAX } from "./closeness";
 import { isColorIndexable } from "./indexing";
 import { colorNumberCandidates, colorNumberQueryValues, pickColorNumberMatch, type ColorNumberRow } from "./color-number";
 import { findColorMatches } from "./color-match";
+import { isProductionBuild, matchDataUrl, readBuiltMatchFile } from "./match-data-source";
 import { codeRegex, isCodePrefix, normalizeSearchQuery, pgQuote, type NormalizedSearch } from "./search-query";
 import { supabase } from "./supabase";
 import type { Brand, Color, ColorWithBrand, CrossBrandMatchWithColor, ColorFamily } from "./types";
@@ -211,15 +212,22 @@ export async function getCrossBrandMatches(
   // serverless function importing this module, blowing past Vercel's 250
   // MB function size limit.
   //
+  // Pages prerendered during `next build` read this build's own files
+  // instead, and the runtime URL is versioned per deployment. Both reasons
+  // are in match-data-source.ts.
+  //
   // Falls back to the live Supabase query when no base URL is available
   // (local dev) or when the file is missing (e.g. a color added since the
   // last build).
-  const baseUrl = getMatchDataBaseUrl();
-  if (baseUrl) {
+  if (isProductionBuild()) {
+    const text = readBuiltMatchFile(colorId);
+    if (text) return JSON.parse(text) as CrossBrandMatchWithColor[];
+  }
+
+  const url = matchDataUrl(colorId);
+  if (url) {
     try {
-      const r = await fetch(`${baseUrl}/match-data/${colorId}.json`, {
-        next: { revalidate: 86400 },
-      });
+      const r = await fetch(url, { next: { revalidate: 86400 } });
       if (r.ok) {
         return (await r.json()) as CrossBrandMatchWithColor[];
       }
@@ -296,16 +304,6 @@ export async function getCrossBrandMatchesToBrand(
 
   if (error) throw error;
   return (data ?? []) as unknown as CrossBrandMatchWithColor[];
-}
-
-function getMatchDataBaseUrl(): string | null {
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return null;
 }
 
 // Site search (/api/search) and the match pickers (brand-scoped).
