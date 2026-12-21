@@ -111,6 +111,51 @@ test("flags a 'closest' claim when the brand has a much nearer color", () => {
   assert.match(nc!.message, /Night Club/); // archived Retired Gray is never suggested
 });
 
+// Three Behr grays near Wrought Iron (#4a4b4c): one retired, one missing from the last scan, one sold.
+const seen = (c: AuditColor, o: Partial<AuditColor> = {}): AuditColor => ({ ...c, lastSeenLive: "2026-11-08", ...o });
+const matchCat = new Catalog(
+  [
+    C.find((c) => c.slug === "wrought-iron-2124-10")!,
+    seen(color("behr", "old-iron-r1", "Old Iron", "R1", "#4a4b4c", 7), { retired: true }),
+    color("behr", "lost-iron-l1", "Lost Iron", "L1", "#4a4b4d", 7),
+    seen(color("behr", "sold-iron-s1", "Sold Iron", "S1", "#4c4d4f", 7)),
+    seen(color("behr", "near-iron-n1", "Near Iron", "N1", "#4f5052", 8)),
+  ],
+  deltaE2000,
+);
+const wroughtIron = `<Swatch hex="#4a4b4c" name="Wrought Iron" href="/colors/benjamin-moore/wrought-iron-2124-10" />`;
+const notClosest = (text: string) => auditText("x.tsx", text, matchCat).filter((x) => x.kind === "not-closest").map((x) => x.message);
+
+test("the nearest color is one a brand still sells and its last scan found", () => {
+  assert.equal(matchCat.best(C.find((c) => c.slug === "wrought-iron-2124-10")!, "behr")!.color.name, "Sold Iron");
+});
+
+test("flags a retired or slightly farther color called the closest, in prose", () => {
+  const claim = (name: string) => `<p>${wroughtIron} is a soft black. Its closest Behr match is ${name}.</p>`;
+  assert.deepEqual(notClosest(claim("Sold Iron")), []);
+  assert.match(notClosest(claim("Old Iron"))[0], /is retired.*the nearest Behr is Sold Iron/);
+  // Nearer than Sold Iron, but not in the last scan.
+  assert.match(notClosest(claim("Lost Iron"))[0], /last palette scan.*the nearest Behr is Sold Iron/);
+  const near = notClosest(claim("Near Iron"));
+  assert.equal(near.length, 1); // under 2 from the subject, so only the tight slack catches it
+  assert.match(near[0], /the nearest Behr is Sold Iron/);
+});
+
+test("checks 'Closest <brand>' table columns, linked or plain, and leaves other columns alone", () => {
+  const table = (head: string, cell: string) =>
+    `<table><thead><tr><th>Color</th><th>${head}</th></tr></thead><tbody><tr><td>${wroughtIron}</td><td>${cell}</td></tr></tbody></table>`;
+  assert.deepEqual(notClosest(table("Closest Behr", "Sold Iron")), []);
+  assert.equal(notClosest(table("Closest Behr", "Near Iron")).length, 1);
+  assert.equal(notClosest(table("Closest Behr", "Near Iron (nearly identical)")).length, 1);
+  assert.equal(notClosest(table("Closest Behr", `<Link href="/colors/behr/old-iron-r1">Old Iron</Link>`)).length, 1);
+  assert.deepEqual(notClosest(table("Behr", "Near Iron (nearly identical)")), []);
+  const intro = "<p>These are the closest digital matches.</p>";
+  assert.equal(notClosest(intro + table("Behr", "Near Iron (nearly identical)")).length, 1);
+  assert.deepEqual(notClosest(intro + table("Behr trim", "Near Iron")), []);
+  // The promise covers its own table, not a later one.
+  assert.deepEqual(notClosest(`${intro}${table("Behr", "Sold Iron")}<h2>Pairings</h2>${table("Behr", "Near Iron")}`), []);
+});
+
 test("editorial entries: hex and LRV in prose are checked against the keyed color", () => {
   const text = `export const E = {
   "benjamin-moore/pale-oak-oc-20": (
