@@ -108,7 +108,6 @@ export const MATCH_ONLY_COLOR_SLUGS: Array<{
   { brandSlug: "sherwin-williams", colorSlug: "snowbound-7004" }, // ~120 (Behr also has a Snowbound; SW 7004 is the one searched)
   { brandSlug: "sherwin-williams", colorSlug: "city-loft-7631" }, // ~100 (PPG has a City Loft Grey, a different color)
   { brandSlug: "benjamin-moore", colorSlug: "saybrook-sage-hc-114" }, // ~100
-  { brandSlug: "farrow-ball", colorSlug: "london-clay-244" }, // ~80
   { brandSlug: "sherwin-williams", colorSlug: "dried-thyme-6186" }, // ~70 (Behr also has a Dried Thyme)
 ];
 
