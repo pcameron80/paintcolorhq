@@ -13,8 +13,9 @@
  *   tsx scripts/fix-boundary-deltae.ts --apply    # writes, backup first
  *   tsx scripts/fix-boundary-deltae.ts --revert=scripts/data/backups/boundary-deltae-<ts>.json
  *
- * After --apply, the next deploy regenerates /match-data (its hash covers the
- * scores), so pages pick up the new labels then.
+ * After --apply or --revert, bump HASH_VERSION in build-match-data.ts and
+ * deploy. Its cache fingerprint does not cover scores, so without the bump
+ * Vercel reuses the old /match-data files and pages keep the old labels.
  */
 import * as fs from "fs";
 import * as path from "path";
