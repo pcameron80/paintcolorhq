@@ -119,6 +119,8 @@ docs/research/
 /src/generated/match-sitemap-pairs.json.tmp
 /src/generated/search-words.json
 /src/generated/search-words.json.tmp
+/src/generated/paint-catalog.json
+/src/generated/paint-catalog.json.tmp
 
 # DB row backups from one-off fix scripts (local only, never commit)
 scripts/backups/

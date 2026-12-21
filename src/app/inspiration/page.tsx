@@ -4,8 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { inspirationPalettes } from "@/lib/palettes";
-import { findClosestColor } from "@/lib/queries";
-import type { ColorWithBrand } from "@/lib/types";
+import { closestPaints, type ClosestPaint } from "@/lib/paint-catalog";
 import { ogDefaults } from "@/lib/og";
 import { urbanist } from "@/lib/redesign-font";
 import "../redesign.css";
@@ -21,20 +20,14 @@ export const metadata: Metadata = {
 
 interface ResolvedPalette {
   name: string; slug: string; description: string;
-  swatches: { paletteHex: string; match: ColorWithBrand | null }[];
+  swatches: { paletteHex: string; match: ClosestPaint | null }[];
 }
 
-async function resolveAll(): Promise<ResolvedPalette[]> {
-  const allHexes = new Set<string>();
-  for (const p of inspirationPalettes) for (const hex of p.colors) allHexes.add(hex);
-  const hexList = [...allHexes];
-  const results = await Promise.all(hexList.map((hex) => findClosestColor(hex)));
-  const resolved = new Map<string, ColorWithBrand | null>();
-  hexList.forEach((hex, i) => resolved.set(hex, results[i]));
-  return inspirationPalettes.map((p) => ({
-    name: p.name, slug: p.slug, description: p.description,
-    swatches: p.colors.map((hex) => ({ paletteHex: hex, match: resolved.get(hex) ?? null })),
-  }));
+function resolveAll(): ResolvedPalette[] {
+  return inspirationPalettes.map((p) => {
+    const matches = closestPaints(p.colors);
+    return { name: p.name, slug: p.slug, description: p.description, swatches: p.colors.map((hex, i) => ({ paletteHex: hex, match: matches[i] })) };
+  });
 }
 
 // JSON-LD helper — content is server-generated from trusted static data only
@@ -42,8 +35,8 @@ function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
-export default async function InspirationPage() {
-  const palettes = await resolveAll();
+export default function InspirationPage() {
+  const palettes = resolveAll();
 
   return (
     <div className={`min-h-screen bg-surface ${urbanist.variable}`}>

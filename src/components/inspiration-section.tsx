@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { findClosestColor } from "@/lib/queries";
+import { closestPaints, type ClosestPaint } from "@/lib/paint-catalog";
 import { inspirationPalettes } from "@/lib/palettes";
-import type { ColorWithBrand } from "@/lib/types";
 
 interface ResolvedSwatch {
   paletteHex: string;
-  match: ColorWithBrand | null;
+  match: ClosestPaint | null;
 }
 
 interface ResolvedPalette {
@@ -23,21 +22,15 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-async function resolvePalette(
-  palette: (typeof inspirationPalettes)[number]
-): Promise<ResolvedPalette> {
-  const swatches = await Promise.all(
-    palette.colors.map(async (hex) => ({
-      paletteHex: hex,
-      match: await findClosestColor(hex),
-    }))
-  );
+function resolvePalette(palette: (typeof inspirationPalettes)[number]): ResolvedPalette {
+  const matches = closestPaints(palette.colors);
+  const swatches = palette.colors.map((hex, i) => ({ paletteHex: hex, match: matches[i] }));
   return { name: palette.name, slug: palette.slug, swatches };
 }
 
-export async function InspirationSection() {
+export function InspirationSection() {
   const picked = shuffle(inspirationPalettes).slice(0, 6);
-  const resolved = await Promise.all(picked.map(resolvePalette));
+  const resolved = picked.map(resolvePalette);
 
   return (
     <>

@@ -1,0 +1,33 @@
+{
+  "brands": [
+    {
+      "id": "b1",
+      "name": "Sherwin-Williams",
+      "slug": "sherwin-williams"
+    }
+  ],
+  "paints": [
+    [
+      "c1",
+      "Agreeable Gray",
+      "agreeable-gray-7029",
+      "#D1CBC1",
+      "7029",
+      0,
+      81.79,
+      0.6,
+      5.6
+    ],
+    [
+      "c2",
+      "Naval",
+      "naval-6244",
+      "#2F3D4C",
+      "6244",
+      0,
+      24.9,
+      -1.5,
+      -10.6
+    ]
+  ]
+}

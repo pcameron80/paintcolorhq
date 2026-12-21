@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/build-match-data.ts && MATCH_DATA_DIR=public/match-data tsx scripts/build-sitemap-data.ts && tsx scripts/build-search-words.ts",
+    "prebuild": "tsx scripts/build-match-data.ts && MATCH_DATA_DIR=public/match-data tsx scripts/build-sitemap-data.ts && tsx scripts/build-search-words.ts && tsx scripts/build-paint-catalog.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -52,7 +52,7 @@
     "test:supplies": "node --import tsx --test scripts/lib/painting-supplies.test.ts",
     "test:undertone": "node --import tsx --test scripts/lib/undertone.test.ts",
     "test:palette-stats": "node --import tsx --test scripts/lib/palette-stats.test.ts",
-    "predev": "tsx scripts/build-sitemap-data.ts && tsx scripts/build-search-words.ts",
+    "predev": "tsx scripts/build-sitemap-data.ts && tsx scripts/build-search-words.ts && tsx scripts/build-paint-catalog.ts",
     "build:sitemap": "tsx scripts/build-sitemap-data.ts",
     "test": "NEXT_PUBLIC_SAMPLIZE_AFFILIATE_PREFIX='https://www.jdoqocy.com/click-101771405-15496318?url=' node --import tsx --test 'src/**/*.test.ts' 'scripts/**/*.test.ts'",
     "test:seo": "node --import tsx --test 'src/lib/*.test.ts'",

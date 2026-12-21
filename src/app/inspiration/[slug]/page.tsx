@@ -10,8 +10,8 @@ import { AddPaletteToProject } from "@/components/add-palette-to-project";
 import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { SamplizeOffer } from "@/components/samplize-offer";
 import { getPaletteBySlug, assignPaletteRoles, inspirationPalettes } from "@/lib/palettes";
-import { getAllBrands, findClosestColor, getBrandBySlug } from "@/lib/queries";
-import type { ColorWithBrand } from "@/lib/types";
+import { getAllBrands, getBrandBySlug } from "@/lib/queries";
+import { closestPaints } from "@/lib/paint-catalog";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 
@@ -67,9 +67,7 @@ export default async function InspirationDetailPage({ params, searchParams }: Pa
     if (brand) brandId = brand.id;
   }
 
-  const resolved = brandId
-    ? await Promise.all(palette.colors.map((hex) => findClosestColor(hex, brandId)))
-    : await Promise.all(palette.colors.map((hex) => findClosestColor(hex)));
+  const resolved = closestPaints(palette.colors, { brandId });
 
   const roles = assignPaletteRoles(palette.colors);
   const swatches = palette.colors.map((hex, i) => ({ paletteHex: hex, match: resolved[i], role: roles[i] }));

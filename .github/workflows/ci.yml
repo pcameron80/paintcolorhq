@@ -42,6 +42,7 @@ jobs:
           mkdir -p src/generated
           cp ci/sitemap.fixture.json src/generated/sitemap.json
           cp ci/search-words.fixture.json src/generated/search-words.json
+          cp ci/paint-catalog.fixture.json src/generated/paint-catalog.json
 
       - name: Typecheck
         run: npx tsc --noEmit

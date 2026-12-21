@@ -171,7 +171,7 @@ Color family pages are at `/colors/family/[familySlug]` instead of `/colors/[fam
 Color data processing (import, matching) runs locally via `tsx` scripts, not in the web application. The 222MB match data file is generated locally and seeded to Supabase. This keeps the deployment small and fast.
 
 ### Inspiration Palettes
-Curated palettes are defined in `src/lib/palettes.ts` as arrays of hex values. At render time, each hex is resolved to the closest real paint color using `findClosestColor()`. Brand filtering lets users see matches from a specific brand.
+Curated palettes are defined in `src/lib/palettes.ts` as arrays of hex values. At render time, each hex is resolved to the closest real paint color using `closestPaints()` in `src/lib/paint-catalog.ts`, which searches a catalog of current paints built before each deploy (`scripts/build-paint-catalog.ts`) by CIEDE2000 and never repeats a color within a palette. Brand filtering lets users see matches from a specific brand.
 
 ### Project Color Roles
 When saving colors to projects, users assign roles (Walls, Trim, Accent, Pop). Colors are grouped by role in the project view, providing a structured palette planning experience.
