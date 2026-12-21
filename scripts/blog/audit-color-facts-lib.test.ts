@@ -152,6 +152,8 @@ test("checks 'Closest <brand>' table columns, linked or plain, and leaves other 
   const intro = "<p>These are the closest digital matches.</p>";
   assert.equal(notClosest(intro + table("Behr", "Near Iron (nearly identical)")).length, 1);
   assert.deepEqual(notClosest(intro + table("Behr trim", "Near Iron")), []);
+  // The promise covers its own table, not a later one.
+  assert.deepEqual(notClosest(`${intro}${table("Behr", "Sold Iron")}<h2>Pairings</h2>${table("Behr", "Near Iron")}`), []);
 });
 
 test("editorial entries: hex and LRV in prose are checked against the keyed color", () => {

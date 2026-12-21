@@ -21,7 +21,9 @@
  *     opener, and "at LRV n" / "LRV of n" in any sentence that names no
  *     other color before the number                              (hex error / LRV warn)
  *   - match claims: a named match's closeness label vs CIEDE2000 from
- *     current hexes, and "closest" claims vs the brand's actual nearest (warn)
+ *     current hexes, and "closest" claims vs the brand's actual nearest (warn). Not read: tables
+ *     whose first cell is plain text, multi-brand columns, and a sentence that opens with a match
+ *     instead of its subject ("PPG <A> and Dutch Boy <B> are the nearest …")
  *   - optionally, any reference to a color in a --changed backup set    (info)
  * There is no general "any hex anywhere" check: a hex is only compared when the
  * audit can tell which color it describes.
@@ -503,7 +505,8 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
     );
     tableHeads.set(m.index, cols);
     // "Closest Behr", or a bare "Behr" when the paragraph above the table says it lists the closest.
-    const intro = CLOSEST.test(text.slice(0, m.index).split(/<p\b/).pop()!.split("</p>")[0]);
+    const [lead, gap = ""] = text.slice(0, m.index).split(/<p\b/).pop()!.split("</p>");
+    const intro = !/<(?:h[1-6]|\/table)\b/.test(gap) && CLOSEST.test(lead);
     closestCols.set(cols, ths.map((t, i) => {
       const head = t.replace(/<[^>]+>/g, "").trim();
       const bare = Object.values(BRAND_ALIASES).some((al) => al.includes(head));
