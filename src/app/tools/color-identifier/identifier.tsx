@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
 import { trackEvent, trackToolEngagement } from "@/lib/analytics";
-import { closenessLabel } from "@/lib/closeness";
+import { closenessLabel, closenessLabelLower } from "@/lib/closeness";
 import { BIG_THREE_BRANDS, bigThreeRows, currentFirstRows, isPastColor } from "@/lib/best-per-brand";
 import { availabilityLabel } from "@/lib/availability";
 import { looksLikePhoto, isHeic, photoErrorMessage } from "@/lib/photo-file";
@@ -137,6 +137,8 @@ export function ColorIdentifier() {
   const [loading, setLoading] = useState(false);
   const [lookupFailed, setLookupFailed] = useState(false);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  // Where the photo was last tapped, in percent, so the spinner shows there.
+  const [tapped, setTapped] = useState({ left: 50, top: 50 });
   // False until the photo is drawn, so a tap can never sample an empty canvas.
   const [photoReady, setPhotoReady] = useState(false);
   const [hexText, setHexText] = useState("");
@@ -174,7 +176,15 @@ export function ColorIdentifier() {
     if (top < margin || top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start" });
   }, [stage]);
 
+  // The message sits under the photo, which can be taller than the screen.
+  const errorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (lookupFailed) errorRef.current?.scrollIntoView({ block: "center" });
+  }, [lookupFailed]);
+
   const clearWhiteReference = useCallback(() => {
+    // A failed lookup used the old correction, so its retry no longer applies.
+    setLookupFailed(false);
     setWhiteGain(null);
     setPickingWhite(false);
     setWhiteMessage(null);
@@ -183,6 +193,9 @@ export function ColorIdentifier() {
   /** Back to the upload box with a message about the file that did not open. */
   const failPhoto = useCallback((file: { name: string; type: string }) => {
     fileSeq.current++;
+    lookupSeq.current++;
+    setLoading(false);
+    setLookupFailed(false);
     trackEvent("identifier_photo_error", { device: deviceType(), photo_format: isHeic(file) ? "heic" : "other" });
     setPhotoError(photoErrorMessage(file));
     setPhotoReady(false);
@@ -196,6 +209,11 @@ export function ColorIdentifier() {
       return;
     }
     const seq = ++fileSeq.current;
+    // Drop any lookup still running, now rather than when the file is read, so
+    // its results cannot appear in between.
+    lookupSeq.current++;
+    setLoading(false);
+    setLookupFailed(false);
     photoFile.current = { name: file.name, type: file.type };
     setPhotoError(null);
     // GA4 only (not tool_use, not a Plausible goal): measures how many
@@ -208,10 +226,6 @@ export function ColorIdentifier() {
     };
     reader.onload = (e) => {
       if (seq !== fileSeq.current) return;
-      // Drop any hex lookup still running from the upload stage.
-      lookupSeq.current++;
-      setLoading(false);
-      setLookupFailed(false);
       setPhotoReady(false);
       setImageSrc(e.target?.result as string);
       setStage("pick");
@@ -250,7 +264,10 @@ export function ColorIdentifier() {
     canvas.height = img.naturalHeight * scale;
 
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      failPhoto(photoFile.current);
+      return;
+    }
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -334,6 +351,7 @@ export function ColorIdentifier() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
+      setTapped({ left: ((x + 0.5) / canvas.width) * 100, top: ((y + 0.5) / canvas.height) * 100 });
       const sample = samplePatch(ctx, canvas.width, canvas.height, x, y);
 
       if (pickingWhite) {
@@ -341,6 +359,7 @@ export function ColorIdentifier() {
         const result = whiteGainFromReference(sample);
         if (result.ok) {
           setWhiteGain(result.gain);
+          setLookupFailed(false);
           setWhiteMessage(null);
           trackEvent("identifier_white_reference", { device: deviceType() });
         } else {
@@ -407,7 +426,7 @@ export function ColorIdentifier() {
   };
 
   const lookupError = lookupFailed && pickedColor && (
-    <div role="alert" className="mt-4 flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-gray-300 bg-white p-3">
+    <div ref={errorRef} role="alert" className="mt-4 flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-gray-300 bg-white p-3">
       <p className="min-w-0 flex-1 text-sm text-rose-700">
         We couldn&apos;t look up that color. Check your connection and try again.
       </p>
@@ -492,6 +511,8 @@ export function ColorIdentifier() {
                 onChange={(e) => {
                   setHexText(e.target.value);
                   setHexError(false);
+                  // Try again would resend the old code.
+                  setLookupFailed(false);
                 }}
                 maxLength={7}
                 autoCapitalize="characters"
@@ -538,13 +559,24 @@ export function ColorIdentifier() {
             onLoad={handleImageLoad}
             onError={() => failPhoto(photoFile.current)}
           />
-          <canvas
-            ref={canvasRef}
-            onClick={handleCanvasClick}
-            className={`w-full max-w-3xl cursor-crosshair rounded-lg border ${
-              pickingWhite ? "border-blue-500 ring-2 ring-blue-200" : "border-gray-200"
-            }`}
-          />
+          <div className="relative w-full max-w-3xl">
+            <canvas
+              ref={canvasRef}
+              onClick={handleCanvasClick}
+              className={`block w-full cursor-crosshair rounded-lg border ${
+                pickingWhite ? "border-blue-500 ring-2 ring-blue-200" : "border-gray-200"
+              }`}
+            />
+            {loading && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md"
+                style={{ left: `${tapped.left}%`, top: `${tapped.top}%` }}
+              >
+                <span className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+              </span>
+            )}
+          </div>
 
           {/* Optional white reference */}
           <div className="mt-3 max-w-3xl rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600">
@@ -587,7 +619,7 @@ export function ColorIdentifier() {
           </div>
 
           {loading && (
-            <div className="mt-4 flex items-center gap-2 text-sm text-gray-600">
+            <div role="status" className="mt-4 flex items-center gap-2 text-sm text-gray-600">
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
               Finding matches...
             </div>
@@ -707,7 +739,7 @@ export function ColorIdentifier() {
                           />
                           <span className="min-w-0">
                             {availabilityLabel(retired.availability)}: {retired.name}
-                            {retired.colorNumber ? ` ${retired.colorNumber}` : ""}, {closeness(retired.deltaE).toLowerCase()}
+                            {retired.colorNumber ? ` ${retired.colorNumber}` : ""}, {closenessLabelLower(retired.deltaE)}
                           </span>
                         </Link>
                       )}
