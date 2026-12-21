@@ -160,7 +160,8 @@ export async function runQuestions(date: string, questions: Question[], platform
     }
     const answers = await Promise.all(platforms.map((p) => ask(p, q.question)));
     snap.questions.push({ ...q, answers });
-    snap.cost += answers.reduce((s, a) => s + a.cost, 0);
+    // Rounded to a millionth of a dollar: ten $0.10 answers must reach $1, not 0.9999999999999999.
+    snap.cost = Math.round(answers.reduce((s, a) => s + a.cost, snap.cost) * 1e6) / 1e6;
     const marks = answers.map((a) => `${a.platform}:${a.ok ? (a.cited ? "CITED" : "-") : "ERR"}`).join(" ");
     console.error(`[${i + 1}/${questions.length}] ${q.id} ${marks}`);
   }
@@ -236,6 +237,10 @@ export function report(snap: Snapshot, prev: Snapshot | null): string {
     const gained = snap.questions.filter((q) => q.answers.some((a) => a.cited) && prevCited.get(q.id) === false);
     const lost = snap.questions.filter((q) => !q.answers.some((a) => a.cited) && prevCited.get(q.id) === true);
     lines.push("", `## Change since ${prev.date}`, "");
+    if (prev.stopped) {
+      const shared = snap.questions.filter((q) => prevCited.has(q.id)).length;
+      lines.push(`**The ${prev.date} run stopped at its cost limit,** so only ${shared} of these ${snap.questions.length} questions can be compared, and its "Previous" counts above are partial.`, "");
+    }
     lines.push(`Gained: ${gained.map((q) => q.id).join(", ") || "none"}`, "");
     lines.push(`Lost: ${lost.map((q) => q.id).join(", ") || "none"}`);
   }
@@ -265,7 +270,7 @@ async function main() {
 
   const estimate = questions.length * platforms.reduce((s, p) => s + PLATFORMS[p].estimate, 0);
   const maxCost = Number(arg("max-cost") ?? 5);
-  if (!(maxCost > 0)) throw new Error(`--max-cost=${arg("max-cost")} is not an amount above 0`);
+  if (!Number.isFinite(maxCost) || maxCost <= 0) throw new Error(`--max-cost=${arg("max-cost")} is not an amount above 0`);
   console.error(`${questions.length} questions x ${platforms.join(", ")}: estimated $${estimate.toFixed(2)} (max $${maxCost})`);
   if (estimate > maxCost) throw new Error(`estimate $${estimate.toFixed(2)} is over --max-cost=${maxCost}`);
   if (flag("dry-run")) return;

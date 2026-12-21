@@ -100,6 +100,21 @@ test("a run that stays under the limit, or reaches it on the last question, is c
   }
 });
 
+test("ten-cent answers stop exactly at a one-dollar limit", async () => {
+  const ids = Array.from({ length: 12 }, (_, i) => `q${i + 1}`);
+  const { snap, calls } = await stubbedRun(ids, 1, { ...answered, cost: 0.05 });
+  assert.equal(calls, 20);
+  assert.equal(snap.cost, 1);
+  assert.deepEqual(snap.stopped?.notAsked, ["q11", "q12"]);
+});
+
+test("a report compared with a run that stopped early says how many questions are comparable", async () => {
+  const { snap: partial } = await stubbedRun(["q1", "q2", "q3"], 0.5, answered);
+  const { snap: full } = await stubbedRun(["q1", "q2", "q3"], 5, answered);
+  assert.match(report(full, partial), /The 2026-12-26 run stopped at its cost limit,\*\* so only 1 of these 3 questions can be compared/);
+  assert.doesNotMatch(report(full, full), /stopped at its cost limit/);
+});
+
 test("charged calls that fail count toward the limit", async () => {
   const { snap, calls } = await stubbedRun(["q1", "q2"], 1, { status_code: 40501, status_message: "Bad", cost: 0.25 });
   assert.equal(calls, 4); // each platform tried q1 twice
