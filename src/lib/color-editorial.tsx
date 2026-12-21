@@ -399,8 +399,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         It reads almost like a tinted neutral, which is why it works on whole rooms rather than just
         accents. Because it moves with the light, sample it where it&apos;s going: a north bath and
         a sunny bedroom will look like two different colors. It pairs beautifully with crisp whites
-        and warm wood. Its closest Behr match is Nature&apos;s Reflection, nearly
-        identical, with Sherwin-Williams Waterscape close behind.
+        and warm wood. Behr Nature&apos;s Reflection is nearly identical, with Sherwin-Williams
+        Waterscape close behind.
       </p>
     </>
   ),
@@ -1010,8 +1010,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         As a deep color it&apos;s best with good light or used deliberately for drama on doors,
-        islands, and built-ins. It pairs with crisp and warm whites alike. Its closest Behr match is
-        Night Tide, which rates very similar.
+        islands, and built-ins. It pairs with crisp and warm whites alike. Behr Night Tide is
+        very similar.
       </p>
     </>
   ),
@@ -1094,8 +1094,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         It&apos;s lovely on bedroom and living-room walls and in spaces that get warm afternoon
         light, where its rosy warmth deepens. Pair it with creamy whites, natural wood, and
-        unlacquered brass. Its closest Behr match is Tribal Pottery and its closest Benjamin Moore
-        match is Gaucho Brown, both very similar.
+        unlacquered brass. Behr Tribal Pottery and Benjamin Moore Gaucho Brown are both very
+        similar.
       </p>
     </>
   ),
@@ -1109,8 +1109,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         It leans more green or more blue depending on the light, so sample it in place. It pairs
-        beautifully with warm whites, wood, and brass for a layered, natural look. Its closest Behr
-        match is Dragonfly, which rates very similar.
+        beautifully with warm whites, wood, and brass for a layered, natural look. Behr
+        Dragonfly is very similar.
       </p>
     </>
   ),
@@ -1295,8 +1295,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Reds intensify under warm light and can read slightly different across the day, so sample
-        before committing a whole room. It pairs strikingly with crisp whites, warm wood, and black.
-        Its closest Behr color is Red Red Red, a visible difference.
+        before committing a whole room. It pairs strikingly with crisp whites, warm wood, and
+        black.
       </p>
     </>
   ),
@@ -1325,8 +1325,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Purple is the most lighting-sensitive family in paint: Shadow can pull more mauve under warm
         bulbs and more blue-violet in daylight, so sampling at several times of day is essential. It
-        pairs with brass, deep wood, and soft whites. Its closest Behr match is Deep Merlot and its
-        closest Sherwin-Williams match is Quixotic Plum, both very similar.
+        pairs with brass, deep wood, and soft whites. Behr Deep Merlot and Sherwin-Williams
+        Quixotic Plum are both very similar.
       </p>
     </>
   ),
@@ -1340,8 +1340,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Its faint pink warmth can surface more against cool whites, so keep companions warm.
-        It&apos;s most flattering in soft natural light. Its closest Behr match is
-        Pink Prism, nearly identical, with Sherwin-Williams Intimate White very similar.
+        It&apos;s most flattering in soft natural light. Behr Pink Prism is nearly identical,
+        with Sherwin-Williams Intimate White very similar.
       </p>
     </>
   ),
@@ -1400,7 +1400,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         Its grayed quality means it reads as a gentle, earthy neutral-green rather than a vivid one,
         and it pairs naturally with warm whites and wood. It shifts a little greener or grayer with
         the light. Its closest Behr match is Bay Water, nearly identical, and its closest Benjamin
-        Moore match is Weekend Getaway, very similar.
+        Moore match is Nature Lover, very similar.
       </p>
     </>
   ),
@@ -1679,8 +1679,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         As a deeper blue it reads its richest with good light and deepens toward charcoal-blue in
-        shadow. It pairs beautifully with warm whites, brass, and natural wood. Its closest Behr
-        match is NYPD and its closest Benjamin Moore match is Blue Spruce, both very similar.
+        shadow. It pairs beautifully with warm whites, brass, and natural wood. Behr NYPD and
+        Benjamin Moore Blue Spruce are both very similar.
       </p>
     </>
   ),
@@ -1693,8 +1693,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         It shifts a touch greener or grayer with the light, so sample in place. It pairs with crisp
-        and warm whites, wood, and brass. Its closest Behr match is Dragonfly and its closest
-        Benjamin Moore match is Aegean Teal, both very similar.
+        and warm whites, wood, and brass. Behr Dragonfly and Benjamin Moore Aegean Teal are both
+        very similar.
       </p>
     </>
   ),
@@ -2127,8 +2127,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         At this depth it reads nearly black in shadow and shows its warm brown in good light. It
-        pairs beautifully with warm whites, brass, and natural wood. Its closest Behr match is
-        Espresso Beans, which rates nearly identical.
+        pairs beautifully with warm whites, brass, and natural wood. Behr Espresso Beans is
+        nearly identical.
       </p>
     </>
   ),
@@ -2169,8 +2169,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Its blue base reads a touch stronger in cool light. It pairs with crisp whites and natural
-        wood for a serene feel. Its closest Behr match is Sydney Harbour and its closest Benjamin
-        Moore match is Marlboro Blue, both nearly identical.
+        wood for a serene feel. Behr Sydney Harbour and Benjamin Moore Aspen Skies are both
+        nearly identical.
       </p>
     </>
   ),
@@ -2268,7 +2268,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         At this depth it reads darker and bluer in low light, so sample in place. It pairs with
         crisp white trim and cool-toned finishes. Its closest Benjamin Moore match is Rainstorm,
-        nearly identical, and its closest Behr match is Shark Fin, very similar.
+        nearly identical. Behr Shark Fin is very similar.
       </p>
     </>
   ),
