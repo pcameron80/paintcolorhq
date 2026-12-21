@@ -552,8 +552,8 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
   }
   blocks.push({ raw: masked.slice(lastB), start: lastB });
 
-  /** A post that says its matches come from the brands' "latest palette" may differ from the color
-   *  pages, which also list retired and unconfirmed colors. */
+  /** A post that says its matches come from the brands' "latest palette" may name another color
+   *  where the color page shows a retired or unconfirmed one, but not where it shows one still sold. */
   const explained = (off: number) => {
     const from = text.lastIndexOf('\n    slug: "', off);
     if (from < 0) return false;
@@ -569,7 +569,8 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
     const gone = named.retired ? "is retired" : cat.notLive(named) ? `was not in ${named.brandName}'s last palette scan` : null;
     if (!gone && !(best && d - best.deltaE > slack)) {
       const shown = cat.tablePick(subject, named.brandSlug);
-      if (shown && shown.id !== named.id && !explained(offset))
+      const excused = shown && (shown.retired || cat.notLive(shown)) && explained(offset);
+      if (shown && shown.id !== named.id && !excused)
         add(offset, "warn", "not-closest", `${label(named)} is named closest to ${label(subject)}, but that color page's table shows ${shown.name} ${shown.code}${shown.retired ? " (retired)" : ""} at ${cat.de(subject, shown).toFixed(2)}`);
       return;
     }

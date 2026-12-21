@@ -150,6 +150,16 @@ test("flags a closest claim that the color page's own table contradicts, unless 
   assert.match(claims(claim)[0], /color page's table shows Old Iron R1 \(retired\)/);
   assert.deepEqual(claims(claim.replace("Its closest Behr match is Sold Iron.", "Behr Sold Iron is nearly identical.")), []);
   assert.deepEqual(claims(explainedPost(claim)), []);
+  // The note covers retired and unconfirmed colors only, not a tie between two that are still sold.
+  const wi = C.find((c) => c.slug === "wrought-iron-2124-10")!;
+  const tied = new Catalog(
+    [wi, ...["a", "b"].map((x) => seen(color("behr", `tied-${x}`, x === "a" ? "Tied First" : "Tied Second", x, "#4c4d4f", 7)))],
+    deltaE2000,
+  );
+  const tie = (name: string) =>
+    auditText("x.tsx", explainedPost(claim.replace("Sold Iron", name)), tied).filter((x) => x.kind === "not-closest").length;
+  assert.equal(tie("Tied First"), 0);
+  assert.equal(tie("Tied Second"), 1);
   // Another post's note does not cover this one.
   assert.equal(claims(`${explainedPost("")}\n    slug: "q",\n${claim}`).length, 1);
 });

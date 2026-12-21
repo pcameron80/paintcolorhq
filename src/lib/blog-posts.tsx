@@ -2709,7 +2709,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#cec5b6" name="Slumber Sloth" brand="Sherwin-Williams" href="/colors/sherwin-williams/slumber-sloth-9606" /></td>
                 <td className="py-2 pr-4">56.4</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/smokey-taupe-983" className="text-brand-blue hover:underline">Smokey Taupe</Link> (Benjamin Moore)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/inukshuk-cc-460" className="text-brand-blue hover:underline">Inukshuk</Link> (Benjamin Moore)</td>
                 <td className="py-2 whitespace-nowrap text-gray-600">Nearly identical</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -7645,7 +7645,7 @@ const blogPosts: BlogPost[] = [
           Cool colors suit a gray or white countertop, and they offset a warm floor or wood tone. Pensive Sky sits in our <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and Sonata in our <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue family</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#d5d9d3" name="Pensive Sky" brand="Behr" href="/colors/behr/pensive-sky-710e-2" /> (LRV 68) has a cool green undertone and is the lightest of the cool pair. Benjamin Moore <Swatch hex="#d5d9d3" name="Wickham Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/wickham-gray-hc-171" /> is a nearly identical digital match.
+          <Swatch hex="#d5d9d3" name="Pensive Sky" brand="Behr" href="/colors/behr/pensive-sky-710e-2" /> (LRV 68) has a cool green undertone and is the lightest of the cool pair. Benjamin Moore <Swatch hex="#d5d9d3" name="Oystershell" brand="Benjamin Moore" href="/colors/benjamin-moore/oystershell-864" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#b6cdd3" name="Sonata" brand="Behr" href="/colors/behr/sonata-530e-3" /> (LRV 58) has a cool blue undertone and is 10 points below Pensive Sky. Benjamin Moore <Swatch hex="#b8cfd5" name="Intuition" brand="Benjamin Moore" href="/colors/benjamin-moore/intuition-csp-610" /> is a nearly identical digital match.
@@ -7720,7 +7720,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#d5d9d3" name="Pensive Sky" brand="Behr 710E-2" href="/colors/behr/pensive-sky-710e-2" /></td>
                 <td className="py-2 pr-4">68</td>
                 <td className="py-2 pr-4">Cool (Green)</td>
-                <td className="py-2"><Swatch hex="#d5d9d3" name="Wickham Gray" brand="BM HC-171" href="/colors/benjamin-moore/wickham-gray-hc-171" /></td>
+                <td className="py-2"><Swatch hex="#d5d9d3" name="Oystershell" brand="BM 864" href="/colors/benjamin-moore/oystershell-864" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#b6cdd3" name="Sonata" brand="Behr 530E-3" href="/colors/behr/sonata-530e-3" /></td>
@@ -14022,7 +14022,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#40495b" name="Dark Navy" brand="Behr" href="/colors/behr/dark-navy-s530-7" /> (S530-7, LRV 7, b* -11.8) is the bluest color here and sits 77 points below the body.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Dark Navy is very similar to <Link href="/colors/benjamin-moore/stunning-826" className="text-brand-blue hover:underline">Benjamin Moore Stunning</Link> as a digital match. Swiss Coffee is nearly identical to <Link href="/colors/ppg/candlelit-beige-1207-1" className="text-brand-blue hover:underline">PPG Candlelit Beige</Link>.
+          Dark Navy is very similar to <Link href="/colors/benjamin-moore/jet-blue-cc-870" className="text-brand-blue hover:underline">Benjamin Moore Jet Blue</Link> as a digital match. Swiss Coffee is nearly identical to <Link href="/colors/ppg/candlelit-beige-1207-1" className="text-brand-blue hover:underline">PPG Candlelit Beige</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">A green house, trimmed in warm white</h2>
@@ -14075,7 +14075,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#f1ede0" name="Swiss Coffee" brand="12" href="/colors/behr/swiss-coffee-12" /></td>
                 <td className="py-2 pr-4">White body, trim</td>
                 <td className="py-2 pr-4">84</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/dover-white-6385" className="text-brand-blue hover:underline">Dover White</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/classic-light-buff-50" className="text-brand-blue hover:underline">Classic Light Buff</Link> (nearly identical)</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/vapor-af-35" className="text-brand-blue hover:underline">Vapor</Link> (nearly identical)</td>
                 <td className="py-2"><Link href="/colors/ppg/candlelit-beige-1207-1" className="text-brand-blue hover:underline">PPG Candlelit Beige</Link> (nearly identical)</td>
               </tr>
@@ -14100,7 +14100,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">Door</td>
                 <td className="py-2 pr-4">7</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/charcoal-blue-2739" className="text-brand-blue hover:underline">Charcoal Blue</Link> (very similar)</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/stunning-826" className="text-brand-blue hover:underline">Stunning</Link> (very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/jet-blue-cc-870" className="text-brand-blue hover:underline">Jet Blue</Link> (very similar)</td>
                 <td className="py-2"><Link href="/colors/ppg/federal-blue-50bb-08-129" className="text-brand-blue hover:underline">PPG Federal Blue</Link> (very similar)</td>
               </tr>
               <tr className="border-b border-gray-100">
