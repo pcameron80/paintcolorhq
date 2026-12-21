@@ -39,6 +39,8 @@ async function main() {
       const lab = [c.lab_l, c.lab_a, c.lab_b_val].map((v) => (v === null ? NaN : Number(v)));
       if (brand === undefined) throw new Error(`Color ${c.id} has no brand`);
       if (!lab.every(Number.isFinite)) throw new Error(`Color ${c.id} has no CIELAB values`);
+      // The search's early stop relies on this range.
+      if (lab[0] < 0 || lab[0] > 100) throw new Error(`Color ${c.id} has L* ${lab[0]}`);
       paints.push([c.id, c.name, c.slug, c.hex, c.color_number, brand, lab[0], lab[1], lab[2]]);
     }
     const next = data[data.length - 1].id as string;

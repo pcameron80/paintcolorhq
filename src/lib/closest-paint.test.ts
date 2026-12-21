@@ -47,6 +47,11 @@ test("a palette never repeats a color, and the closer hex keeps the paint", () =
   assert.deepEqual(ids(pickPalette(index(paint("a", "#fafafa"), paint("b", "#FAFAFA", 1)), ["#fafafa", "#fafafa"])), ["a", null]);
 });
 
+test("a fallback never takes another hex's first choice", () => {
+  const all = index(paint("80", "#808080"), paint("90", "#909090"), paint("a0", "#a0a0a0"));
+  assert.deepEqual(ids(pickPalette(all, ["#808080", "#818181", "#929292"])), ["80", "a0", "90"]);
+});
+
 test("the page's own color is never offered back", () => {
   const all = index(paint("self", "#808080"), paint("other", "#8a8a8a"));
   assert.deepEqual(ids(pickPalette(all, ["#808080"], { avoid: ["#808080"] })), ["other"]);

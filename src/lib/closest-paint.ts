@@ -97,11 +97,19 @@ export function pickPalette(
   const first = hexes.map((hex) => search(entries, hex, used));
   const result: (ClosestPaint | null)[] = hexes.map(() => null);
   const order = hexes.map((_, i) => i).sort((x, y) => (first[x]?.distance ?? Infinity) - (first[y]?.distance ?? Infinity) || x - y);
-  for (const i of order) {
-    const pick = first[i] && used.has(first[i].paint.hex.toLowerCase()) ? search(entries, hexes[i], used) : first[i];
-    if (!pick) continue;
-    result[i] = pick.paint;
-    used.add(pick.paint.hex.toLowerCase());
-  }
+  const take = (i: number, paint: ClosestPaint | undefined) => {
+    if (!paint) return;
+    result[i] = paint;
+    used.add(paint.hex.toLowerCase());
+  };
+  // Every uncontested first choice is settled before anyone falls back, so a
+  // fallback cannot take a paint that was another hex's closest.
+  const losers = order.filter((i) => {
+    const paint = first[i]?.paint;
+    if (paint && used.has(paint.hex.toLowerCase())) return true;
+    take(i, paint);
+    return false;
+  });
+  for (const i of losers) take(i, search(entries, hexes[i], used)?.paint);
   return result;
 }

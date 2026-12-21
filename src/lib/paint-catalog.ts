@@ -1,3 +1,4 @@
+import "server-only";
 import catalog from "@/generated/paint-catalog.json";
 import { buildPaintIndex, pickPalette, type ClosestPaint, type PaintCatalogFile, type PaintIndex } from "./closest-paint";
 
