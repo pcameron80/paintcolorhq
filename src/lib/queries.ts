@@ -761,7 +761,8 @@ export interface NearbyColors {
 // Closest colors in the same brand, plus one step lighter and darker. Until
 // 2026-12-20 this read 50 rows in no set order and sorted those, so a page
 // with more neighbors than that (Agreeable Gray has 308) missed nearer colors.
-// The whole box is read now: under 700 rows for the densest color checked.
+// The whole box is read now. Simulated on the full catalog (2026-12-20): 758
+// rows at most, and the picks equal a search of the brand's every color.
 export async function getNearbyColorsFromSameBrand(color: Color, limit = 6): Promise<NearbyColors> {
   const readBox = async (box: { L: number; ab: number }): Promise<NearbyColor[]> => {
     const bounds = labBounds(color, box);
@@ -780,7 +781,14 @@ export async function getNearbyColorsFromSameBrand(color: Color, limit = 6): Pro
   const pool = await readBox(NARROW_BOX);
   const steps = pickLighterDarker(color, pool);
   let similar = pickSimilar(color, pool, limit);
-  if (needsWiderPool(color, similar, limit)) similar = pickSimilar(color, await readBox(WIDE_BOX), limit);
+  if (needsWiderPool(color, similar, limit)) {
+    try {
+      similar = pickSimilar(color, await readBox(WIDE_BOX), limit);
+    } catch (err) {
+      // The narrow picks are still right; only the outer edge can be missing.
+      console.error("Wider similar-colors read failed", color.id, err);
+    }
+  }
   return { similar, ...steps };
 }
 

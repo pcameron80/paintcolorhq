@@ -5,6 +5,7 @@
 // to agree before a color is called lighter or darker, so the names, the
 // swatches and the LRVs on the page never contradict each other.
 
+import { NEARLY_IDENTICAL_MAX, VERY_SIMILAR_MAX } from "./closeness";
 import { deltaE2000 } from "./color-utils";
 import { usableLrv } from "./lrv-gap";
 
@@ -48,11 +49,12 @@ function isSamePaint(a: NearbySource, b: NearbySource): boolean {
 
 /**
  * Half-widths of the CIELAB box the pool is read from. The narrow box holds
- * every step candidate. A color outside it is at least about this far away, so
- * six picks inside `NARROW_COMPLETE` are the true six; otherwise read the wide box.
+ * every step candidate, and any six picks closer than `NARROW_COMPLETE` inside
+ * it are the true six. The wide box reaches everything under VERY_SIMILAR_MAX;
+ * it is read only when the neighborhood is sparse, so it stays small.
  */
 export const NARROW_BOX = { L: STEP_MAX, ab: 4 };
-export const WIDE_BOX = { L: 25, ab: 12 };
+export const WIDE_BOX = { L: 9, ab: 7 };
 const NARROW_COMPLETE = 3.5;
 
 export function needsWiderPool(source: NearbySource, similar: readonly NearbySource[], limit = 6): boolean {
@@ -74,6 +76,7 @@ export function labBounds(source: NearbySource, box: { L: number; ab: number }) 
   ] as const;
 }
 
+/** The closest colors, nearest first. Nothing past "Very similar" is called similar, so this can return fewer than `limit`. */
 export function pickSimilar<T extends NearbyCandidate>(source: NearbySource, pool: readonly T[], limit = 6): T[] {
   const from = lab(source);
   if (!from) return [];
@@ -82,6 +85,7 @@ export function pickSimilar<T extends NearbyCandidate>(source: NearbySource, poo
       const to = lab(c);
       return to && !isSamePaint(source, c) ? [{ c, d: deltaE2000(from, to) }] : [];
     })
+    .filter(({ d }) => d < VERY_SIMILAR_MAX)
     .sort((x, y) => x.d - y.d || (x.c.id < y.c.id ? -1 : 1));
   const seen = new Set<string>();
   const out: T[] = [];
@@ -110,7 +114,8 @@ function pickStep<T extends NearbyCandidate>(source: NearbySource, pool: readonl
     if (step < STEP_MIN || step > STEP_MAX || (lrv - fromLrv) * direction <= 0) continue;
     const weight = chromaWeight((from.a + to.a) / 2, (from.b + to.b) / 2);
     const drift = Math.hypot(to.a - from.a, to.b - from.b) / weight;
-    if (drift > STEP_MAX_DRIFT) continue;
+    // Near black and near white, 3 L* units can still be "Nearly identical".
+    if (drift > STEP_MAX_DRIFT || deltaE2000(from, to) < NEARLY_IDENTICAL_MAX) continue;
     const cost = drift + 0.5 * Math.abs(step - STEP_IDEAL);
     if (!best || cost < best.cost || (cost === best.cost && c.id < best.c.id)) best = { c, cost };
   }
