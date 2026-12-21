@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { trackSwatchClick } from "@/lib/analytics";
 import { SEARCH_CAP, discontinuedSearchStatus, orderDiscontinuedResults } from "@/lib/discontinued-search";
 import { useSearchTracking } from "@/lib/use-search-tracking";
 import type { ColorWithBrand } from "@/lib/types";
@@ -98,7 +97,10 @@ export function DiscontinuedSearch({ brandSlug }: { brandSlug?: string }) {
                 <Link
                   href={`/colors/${color.brand.slug}/${color.slug}`}
                   prefetch={false}
-                  onClick={() => trackSwatchClick(color.name, color.brand.slug, color.hex, color.color_number ?? undefined, "discontinued_search")}
+                  data-swatch-source="discontinued_search"
+                  data-swatch-name={color.name}
+                  data-swatch-hex={color.hex}
+                  data-swatch-code={color.color_number ?? undefined}
                   className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-container-low"
                 >
                   <span
