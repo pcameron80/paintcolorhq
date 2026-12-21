@@ -244,6 +244,13 @@ export function ColorIdentifier() {
     reader.readAsDataURL(file);
   }, [cancelLookup, clearWhiteReference, failPhoto]);
 
+  const onFileChosen = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) handleFile(file);
+    // Allow choosing the same photo again after "Upload different photo".
+    e.target.value = "";
+  };
+
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault();
@@ -471,28 +478,38 @@ export function ColorIdentifier() {
                 d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"
               />
             </svg>
-            <p className="mb-2 text-sm font-medium text-gray-700">
+            {/* Touch screens get the camera button; there is nothing to drag. */}
+            <p className="mb-2 text-center text-sm font-medium text-gray-700 pointer-coarse:hidden">
               Drop an image here or choose a photo
             </p>
-            <p className="mb-4 text-xs text-gray-500">
+            <p className="mb-2 hidden text-center text-sm font-medium text-gray-700 pointer-coarse:block">
+              Take a photo of the paint, or choose one you have
+            </p>
+            <p className="mb-4 text-center text-xs text-gray-500">
               JPG, PNG, or any image format
             </p>
-            {/* No capture attribute: it forces the camera on phones and hides
-                the photo library, where most room photos already are. */}
-            <label className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600">
-              Choose Photo
-              <input
-                type="file"
-                accept="image/*"
-                className="sr-only"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) handleFile(file);
-                  // Allow choosing the same photo again after "Upload different photo".
-                  e.target.value = "";
-                }}
-              />
-            </label>
+            <div className="flex w-full max-w-xs flex-col items-stretch gap-3 pointer-fine:w-auto">
+              <label className="hidden min-h-11 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 pointer-coarse:inline-flex">
+                Take a photo
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  className="sr-only"
+                  onChange={(e) => {
+                    // GA4 only. Counted beside identifier_upload, which fires too.
+                    if (e.target.files?.[0]) trackEvent("identifier_camera_photo", { device: deviceType() });
+                    onFileChosen(e);
+                  }}
+                />
+              </label>
+              {/* No capture attribute here: it forces the camera and hides the
+                  photo library, where many room photos already are. */}
+              <label className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 pointer-coarse:border pointer-coarse:border-gray-300 pointer-coarse:bg-white pointer-coarse:text-gray-900 pointer-coarse:hover:bg-gray-50">
+                Choose a photo
+                <input type="file" accept="image/*" className="sr-only" onChange={onFileChosen} />
+              </label>
+            </div>
           </div>
 
           {/* Hex input: for a color already known as a code (from a design
