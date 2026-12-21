@@ -607,6 +607,7 @@ export function ColorIdentifier() {
                 <button
                   type="button"
                   onClick={() => {
+                    cancelLookup();
                     setPickingWhite((v) => !v);
                     setWhiteMessage(null);
                   }}
@@ -696,7 +697,7 @@ export function ColorIdentifier() {
                     >
                       <Link
                         href={`/colors/${m.brandSlug}/${m.colorSlug}`}
-                        className="flex flex-1 items-center gap-3 p-3"
+                        className="flex flex-1 items-start gap-3 p-3"
                       >
                         <div
                           className="h-14 w-14 shrink-0 rounded-lg border border-gray-200"
@@ -717,7 +718,7 @@ export function ColorIdentifier() {
                               className="rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500"
                             />
                           </p>
-                          <p className="mt-1 text-sm font-semibold text-blue-700">View this color →</p>
+                          <p className="mt-1 whitespace-nowrap text-sm font-semibold text-blue-700">View color →</p>
                         </div>
                       </Link>
                       {sample && (
