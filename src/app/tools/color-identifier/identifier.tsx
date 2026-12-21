@@ -182,26 +182,33 @@ export function ColorIdentifier() {
     if (lookupFailed) errorRef.current?.scrollIntoView({ block: "center" });
   }, [lookupFailed]);
 
-  const clearWhiteReference = useCallback(() => {
-    // A failed lookup used the old correction, so its retry no longer applies.
+  /**
+   * Forget the lookup in progress, or the failed one waiting on Try again.
+   * Call it whenever what was looked up changes: photo, hex or white reference.
+   */
+  const cancelLookup = useCallback(() => {
+    lookupSeq.current++;
+    setLoading(false);
     setLookupFailed(false);
+  }, []);
+
+  const clearWhiteReference = useCallback(() => {
+    cancelLookup();
     setWhiteGain(null);
     setPickingWhite(false);
     setWhiteMessage(null);
-  }, []);
+  }, [cancelLookup]);
 
   /** Back to the upload box with a message about the file that did not open. */
   const failPhoto = useCallback((file: { name: string; type: string }) => {
     fileSeq.current++;
-    lookupSeq.current++;
-    setLoading(false);
-    setLookupFailed(false);
+    cancelLookup();
     trackEvent("identifier_photo_error", { device: deviceType(), photo_format: isHeic(file) ? "heic" : "other" });
     setPhotoError(photoErrorMessage(file));
     setPhotoReady(false);
     setImageSrc(null);
     setStage("upload");
-  }, []);
+  }, [cancelLookup]);
 
   const handleFile = useCallback((file: File) => {
     if (!looksLikePhoto(file)) {
@@ -211,9 +218,7 @@ export function ColorIdentifier() {
     const seq = ++fileSeq.current;
     // Drop any lookup still running, now rather than when the file is read, so
     // its results cannot appear in between.
-    lookupSeq.current++;
-    setLoading(false);
-    setLookupFailed(false);
+    cancelLookup();
     photoFile.current = { name: file.name, type: file.type };
     setPhotoError(null);
     // GA4 only (not tool_use, not a Plausible goal): measures how many
@@ -237,7 +242,7 @@ export function ColorIdentifier() {
       clearWhiteReference();
     };
     reader.readAsDataURL(file);
-  }, [clearWhiteReference, failPhoto]);
+  }, [cancelLookup, clearWhiteReference, failPhoto]);
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
@@ -351,15 +356,14 @@ export function ColorIdentifier() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      setTapped({ left: ((x + 0.5) / canvas.width) * 100, top: ((y + 0.5) / canvas.height) * 100 });
       const sample = samplePatch(ctx, canvas.width, canvas.height, x, y);
 
       if (pickingWhite) {
         setPickingWhite(false);
+        cancelLookup();
         const result = whiteGainFromReference(sample);
         if (result.ok) {
           setWhiteGain(result.gain);
-          setLookupFailed(false);
           setWhiteMessage(null);
           trackEvent("identifier_white_reference", { device: deviceType() });
         } else {
@@ -369,6 +373,7 @@ export function ColorIdentifier() {
         return;
       }
 
+      setTapped({ left: ((x + 0.5) / canvas.width) * 100, top: ((y + 0.5) / canvas.height) * 100 });
       if (whiteGain) {
         setRawSample(sample);
         void lookup(applyWhiteGain(sample, whiteGain));
@@ -377,7 +382,7 @@ export function ColorIdentifier() {
         void lookup(sample);
       }
     },
-    [pickingWhite, whiteGain, lookup, photoReady],
+    [pickingWhite, whiteGain, lookup, photoReady, cancelLookup],
   );
 
   const handleHexSubmit = (e: React.FormEvent) => {
@@ -400,10 +405,8 @@ export function ColorIdentifier() {
   };
 
   const resetToUpload = () => {
-    lookupSeq.current++;
+    cancelLookup();
     fileSeq.current++;
-    setLoading(false);
-    setLookupFailed(false);
     setPhotoError(null);
     setPhotoReady(false);
     setStage("upload");
@@ -511,8 +514,7 @@ export function ColorIdentifier() {
                 onChange={(e) => {
                   setHexText(e.target.value);
                   setHexError(false);
-                  // Try again would resend the old code.
-                  setLookupFailed(false);
+                  cancelLookup();
                 }}
                 maxLength={7}
                 autoCapitalize="characters"
