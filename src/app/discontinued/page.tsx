@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DiscontinuedSearch } from "@/components/discontinued-search";
-import { deployVersion } from "@/lib/deploy-version";
+import { perDeployKey } from "@/lib/deploy-version";
 import { supabase } from "@/lib/supabase";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
@@ -75,7 +75,8 @@ interface HubData {
 // hub kept showing old counts for up to 7 days after a release. Next skips its
 // fetch cache for requests made inside unstable_cache, so a new key reads the
 // database, not the 24-hour copy supabase.ts asks for. Cost: about 0.7 MB in 4
-// requests, once per deployment that gets a visit here.
+// requests per rebuild. A deployment rebuilds on its first visit here, then
+// every 7 days; simultaneous first visits or another region can add one.
 const getHubData = unstable_cache(
   async (): Promise<HubData> => {
     const colors: AvailabilityColor[] = [];
@@ -113,7 +114,7 @@ const getHubData = unstable_cache(
 
     return { discontinued: group("discontinued"), retired: group("retired") };
   },
-  ["discontinued-hub-v1", deployVersion() ?? "local"],
+  perDeployKey("discontinued-hub-v1"),
   { revalidate: 604800 }
 );
 
