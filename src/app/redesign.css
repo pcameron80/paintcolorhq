@@ -330,7 +330,7 @@ a.pch-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -14px rg
 .pch-tool .break-words { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
 /* palette generator: four roles become two by two on phones so each name has room */
 @media (max-width: 639px) {
-  .pch-tool div:has(> .min-w-0.flex-1) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .pch-tool .pch-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 }
 /* tables that scroll sideways say so: a soft edge shadow shows on the side with more to see */
 .pch-tool .overflow-x-auto {

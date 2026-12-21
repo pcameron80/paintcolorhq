@@ -153,6 +153,8 @@ export function trackCompare(
   color2: string,
   brand1: string,
   brand2: string,
+  /** "picked" in the search boxes, or "opened" from a link with both colors set. */
+  method: "picked" | "opened",
 ) {
   trackEvent("color_compare", {
     color_1: color1,
@@ -160,6 +162,7 @@ export function trackCompare(
     color_brand: `${brand1} vs ${brand2}`,
     page_type: "compare",
     colors_compared: 2,
+    compare_method: method,
   });
 }
 
