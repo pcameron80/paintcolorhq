@@ -423,7 +423,7 @@ export function PaletteGenerator({ brands }: { brands: FilterBrand[] }) {
                 {palette.description}
               </p>
 
-              <div className="mt-4 flex gap-2">
+              <div className="pch-roles mt-4 flex gap-2">
                 {palette.colors.map((color, i) => {
                   const match = matches.get(color.hex);
                   const displayHex = match?.hex ?? color.hex;

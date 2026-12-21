@@ -7,6 +7,7 @@ import { trackCompare, trackEvent } from "@/lib/analytics";
 import { TrackedLink } from "@/components/tracked-link";
 import { hexToRgb, rgbToLab, deltaE2000, type Lab } from "@/lib/color-utils";
 import { closenessLabel } from "@/lib/closeness";
+import { differenceSentence } from "@/lib/color-difference";
 import { MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { lrvGapSentence, lrvLightnessGap } from "@/lib/lrv-gap";
 
@@ -227,7 +228,7 @@ function ColorSearchInput({
                 pendingFocus.current = "input";
                 onClear();
               }}
-              className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              className="-my-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 hover:text-gray-600"
               aria-label={`Clear ${label}`}
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" aria-hidden="true">
@@ -348,18 +349,16 @@ async function findPairPage(
   return null;
 }
 
+function unorderedKey(a: ColorWithBrand, b: ColorWithBrand): string {
+  return [a.id, b.id].sort().join("|");
+}
+
 const NEXT_STEP_CLASS =
   "focus-ring-swatch rounded-lg border border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-900 shadow-sm transition hover:border-brand-blue hover:text-brand-blue";
 
 export function CompareClient({ initialColor1, initialColor2, popularPairs }: CompareClientProps) {
   const [color1, setColor1] = useState<ColorWithBrand | null>(initialColor1);
   const [color2, setColor2] = useState<ColorWithBrand | null>(initialColor2);
-  // Id currently picked in each slot. A full-row response is applied only if
-  // its slot still holds that id, so a slow fetch never overwrites a newer pick.
-  const pickedIds = useRef<[string | null, string | null]>([
-    initialColor1?.id ?? null,
-    initialColor2?.id ?? null,
-  ]);
 
   // Path of the cross-brand match page for this pair, when there is one.
   const [pairPage, setPairPage] = useState<{ key: string; href: string | null } | null>(null);
@@ -377,6 +376,21 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
   }, [color1?.id, color2?.id]);
   const pairHref = pairPage && pairPage.key === pairKey ? pairPage.href : null;
 
+  // Count every pair once, however it got here: either box last, a link with
+  // both colors, or an example pair (which remounts this component). Swapping
+  // the two is the same pair.
+  const countedPair = useRef<string | null>(null);
+  const openedPair = useRef(initialColor1 && initialColor2 ? unorderedKey(initialColor1, initialColor2) : null);
+  useEffect(() => {
+    if (!color1 || !color2) return;
+    const key = unorderedKey(color1, color2);
+    if (countedPair.current === key) return;
+    const method = countedPair.current === null && openedPair.current === key ? "opened" : "picked";
+    countedPair.current = key;
+    trackCompare(color1.name, color2.name, color1.brand.name, color2.brand.name, method);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [color1?.id, color2?.id]);
+
   // Write the URL only once both colors are set, and only when it changes.
   // GA4 enhanced measurement counts each history change as a page_view, so a
   // write on every pick and clear added about 900 phantom pageviews per 14 days.
@@ -388,13 +402,18 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
   }
 
   // Search rows carry only id, name, slug, hex and brand. Fetch the full row
-  // (RGB, LAB, LRV) for the technical values.
-  function loadFullRow(slot: 0 | 1, color: ColorWithBrand, apply: (c: ColorWithBrand) => void) {
-    pickedIds.current[slot] = color.id;
+  // (RGB, LAB, LRV) for the technical values. It lands in whichever slot holds
+  // that color by then, so a slow fetch never overwrites a newer pick and a
+  // swap in the meantime does not lose it.
+  function loadFullRow(color: ColorWithBrand) {
     fetch(`/api/color/${color.id}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { color?: ColorWithBrand } | null) => {
-        if (data?.color && pickedIds.current[slot] === color.id) apply(data.color);
+        const full = data?.color;
+        if (!full) return;
+        const fill = (held: ColorWithBrand | null) => (held?.id === full.id ? full : held);
+        setColor1(fill);
+        setColor2(fill);
       })
       .catch(() => {});
   }
@@ -402,32 +421,26 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
   function selectColor1(color: ColorWithBrand) {
     setColor1(color);
     updateUrl(color, color2);
-    loadFullRow(0, color, setColor1);
+    loadFullRow(color);
   }
 
   function selectColor2(color: ColorWithBrand) {
     setColor2(color);
     updateUrl(color1, color);
-    loadFullRow(1, color, setColor2);
-    if (color1) {
-      trackCompare(color1.name, color.name, color1.brand.name, color.brand.name);
-    }
+    loadFullRow(color);
   }
 
   function clearColor1() {
-    pickedIds.current[0] = null;
     setColor1(null);
   }
 
   function clearColor2() {
-    pickedIds.current[1] = null;
     setColor2(null);
   }
 
   function swapColors() {
     if (!color1 || !color2) return;
     trackEvent("cta_click", { cta_label: "compare_swap", color_1: color2.name, color_2: color1.name });
-    pickedIds.current = [color2.id, color1.id];
     setColor1(color2);
     setColor2(color1);
     updateUrl(color2, color1);
@@ -465,7 +478,13 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
               it started more than a full screen down on a phone. */}
           <DeltaEVerdict color1={color1} color2={color2} />
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-8">
+          {/* One block with a shared edge: a gap between two close colors hides
+              the difference people came to see. */}
+          <div className="mt-6 flex aspect-[2/1] w-full overflow-hidden rounded-2xl border border-gray-200 sm:aspect-[5/2]" aria-hidden="true">
+            <div className="flex-1" style={{ backgroundColor: color1.hex }} />
+            <div className="flex-1" style={{ backgroundColor: color2.hex }} />
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-8">
             <ColorDetail color={color1} />
             <ColorDetail color={color2} />
           </div>
@@ -605,6 +624,10 @@ function getDeltaEVerdict(de: number): string {
   return "Visible difference: these are different colors.";
 }
 
+function differenceInput(c: ColorWithBrand, lab: Lab) {
+  return { name: c.name, brandName: c.brand.name, number: c.color_number, lab, lrv: c.lrv };
+}
+
 function DeltaEVerdict({
   color1,
   color2,
@@ -618,17 +641,15 @@ function DeltaEVerdict({
   const verdict = getDeltaEVerdict(de);
   const lab1 = labOf(color1);
   const lab2 = labOf(color2);
+  const difference = lab1 && lab2 ? differenceSentence(differenceInput(color1, lab1), differenceInput(color2, lab2)) : null;
   const gap = lab1 && lab2 ? lrvLightnessGap({ lab: lab1, lrv: color1.lrv }, { lab: lab2, lrv: color2.lrv }, de) : null;
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
-      <span className="flex shrink-0" aria-hidden="true">
-        <span className="h-8 w-8 rounded-l-md border border-black/10" style={{ backgroundColor: color1.hex }} />
-        <span className="h-8 w-8 rounded-r-md border border-l-0 border-black/10" style={{ backgroundColor: color2.hex }} />
-      </span>
+    <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
       <p className="text-base font-medium text-gray-900" aria-live="polite">
         {verdict}
-        <span className="block text-xs font-normal text-gray-500">Measured with the CIEDE2000 color-difference formula.</span>
+        {difference && <span className="mt-1 block text-sm font-normal text-gray-700">{difference}</span>}
+        <span className="mt-1 block text-xs font-normal text-gray-500">Measured with the CIEDE2000 color-difference formula.</span>
         {gap && (
           <span className="mt-1 block text-sm font-normal text-gray-700">
             {lrvGapSentence({ name: color1.name, brandName: color1.brand.name }, { name: color2.name, brandName: color2.brand.name }, gap)}
@@ -643,11 +664,7 @@ function ColorDetail({ color }: { color: ColorWithBrand }) {
   const rgb = rgbOf(color);
   return (
     <div>
-      <div
-        className="aspect-square w-full rounded-2xl border border-gray-200"
-        style={{ backgroundColor: color.hex }}
-      />
-      <div className="mt-4">
+      <div>
         <Link
           href={`/colors/${color.brand.slug}/${color.slug}`}
           className="focus-ring-swatch rounded-sm text-base sm:text-xl font-semibold text-gray-900 break-words hover:text-brand-blue"
@@ -655,6 +672,8 @@ function ColorDetail({ color }: { color: ColorWithBrand }) {
           {color.name}
         </Link>
         <p className="text-gray-600">{color.brand.name}{color.color_number && ` · ${color.color_number}`}</p>
+        {/* Search rows have no LRV until the full row loads; hold its line. */}
+        <p className="min-h-6 text-gray-600">{color.lrv != null && `Estimated LRV ${Number(color.lrv).toFixed(1)}`}</p>
       </div>
       <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">Technical values</summary><dl className="mt-4 space-y-2 text-xs sm:text-sm">
         <div className="flex justify-between">
@@ -667,13 +686,6 @@ function ColorDetail({ color }: { color: ColorWithBrand }) {
             <dd className="font-mono">
               {rgb.r}, {rgb.g}, {rgb.b}
             </dd>
-          </div>
-        )}
-        {/* Hidden until the full row loads; search rows have no LRV. */}
-        {color.lrv != null && (
-          <div className="flex justify-between">
-            <dt className="text-gray-500">Estimated LRV</dt>
-            <dd>{Number(color.lrv).toFixed(1)}</dd>
           </div>
         )}
       </dl></details>
