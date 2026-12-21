@@ -245,6 +245,10 @@ export function searchRank(colors: { searches: number }[], searches: number): nu
   return colors.filter((c) => c.searches > searches).length + 1;
 }
 
+// redesign.css sets overflow-wrap: anywhere on article links and table cells,
+// which splits color names mid-word in a table this wide.
+const WHOLE_WORDS = "[overflow-wrap:normal]!";
+
 /** Name over code over closeness, so the three color columns fit the article width. */
 function MostSearchedCell({ brandSlug, color, closeness }: {
   brandSlug: string;
@@ -252,10 +256,10 @@ function MostSearchedCell({ brandSlug, color, closeness }: {
   closeness?: string;
 }) {
   return (
-    <span className="flex items-start gap-2 [overflow-wrap:normal] [word-break:normal]">
+    <span className={`flex items-start gap-2 ${WHOLE_WORDS}`}>
       <span className="mt-0.5 h-5 w-5 shrink-0 rounded border border-gray-300" style={{ backgroundColor: color.hex }} aria-hidden="true" />
       <span>
-        <Link href={`/colors/${brandSlug}/${color.slug}`} className={PAIR_LINK}>{color.name}</Link>
+        <Link href={`/colors/${brandSlug}/${color.slug}`} className={`${PAIR_LINK} ${WHOLE_WORDS}`}>{color.name}</Link>
         <span className="block whitespace-nowrap text-xs text-gray-500">{color.code}</span>
         {closeness && <span className="block whitespace-nowrap text-xs text-gray-500">{closeness}</span>}
       </span>
@@ -264,7 +268,7 @@ function MostSearchedCell({ brandSlug, color, closeness }: {
 }
 
 function MostSearchedTable({ colors }: { colors: MostSearchedColor[] }) {
-  const th = "py-2 pr-3 font-semibold [overflow-wrap:normal] [word-break:normal]";
+  const th = `py-2 pr-3 font-semibold ${WHOLE_WORDS}`;
   return (
     <div className="mt-6 overflow-x-auto">
       <table className="w-full min-w-[600px] text-sm border-collapse">
