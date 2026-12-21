@@ -8,7 +8,9 @@
  *
  * Cost: about $0.03 (ChatGPT), $0.006 (Perplexity) and $0.03 (Gemini) per
  * question, so ~$2.60 for the full 40-question run (measured 2026-10-27).
- * --max-cost aborts before spending if the estimate is higher.
+ * --max-cost aborts before spending if the estimate is higher, and stops asking
+ * once actual spending reaches it. A question's platforms are asked together, so
+ * the total can end over the limit by up to one question.
  *
  * Credentials: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD (API password, not the
  * account login) from the environment, .env.local, or
@@ -18,7 +20,7 @@
  *   --platforms=chatgpt,perplexity,gemini   default all three
  *   --only=<id,id>                          question ids to run
  *   --limit=N                               first N questions (for a test)
- *   --max-cost=5                            USD guard on the estimate
+ *   --max-cost=5                            USD limit on the estimate and on actual spending
  *   --dry-run                               print the plan and estimate only
  *   --no-save                               skip writing the snapshot
  *   report [--file=<snapshot>]              re-print a saved snapshot's report
@@ -58,7 +60,13 @@ type Answer = {
   ourUrls: string[];
   domains: string[]; // cited domains, deduplicated, in citation order
 };
-type Snapshot = { date: string; platforms: Platform[]; questions: (Question & { answers: Answer[] })[]; cost: number };
+type Snapshot = {
+  date: string;
+  platforms: Platform[];
+  questions: (Question & { answers: Answer[] })[];
+  cost: number;
+  stopped?: { maxCost: number; notAsked: string[] }; // set when --max-cost ended the run early
+};
 
 function arg(name: string): string | undefined {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
@@ -119,7 +127,8 @@ export function parseAnswer(platform: Platform, items: Item[], cost: number): An
 
 async function ask(platform: Platform, question: string): Promise<Answer> {
   const p = PLATFORMS[platform];
-  const empty = { platform, cost: 0, cited: false, mentioned: false, ourUrls: [], domains: [] };
+  const empty = { platform, cited: false, mentioned: false, ourUrls: [], domains: [] };
+  let cost = 0; // both attempts, since a failed call can be charged too
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const res = await fetch(`${API}/${p.path}/llm_responses/live`, {
@@ -130,13 +139,32 @@ async function ask(platform: Platform, question: string): Promise<Answer> {
       });
       const json = (await res.json()) as { tasks?: { status_code: number; status_message: string; cost?: number; result?: { items?: Item[] }[] }[] };
       const task = json.tasks?.[0];
+      cost += task?.cost ?? 0;
       if (!task || task.status_code !== 20000) throw new Error(task ? `${task.status_code} ${task.status_message}` : `HTTP ${res.status}`);
-      return parseAnswer(platform, task.result?.[0]?.items ?? [], task.cost ?? 0);
+      return parseAnswer(platform, task.result?.[0]?.items ?? [], cost);
     } catch (e) {
-      if (attempt === 2) return { ...empty, ok: false, error: String((e as Error).message ?? e).slice(0, 200) };
+      if (attempt === 2) return { ...empty, cost, ok: false, error: String((e as Error).message ?? e).slice(0, 200) };
     }
   }
-  return { ...empty, ok: false, error: "unreachable" };
+  return { ...empty, cost, ok: false, error: "unreachable" };
+}
+
+/** Asks each question until actual spending reaches maxCost, and keeps what it has. */
+export async function runQuestions(date: string, questions: Question[], platforms: Platform[], maxCost: number): Promise<Snapshot> {
+  const snap: Snapshot = { date, platforms, questions: [], cost: 0 };
+  for (const [i, q] of questions.entries()) {
+    if (snap.cost >= maxCost) {
+      snap.stopped = { maxCost, notAsked: questions.slice(i).map((x) => x.id) };
+      console.error(`stopped: $${snap.cost.toFixed(2)} spent, --max-cost=${maxCost}, ${questions.length - i} questions not asked`);
+      break;
+    }
+    const answers = await Promise.all(platforms.map((p) => ask(p, q.question)));
+    snap.questions.push({ ...q, answers });
+    snap.cost += answers.reduce((s, a) => s + a.cost, 0);
+    const marks = answers.map((a) => `${a.platform}:${a.ok ? (a.cited ? "CITED" : "-") : "ERR"}`).join(" ");
+    console.error(`[${i + 1}/${questions.length}] ${q.id} ${marks}`);
+  }
+  return snap;
 }
 
 function latestSnapshot(before?: string): string | null {
@@ -155,6 +183,14 @@ export function report(snap: Snapshot, prev: Snapshot | null): string {
   const lines: string[] = [];
   const ok = (q: Snapshot["questions"][number], p: Platform) => q.answers.find((a) => a.platform === p && a.ok);
   lines.push(`# AI visibility, ${snap.date}`, "");
+  if (snap.stopped) {
+    const { maxCost, notAsked } = snap.stopped;
+    const total = snap.questions.length + notAsked.length;
+    lines.push(
+      `**STOPPED AT THE COST LIMIT: $${snap.cost.toFixed(2)} spent, limit $${maxCost.toFixed(2)}.** ${snap.questions.length} of ${total} questions were asked, so every count below is partial. Not asked: ${notAsked.join(", ")}.`,
+      "",
+    );
+  }
   lines.push(`${snap.questions.length} questions, ${snap.platforms.join(", ")}. Cost $${snap.cost.toFixed(2)}.`, "");
   for (const p of snap.platforms) {
     const errors = snap.questions.flatMap((q) => q.answers.filter((a) => a.platform === p && !a.ok).map((a) => a.error ?? "unknown error"));
@@ -229,20 +265,14 @@ async function main() {
 
   const estimate = questions.length * platforms.reduce((s, p) => s + PLATFORMS[p].estimate, 0);
   const maxCost = Number(arg("max-cost") ?? 5);
+  if (!(maxCost > 0)) throw new Error(`--max-cost=${arg("max-cost")} is not an amount above 0`);
   console.error(`${questions.length} questions x ${platforms.join(", ")}: estimated $${estimate.toFixed(2)} (max $${maxCost})`);
   if (estimate > maxCost) throw new Error(`estimate $${estimate.toFixed(2)} is over --max-cost=${maxCost}`);
   if (flag("dry-run")) return;
   auth();
 
   const date = new Date().toISOString().slice(0, 10);
-  const results: Snapshot["questions"] = [];
-  for (const [i, q] of questions.entries()) {
-    const answers = await Promise.all(platforms.map((p) => ask(p, q.question)));
-    results.push({ ...q, answers });
-    const marks = answers.map((a) => `${a.platform}:${a.ok ? (a.cited ? "CITED" : "-") : "ERR"}`).join(" ");
-    console.error(`[${i + 1}/${questions.length}] ${q.id} ${marks}`);
-  }
-  const snap: Snapshot = { date, platforms, questions: results, cost: results.flatMap((q) => q.answers).reduce((s, a) => s + a.cost, 0) };
+  const snap = await runQuestions(date, questions, platforms, maxCost);
 
   if (!flag("no-save")) {
     fs.mkdirSync(SNAPSHOT_DIR, { recursive: true });

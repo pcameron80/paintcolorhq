@@ -52,7 +52,6 @@ test("tier counts use the closest current match and the label boundaries", async
   assert.equal(chart.sourceCount, 6);
   assert.deepEqual(chart.tierCounts, { "nearly-identical": 1, "very-similar": 3, "visible-difference": 1 });
   assert.equal(chart.closeCount, 1);
-  assert.equal(chart.closeCountExact, true);
 });
 
 test("tier counts cover every source color, not only the listed pairs", async () => {
@@ -63,4 +62,18 @@ test("tier counts cover every source color, not only the listed pairs", async ()
   assert.equal(chart.matches.length, 50);
   assert.equal(chart.sourceCount, 200);
   assert.deepEqual(chart.tierCounts, { "nearly-identical": 120, "very-similar": 80, "visible-difference": 0 });
+});
+
+test("the nearly identical count is exact only when every source color has a stored match", async () => {
+  const { getBrandPairChart } = await import("./queries");
+  const exact = async (sources: string[], rows: Row[]) => {
+    stubSupabase(sources, rows);
+    return (await getBrandPairChart("src", "dst")).closeCountExact;
+  };
+  assert.equal(await exact(["a", "b"], [row("a", "m1", 1), row("b", "m2", 3)]), true);
+  // b has no stored match, so a nearly identical one could be missing.
+  assert.equal(await exact(["a", "b"], [row("a", "m1", 1)]), false);
+  // Every stored target for b is retired: exact only if one is already past nearly identical.
+  assert.equal(await exact(["a", "b"], [row("a", "m1", 1), row("b", "old", 1, "retired")]), false);
+  assert.equal(await exact(["a", "b"], [row("a", "m1", 1), row("b", "old", 3, "retired")]), true);
 });

@@ -779,9 +779,9 @@ export interface BrandPairChart {
   matches: { source: ColorWithBrand; match: ColorWithBrand; deltaE: number }[];
   // Current source colors whose closest current target is nearly identical.
   closeCount: number;
-  // False when some source's five stored targets are all retired and all
-  // nearly identical. A current color past rank 5 could still qualify, so
-  // closeCount is then a floor.
+  // False when closeCount is only a floor: some source has no stored match, or
+  // its five stored targets are all retired and all nearly identical, so a
+  // current color past rank 5 could still qualify.
   closeCountExact: boolean;
   // Current source colors in the brand, and how many of them have their
   // closest current target in each closeness tier. The tiers can add up to
@@ -851,6 +851,7 @@ export async function getBrandPairChart(
       if (list) list.push(row);
       else bySource.set(row.source_color_id, [row]);
     }
+    if (bySource.size < batch.length) closeCountExact = false;
     for (const [sourceId, list] of bySource) {
       // Ordered by rank, so the first current row is the closest current color.
       const best = list.find((row) => row.match_color.availability === "current");
