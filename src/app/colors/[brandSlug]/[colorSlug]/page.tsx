@@ -15,7 +15,8 @@ import { SaveToProject } from "@/components/save-to-project";
 import { ShareButton } from "@/components/share-button";
 import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { permanentRedirect } from "next/navigation";
-import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, findClosestColor, getNearbyColorsFromSameBrand, getMoreFromFamily } from "@/lib/queries";
+import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getNearbyColorsFromSameBrand, getMoreFromFamily } from "@/lib/queries";
+import { closestPaints } from "@/lib/paint-catalog";
 import { generateColorLede, nearestMatchesPerBrand } from "@/lib/color-description";
 import { buildColorFaq, buildPinDescription, codeForCopy, colorMetadataText, pageUndertone } from "@/lib/color-page-copy";
 import { withManufacturerFamily } from "@/lib/manufacturer-family";
@@ -123,7 +124,7 @@ function isLightColor(hex: string): boolean {
 }
 
 // Descriptions use a colon, not an em dash.
-async function resolveHarmonies(color: Awaited<ReturnType<typeof getColorBySlug>> & {}) {
+function resolveHarmonies(color: Awaited<ReturnType<typeof getColorBySlug>> & {}) {
   const sep = ": ";
   const hex = color.hex;
   const [h, s, l] = hexToHsl(hex);
@@ -133,17 +134,17 @@ async function resolveHarmonies(color: Awaited<ReturnType<typeof getColorBySlug>
     { name: "Triadic", description: `Evenly spaced${sep}balanced and colorful`, colors: [{ hex, label: "Base" }, { hex: hslToHex(h + 120, s, l), label: "Triad" }, { hex: hslToHex(h + 240, s, l), label: "Triad" }] },
     { name: "Split Complementary", description: `Softer alternative to complementary${sep}less tension, still dynamic`, colors: [{ hex, label: "Base" }, { hex: hslToHex(h + 150, s, l), label: "Split" }, { hex: hslToHex(h + 210, s, l), label: "Split" }] },
   ];
-  const allHexes = new Set<string>();
-  for (const harmony of rawHarmonies) for (const c of harmony.colors) allHexes.add(c.hex);
-  const resolved = new Map<string, Awaited<ReturnType<typeof findClosestColor>>>();
-  await Promise.all([...allHexes].map(async (h) => { resolved.set(h, await findClosestColor(h)); }));
-  return rawHarmonies.map((harmony) => ({
-    name: harmony.name, description: harmony.description,
-    colors: harmony.colors.map((c) => {
-      const match = c.label === "Base" ? color : resolved.get(c.hex);
-      return { label: c.label, paletteHex: c.hex, matchHex: match?.hex ?? c.hex, matchName: match?.name ?? null, matchBrandSlug: match?.brand.slug ?? null, matchColorSlug: match?.slug ?? null };
-    }),
-  }));
+  return rawHarmonies.map((harmony) => {
+    const partners = harmony.colors.filter((c) => c.label !== "Base");
+    const matches = closestPaints(partners.map((c) => c.hex), { avoid: [hex] });
+    return {
+      name: harmony.name, description: harmony.description,
+      colors: harmony.colors.map((c) => {
+        const match = c.label === "Base" ? color : matches[partners.indexOf(c)];
+        return { label: c.label, paletteHex: c.hex, matchHex: match?.hex ?? c.hex, matchName: match?.name ?? null, matchBrandSlug: match?.brand.slug ?? null, matchColorSlug: match?.slug ?? null };
+      }),
+    };
+  });
 }
 
 interface PageProps { params: Promise<{ brandSlug: string; colorSlug: string }>; }
@@ -317,7 +318,7 @@ export default async function ColorPage({ params }: PageProps) {
         return { ...first, href };
       })()
     : null;
-  const harmonies = await resolveHarmonies(color);
+  const harmonies = resolveHarmonies(color);
   const light = compactMobile ? prefersDarkText(color.hex) : isLightColor(color.hex);
   const textClass = light ? "text-on-surface" : "text-on-primary";
   // Ordinary pages drop the muted tint and opacity: both failed 4.5:1 on mid-tones.
@@ -732,7 +733,7 @@ export default async function ColorPage({ params }: PageProps) {
       {/* Curated Palettes */}
       <section className={`bg-tertiary-fixed ${secPad} px-6 md:px-12`}>
         <div className="max-w-7xl mx-auto">
-          <CuratedPalettes hex={color.hex} brandId={color.brand_id} currentPath={`/colors/${brandSlug}/${colorSlug}`} colorName={color.name} viewedColor={isHeadColor ? undefined : color} compact={compactMobile} />
+          <CuratedPalettes hex={color.hex} brandId={color.brand_id} currentPath={`/colors/${brandSlug}/${colorSlug}`} colorName={color.name} viewedColor={color} compact={compactMobile} />
         </div>
       </section>
 

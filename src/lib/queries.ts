@@ -1,4 +1,3 @@
-import { findClosest, hexToLabTarget, type PaintCandidate } from "./closest-paint";
 import { NARROW_BOX, WIDE_BOX, labBounds, needsWiderPool, pickLighterDarker, pickSimilar, type LabBox } from "./nearby-colors";
 import { NEARLY_IDENTICAL_MAX } from "./closeness";
 import { isColorIndexable } from "./indexing";
@@ -664,57 +663,6 @@ export async function getColorById(id: string): Promise<ColorWithBrand | null> {
 
   if (error) return null;
   return data as unknown as ColorWithBrand;
-}
-
-// Module-level cache for findClosestColor without a brand. Every color page
-// looks up about seven harmony colors per cold render, and these collapse to
-// Map lookups on a warm instance. Color data changes only with an import, so a
-// stale entry lasts until the next deploy at most. Bounded, oldest out first.
-const findClosestColorCache = new Map<string, ColorWithBrand | null>();
-const FIND_CLOSEST_CACHE_MAX = 5000;
-
-const CLOSEST_PAGE = 1000; // PostgREST returns at most 1,000 rows per read
-const CLOSEST_MAX_PAGES = 5;
-
-/**
- * The closest current paint to a hex, in one brand or in all of them. Retired
- * colors are left out, because every caller suggests the result as a paint to use.
- */
-export async function findClosestColor(hex: string, brandId?: string): Promise<ColorWithBrand | null> {
-  if (!brandId) {
-    const cached = findClosestColorCache.get(hex);
-    if (cached !== undefined) return cached;
-  }
-
-  // Only the color values are read for the candidates, to keep egress down.
-  const closest = await findClosest<PaintCandidate>(hexToLabTarget(hex), async (bounds) => {
-    const rows: PaintCandidate[] = [];
-    // Only a strong color with no paint near it needs more than one page. Past
-    // the page limit the pick is a visible difference either way.
-    for (let page = 0; page < CLOSEST_MAX_PAGES; page++) {
-      let query = supabase.from("colors").select("id, lab_l, lab_a, lab_b_val").eq("availability", "current");
-      if (brandId) query = query.eq("brand_id", brandId);
-      for (const [column, low, high] of bounds) query = query.gte(column, low).lte(column, high);
-      const { data, error } = await query.order("id").range(page * CLOSEST_PAGE, (page + 1) * CLOSEST_PAGE - 1);
-      if (error) throw error;
-      rows.push(...data);
-      if (data.length < CLOSEST_PAGE) break;
-    }
-    return rows;
-  });
-  const best = closest ? await getColorById(closest.id) : null;
-  // The row was just read, so a miss here is a failed read, not an answer to cache.
-  if (closest && !best) throw new Error(`Could not read color ${closest.id}`);
-
-  if (!brandId) {
-    if (findClosestColorCache.size >= FIND_CLOSEST_CACHE_MAX) {
-      const firstKey = findClosestColorCache.keys().next().value;
-      if (firstKey !== undefined) findClosestColorCache.delete(firstKey);
-    }
-    findClosestColorCache.set(hex, best);
-  }
-
-  return best;
 }
 
 export type NearbyColor = Pick<Color, "id" | "name" | "slug" | "hex" | "color_number" | "lab_l" | "lab_a" | "lab_b_val" | "lrv" | "availability">;

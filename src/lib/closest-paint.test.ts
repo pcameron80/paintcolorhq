@@ -1,65 +1,57 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { closestBounds, findClosest, hexToLabTarget, pickClosest, REACHES, type LabTarget } from "./closest-paint";
-import { deltaE2000 } from "./color-utils";
+import { buildPaintIndex, pickPalette, type PaintRow } from "./closest-paint";
+import { deltaE2000, hexToRgb, rgbToLab } from "./color-utils";
 
-const paint = (id: string, L: number, a: number, b: number) => ({ id, lab_l: L, lab_a: a, lab_b_val: b });
-type Paint = ReturnType<typeof paint>;
-const inside = (pool: Paint[], bounds: ReturnType<typeof closestBounds>) =>
-  pool.filter((p) => bounds.every(([column, low, high]) => p[column] >= low && p[column] <= high));
+const brands = [
+  { id: "b1", name: "One", slug: "one" },
+  { id: "b2", name: "Two", slug: "two" },
+];
+const lab = (hex: string) => {
+  const { r, g, b } = hexToRgb(hex);
+  return rgbToLab(r, g, b);
+};
+const paint = (id: string, hex: string, brand = 0): PaintRow => {
+  const { L, a, b } = lab(hex);
+  return [id, id, id, hex, null, brand, L, a, b];
+};
+const index = (...paints: PaintRow[]) => buildPaintIndex({ brands, paints });
+const ids = (picks: ({ id: string } | null)[]) => picks.map((p) => p?.id ?? null);
 
-test("ranks by CIEDE2000, not by RGB or list order", () => {
-  const target = { L: 80, a: 0, b: 5 };
-  assert.equal(pickClosest(target, [paint("far", 74, 0, 5), paint("near", 79, 0, 5)])?.paint.id, "near");
-});
+// Every eighth sRGB step, plus the vivid and gray targets Codex found the
+// database search getting wrong on 2026-12-20.
+const grid: PaintRow[] = [];
+for (let r = 0; r < 256; r += 36) for (let g = 0; g < 256; g += 36) for (let b = 0; b < 256; b += 36)
+  grid.push(paint(`p${grid.length}`, `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`));
 
-test("ties go to the lower id, and rows without CIELAB are skipped", () => {
-  const target = { L: 50, a: 0, b: 0 };
-  assert.equal(pickClosest(target, [paint("b", 51, 0, 0), paint("a", 51, 0, 0)])?.paint.id, "a");
-  assert.equal(pickClosest(target, [{ id: "x", lab_l: null, lab_a: 0, lab_b_val: 0 }]), null);
-  assert.equal(pickClosest(target, [{ id: "s", lab_l: "50.5", lab_a: "0", lab_b_val: "0" }])?.paint.id, "s");
-});
-
-test("every paint within the reach is inside the box, across the whole gamut", () => {
-  let checked = 0;
-  for (const hex of ["#07060f", "#f7fafb", "#d6d0c4", "#2b4c6f", "#0000ff", "#0099ff", "#006699", "#1d1829", "#87b5b0", "#c4a87c", "#ff0000", "#00ff00"]) {
-    const target: LabTarget = hexToLabTarget(hex);
-    for (const reach of [1.5, 5, 12]) {
-      const box = closestBounds(target, reach);
-      for (let dL = -24; dL <= 24; dL += 3)
-        for (let da = -60; da <= 60; da += 4)
-          for (let db = -60; db <= 60; db += 4) {
-            const p = paint("p", target.L + dL, target.a + da, target.b + db);
-            if (p.lab_l < 0 || p.lab_l > 100) continue;
-            if (deltaE2000(target, { L: p.lab_l, a: p.lab_a, b: p.lab_b_val }) > reach) continue;
-            checked++;
-            assert.equal(inside([p], box).length, 1, `${hex} reach ${reach}: ${dL}, ${da}, ${db}`);
-          }
-    }
+test("matches a full ranking of the catalog, vivid colors and near blacks included", () => {
+  const all = index(...grid);
+  for (const hex of ["#a221ff", "#dc00ff", "#7b8889", "#07060f", "#f7fafb", "#0099ff", "#d6d0c4", "#000000", "#ffffff"]) {
+    const target = lab(hex);
+    const nearest = Math.min(...grid.map((p) => deltaE2000(target, { L: p[6], a: p[7], b: p[8] })));
+    const [pick] = pickPalette(all, [hex]);
+    assert.equal(deltaE2000(target, lab(pick!.hex)), nearest, hex);
   }
-  assert.ok(checked > 500);
 });
 
-test("a first find that may not be the closest triggers one wider read", async () => {
-  // The corner paint sits inside the first box, the closer one just outside it.
-  const target = { L: 50, a: 0, b: 0 };
-  const corner = paint("corner", 51.8, 1.4, 1.9);
-  const closer = paint("closer", 52.4, 0, 0);
-  let reads = 0;
-  const found = await findClosest(target, async (bounds) => { reads++; return inside([corner, closer], bounds); });
-  assert.equal(found?.id, "closer");
-  assert.equal(reads, 2);
+test("a brand filter only returns that brand, and an unknown brand returns nothing", () => {
+  const all = index(paint("one", "#808080"), paint("two", "#909090", 1));
+  assert.deepEqual(ids(pickPalette(all, ["#808080"], { brandId: "b2" })), ["two"]);
+  assert.deepEqual(ids(pickPalette(all, ["#808080"], { brandId: "nope" })), [null]);
 });
 
-test("a wider read that comes back short keeps the closer paint already found", async () => {
-  const near = paint("near", 51.4, 1.4, 1.4);
-  let reads = 0;
-  const found = await findClosest({ L: 50, a: 0, b: 0 }, async () => (reads++ === 0 ? [near] : [paint("far", 60, 0, 0)]));
-  assert.equal(found?.id, "near");
+test("a palette never repeats a color, and the closer hex keeps the paint", () => {
+  const all = index(paint("white", "#fafafa"), paint("cream", "#f0ead8"));
+  assert.deepEqual(ids(pickPalette(all, ["#f4f2ec", "#fafafa"])), ["cream", "white"]);
+  // The same hex in another brand is still the same swatch.
+  assert.deepEqual(ids(pickPalette(index(paint("a", "#fafafa"), paint("b", "#FAFAFA", 1)), ["#fafafa", "#fafafa"])), ["a", null]);
 });
 
-test("keeps widening, then gives up with null", async () => {
-  let reads = 0;
-  assert.equal(await findClosest({ L: 50, a: 0, b: 0 }, async () => { reads++; return [] as Paint[]; }), null);
-  assert.equal(reads, REACHES.length);
+test("the page's own color is never offered back", () => {
+  const all = index(paint("self", "#808080"), paint("other", "#8a8a8a"));
+  assert.deepEqual(ids(pickPalette(all, ["#808080"], { avoid: ["#808080"] })), ["other"]);
+});
+
+test("ties go to the lower id", () => {
+  assert.deepEqual(ids(pickPalette(index(paint("b", "#808080", 1), paint("a", "#808080")), ["#808080"])), ["a"]);
 });

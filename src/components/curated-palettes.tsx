@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { findClosestColor } from "@/lib/queries";
+import { closestPaints, type ClosestPaint } from "@/lib/paint-catalog";
 import { AddPaletteToProject } from "@/components/add-palette-to-project";
-import type { ColorWithBrand } from "@/lib/types";
 
 type PaletteRole = "Walls" | "Trim" | "Accent" | "Pop";
 const ROLES: PaletteRole[] = ["Walls", "Trim", "Accent", "Pop"];
@@ -9,7 +8,7 @@ const ROLES: PaletteRole[] = ["Walls", "Trim", "Accent", "Pop"];
 interface ResolvedColor {
   role: string;
   paletteHex: string;
-  match: ColorWithBrand | null;
+  match: ClosestPaint | null;
   isViewedColor: boolean;
 }
 
@@ -136,7 +135,7 @@ function generatePalettes(hex: string) {
   }));
 }
 
-export async function CuratedPalettes({
+export function CuratedPalettes({
   hex,
   brandId,
   currentPath,
@@ -148,44 +147,28 @@ export async function CuratedPalettes({
   brandId: string;
   currentPath: string;
   colorName?: string;
-  /** The page's own color. When given, "This Color" is that paint instead of
-   *  the closest same-brand match by RGB box, which picked a different paint
-   *  on about a quarter of color pages and saved the wrong id as Walls. */
-  viewedColor?: ColorWithBrand;
+  /** The page's own color: "This Color" in every palette. */
+  viewedColor: ClosestPaint;
   /** Phones: the three palette cards become one scroll-snap rail. md and up unchanged. */
   compact?: boolean;
 }) {
   const palettes = generatePalettes(hex);
 
-  // Collect all unique hex values that need resolving (skip the viewed color)
-  const hexesToResolve = new Set<string>();
-  for (const p of palettes) {
-    for (const c of p.colors) {
-      if (!c.isViewedColor) hexesToResolve.add(c.hex);
-    }
-  }
-
-  // Resolve all companion colors within the same brand, plus the viewed color
-  // (looked up only when the page did not pass it in)
-  const resolveMap = new Map<string, ColorWithBrand | null>();
-  const entries = [...hexesToResolve];
-  const [viewedMatch, ...companionMatches] = await Promise.all([
-    viewedColor ?? findClosestColor(hex, brandId),
-    ...entries.map((h) => findClosestColor(h, brandId)),
-  ]);
-  resolveMap.set(hex, viewedMatch);
-  entries.forEach((h, i) => resolveMap.set(h, companionMatches[i]));
-
-  const resolved: ResolvedPalette[] = palettes.map((p) => ({
-    name: p.name,
-    description: p.description,
-    colors: p.colors.map((c) => ({
-      role: c.role,
-      paletteHex: c.hex,
-      match: resolveMap.get(c.hex) ?? null,
-      isViewedColor: c.isViewedColor,
-    })),
-  }));
+  // Companions come from the same brand, and never repeat the page's color.
+  const resolved: ResolvedPalette[] = palettes.map((p) => {
+    const companions = p.colors.filter((c) => !c.isViewedColor);
+    const matches = closestPaints(companions.map((c) => c.hex), { brandId, avoid: [hex] });
+    return {
+      name: p.name,
+      description: p.description,
+      colors: p.colors.map((c) => ({
+        role: c.role,
+        paletteHex: c.hex,
+        match: c.isViewedColor ? viewedColor : (matches[companions.indexOf(c)] ?? null),
+        isViewedColor: c.isViewedColor,
+      })),
+    };
+  });
 
   return (
     <section>
