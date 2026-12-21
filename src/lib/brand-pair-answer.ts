@@ -42,7 +42,7 @@ export function pairDirectAnswer(
   const parts: string[] = [];
   if (near > 0) parts.push(`${n(near)} ${has(near)} a nearly identical match`);
   if (similar > 0) parts.push(`${n(similar)} ${has(similar)} a very similar match`);
-  if (visible > 0) parts.push(`${n(visible)} ${has(visible)} only a visible difference match`);
+  if (visible > 0) parts.push(`${n(visible)} ${has(visible)} nothing closer than a visible difference`);
   const counts = `Of the ${n(sourceCount)} ${sourceName} colors in the current palette, ${joinList(parts)}.`;
   const caveat = "These are digital matches, so confirm with a physical sample before you buy.";
   return `${verdict} ${counts} ${caveat}`;

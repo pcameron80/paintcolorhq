@@ -245,38 +245,48 @@ export function searchRank(colors: { searches: number }[], searches: number): nu
   return colors.filter((c) => c.searches > searches).length + 1;
 }
 
-function MostSearchedMatchCell({ brandSlug, match }: { brandSlug: string; match: MostSearchedMatch }) {
+/** Name over code over closeness, so the three color columns fit the article width. */
+function MostSearchedCell({ brandSlug, color, closeness }: {
+  brandSlug: string;
+  color: { name: string; code: string; slug: string; hex: string };
+  closeness?: string;
+}) {
   return (
-    <>
-      <Swatch hex={match.hex} name={match.name} brand={match.code} href={`/colors/${brandSlug}/${match.slug}`} />
-      <span className="block text-xs text-gray-500">{closenessLabel(match.deltaE)}</span>
-    </>
+    <span className="flex items-start gap-2 [overflow-wrap:normal] [word-break:normal]">
+      <span className="mt-0.5 h-5 w-5 shrink-0 rounded border border-gray-300" style={{ backgroundColor: color.hex }} aria-hidden="true" />
+      <span>
+        <Link href={`/colors/${brandSlug}/${color.slug}`} className={PAIR_LINK}>{color.name}</Link>
+        <span className="block whitespace-nowrap text-xs text-gray-500">{color.code}</span>
+        {closeness && <span className="block whitespace-nowrap text-xs text-gray-500">{closeness}</span>}
+      </span>
+    </span>
   );
 }
 
 function MostSearchedTable({ colors }: { colors: MostSearchedColor[] }) {
+  const th = "py-2 pr-3 font-semibold [overflow-wrap:normal] [word-break:normal]";
   return (
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[720px] text-sm border-collapse">
+      <table className="w-full min-w-[600px] text-sm border-collapse">
         <thead>
           <tr className="text-left text-gray-500 border-b border-gray-200">
-            <th className="py-2 pr-4 font-semibold">Rank</th>
-            <th className="py-2 pr-4 font-semibold">Sherwin-Williams color</th>
-            <th className="py-2 pr-4 font-semibold">US searches a month</th>
-            <th className="py-2 pr-4 font-semibold">LRV</th>
-            <th className="py-2 pr-4 font-semibold">Closest Benjamin Moore</th>
-            <th className="py-2 font-semibold">Closest Behr</th>
+            <th className={th}>Rank</th>
+            <th className={th}>Sherwin-Williams</th>
+            <th className={th}>Searches a month</th>
+            <th className={th}>LRV</th>
+            <th className={th}>Closest Benjamin Moore</th>
+            <th className={th}>Closest Behr</th>
           </tr>
         </thead>
         <tbody className="text-gray-800">
           {colors.map((c) => (
             <tr key={c.slug} className="border-b border-gray-100 align-top">
-              <td className="py-2 pr-4">{searchRank(colors, c.searches)}</td>
-              <td className="py-2 pr-4"><Swatch hex={c.hex} name={c.name} brand={c.code} href={`/colors/sherwin-williams/${c.slug}`} /></td>
-              <td className="py-2 pr-4">{c.searches.toLocaleString("en-US")}</td>
-              <td className="py-2 pr-4">{c.lrv}</td>
-              <td className="py-2 pr-4"><MostSearchedMatchCell brandSlug="benjamin-moore" match={c.benjaminMoore} /></td>
-              <td className="py-2"><MostSearchedMatchCell brandSlug="behr" match={c.behr} /></td>
+              <td className="py-2 pr-3">{searchRank(colors, c.searches)}</td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="sherwin-williams" color={c} /></td>
+              <td className="py-2 pr-3">{c.searches.toLocaleString("en-US")}</td>
+              <td className="py-2 pr-3">{c.lrv}</td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="benjamin-moore" color={c.benjaminMoore} closeness={closenessLabel(c.benjaminMoore.deltaE)} /></td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="behr" color={c.behr} closeness={closenessLabel(c.behr.deltaE)} /></td>
             </tr>
           ))}
         </tbody>

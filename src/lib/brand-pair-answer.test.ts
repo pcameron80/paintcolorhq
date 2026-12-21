@@ -19,13 +19,13 @@ test("only Farrow & Ball to Sherwin-Williams opens with the answer", () => {
 test("states each tier, singular for one, and ends with the sample caveat", () => {
   assert.equal(
     pairDirectAnswer("Farrow & Ball", "Sherwin-Williams", 144, tiers(95, 48, 1)),
-    "Yes, you can match most Farrow & Ball colors in Sherwin-Williams. Of the 144 Farrow & Ball colors in the current palette, 95 have a nearly identical match, 48 have a very similar match, and 1 has only a visible difference match. These are digital matches, so confirm with a physical sample before you buy.",
+    "Yes, you can match most Farrow & Ball colors in Sherwin-Williams. Of the 144 Farrow & Ball colors in the current palette, 95 have a nearly identical match, 48 have a very similar match, and 1 has nothing closer than a visible difference. These are digital matches, so confirm with a physical sample before you buy.",
   );
 });
 
 test("drops empty tiers and says some when under half are usable", () => {
   const out = pairDirectAnswer("A", "B", 10, tiers(3, 0, 7));
-  assert.match(out!, /^Yes, you can match some A colors in B\. Of the 10 A colors in the current palette, 3 have a nearly identical match and 7 have only a visible difference match\./);
+  assert.match(out!, /^Yes, you can match some A colors in B\. Of the 10 A colors in the current palette, 3 have a nearly identical match and 7 have nothing closer than a visible difference\./);
 });
 
 test("does not say yes when nothing is closer than a visible difference", () => {
