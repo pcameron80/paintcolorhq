@@ -49,12 +49,23 @@ function isSamePaint(a: NearbySource, b: NearbySource): boolean {
 
 /**
  * Half-widths of the CIELAB box the pool is read from. The narrow box holds
- * every step candidate, and any six picks closer than `NARROW_COMPLETE` inside
- * it are the true six. The wide box reaches everything under VERY_SIMILAR_MAX;
- * it is read only when the neighborhood is sparse, so it stays small.
+ * every step candidate. The wide box is read only when the neighborhood is
+ * sparse, so it stays small. CIEDE2000 stretches in the blues (its rotation
+ * term), so blue sources read a wider a*b* span.
+ *
+ * Checked against ranking each brand's whole catalog, all 26,720 colors
+ * (2026-12-20): the same picks every time, and 758 rows at most.
  */
-export const NARROW_BOX = { L: STEP_MAX, ab: 4 };
-export const WIDE_BOX = { L: 9, ab: 7 };
+export const NARROW_BOX = { L: STEP_MAX, ab: 4, blueAb: 6 };
+export const WIDE_BOX = { L: 9, ab: 7, blueAb: 10 };
+const BLUE_B = -10;
+
+export interface LabBox {
+  L: number;
+  ab: number;
+  blueAb: number;
+}
+
 const NARROW_COMPLETE = 3.5;
 
 export function needsWiderPool(source: NearbySource, similar: readonly NearbySource[], limit = 6): boolean {
@@ -65,10 +76,10 @@ export function needsWiderPool(source: NearbySource, similar: readonly NearbySou
 }
 
 /** Columns and bounds for the pool query, or null when the color has no CIELAB. */
-export function labBounds(source: NearbySource, box: { L: number; ab: number }) {
+export function labBounds(source: NearbySource, box: LabBox) {
   const from = lab(source);
   if (!from) return null;
-  const ab = box.ab * chromaWeight(from.a, from.b);
+  const ab = (from.b < BLUE_B ? box.blueAb : box.ab) * chromaWeight(from.a, from.b);
   return [
     ["lab_l", from.L - box.L, from.L + box.L],
     ["lab_a", from.a - ab, from.a + ab],

@@ -1,4 +1,4 @@
-import { NARROW_BOX, WIDE_BOX, labBounds, needsWiderPool, pickLighterDarker, pickSimilar } from "./nearby-colors";
+import { NARROW_BOX, WIDE_BOX, labBounds, needsWiderPool, pickLighterDarker, pickSimilar, type LabBox } from "./nearby-colors";
 import { NEARLY_IDENTICAL_MAX } from "./closeness";
 import { isColorIndexable } from "./indexing";
 import { colorNumberCandidates, colorNumberQueryValues, pickColorNumberMatch, type ColorNumberRow } from "./color-number";
@@ -761,10 +761,10 @@ export interface NearbyColors {
 // Closest colors in the same brand, plus one step lighter and darker. Until
 // 2026-12-20 this read 50 rows in no set order and sorted those, so a page
 // with more neighbors than that (Agreeable Gray has 308) missed nearer colors.
-// The whole box is read now. Simulated on the full catalog (2026-12-20): 758
-// rows at most, and the picks equal a search of the brand's every color.
+// The whole box is read now. Checked on all 26,720 catalog colors (2026-12-20):
+// 758 rows at most, and the same picks as ranking the brand's every color.
 export async function getNearbyColorsFromSameBrand(color: Color, limit = 6): Promise<NearbyColors> {
-  const readBox = async (box: { L: number; ab: number }): Promise<NearbyColor[]> => {
+  const readBox = async (box: LabBox): Promise<NearbyColor[]> => {
     const bounds = labBounds(color, box);
     if (!bounds) return [];
     let query = supabase
