@@ -1,16 +1,19 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
 import { trackEvent, trackToolEngagement } from "@/lib/analytics";
 import { closenessLabel } from "@/lib/closeness";
-import { BIG_THREE_BRANDS, bigThreeRows } from "@/lib/best-per-brand";
+import { BIG_THREE_BRANDS, bigThreeRows, currentFirstRows, isPastColor } from "@/lib/best-per-brand";
+import { availabilityLabel } from "@/lib/availability";
+import { looksLikePhoto, isHeic, photoErrorMessage } from "@/lib/photo-file";
 import { applyWhiteGain, whiteGainFromReference, type Gain } from "@/lib/white-reference";
 import { RetiredChip } from "@/components/retired-chip";
 import type { ColorAvailability } from "@/lib/types";
 
 interface ColorMatch {
-  id: string;
+  // Missing only on a brand's current color served from an older cached response.
+  id?: string;
   name: string;
   hex: string;
   brandName: string;
@@ -27,7 +30,42 @@ function closeness(deltaE: number): string {
   return closenessLabel(deltaE);
 }
 
+interface BrandRow {
+  lead: ColorMatch;
+  retired: ColorMatch | null;
+}
+
 type Stage = "upload" | "pick" | "results";
+
+const LOOKUP_TIMEOUT_MS = 15_000;
+// The current-color lookup only improves rows we already have, so it gets less.
+const CURRENT_TIMEOUT_MS = 4_000;
+
+async function fetchJson(url: string, timeoutMs: number) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The closest color each brand currently sells, or [] when the lookup fails. */
+async function fetchCurrent(hex: string): Promise<ColorMatch[]> {
+  try {
+    const data = await fetchJson(`/api/hex-nearest?hex=${encodeURIComponent(hex)}`, CURRENT_TIMEOUT_MS);
+    const results: { brandName: string; brandSlug: string; match: Omit<ColorMatch, "brandName" | "brandSlug"> | null }[] =
+      data.results ?? [];
+    return results.flatMap(({ brandName, brandSlug, match }) =>
+      match ? [{ ...match, brandName, brandSlug }] : [],
+    );
+  } catch {
+    return [];
+  }
+}
 
 // Side of the square patch sampled around a click, in canvas pixels. One pixel
 // on a phone photo is mostly sensor noise and JPEG artifacts, so neighboring
@@ -71,6 +109,9 @@ function deviceType(): string {
   return window.matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop";
 }
 
+const NEXT_STEP =
+  "inline-flex min-h-11 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-center text-sm font-medium text-gray-900 hover:bg-gray-50";
+
 function normalizeHex(input: string): string | null {
   const v = input.trim().replace(/^#/, "");
   return /^[0-9a-fA-F]{6}$/.test(v) ? `#${v.toLowerCase()}` : null;
@@ -89,11 +130,15 @@ export function ColorIdentifier() {
   // The photo's own pixel when a white reference corrected it, else null.
   const [rawSample, setRawSample] = useState<string | null>(null);
   const [matches, setMatches] = useState<ColorMatch[]>([]);
-  const [bestPerBrand, setBestPerBrand] = useState<ColorMatch[]>([]);
+  const [brandRows, setBrandRows] = useState<BrandRow[]>([]);
   // Ready-to-render Samplize sample links, keyed by color id — only for matches
   // with a crawl-confirmed live product page (never deep-link to a 404).
   const [sampleLinks, setSampleLinks] = useState<Record<string, { url: string; affiliate: boolean }>>({});
   const [loading, setLoading] = useState(false);
+  const [lookupFailed, setLookupFailed] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  // False until the photo is drawn, so a tap can never sample an empty canvas.
+  const [photoReady, setPhotoReady] = useState(false);
   const [hexText, setHexText] = useState("");
   const [hexError, setHexError] = useState(false);
   // Optional white reference: per-channel gain, and whether the next click sets it.
@@ -102,6 +147,10 @@ export function ColorIdentifier() {
   const [whiteMessage, setWhiteMessage] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const photoFile = useRef<{ name: string; type: string }>({ name: "", type: "" });
+  // Ignore a file that finishes reading after a newer one was chosen.
+  const fileSeq = useRef(0);
   // Ignore a slow response once a newer lookup has started.
   const lookupSeq = useRef(0);
 
@@ -109,38 +158,78 @@ export function ColorIdentifier() {
     trackToolEngagement("color-identifier", "open");
   }, []);
 
+  // Each stage replaces the last one in the same spot, and a tall photo can
+  // leave the visitor scrolled past the top of what replaced it. Bring the new
+  // stage into view when its top is off screen, and move focus to it because
+  // the control that was just used is gone.
+  const lastStage = useRef<Stage>("upload");
+  useLayoutEffect(() => {
+    if (lastStage.current === stage) return;
+    lastStage.current = stage;
+    const el = stageRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const top = el.getBoundingClientRect().top;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (top < margin || top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start" });
+  }, [stage]);
+
   const clearWhiteReference = useCallback(() => {
     setWhiteGain(null);
     setPickingWhite(false);
     setWhiteMessage(null);
   }, []);
 
+  /** Back to the upload box with a message about the file that did not open. */
+  const failPhoto = useCallback((file: { name: string; type: string }) => {
+    fileSeq.current++;
+    trackEvent("identifier_photo_error", { device: deviceType(), photo_format: isHeic(file) ? "heic" : "other" });
+    setPhotoError(photoErrorMessage(file));
+    setPhotoReady(false);
+    setImageSrc(null);
+    setStage("upload");
+  }, []);
+
   const handleFile = useCallback((file: File) => {
+    if (!looksLikePhoto(file)) {
+      failPhoto(file);
+      return;
+    }
+    const seq = ++fileSeq.current;
+    photoFile.current = { name: file.name, type: file.type };
+    setPhotoError(null);
     // GA4 only (not tool_use, not a Plausible goal): measures how many
     // visitors get a photo in, split by device, so the mobile drop-off between
     // upload and pick is visible.
     trackEvent("identifier_upload", { device: deviceType() });
     const reader = new FileReader();
+    reader.onerror = () => {
+      if (seq === fileSeq.current) failPhoto(file);
+    };
     reader.onload = (e) => {
+      if (seq !== fileSeq.current) return;
+      // Drop any hex lookup still running from the upload stage.
+      lookupSeq.current++;
+      setLoading(false);
+      setLookupFailed(false);
+      setPhotoReady(false);
       setImageSrc(e.target?.result as string);
       setStage("pick");
       setPickedColor(null);
       setRawSample(null);
       setMatches([]);
-      setBestPerBrand([]);
+      setBrandRows([]);
       // A white reference belongs to one photo's lighting.
       clearWhiteReference();
     };
     reader.readAsDataURL(file);
-  }, [clearWhiteReference]);
+  }, [clearWhiteReference, failPhoto]);
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault();
       const file = e.dataTransfer.files[0];
-      if (file && file.type.startsWith("image/")) {
-        handleFile(file);
-      }
+      if (file) handleFile(file);
     },
     [handleFile],
   );
@@ -149,6 +238,10 @@ export function ColorIdentifier() {
     const canvas = canvasRef.current;
     const img = imageRef.current;
     if (!canvas || !img) return;
+    if (img.naturalWidth === 0 || img.naturalHeight === 0) {
+      failPhoto(photoFile.current);
+      return;
+    }
 
     // Scale canvas to fit while preserving aspect ratio
     const maxW = canvas.parentElement?.clientWidth ?? 800;
@@ -161,31 +254,43 @@ export function ColorIdentifier() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  }, []);
+    setPhotoReady(true);
+  }, [failPhoto]);
 
   /** Fetch matches for a hex and move to the results stage. */
-  const lookup = useCallback(async (hex: string) => {
+  const lookup = useCallback(async (hex: string, retry = false) => {
     const seq = ++lookupSeq.current;
     setPickedColor(hex);
     setLoading(true);
-    trackToolEngagement("color-identifier", "complete", hex);
+    setLookupFailed(false);
+    if (!retry) trackToolEngagement("color-identifier", "complete", hex);
 
     try {
-      const res = await fetch(
+      const data = await fetchJson(
         `/api/color-match?hex=${encodeURIComponent(hex)}&perBrand=1`,
+        LOOKUP_TIMEOUT_MS,
       );
-      const data = await res.json();
       if (seq !== lookupSeq.current) return;
       const found: ColorMatch[] = data.matches ?? [];
+      const closest = bigThreeRows<ColorMatch>(data.bestPerBrand ?? []);
+      // Behr alone has more than a thousand retired colors, so its closest is
+      // often one it no longer shows. Wait for the current color rather than
+      // swap a card under the visitor's finger.
+      const current = closest.some(isPastColor) ? await fetchCurrent(hex) : [];
+      if (seq !== lookupSeq.current) return;
+      const rows = currentFirstRows(closest, current);
       setMatches(found);
-      setBestPerBrand(data.bestPerBrand ?? []);
+      setBrandRows(rows);
+      setLoading(false);
       setStage("results");
 
       // Best-effort: check which matches have a live Samplize sample page so
       // the results can offer the "order a sample" next step. Never blocks or
       // breaks results — no links is a fine outcome.
       setSampleLinks({});
-      const ids = found.map((m) => m.id).slice(0, 10);
+      const ids = [
+        ...new Set([...rows.map((row) => row.lead.id), ...found.map((m) => m.id)].filter((id) => id != null)),
+      ];
       if (ids.length > 0) {
         try {
           const check = await fetch(
@@ -198,9 +303,11 @@ export function ColorIdentifier() {
         }
       }
     } catch {
+      // Stay on the photo (or the hex form) and say so. An empty result list
+      // here would read as "no paint is close to this color".
       if (seq === lookupSeq.current) {
-        setMatches([]);
-        setBestPerBrand([]);
+        setLookupFailed(true);
+        trackEvent("identifier_lookup_error", { device: deviceType() });
       }
     } finally {
       if (seq === lookupSeq.current) setLoading(false);
@@ -210,7 +317,7 @@ export function ColorIdentifier() {
   const handleCanvasClick = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
       const canvas = canvasRef.current;
-      if (!canvas) return;
+      if (!canvas || !photoReady) return;
 
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0 || canvas.width === 0 || canvas.height === 0) return;
@@ -251,7 +358,7 @@ export function ColorIdentifier() {
         void lookup(sample);
       }
     },
-    [pickingWhite, whiteGain, lookup],
+    [pickingWhite, whiteGain, lookup, photoReady],
   );
 
   const handleHexSubmit = (e: React.FormEvent) => {
@@ -262,6 +369,9 @@ export function ColorIdentifier() {
       return;
     }
     setHexError(false);
+    setPhotoError(null);
+    // A photo still being read must not replace the hex result.
+    fileSeq.current++;
     setImageSrc(null);
     setRawSample(null);
     clearWhiteReference();
@@ -272,13 +382,17 @@ export function ColorIdentifier() {
 
   const resetToUpload = () => {
     lookupSeq.current++;
+    fileSeq.current++;
     setLoading(false);
+    setLookupFailed(false);
+    setPhotoError(null);
+    setPhotoReady(false);
     setStage("upload");
     setImageSrc(null);
     setPickedColor(null);
     setRawSample(null);
     setMatches([]);
-    setBestPerBrand([]);
+    setBrandRows([]);
     clearWhiteReference();
   };
 
@@ -287,20 +401,36 @@ export function ColorIdentifier() {
     setPickedColor(null);
     setRawSample(null);
     setMatches([]);
-    setBestPerBrand([]);
-    // Redraw the image on canvas
-    setTimeout(() => {
-      handleImageLoad();
-    }, 0);
+    setBrandRows([]);
+    // The photo mounts again with this stage and redraws itself on load.
+    setPhotoReady(false);
   };
 
-  const brandRows = bigThreeRows(bestPerBrand);
+  const lookupError = lookupFailed && pickedColor && (
+    <div role="alert" className="mt-4 flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-gray-300 bg-white p-3">
+      <p className="min-w-0 flex-1 text-sm text-rose-700">
+        We couldn&apos;t look up that color. Check your connection and try again.
+      </p>
+      <button
+        type="button"
+        onClick={() => void lookup(pickedColor, true)}
+        className="min-h-11 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
+      >
+        Try again
+      </button>
+    </div>
+  );
 
   return (
-    <div className="mt-8">
+    <div ref={stageRef} tabIndex={-1} className="mt-8 scroll-mt-24 outline-none">
       {/* Upload Stage */}
       {stage === "upload" && (
         <div>
+          {photoError && (
+            <p role="alert" className="mb-4 rounded-lg border border-gray-300 bg-white p-3 text-sm text-rose-700">
+              {photoError}
+            </p>
+          )}
           <div
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
@@ -386,6 +516,7 @@ export function ColorIdentifier() {
               </p>
             )}
           </form>
+          {lookupError}
         </div>
       )}
 
@@ -394,8 +525,8 @@ export function ColorIdentifier() {
         <div>
           <p className="mb-4 text-sm text-gray-600" aria-live="polite">
             {pickingWhite
-              ? "Click or tap something that is white in real life, like trim, a ceiling or a sheet of paper."
-              : "Click or tap a spot on the image to sample its color."}
+              ? "Tap or click something that is white in real life, like trim, a ceiling or a sheet of paper."
+              : "Tap or click the paint in your photo to find its closest colors."}
           </p>
           {/* Hidden image element for loading */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -405,6 +536,7 @@ export function ColorIdentifier() {
             alt=""
             className="hidden"
             onLoad={handleImageLoad}
+            onError={() => failPhoto(photoFile.current)}
           />
           <canvas
             ref={canvasRef}
@@ -434,7 +566,7 @@ export function ColorIdentifier() {
             ) : (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <p className="min-w-0 flex-1">
-                  Optional: click something white first, and the tool removes
+                  Optional: tap something white first, and the tool removes
                   the yellow or blue cast your camera and bulbs add. An
                   approximation, not a measurement.
                 </p>
@@ -460,6 +592,7 @@ export function ColorIdentifier() {
               Finding matches...
             </div>
           )}
+          {lookupError}
           <button
             onClick={resetToUpload}
             className="mt-4 text-sm font-medium text-gray-600 hover:text-gray-900"
@@ -520,35 +653,100 @@ export function ColorIdentifier() {
                 Closest in Sherwin-Williams, Benjamin Moore and Behr
               </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {brandRows.map((m) => (
-                  <Link
-                    key={m.brandSlug}
-                    href={`/colors/${m.brandSlug}/${m.colorSlug}`}
-                    className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-3 transition-shadow hover:shadow-md"
-                  >
+                {brandRows.map(({ lead: m, retired }) => {
+                  const sample = m.id ? sampleLinks[m.id] : undefined;
+                  return (
                     <div
-                      className="h-12 w-12 shrink-0 rounded-lg border border-gray-200"
-                      style={{ backgroundColor: m.hex }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-                        {BIG_THREE_BRANDS.find((b) => b.slug === m.brandSlug)?.name ?? m.brandName}
-                      </p>
-                      <p className="truncate font-medium text-gray-900">{m.name}</p>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
-                        <span>
-                          {m.colorNumber ? `${m.colorNumber} · ` : ""}
-                          {closeness(m.deltaE)}
-                        </span>
-                        <RetiredChip
-                          availability={m.availability}
-                          className="rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500"
+                      key={m.brandSlug}
+                      className="flex flex-col rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
+                    >
+                      <Link
+                        href={`/colors/${m.brandSlug}/${m.colorSlug}`}
+                        className="flex flex-1 items-center gap-3 p-3"
+                      >
+                        <div
+                          className="h-14 w-14 shrink-0 rounded-lg border border-gray-200"
+                          style={{ backgroundColor: m.hex }}
                         />
-                      </p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                            {BIG_THREE_BRANDS.find((b) => b.slug === m.brandSlug)?.name ?? m.brandName}
+                          </p>
+                          <p className="truncate font-medium text-gray-900">{m.name}</p>
+                          <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
+                            <span>
+                              {m.colorNumber ? `${m.colorNumber} · ` : ""}
+                              {closeness(m.deltaE)}
+                            </span>
+                            <RetiredChip
+                              availability={m.availability}
+                              className="rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500"
+                            />
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-blue-700">View this color →</p>
+                        </div>
+                      </Link>
+                      {sample && (
+                        <a
+                          href={sample.url}
+                          target="_blank"
+                          rel={`${sample.affiliate ? "sponsored " : ""}nofollow noopener noreferrer`}
+                          className="border-t border-gray-200 px-3 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50/50"
+                        >
+                          Order a peel-and-stick sample →
+                        </a>
+                      )}
+                      {retired && (
+                        <Link
+                          href={`/colors/${retired.brandSlug}/${retired.colorSlug}`}
+                          className="flex items-center gap-2 border-t border-gray-200 px-3 py-3 text-xs text-gray-600 hover:underline"
+                        >
+                          <span
+                            className="h-5 w-5 shrink-0 rounded border border-gray-200"
+                            style={{ backgroundColor: retired.hex }}
+                          />
+                          <span className="min-w-0">
+                            {availabilityLabel(retired.availability)}: {retired.name}
+                            {retired.colorNumber ? ` ${retired.colorNumber}` : ""}, {closeness(retired.deltaE).toLowerCase()}
+                          </span>
+                        </Link>
+                      )}
                     </div>
-                  </Link>
-                ))}
+                  );
+                })}
               </div>
+              <p className="mt-3 text-xs text-gray-500">
+                Digital matches, so confirm with a physical sample on your wall before you buy.
+              </p>
+            </div>
+          )}
+
+          {/* Next steps sit above the ten-card list: below it, phone visitors
+              had to scroll past every card to find them. */}
+          {matches.length > 0 && (
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {matches.length > 1 && (
+                <Link
+                  href={`/compare?color1=${matches[0].id}&color2=${matches[1].id}`}
+                  onClick={() =>
+                    trackEvent("cta_click", {
+                      cta_label: "identifier_compare_top_two",
+                      color_name: matches[0].name,
+                      color_brand: matches[0].brandSlug,
+                    })
+                  }
+                  className={NEXT_STEP}
+                >
+                  Compare {matches[0].name} and {matches[1].name}
+                </Link>
+              )}
+              <Link
+                href={`/tools/hex-to-paint-color?hex=${pickedColor.replace("#", "")}`}
+                onClick={() => trackEvent("cta_click", { cta_label: "identifier_every_brand" })}
+                className={NEXT_STEP}
+              >
+                See the closest current color in every brand
+              </Link>
             </div>
           )}
 
@@ -561,7 +759,7 @@ export function ColorIdentifier() {
               )}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {matches.map((match) => {
-                  const sample = sampleLinks[match.id];
+                  const sample = match.id ? sampleLinks[match.id] : undefined;
                   return (
                     <div
                       key={match.id}
@@ -609,35 +807,6 @@ export function ColorIdentifier() {
           ) : (
             <p className="text-sm text-gray-500">
               No close paint matches found for this color.
-            </p>
-          )}
-          {matches.length > 1 && (
-            <p className="mt-6 text-sm text-gray-600">
-              Torn between the top two?{" "}
-              <Link
-                href={`/compare?color1=${matches[0].id}&color2=${matches[1].id}`}
-                onClick={() =>
-                  trackEvent("cta_click", {
-                    cta_label: "identifier_compare_top_two",
-                    color_name: matches[0].name,
-                    color_brand: matches[0].brandSlug,
-                  })
-                }
-                className="font-semibold text-blue-700 hover:underline"
-              >
-                Compare {matches[0].name} and {matches[1].name} side by side
-              </Link>
-            </p>
-          )}
-          {matches.length > 0 && (
-            <p className="mt-4 text-sm text-gray-600">
-              Want one option from every brand?{" "}
-              <Link
-                href={`/tools/hex-to-paint-color?hex=${pickedColor.replace("#", "")}`}
-                className="font-semibold text-blue-700 hover:underline"
-              >
-                See the closest current color in each brand for {pickedColor.toUpperCase()}
-              </Link>
             </p>
           )}
           {matches.length > 0 && Object.values(sampleLinks).some((l) => l.affiliate) && (
