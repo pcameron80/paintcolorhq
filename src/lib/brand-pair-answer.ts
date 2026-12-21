@@ -16,20 +16,24 @@ function joinList(parts: string[]): string {
   return `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
 }
 
-/** "Can I match A colors in B?", answered from the counts in getBrandPairChart. */
+/**
+ * "Can I match A colors in B?", answered from the counts in getBrandPairChart.
+ * Null when the tiers do not cover every source color: the match data is then
+ * incomplete, and neither a yes nor a no would be supported.
+ */
 export function pairDirectAnswer(
   sourceName: string,
   targetName: string,
   sourceCount: number,
   tiers: Record<ClosenessTier, number>,
-): string {
+): string | null {
   const n = (count: number) => count.toLocaleString("en-US");
   const has = (count: number) => (count === 1 ? "has" : "have");
   const near = tiers["nearly-identical"];
   const similar = tiers["very-similar"];
   const visible = tiers["visible-difference"];
-  const unmatched = sourceCount - near - similar - visible;
   const usable = near + similar;
+  if (sourceCount === 0 || usable + visible !== sourceCount) return null;
 
   const verdict =
     usable === 0
@@ -39,8 +43,7 @@ export function pairDirectAnswer(
   if (near > 0) parts.push(`${n(near)} ${has(near)} a nearly identical match`);
   if (similar > 0) parts.push(`${n(similar)} ${has(similar)} a very similar match`);
   if (visible > 0) parts.push(`${n(visible)} ${has(visible)} only a visible difference match`);
-  if (unmatched > 0) parts.push(`${n(unmatched)} ${has(unmatched)} no current match in our data`);
-  const counts = parts.length > 0 ? `Of the ${n(sourceCount)} ${sourceName} colors in the current palette, ${joinList(parts)}.` : "";
+  const counts = `Of the ${n(sourceCount)} ${sourceName} colors in the current palette, ${joinList(parts)}.`;
   const caveat = "These are digital matches, so confirm with a physical sample before you buy.";
-  return [verdict, counts, caveat].filter(Boolean).join(" ");
+  return `${verdict} ${counts} ${caveat}`;
 }

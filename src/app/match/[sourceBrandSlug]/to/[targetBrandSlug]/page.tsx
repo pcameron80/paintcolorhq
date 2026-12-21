@@ -107,6 +107,9 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
   // Chart rows and FAQ count come from one pass, so they cannot drift apart.
   // Page-level ISR (revalidate above) is the only cache.
   const { matches, closeCount, closeCountExact, sourceCount, tierCounts } = await getBrandPairChart(sourceBrand.id, targetBrand.id, PAIR_LIMIT);
+  const directAnswer = hasDirectAnswer(sourceBrandSlug, targetBrandSlug)
+    ? pairDirectAnswer(sourceBrand.name, targetBrand.name, sourceCount, tierCounts)
+    : null;
   // Every indexed pair has well over 50 current-palette pairs (the smallest,
   // Farrow & Ball to Behr, has 142 on 2026-10-24). A short chart means the
   // query or the data broke, so say so in the build log.
@@ -149,10 +152,8 @@ export default async function BrandToBrandMatchPage({ params }: PageProps) {
           <h1 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-4">
             {sourceBrand.name} to {targetBrand.name}
           </h1>
-          {hasDirectAnswer(sourceBrandSlug, targetBrandSlug) && (
-            <p className="text-lg text-on-surface max-w-2xl leading-relaxed mb-4">
-              {pairDirectAnswer(sourceBrand.name, targetBrand.name, sourceCount, tierCounts)}
-            </p>
+          {directAnswer && (
+            <p className="text-lg text-on-surface max-w-2xl leading-relaxed mb-4">{directAnswer}</p>
           )}
           {/* Per-pair intro paragraph — M7 fix. Each of the 42 directional
               brand pairs gets a unique 60-100 word positioning paragraph

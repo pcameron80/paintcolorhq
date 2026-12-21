@@ -9303,7 +9303,7 @@ const blogPosts: BlogPost[] = [
           The matches are digital, so confirm any of them with a physical sample before you buy. Test Clary Sage and Pewter Green most carefully if you are switching to Benjamin Moore: they are the only two in the table whose closest color there is very similar rather than nearly identical.
         </p>
         <p className="mt-4 text-sm text-gray-500 leading-relaxed">
-          This ranking measures search interest, not sales. We found no Sherwin-Williams sales figures by color. Each number is the average monthly US volume for &quot;Sherwin Williams&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 20, 2026. Google groups volumes into bands, which is why some colors tie. City Loft, Drift of Mist, Evergreen Fog and Repose Gray fall just below the cutoff at 14,800 each.
+          This ranking measures search interest, not sales, and covers the 150 Sherwin-Williams color names we checked. We found no Sherwin-Williams sales figures by color. Each number is the average monthly US volume for &quot;Sherwin Williams&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 20, 2026. Google groups volumes into bands, which is why some colors tie. City Loft, Drift of Mist, Evergreen Fog and Repose Gray fall just below the cutoff at 14,800 each.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before You Buy: Lines &amp; Where to Find Sherwin-Williams</h2>

@@ -23,15 +23,17 @@ test("states each tier, singular for one, and ends with the sample caveat", () =
   );
 });
 
-test("drops empty tiers and names colors with no current match", () => {
-  const out = pairDirectAnswer("A", "B", 10, tiers(3, 0, 0));
-  assert.match(out, /^Yes, you can match some A colors in B\. Of the 10 A colors in the current palette, 3 have a nearly identical match and 7 have no current match in our data\./);
+test("drops empty tiers and says some when under half are usable", () => {
+  const out = pairDirectAnswer("A", "B", 10, tiers(3, 0, 7));
+  assert.match(out!, /^Yes, you can match some A colors in B\. Of the 10 A colors in the current palette, 3 have a nearly identical match and 7 have only a visible difference match\./);
 });
 
 test("does not say yes when nothing is closer than a visible difference", () => {
-  assert.match(pairDirectAnswer("A", "B", 2, tiers(0, 0, 2)), /^Not closely: no A color/);
+  assert.match(pairDirectAnswer("A", "B", 2, tiers(0, 0, 2))!, /^Not closely: no A color/);
 });
 
-test("an empty brand prints no counts sentence", () => {
-  assert.doesNotMatch(pairDirectAnswer("A", "B", 0, tiers(0, 0, 0)), /Of the/);
+test("gives no answer when match data is missing or incomplete", () => {
+  assert.equal(pairDirectAnswer("A", "B", 144, tiers(0, 0, 0)), null);
+  assert.equal(pairDirectAnswer("A", "B", 144, tiers(95, 47, 1)), null);
+  assert.equal(pairDirectAnswer("A", "B", 0, tiers(0, 0, 0)), null);
 });
