@@ -133,7 +133,9 @@ test("the nearest color is one a brand still sells and its last scan found", () 
 test("flags a retired or slightly farther color called the closest, in prose", () => {
   const claim = (name: string) => `<p>${wroughtIron} is a soft black. Its closest Behr match is ${name}.</p>`;
   assert.deepEqual(notClosest(claim("Sold Iron")), []);
-  assert.match(notClosest(claim("Old Iron"))[0], /is retired; the nearest Behr is Sold Iron/);
+  assert.match(notClosest(claim("Old Iron"))[0], /is retired.*the nearest Behr is Sold Iron/);
+  // Nearer than Sold Iron, but not in the last scan.
+  assert.match(notClosest(claim("Lost Iron"))[0], /last palette scan.*the nearest Behr is Sold Iron/);
   const near = notClosest(claim("Near Iron"));
   assert.equal(near.length, 1); // under 2 from the subject, so only the tight slack catches it
   assert.match(near[0], /the nearest Behr is Sold Iron/);
@@ -147,6 +149,9 @@ test("checks 'Closest <brand>' table columns, linked or plain, and leaves other 
   assert.equal(notClosest(table("Closest Behr", "Near Iron (nearly identical)")).length, 1);
   assert.equal(notClosest(table("Closest Behr", `<Link href="/colors/behr/old-iron-r1">Old Iron</Link>`)).length, 1);
   assert.deepEqual(notClosest(table("Behr", "Near Iron (nearly identical)")), []);
+  const intro = "<p>These are the closest digital matches.</p>";
+  assert.equal(notClosest(intro + table("Behr", "Near Iron (nearly identical)")).length, 1);
+  assert.deepEqual(notClosest(intro + table("Behr trim", "Near Iron")), []);
 });
 
 test("editorial entries: hex and LRV in prose are checked against the keyed color", () => {

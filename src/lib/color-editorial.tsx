@@ -441,8 +441,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         family. Hirshfield&apos;s Queen Anne&apos;s Lace (0558) shares its exact hex. Behr Salt
         Crystal (QE-25), PPG Winter Mood (14-16), Valspar Dove White (7002-7) and Dutch Boy Pristine
         Pearl (021W) are nearly identical digital matches, and Benjamin Moore Dune White (968), the
-        nearest Benjamin Moore color, is nearly identical too. Its closest relative inside
-        Sherwin-Williams is Alabaster (SW 7008): our famous-whites comparison found the two nearly
+        nearest Benjamin Moore color, is nearly identical too. Inside
+        Sherwin-Williams, compare it with Alabaster (SW 7008): our famous-whites comparison found the two nearly
         identical, with Greek Villa slightly lighter at LRV 84.0 against 82.2. If you are stuck
         between those two, the gap is small. Our white-paint guide pairs Greek Villa with Urbane
         Bronze (SW 7048) for high contrast. Confirm any match with a physical sample.
@@ -880,7 +880,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         That faint violet-taupe undertone is the thing to sample for: in some light it can lean
         slightly pink, so keep its companions warm. It&apos;s lovely in bedrooms and living rooms with soft
-        light. Behr Mineral is a nearly identical match, with Benjamin Moore Rocking Chair close behind.
+        light. Behr Granite Dust is a nearly identical match, with Benjamin Moore Rocking Chair close behind.
       </p>
     </>
   ),
@@ -1791,7 +1791,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         At this depth it can go quite dark in low light, so check it in your space. It pairs with creamy
-        whites, wood, and warm metals. Behr Sierra Sand is a nearly identical match, with Benjamin Moore
+        whites, wood, and warm metals. Behr Stepping Stones is a nearly identical match, with Benjamin Moore
         Cotswold close behind.
       </p>
     </>
@@ -2128,7 +2128,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         At this depth it reads nearly black in shadow and shows its warm brown in good light. It
         pairs beautifully with warm whites, brass, and natural wood. Its closest Behr match is
-        French Roast, which rates nearly identical.
+        Espresso Beans, which rates nearly identical.
       </p>
     </>
   ),
@@ -2281,7 +2281,7 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Its cool base reads slightly bluer in north light, so it&apos;s happiest with warm or
-        balanced light. It pairs with cool whites and modern finishes. Behr Burnished Metal and
+        balanced light. It pairs with cool whites and modern finishes. Behr Zero Gravity and
         Benjamin Moore Pelican Gray are both nearly identical cross-brand matches.
       </p>
     </>

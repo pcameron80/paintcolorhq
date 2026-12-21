@@ -502,7 +502,13 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
         .map(([slug]) => slug),
     );
     tableHeads.set(m.index, cols);
-    closestCols.set(cols, ths.map((t, i) => cols[i].length === 1 && CLOSEST.test(t.replace(/<[^>]+>/g, ""))));
+    // "Closest Behr", or a bare "Behr" when the paragraph above the table says it lists the closest.
+    const intro = CLOSEST.test(text.slice(0, m.index).split(/<p\b/).pop()!.split("</p>")[0]);
+    closestCols.set(cols, ths.map((t, i) => {
+      const head = t.replace(/<[^>]+>/g, "").trim();
+      const bare = Object.values(BRAND_ALIASES).some((al) => al.includes(head));
+      return cols[i].length === 1 && (CLOSEST.test(head) || (intro && bare));
+    }));
   }
   const headFor = (off: number) => {
     let best: string[][] | undefined;
@@ -532,11 +538,12 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
   /** A color named as `subject`'s closest in its brand: still sold, and still the nearest one. */
   const checkClosest = (offset: number, subject: AuditColor, named: AuditColor) => {
     const best = cat.best(subject, named.brandSlug);
-    if (!best || best.color.id === named.id) return;
+    if (best?.color.id === named.id) return;
     const d = cat.de(subject, named);
-    const nearest = `the nearest ${named.brandName} is ${best.color.name} ${best.color.code} at ${best.deltaE.toFixed(2)}`;
-    if (named.retired) add(offset, "warn", "not-closest", `${label(named)} is retired; ${nearest} from ${label(subject)}`);
-    else if (d - best.deltaE > slack) add(offset, "warn", "not-closest", `${label(named)} is ΔE ${d.toFixed(2)} from ${label(subject)}; ${nearest}`);
+    const gone = named.retired ? "is retired" : cat.notLive(named) ? `was not in ${named.brandName}'s last palette scan` : null;
+    if (!gone && !(best && d - best.deltaE > slack)) return;
+    const nearest = best ? `the nearest ${named.brandName} is ${best.color.name} ${best.color.code} at ${best.deltaE.toFixed(2)}` : `no other ${named.brandName} color is sold`;
+    add(offset, "warn", "not-closest", `${label(named)} ${gone ?? `is ΔE ${d.toFixed(2)}`}, named closest to ${label(subject)}; ${nearest}`);
   };
 
   const checkUnit = (u: Unit, carried: AuditColor | undefined, cell?: { brands: string[]; subject?: AuditColor }) => {
