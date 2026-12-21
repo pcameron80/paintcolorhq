@@ -1,3 +1,4 @@
+import { NARROW_BOX, WIDE_BOX, labBounds, needsWiderPool, pickLighterDarker, pickSimilar, type LabBox } from "./nearby-colors";
 import { NEARLY_IDENTICAL_MAX } from "./closeness";
 import { isColorIndexable } from "./indexing";
 import { colorNumberCandidates, colorNumberQueryValues, pickColorNumberMatch, type ColorNumberRow } from "./color-number";
@@ -749,45 +750,46 @@ export async function findClosestColor(hex: string, brandId?: string): Promise<C
   return best;
 }
 
-export async function getSimilarColorsFromSameBrand(
-  color: { id: string; hex: string; brand_id: string },
-  limit = 6
-): Promise<Color[]> {
-  const r = parseInt(color.hex.slice(1, 3), 16);
-  const g = parseInt(color.hex.slice(3, 5), 16);
-  const b = parseInt(color.hex.slice(5, 7), 16);
+export type NearbyColor = Pick<Color, "id" | "name" | "slug" | "hex" | "color_number" | "lab_l" | "lab_a" | "lab_b_val" | "lrv" | "availability">;
 
-  const range = 25;
-  // Similar-colors carousel needs id, name, slug, hex, color_number for the card,
-  // plus rgb_* for the distance sort below.
-  const { data, error } = await supabase
-    .from("colors")
-    .select("id, name, slug, hex, color_number, rgb_r, rgb_g, rgb_b")
-    .eq("brand_id", color.brand_id)
-    .neq("id", color.id)
-    .gte("rgb_r", Math.max(0, r - range))
-    .lte("rgb_r", Math.min(255, r + range))
-    .gte("rgb_g", Math.max(0, g - range))
-    .lte("rgb_g", Math.min(255, g + range))
-    .gte("rgb_b", Math.max(0, b - range))
-    .lte("rgb_b", Math.min(255, b + range))
-    .limit(50);
+export interface NearbyColors {
+  similar: NearbyColor[];
+  lighter: NearbyColor | null;
+  darker: NearbyColor | null;
+}
 
-  if (error) throw error;
+// Closest colors in the same brand, plus one step lighter and darker. Until
+// 2026-12-20 this read 50 rows in no set order and sorted those, so a page
+// with more neighbors than that (Agreeable Gray has 308) missed nearer colors.
+// The whole box is read now. Checked on all 26,720 catalog colors (2026-12-20):
+// 758 rows at most, and the same picks as ranking the brand's every color.
+export async function getNearbyColorsFromSameBrand(color: Color, limit = 6): Promise<NearbyColors> {
+  const readBox = async (box: LabBox): Promise<NearbyColor[]> => {
+    const bounds = labBounds(color, box);
+    if (!bounds) return [];
+    let query = supabase
+      .from("colors")
+      .select("id, name, slug, hex, color_number, lab_l, lab_a, lab_b_val, lrv, availability")
+      .eq("brand_id", color.brand_id)
+      .neq("id", color.id);
+    for (const [column, low, high] of bounds) query = query.gte(column, low).lte(column, high);
+    const { data, error } = await query.order("id").limit(1000);
+    if (error) throw error;
+    return (data ?? []) as unknown as NearbyColor[];
+  };
 
-  const candidates = data ?? [];
-  // Sort by Euclidean distance and return top N. Cast at boundary —
-  // the narrowed SELECT returns a subset of Color, sufficient for the
-  // similar-colors carousel which only renders ColorCard fields.
-  return candidates
-    .map((c) => {
-      const dr = c.rgb_r - r;
-      const dg = c.rgb_g - g;
-      const db = c.rgb_b - b;
-      return { ...c, dist: dr * dr + dg * dg + db * db };
-    })
-    .sort((a, b) => a.dist - b.dist)
-    .slice(0, limit) as unknown as Color[];
+  const pool = await readBox(NARROW_BOX);
+  const steps = pickLighterDarker(color, pool);
+  let similar = pickSimilar(color, pool, limit);
+  if (needsWiderPool(color, similar, limit)) {
+    try {
+      similar = pickSimilar(color, await readBox(WIDE_BOX), limit);
+    } catch (err) {
+      // The narrow picks are still right; only the outer edge can be missing.
+      console.error("Wider similar-colors read failed", color.id, err);
+    }
+  }
+  return { similar, ...steps };
 }
 
 // Returns colors from the same color_family but a different brand, with a
