@@ -5,7 +5,7 @@ import { differenceSentence, type DifferenceInput } from "./color-difference";
 // Stored rows, 2026-12-20. Supabase returns numerics as strings.
 const SW = "Sherwin-Williams";
 const BM = "Benjamin Moore";
-const c = (name: string, brandName: string, L: number, a: number, b: number, lrv?: unknown, number?: string): DifferenceInput => ({ name, brandName, number, lab: { L, a, b }, lrv });
+const c = (name: string, brandName: string, L: number, a: number, b: number, lrv: unknown = null, number?: string): DifferenceInput => ({ name, brandName, number, lab: { L, a, b }, lrv });
 const agreeable = c("Agreeable Gray", SW, 81.9, 0.33, 5.72, "60.1");
 const accessible = c("Accessible Beige", SW, 80.66, 0.94, 8.75, "57.9");
 const alabaster = c("Alabaster", SW, 92.68, -0.72, 5.21, "82.2");
@@ -46,7 +46,19 @@ test("never calls colors equally light when their LRVs are apart", () => {
   const a = c("A", SW, 28.35, 0, 3, 5.6);
   const b = c("B", BM, 28.58, 0, 0, 9);
   assert.equal(differenceSentence(a, b), "A is slightly more yellow than B.");
-  assert.equal(differenceSentence(a, { ...b, lrv: 6 }), "A is slightly more yellow than B, at about the same lightness.");
+  assert.equal(differenceSentence(a, { ...b, lrv: 5.8 }), "A is slightly more yellow than B, at about the same lightness.");
+});
+
+test("gray is less red than red, never more green", () => {
+  const gray = c("Gray", SW, 53.585, -0.00001, 0.00001);
+  const red = c("Red", BM, 53.24, 80.09, 67.2);
+  assert.equal(differenceSentence(gray, red), "Gray is less red than Red, at about the same lightness.");
+});
+
+test("does not call colors equally light when the LRV note says one is lighter", () => {
+  const a = c("A", SW, 28, 0, 2, 5.6);
+  const b = c("B", BM, 28, 0, 0, 7.6);
+  assert.equal(differenceSentence(a, b), "A is slightly more yellow than B.");
 });
 
 test("works before the LRVs load, and says nothing without Lab values", () => {

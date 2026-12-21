@@ -359,12 +359,6 @@ const NEXT_STEP_CLASS =
 export function CompareClient({ initialColor1, initialColor2, popularPairs }: CompareClientProps) {
   const [color1, setColor1] = useState<ColorWithBrand | null>(initialColor1);
   const [color2, setColor2] = useState<ColorWithBrand | null>(initialColor2);
-  // Id currently picked in each slot. A full-row response is applied only if
-  // its slot still holds that id, so a slow fetch never overwrites a newer pick.
-  const pickedIds = useRef<[string | null, string | null]>([
-    initialColor1?.id ?? null,
-    initialColor2?.id ?? null,
-  ]);
 
   // Path of the cross-brand match page for this pair, when there is one.
   const [pairPage, setPairPage] = useState<{ key: string; href: string | null } | null>(null);
@@ -408,13 +402,18 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
   }
 
   // Search rows carry only id, name, slug, hex and brand. Fetch the full row
-  // (RGB, LAB, LRV) for the technical values.
-  function loadFullRow(slot: 0 | 1, color: ColorWithBrand, apply: (c: ColorWithBrand) => void) {
-    pickedIds.current[slot] = color.id;
+  // (RGB, LAB, LRV) for the technical values. It lands in whichever slot holds
+  // that color by then, so a slow fetch never overwrites a newer pick and a
+  // swap in the meantime does not lose it.
+  function loadFullRow(color: ColorWithBrand) {
     fetch(`/api/color/${color.id}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { color?: ColorWithBrand } | null) => {
-        if (data?.color && pickedIds.current[slot] === color.id) apply(data.color);
+        const full = data?.color;
+        if (!full) return;
+        const fill = (held: ColorWithBrand | null) => (held?.id === full.id ? full : held);
+        setColor1(fill);
+        setColor2(fill);
       })
       .catch(() => {});
   }
@@ -422,29 +421,26 @@ export function CompareClient({ initialColor1, initialColor2, popularPairs }: Co
   function selectColor1(color: ColorWithBrand) {
     setColor1(color);
     updateUrl(color, color2);
-    loadFullRow(0, color, setColor1);
+    loadFullRow(color);
   }
 
   function selectColor2(color: ColorWithBrand) {
     setColor2(color);
     updateUrl(color1, color);
-    loadFullRow(1, color, setColor2);
+    loadFullRow(color);
   }
 
   function clearColor1() {
-    pickedIds.current[0] = null;
     setColor1(null);
   }
 
   function clearColor2() {
-    pickedIds.current[1] = null;
     setColor2(null);
   }
 
   function swapColors() {
     if (!color1 || !color2) return;
     trackEvent("cta_click", { cta_label: "compare_swap", color_1: color2.name, color_2: color1.name });
-    pickedIds.current = [color2.id, color1.id];
     setColor1(color2);
     setColor2(color1);
     updateUrl(color2, color1);

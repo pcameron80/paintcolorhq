@@ -10,8 +10,8 @@
 // lightness clause is dropped when the LRVs point the other way, so the page
 // never prints two contradictory lightness claims.
 
-import type { Lab } from "./color-utils";
-import { usableLrv } from "./lrv-gap";
+import { deltaE2000, type Lab } from "./color-utils";
+import { lrvLightnessGap, usableLrv } from "./lrv-gap";
 
 /** Below this, in CIEDE2000-like units, a difference is not worth naming. */
 const MIN_STEP = 1;
@@ -19,13 +19,15 @@ const SLIGHT_MAX = 3;
 const MUCH_LIGHTNESS_MIN = 20;
 /** LRV points two colors can differ by and still be called about as light. */
 const SAME_LRV_MAX = 2;
+/** An a* or b* this close to zero is gray, not a hue to have "more" of. */
+const NEUTRAL_MAX = 0.5;
 
 export interface DifferenceInput {
   name: string;
   brandName: string;
   number?: string | null;
   lab: Lab;
-  lrv?: unknown;
+  lrv: unknown;
 }
 
 /** The shortest names that tell the two apart. */
@@ -59,7 +61,7 @@ function leanClause(a: Lab, b: Lab): string | null {
   const own = onB ? a.b : a.a;
   const [plus, minus] = onB ? ["yellow", "blue"] : ["red", "green"];
   // Name the hue the first color sits in, so "more" and "less" stay literally true.
-  const word = step > 0 ? (own > 0 ? `more ${plus}` : `less ${minus}`) : own < 0 ? `more ${minus}` : `less ${plus}`;
+  const word = step > 0 ? (own > NEUTRAL_MAX ? `more ${plus}` : `less ${minus}`) : own < -NEUTRAL_MAX ? `more ${minus}` : `less ${plus}`;
   return size < SLIGHT_MAX ? `slightly ${word}` : word;
 }
 
@@ -78,7 +80,9 @@ export function differenceSentence(a: DifferenceInput, b: DifferenceInput): stri
 
   const lrvDisagrees = dLrv !== null && dLrv !== 0 && Math.sign(dLrv) !== Math.sign(dL);
   const lightness = lrvDisagrees ? null : lightnessClause(dL);
-  const sameLightness = Math.abs(dL) < MIN_STEP && (dLrv === null || Math.abs(dLrv) <= SAME_LRV_MAX);
+  // The LRV note under the verdict says one is lighter; do not call them even.
+  const lrvNote = lrvLightnessGap(a, b, deltaE2000(a.lab, b.lab)) !== null;
+  const sameLightness = Math.abs(dL) < MIN_STEP && !lrvNote && (dLrv === null || Math.abs(dLrv) <= SAME_LRV_MAX);
   const lean = leanClause(a.lab, b.lab);
 
   if (lightness && lean) return `${nameA} is ${lightness} and ${lean} than ${nameB}.`;
