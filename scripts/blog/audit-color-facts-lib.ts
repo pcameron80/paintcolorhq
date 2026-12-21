@@ -199,6 +199,20 @@ export class Catalog {
     return cands.reduce((best, c) => (this.de(subject, c) < this.de(subject, best) ? c : best));
   }
 
+  /** The color a color page's match table shows for `brand`: the nearest one, retired colors
+   *  included, with ties ordered as ranksAhead() in scripts/compute-matches.ts orders them. */
+  tablePick(subject: AuditColor, brand: string): AuditColor | null {
+    let pick: { c: AuditColor; d: number } | null = null;
+    for (const c of this.byBrand.get(brand) ?? []) {
+      if (c.archived || c.id === subject.id) continue;
+      const d = this.de(subject, c);
+      const tie = pick && d === pick.d;
+      const ahead = tie && (c.lastSeenLive == null) !== (pick!.c.lastSeenLive == null) ? c.lastSeenLive != null : tie && c.slug < pick!.c.slug;
+      if (!pick || d < pick.d || ahead) pick = { c, d };
+    }
+    return pick?.c ?? null;
+  }
+
   /** Nearest color a reader can still buy in `brand`: current, and seen in the last palette scan. */
   best(subject: AuditColor, brand: string): { color: AuditColor; deltaE: number } | null {
     const key = `${subject.id}|${brand}`;
@@ -322,7 +336,7 @@ function namedMentions(plain: string, cat: Catalog, subject: AuditColor | undefi
   for (const [brand, aliases] of Object.entries(BRAND_ALIASES)) {
     if (!cat.hasBrand(brand)) continue;
     for (const alias of aliases) {
-      const re = new RegExp(`(?<![\\w-])${alias.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")}(?:'s)?\\s+`, "g");
+      const re = new RegExp(`(?<![\\w-])${alias.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&").replace(/ /g, "\\s+")}(?:'s)?\\s+`, "g");
       let m: RegExpExecArray | null;
       while ((m = re.exec(plain))) {
         let i = m.index + m[0].length;
@@ -504,13 +518,13 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
         .map(([slug]) => slug),
     );
     tableHeads.set(m.index, cols);
-    // "Closest Behr", or a bare "Behr" when the paragraph above the table says it lists the closest.
+    // "Closest Behr", "Behr match", or a bare "Behr" when the paragraph above the table says it lists the closest.
     const [lead, gap = ""] = text.slice(0, m.index).split(/<p\b/).pop()!.split("</p>");
     const intro = !/<(?:h[1-6]|\/table)\b/.test(gap) && CLOSEST.test(lead);
     closestCols.set(cols, ths.map((t, i) => {
       const head = t.replace(/<[^>]+>/g, "").trim();
       const bare = Object.values(BRAND_ALIASES).some((al) => al.includes(head));
-      return cols[i].length === 1 && (CLOSEST.test(head) || (intro && bare));
+      return cols[i].length === 1 && (CLOSEST.test(head) || / match$/.test(head) || (intro && bare));
     }));
   }
   const headFor = (off: number) => {
@@ -538,13 +552,28 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
   }
   blocks.push({ raw: masked.slice(lastB), start: lastB });
 
-  /** A color named as `subject`'s closest in its brand: still sold, and still the nearest one. */
+  /** A post that says its matches come from the brands' "latest palette" may name another color
+   *  where the color page shows a retired or unconfirmed one, but not where it shows one still sold. */
+  const explained = (off: number) => {
+    const from = text.lastIndexOf('\n    slug: "', off);
+    if (from < 0) return false;
+    const to = text.indexOf('\n    slug: "', off);
+    return /latest\s+palette/i.test(text.slice(from, to < 0 ? undefined : to));
+  };
+
+  /** A color named as `subject`'s closest in its brand: still sold, still the nearest one, and the
+   *  one the subject's color page shows. */
   const checkClosest = (offset: number, subject: AuditColor, named: AuditColor) => {
     const best = cat.best(subject, named.brandSlug);
-    if (best?.color.id === named.id) return;
     const d = cat.de(subject, named);
     const gone = named.retired ? "is retired" : cat.notLive(named) ? `was not in ${named.brandName}'s last palette scan` : null;
-    if (!gone && !(best && d - best.deltaE > slack)) return;
+    if (!gone && !(best && d - best.deltaE > slack)) {
+      const shown = cat.tablePick(subject, named.brandSlug);
+      const excused = shown && (shown.retired || cat.notLive(shown)) && explained(offset);
+      if (shown && shown.id !== named.id && !excused)
+        add(offset, "warn", "not-closest", `${label(named)} is named closest to ${label(subject)}, but that color page's table shows ${shown.name} ${shown.code}${shown.retired ? " (retired)" : ""} at ${cat.de(subject, shown).toFixed(2)}`);
+      return;
+    }
     const nearest = best ? `the nearest ${named.brandName} is ${best.color.name} ${best.color.code} at ${best.deltaE.toFixed(2)}` : `no other ${named.brandName} color is sold`;
     add(offset, "warn", "not-closest", `${label(named)} ${gone ?? `is ΔE ${d.toFixed(2)}`}, named closest to ${label(subject)}; ${nearest}`);
   };
