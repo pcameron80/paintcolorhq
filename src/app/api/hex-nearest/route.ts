@@ -43,6 +43,7 @@ export async function GET(request: NextRequest) {
     brandSlug,
     match: match
       ? {
+          id: match.id,
           name: match.name,
           colorNumber: match.colorNumber,
           hex: match.hex,

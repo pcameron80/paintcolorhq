@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { getAllBrands } from "@/lib/queries";
 import { hexToRgb, rgbToLab, deltaE2000 } from "@/lib/color-utils";
+import { roundDeltaE } from "@/lib/closeness";
 import type { Lab } from "@/lib/color-utils";
 
 // The closest CURRENT color in each brand for one hex. Backs the
@@ -145,7 +146,7 @@ function toMatch(s: Scored): HexNearestMatch {
     colorSlug: s.row.slug,
     colorNumber: s.row.color_number,
     hex: s.row.hex,
-    deltaE: Number(s.deltaE.toFixed(2)),
+    deltaE: roundDeltaE(s.deltaE),
     lrv: num(s.row.lrv),
   };
 }

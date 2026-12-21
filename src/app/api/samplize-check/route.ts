@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 import { getSamplizeProductLink, SAMPLIZE_BRAND_SLUGS } from "@/lib/affiliate";
 
 // Internal availability check for tool surfaces (color-identifier match results).
-// Given up to 10 color ids, returns a ready-to-render Samplize sample link for
+// Given up to 13 color ids, returns a ready-to-render Samplize sample link for
 // each color that (a) belongs to a brand Samplize stocks and (b) has a crawl/feed-
 // confirmed live product page (colors.samplize_available — see migrations 007/008).
 // The gate exists because Samplize's catalog is not a superset of ours (~30% of
@@ -16,7 +16,8 @@ export const runtime = "nodejs";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SID_RE = /^[a-z0-9-]{1,40}$/;
-const MAX_IDS = 10;
+// The identifier's 10 closest colors plus its three brand rows.
+const MAX_IDS = 13;
 
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;

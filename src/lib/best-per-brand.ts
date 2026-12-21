@@ -35,6 +35,29 @@ export function pickBestPerBrand<T extends BrandScored>(sorted: readonly T[]): T
   return out;
 }
 
+/**
+ * Rows that lead with a color the brand currently sells. `rows` holds each
+ * brand's closest color of any status; `current` holds each brand's closest
+ * current color. A retired or discontinued row steps aside for its brand's
+ * current color and stays available as `retired`. With no current color to
+ * offer (none exists, or the lookup failed), the row keeps leading.
+ */
+export function currentFirstRows<T extends BrandScored & { availability?: string }>(
+  rows: readonly T[],
+  current: readonly T[],
+): { lead: T; retired: T | null }[] {
+  const bySlug = new Map(current.map((m) => [m.brandSlug, m]));
+  return rows.map((row) => {
+    const swap = isPastColor(row) ? bySlug.get(row.brandSlug) : undefined;
+    return swap ? { lead: swap, retired: row } : { lead: row, retired: null };
+  });
+}
+
+/** True for a color the brand has retired or discontinued. */
+export function isPastColor(m: { availability?: string }): boolean {
+  return m.availability != null && m.availability !== "current";
+}
+
 /** Big-three slugs with no entry in `best`. */
 export function missingBigThree(best: readonly BrandScored[]): string[] {
   const present = new Set(best.map((m) => m.brandSlug));
