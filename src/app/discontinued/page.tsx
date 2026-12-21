@@ -329,7 +329,9 @@ export default async function DiscontinuedPage({ searchParams }: { searchParams:
                 <h2 className="font-headline text-3xl font-bold tracking-tight text-on-surface mb-6">What to do if your color was retired</h2>
                 <ol className="space-y-6 text-on-surface-variant leading-relaxed">
                   <li>
-                    <strong className="text-on-surface">1. Search for your color above, or open it from the list below.</strong> Each color has a full detail page showing how the brand still sells it, if it does, and its closest matches from other brands, ranked from nearly identical down to visible difference.
+                    <strong className="text-on-surface">1. Search for your color above, or open it from the list below.</strong> Each color has a full detail page showing how the brand still sells it, if it does, and its closest matches from other brands, ranked from nearly identical down to visible difference. If you already know which brand you want to buy, you can{" "}
+                    <Link href="/match" className="text-primary hover:underline underline-offset-4">match the old color to that brand</Link>{" "}
+                    by name or number.
                   </li>
                   <li>
                     <strong className="text-on-surface">2. Take it to a paint store.</strong> Bring the match, or the original color name and number, to a paint counter. Most stores can mix from a stored formula, or scan a physical sample (an old chip, a lid, a cut-out from the wall) and mix to it.

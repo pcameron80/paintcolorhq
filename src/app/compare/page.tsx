@@ -194,7 +194,7 @@ export default async function ComparePage({ searchParams }: PageProps) {
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-2">Cross-brand matches people search for</h2>
-          <p className="text-on-surface-variant mb-6">Each page puts a well-known color next to its closest color in another brand.</p>
+          <p className="text-on-surface-variant mb-6">Each page puts a well-known color next to its closest color in another brand. For a color that is not listed, <Link href="/match" className="text-primary hover:underline">match it to the brand you want to buy</Link>.</p>
           <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 text-sm">
             {SEARCHED_MATCHES.filter(([path]) => isSitemapMatchPair(path)).map(([path, label]) => (
               <li key={path}>
