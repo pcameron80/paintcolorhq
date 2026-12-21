@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { availabilityLabel } from "@/lib/availability";
+import type { ColorAvailability } from "@/lib/types";
 
 interface ColorCardProps {
   name: string;
@@ -7,6 +9,7 @@ interface ColorCardProps {
   brandSlug: string;
   colorSlug: string;
   colorNumber?: string | null;
+  availability?: ColorAvailability;
 }
 
 export function ColorCard({
@@ -16,7 +19,9 @@ export function ColorCard({
   brandSlug,
   colorSlug,
   colorNumber,
+  availability,
 }: ColorCardProps) {
+  const statusLabel = availabilityLabel(availability);
   return (
     <Link
       href={`/colors/${brandSlug}/${colorSlug}`}
@@ -37,6 +42,7 @@ export function ColorCard({
         <p className="mt-0.5 text-xs text-on-surface-variant">
           {brandName}
           {colorNumber && ` \u00B7 ${colorNumber}`}
+          {statusLabel && ` \u00B7 ${statusLabel}`}
         </p>
         <div className="h-4" />
         <p className="font-mono text-xs text-on-surface-variant">

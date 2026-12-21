@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { LighterDarker } from "@/components/lighter-darker";
 import { ColorCard } from "@/components/color-card";
 import { ComplementaryColors } from "@/components/complementary-colors";
 import { CuratedPalettes } from "@/components/curated-palettes";
@@ -14,7 +15,7 @@ import { SaveToProject } from "@/components/save-to-project";
 import { ShareButton } from "@/components/share-button";
 import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { permanentRedirect } from "next/navigation";
-import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, findClosestColor, getSimilarColorsFromSameBrand, getMoreFromFamily } from "@/lib/queries";
+import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, findClosestColor, getNearbyColorsFromSameBrand, getMoreFromFamily } from "@/lib/queries";
 import { generateColorLede, nearestMatchesPerBrand } from "@/lib/color-description";
 import { buildColorFaq, buildPinDescription, codeForCopy, colorMetadataText, pageUndertone } from "@/lib/color-page-copy";
 import { withManufacturerFamily } from "@/lib/manufacturer-family";
@@ -217,9 +218,9 @@ export default async function ColorPage({ params }: PageProps) {
   const isHeadColor = HEAD_COLOR_PUSH.includes(`${brandSlug}/${colorSlug}`);
   const color = isHeadColor ? rawColor : withManufacturerFamily(rawColor, brandSlug, colorSlug);
 
-  const [matches, similarColors, moreFromFamily] = await Promise.all([
+  const [matches, { similar: similarColors, lighter, darker }, moreFromFamily] = await Promise.all([
     getCrossBrandMatches(color.id),
-    getSimilarColorsFromSameBrand(color),
+    getNearbyColorsFromSameBrand(color),
     getMoreFromFamily({ id: color.id, color_family: color.color_family, brand_id: color.brand_id }),
   ]);
   // Phones: compact match rows and a shorter hero. On mobile, color-page
@@ -735,13 +736,20 @@ export default async function ColorPage({ params }: PageProps) {
         </div>
       </section>
 
+      {/* One step lighter or darker, same brand */}
+      {(lighter || darker) && (
+        <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
+          <LighterDarker color={color} brandSlug={brandSlug} brandName={color.brand.name} lighter={lighter} darker={darker} />
+        </section>
+      )}
+
       {/* Similar Colors */}
       {similarColors.length > 0 && (
         <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
           <h2 className="font-headline text-2xl font-bold text-on-surface tracking-tight">Similar {color.brand.name} Colors</h2>
           <p className="mt-2 text-sm text-on-surface-variant">Other {color.brand.name} colors close to {color.name}.</p>
           <div className={railClass}>
-            {similarColors.map((s) => <div key={s.id} className={railItemClass}><ColorCard name={s.name} hex={s.hex} brandName={color.brand.name} brandSlug={brandSlug} colorSlug={s.slug} colorNumber={s.color_number} /></div>)}
+            {similarColors.map((s) => <div key={s.id} className={railItemClass}><ColorCard name={s.name} hex={s.hex} brandName={color.brand.name} brandSlug={brandSlug} colorSlug={s.slug} colorNumber={s.color_number} availability={s.availability} /></div>)}
           </div>
         </section>
       )}
