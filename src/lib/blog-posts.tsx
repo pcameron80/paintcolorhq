@@ -199,6 +199,106 @@ function PairEquivalentsTable({ rows }: { rows: Array<{ source: string; matches:
   );
 }
 
+interface MostSearchedMatch {
+  name: string;
+  code: string;
+  slug: string;
+  hex: string;
+  deltaE: number;
+}
+
+interface MostSearchedColor {
+  name: string;
+  code: string;
+  slug: string;
+  hex: string;
+  lrv: string;
+  searches: number;
+  benjaminMoore: MostSearchedMatch;
+  behr: MostSearchedMatch;
+}
+
+/**
+ * Search volume: Google Ads US 12-month average (2025-12 to 2026-11) for
+ * "sherwin williams <color name>", via DataForSEO, pulled 2026-12-20 for 150
+ * color names plus a wildcard check. It is search interest, not sales.
+ * Matches: closest current color per brand in cross_brand_matches, same day.
+ */
+export const SW_MOST_SEARCHED: MostSearchedColor[] = [
+  { name: "Alabaster", code: "SW 7008", slug: "alabaster-7008", hex: "#edeae0", lrv: "82.2", searches: 90500, benjaminMoore: { name: "Glacier White", code: "OC-37", slug: "glacier-white-oc-37", hex: "#eceae0", deltaE: 0.49 }, behr: { name: "Arcade White", code: "GR-W08", slug: "arcade-white-gr-w08", hex: "#edebe2", deltaE: 0.6 } },
+  { name: "Accessible Beige", code: "SW 7036", slug: "accessible-beige-7036", hex: "#d1c7b8", lrv: "57.9", searches: 49500, benjaminMoore: { name: "Inukshuk", code: "CC-460", slug: "inukshuk-cc-460", hex: "#cec5b6", deltaE: 0.74 }, behr: { name: "Shoreline Haze", code: "MQ6-31", slug: "shoreline-haze-mq6-31", hex: "#d0c7b8", deltaE: 0.51 } },
+  { name: "Agreeable Gray", code: "SW 7029", slug: "agreeable-gray-7029", hex: "#d1cbc1", lrv: "60.1", searches: 40500, benjaminMoore: { name: "Wish", code: "AF-680", slug: "wish-af-680", hex: "#d0cbc3", deltaE: 0.91 }, behr: { name: "Tranquil Gray", code: "DC-007", slug: "tranquil-gray-dc-007", hex: "#d0cbc0", deltaE: 0.8 } },
+  { name: "Greek Villa", code: "SW 7551", slug: "greek-villa-7551", hex: "#f0ece2", lrv: "84.0", searches: 40500, benjaminMoore: { name: "Dune White", code: "968", slug: "dune-white-968", hex: "#edebe1", deltaE: 1.03 }, behr: { name: "Salt Crystal", code: "QE-25", slug: "salt-crystal-qe-25", hex: "#efebe0", deltaE: 0.5 } },
+  { name: "Iron Ore", code: "SW 7069", slug: "iron-ore-7069", hex: "#434341", lrv: "5.6", searches: 40500, benjaminMoore: { name: "Notre Dame", code: "CSP-570", slug: "notre-dame-csp-570", hex: "#414444", deltaE: 1.97 }, behr: { name: "Black Suede", code: "S-H-790", slug: "black-suede-s-h-790", hex: "#434342", deltaE: 0.65 } },
+  { name: "Sea Salt", code: "SW 6204", slug: "sea-salt-6204", hex: "#cdd2ca", lrv: "63.3", searches: 40500, benjaminMoore: { name: "Gray Cashmere", code: "2138-60", slug: "gray-cashmere-2138-60", hex: "#d0d6ce", deltaE: 1.0 }, behr: { name: "Silver Setting", code: "PWL-89", slug: "silver-setting-pwl-89", hex: "#cacec7", deltaE: 1.13 } },
+  { name: "Natural Linen", code: "SW 9109", slug: "natural-linen-9109", hex: "#dfd3c3", lrv: "66.2", searches: 33100, benjaminMoore: { name: "Dusty Road", code: "1017", slug: "dusty-road-1017", hex: "#dfd1c1", deltaE: 1.02 }, behr: { name: "Parisian Taupe", code: "PWN-42", slug: "parisian-taupe-pwn-42", hex: "#dfd4c4", deltaE: 0.52 } },
+  { name: "Shoji White", code: "SW 7042", slug: "shoji-white-7042", hex: "#e6dfd3", lrv: "74.3", searches: 27100, benjaminMoore: { name: "Etiquette", code: "AF-50", slug: "etiquette-af-50", hex: "#e6e1d6", deltaE: 1.01 }, behr: { name: "Crisp Linen", code: "MQ3-13", slug: "crisp-linen-mq3-13", hex: "#e6dfd2", deltaE: 0.44 } },
+  { name: "Pure White", code: "SW 7005", slug: "pure-white-7005", hex: "#edece6", lrv: "83.7", searches: 22200, benjaminMoore: { name: "Cloud Cover", code: "855", slug: "cloud-cover-855", hex: "#eae9e1", deltaE: 1.17 }, behr: { name: "Melting Icicles", code: "BWC-20", slug: "melting-icicles-bwc-20", hex: "#ecebe4", deltaE: 0.53 } },
+  { name: "Clary Sage", code: "SW 6178", slug: "clary-sage-6178", hex: "#acad97", lrv: "40.9", searches: 18100, benjaminMoore: { name: "Nature Lover", code: "CC-726", slug: "nature-cc-726", hex: "#a6ab93", deltaE: 2.13 }, behr: { name: "Bay Water", code: "S380-4", slug: "bay-water-s380-4", hex: "#aaad94", deltaE: 1.46 } },
+  { name: "Pewter Green", code: "SW 6208", slug: "pewter-green-6208", hex: "#5e6259", lrv: "11.8", searches: 18100, benjaminMoore: { name: "Dark Olive", code: "2140-30", slug: "dark-olive-2140-30", hex: "#626354", deltaE: 3.06 }, behr: { name: "Painted Turtle", code: "710F-6", slug: "painted-turtle-710f-6", hex: "#63675e", deltaE: 1.86 } },
+  { name: "Snowbound", code: "SW 7004", slug: "snowbound-7004", hex: "#edeae5", lrv: "82.5", searches: 18100, benjaminMoore: { name: "Lacey Pearl", code: "2108-70", slug: "lacey-pearl-2108-70", hex: "#e9e6e0", deltaE: 1.01 }, behr: { name: "Chalk", code: "750A-1", slug: "chalk-750a-1", hex: "#edeae5", deltaE: 0 } },
+  { name: "Urbane Bronze", code: "SW 7048", slug: "urbane-bronze-7048", hex: "#54504a", lrv: "8.1", searches: 18100, benjaminMoore: { name: "Dragon's Breath", code: "1547", slug: "dragons-breath-1547", hex: "#56524b", deltaE: 0.88 }, behr: { name: "Black Bean", code: "790D-7", slug: "black-bean-790d-7", hex: "#57544c", deltaE: 1.91 } },
+];
+
+/** 1-based rank by volume; equal volumes share a rank. */
+export function searchRank(colors: { searches: number }[], searches: number): number {
+  return colors.filter((c) => c.searches > searches).length + 1;
+}
+
+// redesign.css sets overflow-wrap: anywhere on article links and table cells,
+// which splits color names mid-word in a table this wide.
+const WHOLE_WORDS = "[overflow-wrap:normal]!";
+
+/** Name over code over closeness, so the three color columns fit the article width. */
+function MostSearchedCell({ brandSlug, color, closeness }: {
+  brandSlug: string;
+  color: { name: string; code: string; slug: string; hex: string };
+  closeness?: string;
+}) {
+  return (
+    <span className={`flex items-start gap-2 ${WHOLE_WORDS}`}>
+      <span className="mt-0.5 h-5 w-5 shrink-0 rounded border border-gray-300" style={{ backgroundColor: color.hex }} aria-hidden="true" />
+      <span>
+        <Link href={`/colors/${brandSlug}/${color.slug}`} data-swatch-hex={color.hex} className={`${PAIR_LINK} ${WHOLE_WORDS}`}>{color.name}</Link>
+        <span className="block whitespace-nowrap text-xs text-gray-500">{color.code}</span>
+        {closeness && <span className="block whitespace-nowrap text-xs text-gray-500">{closeness}</span>}
+      </span>
+    </span>
+  );
+}
+
+function MostSearchedTable({ colors }: { colors: MostSearchedColor[] }) {
+  const th = `py-2 pr-3 font-semibold ${WHOLE_WORDS}`;
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full min-w-[580px] text-sm border-collapse">
+        <thead>
+          <tr className="text-left text-gray-500 border-b border-gray-200">
+            <th className={th}>Rank</th>
+            <th className={th}>Sherwin-Williams</th>
+            <th className={th}>Searches a month</th>
+            <th className={th}>LRV</th>
+            <th className={th}>Closest Benjamin Moore</th>
+            <th className={th}>Closest Behr</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-800">
+          {colors.map((c) => (
+            <tr key={c.slug} className="border-b border-gray-100 align-top">
+              <td className="py-2 pr-3">{searchRank(colors, c.searches)}</td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="sherwin-williams" color={c} /></td>
+              <td className="py-2 pr-3 whitespace-nowrap">{c.searches.toLocaleString("en-US")}</td>
+              <td className="py-2 pr-3 whitespace-nowrap">{c.lrv}</td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="benjamin-moore" color={c.benjaminMoore} closeness={closenessLabel(c.benjaminMoore.deltaE)} /></td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="behr" color={c.behr} closeness={closenessLabel(c.behr.deltaE)} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const PAIR_LINK = "text-brand-blue hover:underline";
 
 /* ------------------------------------------------------------------ */
@@ -3141,7 +3241,7 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Closeness in color is not closeness in lightness. Simply White (89.5) and High Reflective White (92.6) rate nearly identical, yet the Sherwin-Williams color is 3.1 LRV points brighter. Cloud Cover (80.3) is 3.4 points darker than Pure White (83.7), and Glacier White (80.2) is 2.0 points darker than Alabaster (82.2). On a cabinet face those differences are small, but they show when the substitute sits beside an untouched countertop. Every color page lists its closest equivalents in other brands, so the same lookup works for any cabinet color not on this list.
+          Closeness in color is not closeness in lightness. Simply White (89.5) and High Reflective White (92.6) rate nearly identical, yet the Sherwin-Williams color is 3.1 LRV points brighter. Cloud Cover (80.3) is 3.4 points darker than Pure White (83.7), and Glacier White (80.2) is 2.0 points darker than Alabaster (82.2). On a cabinet face those differences are small, but they show when the substitute sits beside an untouched countertop. Every color page lists its closest equivalents in other brands, so the same lookup works for any cabinet color not on this list. If you have already chosen the enamel, <Link href="/match" className="text-brand-blue hover:underline">match your cabinet color to that brand</Link> first and sample the result.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a cabinet color before you paint</h2>
@@ -4317,7 +4417,7 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          In this table the Farrow &amp; Ball column is where pairs most often fall to very similar rather than nearly identical, so those are the ones most worth sampling. Our <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link> shows any two of these side by side with both LRVs. Each color page also lists the closest match in every other brand.
+          In this table the Farrow &amp; Ball column is where pairs most often fall to very similar rather than nearly identical, so those are the ones most worth sampling. Our <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link> shows any two of these side by side with both LRVs. Each color page also lists the closest match in every other brand. For a bedroom color that is not in the table, <Link href="/match" className="text-brand-blue hover:underline">choose its brand and the brand your store sells</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">More bedroom picks by brand and mood</h2>
@@ -4599,7 +4699,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The same accents in other brands</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          If you want one of these accents in a brand you already use, the closest matches in our database are below. These are digital matches. Confirm any substitute with a physical sample before you buy.
+          If you want one of these accents in a brand you already use, the closest matches in our database are below. For an accent we did not cover, use the <Link href="/match" className="text-brand-blue hover:underline">paint color match lookup</Link>. These are digital matches. Confirm any substitute with a physical sample before you buy.
         </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm border-collapse">
@@ -5422,7 +5522,7 @@ const blogPosts: BlogPost[] = [
           </table>
         </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Some of these hold up across brands better than others. Hale Navy and Urbane Bronze have nearly identical matches in every brand listed, so you can buy either wherever is convenient. Heritage Red is the hardest to substitute: its closest Sherwin-Williams and Behr colors are a visible difference away, and the nearest stand-in is Valspar Quite Red, rated very similar. If you want that exact red, buy it from Benjamin Moore. Every color page has the full list of matches across all brands.
+          Some of these hold up across brands better than others. Hale Navy and Urbane Bronze have nearly identical matches in every brand listed, so you can buy either wherever is convenient. Heritage Red is the hardest to substitute: its closest Sherwin-Williams and Behr colors are a visible difference away, and the nearest stand-in is Valspar Quite Red, rated very similar. If you want that exact red, buy it from Benjamin Moore. Every color page has the full list of matches across all brands, and you can <Link href="/match" className="text-brand-blue hover:underline">look up a door color in the brand you plan to buy</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">What each color family pairs with</h2>
@@ -6979,6 +7079,8 @@ const blogPosts: BlogPost[] = [
           Treat the map above as a shortlist tool: pick the warmth-and-lightness neighborhood
           your room needs, take the two or three names that live there, and{" "}
           <Link href="/compare" className="text-brand-blue hover:underline">compare them side by side</Link>.
+          If a finalist comes from a brand you cannot buy nearby,{" "}
+          <Link href="/match" className="text-brand-blue hover:underline">find the closest white in another brand</Link>.
           Then order physical samples of the finalists and look at them on your wall morning and
           evening: whites shift with window direction and bulb temperature more than any other
           color family. Our guide to{" "}
@@ -7230,7 +7332,8 @@ const blogPosts: BlogPost[] = [
           You are less locked in than the sample-card racks suggest. If you love a color but
           prefer another brand&apos;s price, availability, or a specific product line, there is
           roughly a 70% chance a nearly identical version exists. Every color page on this site
-          lists them, and the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>{" "}
+          lists them, <Link href="/match" className="text-brand-blue hover:underline">a match search by brand</Link> narrows
+          the list to the one you want to buy, and the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link>{" "}
           shows any two candidates side by side. The one thing the math cannot standardize is the
           paint itself: formulas, sheens, and coverage differ between brands even when the color
           target is the same, so confirm the winner with a physical sample on your own wall before
@@ -9169,7 +9272,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-sherwin-williams-paint-colors",
     title: "The Best Sherwin-Williams Paint Colors for Every Room (2027)",
     date: "2026-06-13",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-20",
     author: "Philip Cameron",
     excerpt:
       "The best Sherwin-Williams paint colors (whites, greiges, grays, a navy, and blacks), each with its LRV and its closest match in the brand you can buy.",
@@ -9180,12 +9283,12 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the most popular Sherwin-Williams paint color?",
         answer:
-          "Agreeable Gray (SW 7029) is our pick for most homes: a warm greige at LRV 60 that reads neutral across almost any lighting. For a white, start with Alabaster (SW 7008); for a true gray, Repose Gray (SW 7015).",
+          "By search interest, Alabaster (SW 7008). It averaged about 90,500 US Google searches a month from December 2025 through November 2026, ahead of Accessible Beige (SW 7036) at 49,500. Agreeable Gray, Greek Villa, Iron Ore and Sea Salt tie for third at 40,500 each. That counts searches, not gallons sold. We found no Sherwin-Williams sales figures by color.",
       },
       {
         question: "What is the Behr or Benjamin Moore equivalent of Agreeable Gray?",
         answer:
-          "The closest Behr equivalent to Sherwin-Williams Agreeable Gray is Toasty Gray (N320-2): a nearly identical match on the wall. The closest Benjamin Moore equivalent is Wish (AF-680). Both land within a barely-perceptible difference of Agreeable Gray's #D1CBC1, so if you love the color but don't shop at a Sherwin-Williams store, either gets you the same look.",
+          "The closest Behr color to Sherwin-Williams Agreeable Gray is Tranquil Gray (DC-007), and the closest Benjamin Moore color is Wish (AF-680). Both rate nearly identical to Agreeable Gray in our data. These are digital matches, so confirm with a physical sample before you buy.",
       },
       {
         question: "Where do you buy Sherwin-Williams paint?",
@@ -9202,7 +9305,19 @@ const blogPosts: BlogPost[] = [
       <>
         <p className="text-lg leading-relaxed text-gray-800">
           The best Sherwin-Williams paint color for most homes is{" "}
-          <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60), a warm greige that holds steady across north light, south light, and lamplight without turning purple, green, or pink. This guide does something a paint-chip rack can&apos;t: it pairs each of these 14 colors with its closest match in the brand you actually buy at, whether that&apos;s Behr at Home Depot, Valspar at Lowe&apos;s, or Benjamin Moore at an independent dealer. Every LRV and every cross-brand match below comes straight from our color database.
+          <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60), a warm greige that holds steady across north light, south light, and lamplight without turning purple, green, or pink. This guide does something a paint-chip rack can&apos;t: it pairs each of our 14 picks with its closest match in the brand you actually buy at, whether that&apos;s Behr at Home Depot, Valspar at Lowe&apos;s, or Benjamin Moore at an independent dealer. Every LRV and every cross-brand match below comes straight from our color database.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The most searched Sherwin-Williams colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Alabaster is the most searched Sherwin-Williams color in the US, at about 90,500 Google searches a month. Accessible Beige is second at 49,500, and four colors tie for third at 40,500: Agreeable Gray, Greek Villa, Iron Ore and Sea Salt. The table ranks the 13 colors with more than 18,000 searches a month, each with its LRV and its closest Benjamin Moore and Behr color.
+        </p>
+        <MostSearchedTable colors={SW_MOST_SEARCHED} />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The matches are digital, so confirm any of them with a physical sample before you buy. Test Clary Sage and Pewter Green most carefully if you are switching to Benjamin Moore: they are the only two in the table whose closest color there is very similar rather than nearly identical.
+        </p>
+        <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+          This ranking measures search interest, not sales, and covers the 150 Sherwin-Williams color names we checked. We found no Sherwin-Williams sales figures by color. Each number is the average monthly US volume for &quot;Sherwin Williams&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 20, 2026. Google groups volumes into bands, which is why some colors tie. City Loft, Drift of Mist, Evergreen Fog and Repose Gray fall just below the cutoff at 14,800 each.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before You Buy: Lines &amp; Where to Find Sherwin-Williams</h2>
@@ -9212,7 +9327,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDEAE0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82) is the warm white that made the category: soft, creamy, and forgiving on trim and whole rooms alike. Its nearly identical Benjamin Moore match is Dune White (CC-70), with Behr Salt Crystal a close second. For a cleaner, brighter white, <Swatch hex="#EEEFEA" name="Extra White" brand="Sherwin-Williams" href="/colors/sherwin-williams/extra-white-7006" /> (SW 7006, LRV 86) reads crisp and slightly cool: its closest match is Benjamin Moore White Christmas.
+          <Swatch hex="#EDEAE0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82) is the warm white that made the category: soft, creamy, and forgiving on trim and whole rooms alike. Its closest Benjamin Moore color is Glacier White (OC-37) and its closest Behr color is Arcade White (GR-W08), both nearly identical. For a cleaner, brighter white, <Swatch hex="#EEEFEA" name="Extra White" brand="Sherwin-Williams" href="/colors/sherwin-williams/extra-white-7006" /> (SW 7006, LRV 86) reads crisp and slightly cool: its closest match is Benjamin Moore White Christmas.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> (SW 7005, LRV 84) is the no-fuss trim white designers default to: it matches PPG Commercial White almost exactly and sits a hair from Dunn-Edwards Frostbite. <Swatch hex="#EDEAE5" name="Snowbound" brand="Sherwin-Williams" href="/colors/sherwin-williams/snowbound-7004" /> (SW 7004, LRV 83) is the slightly greige-leaning white for homes that want warmth without cream; PPG Silver Feather is its closest twin. And <Swatch hex="#F0ECE2" name="Greek Villa" brand="Sherwin-Williams" href="/colors/sherwin-williams/greek-villa-7551" /> (SW 7551, LRV 84) is the warmest of the set: its Dutch Boy match Child of Heaven and Valspar Dove White are both nearly identical. Browse more in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
@@ -9221,7 +9336,7 @@ const blogPosts: BlogPost[] = [
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Greiges</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Agreeable Gray (SW 7029, LRV 60) leads here too: its Behr equivalent is{" "}
-          <Link href="/match/sherwin-williams/agreeable-gray-7029-to-behr" className="text-brand-blue hover:underline">Toasty Gray</Link>, its Benjamin Moore equivalent{" "}
+          <Link href="/match/sherwin-williams/agreeable-gray-7029-to-behr" className="text-brand-blue hover:underline">Tranquil Gray</Link>, its Benjamin Moore equivalent{" "}
           <Link href="/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore" className="text-brand-blue hover:underline">Wish</Link>, and its Valspar match Heritage Gray is a nearly identical hex match at Lowe&apos;s prices. Half a step beige-r, <Swatch hex="#D1C7B8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (SW 7036, LRV 58) is the greige for warmer rooms: Behr Shoreline Haze and PPG Synchronicity are nearly identical. <Swatch hex="#CEC6BB" name="Worldly Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/worldly-gray-7043" /> (SW 7043, LRV 57) splits the difference between the two, matching Behr Wheat Bread almost exactly.
         </p>
 
@@ -9248,7 +9363,7 @@ const blogPosts: BlogPost[] = [
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Finding Your Sherwin-Williams Color in Another Brand</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Every color above carries its closest equivalents in 12 other brands, scored by how similar they actually look rather than by name. If you found the SW shade you want but buy paint somewhere else, drop both colors into the{" "}
-          <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link> to see the difference in plain language, or start from a photo with the{" "}
+          <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link> to see the difference in plain language, <Link href="/match" className="text-brand-blue hover:underline">look up a Sherwin-Williams color in another brand</Link> by name or number, or start from a photo with the{" "}
           <Link href="/tools/color-identifier" className="text-brand-blue hover:underline">photo color identifier</Link>. For the full catalog, the{" "}
           <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams color chart</Link> lists every shade with its hex, LRV, and cross-brand matches, and if you&apos;re weighing the two big names against each other, our{" "}
           <Link href="/blog/sherwin-williams-vs-benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams vs Benjamin Moore</Link> breakdown is the place to start.
@@ -10228,7 +10343,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Finding Your Own Matches</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Don&apos;t see your color here? Every color page on Paint Color HQ shows the <strong>closest matches from every other brand</strong> automatically. Just search for your Benjamin Moore color in our <Link href="/search" className="text-brand-blue hover:underline">color search</Link> and scroll to the cross-brand matches section. For a systematic view of all 50 closest SW alternatives, see the full <Link href="/match/benjamin-moore/to/sherwin-williams" className="text-brand-blue hover:underline">Benjamin Moore to Sherwin-Williams conversion chart</Link>. You can also use our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> to preview any match on your walls before committing. For a detailed comparison of the brands themselves, read our <Link href="/blog/sherwin-williams-vs-benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams vs Benjamin Moore</Link> breakdown.
+          Don&apos;t see your color here? Every color page on Paint Color HQ shows the <strong>closest matches from every other brand</strong> automatically. Just search for your Benjamin Moore color in our <Link href="/search" className="text-brand-blue hover:underline">color search</Link> and scroll to the cross-brand matches section. For a systematic view of all 50 closest SW alternatives, see the full <Link href="/match/benjamin-moore/to/sherwin-williams" className="text-brand-blue hover:underline">Benjamin Moore to Sherwin-Williams conversion chart</Link>. Buying Behr, Valspar or PPG instead? <Link href="/match" className="text-brand-blue hover:underline">Pick a different target brand</Link> and search the same Benjamin Moore color. You can also use our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> to preview any match on your walls before committing. For a detailed comparison of the brands themselves, read our <Link href="/blog/sherwin-williams-vs-benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams vs Benjamin Moore</Link> breakdown.
         </p>
       </>
     ),
@@ -10687,7 +10802,7 @@ const blogPosts: BlogPost[] = [
           <strong>Warm white:</strong> <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> vs. <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" /> vs. <Swatch hex="#E9E6E1" name="Cameo White" brand="Behr" href="/colors/behr/cameo-white-mq3-32" />: all warm whites that avoid looking sterile. See our <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link> for more options.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Use our <Link href="/compare" className="text-brand-blue hover:underline">color compare tool</Link> to see how close any two colors are, and read our <Link href="/blog/sherwin-williams-vs-benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams vs Benjamin Moore deep dive</Link> for a more detailed head-to-head. For a systematic view of the closest matches across each pair, see the <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">SW to BM</Link>, <Link href="/match/sherwin-williams/to/behr" className="text-brand-blue hover:underline">SW to Behr</Link>, and <Link href="/match/benjamin-moore/to/behr" className="text-brand-blue hover:underline">BM to Behr</Link> conversion charts.
+          Use our <Link href="/compare" className="text-brand-blue hover:underline">color compare tool</Link> to see how close any two colors are, and read our <Link href="/blog/sherwin-williams-vs-benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams vs Benjamin Moore deep dive</Link> for a more detailed head-to-head. For a systematic view of the closest matches across each pair, see the <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">SW to BM</Link>, <Link href="/match/sherwin-williams/to/behr" className="text-brand-blue hover:underline">SW to Behr</Link>, and <Link href="/match/benjamin-moore/to/behr" className="text-brand-blue hover:underline">BM to Behr</Link> conversion charts. Those charts list 50 pairs each, so for any other color, <Link href="/match" className="text-brand-blue hover:underline">search for its equivalent by brand</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Paint Quality</h2>
@@ -11115,7 +11230,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Start Matching Colors Now</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Cross-brand paint color matching is a solved problem. Paint Color HQ&apos;s 26,000+ color database spans 13 brands (Sherwin-Williams, Benjamin Moore, Behr, Valspar, PPG, Dunn-Edwards, and Farrow &amp; Ball among them) and uses the CIEDE2000 formula (the same perceptual color-difference standard used by the International Commission on Illumination) to calculate every match. Start by searching for your color in our <Link href="/search" className="text-brand-blue hover:underline">color search</Link>, or use the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link> to evaluate any two colors side by side. If you&apos;re starting from a photo, try the <Link href="/tools/color-identifier" className="text-brand-blue hover:underline">color identifier</Link>, and use the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to figure out how much paint you&apos;ll need once you&apos;ve found your match.
+          Cross-brand paint color matching is a solved problem. Paint Color HQ&apos;s 26,000+ color database spans 13 brands (Sherwin-Williams, Benjamin Moore, Behr, Valspar, PPG, Dunn-Edwards, and Farrow &amp; Ball among them) and uses the CIEDE2000 formula (the same perceptual color-difference standard used by the International Commission on Illumination) to calculate every match. Start by searching for your color in our <Link href="/search" className="text-brand-blue hover:underline">color search</Link>, or use the <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link> to evaluate any two colors side by side. If you already know which brand you will buy, the <Link href="/match" className="text-brand-blue hover:underline">cross-brand color match finder</Link> goes straight to the closest colors in that brand. If you&apos;re starting from a photo, try the <Link href="/tools/color-identifier" className="text-brand-blue hover:underline">color identifier</Link>, and use the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to figure out how much paint you&apos;ll need once you&apos;ve found your match.
         </p>
       </>
     ),
@@ -13568,7 +13683,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Color Matching Question</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Can you take a BM color to an SW store (or vice versa)? Yes: both stores can spectrophotometer-match any physical chip. But a custom-matched color isn&apos;t the same as a formulated color. For the best result, find the brand&apos;s closest existing color using our <Link href="/search" className="text-brand-blue hover:underline">cross-brand search</Link>, then sample both the original and the match. For a curated view, browse the full <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">SW to BM conversion chart</Link> or the reverse <Link href="/match/benjamin-moore/to/sherwin-williams" className="text-brand-blue hover:underline">BM to SW chart</Link>: both show the 50 closest cross-brand matches ranked by Delta E.
+          Can you take a BM color to an SW store (or vice versa)? Yes: both stores can spectrophotometer-match any physical chip. But a custom-matched color isn&apos;t the same as a formulated color. For the best result, find the brand&apos;s closest existing color using our <Link href="/search" className="text-brand-blue hover:underline">cross-brand search</Link> or the <Link href="/match" className="text-brand-blue hover:underline">SW and BM color match lookup</Link>, which takes a color name or number, then sample both the original and the match. For a curated view, browse the full <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">SW to BM conversion chart</Link> or the reverse <Link href="/match/benjamin-moore/to/sherwin-williams" className="text-brand-blue hover:underline">BM to SW chart</Link>: both show the 50 closest cross-brand matches ranked by Delta E.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Who Should Choose SW</h2>

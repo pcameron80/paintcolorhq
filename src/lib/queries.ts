@@ -1,5 +1,5 @@
 import { NARROW_BOX, WIDE_BOX, labBounds, needsWiderPool, pickLighterDarker, pickSimilar, type LabBox } from "./nearby-colors";
-import { NEARLY_IDENTICAL_MAX } from "./closeness";
+import { NEARLY_IDENTICAL_MAX, closenessTier, type ClosenessTier } from "./closeness";
 import { isColorIndexable } from "./indexing";
 import { colorNumberCandidates, colorNumberQueryValues, pickColorNumberMatch, type ColorNumberRow } from "./color-number";
 import { findColorMatches } from "./color-match";
@@ -783,6 +783,11 @@ export interface BrandPairChart {
   // nearly identical. A current color past rank 5 could still qualify, so
   // closeCount is then a floor.
   closeCountExact: boolean;
+  // Current source colors in the brand, and how many of them have their
+  // closest current target in each closeness tier. The tiers can add up to
+  // less than sourceCount: a source with no current target counts in none.
+  sourceCount: number;
+  tierCounts: Record<ClosenessTier, number>;
 }
 
 function brandPairError(what: string, error: { message: string }, status: number): Error {
@@ -816,7 +821,7 @@ export async function getBrandPairChart(
   const sources = await getCurrentColors(sourceBrandId);
   const sourceName = new Map(sources.map((c) => [c.id, c.name]));
   const pairs: { sourceId: string; matchId: string; deltaE: number }[] = [];
-  let closeCount = 0;
+  const tierCounts: Record<ClosenessTier, number> = { "nearly-identical": 0, "very-similar": 0, "visible-difference": 0 };
   let closeCountExact = true;
 
   for (let i = 0; i < sources.length; i += BRAND_PAIR_BATCH) {
@@ -852,7 +857,7 @@ export async function getBrandPairChart(
       if (best) {
         const deltaE = Number(best.delta_e_score);
         pairs.push({ sourceId, matchId: best.match_color_id, deltaE });
-        if (deltaE < NEARLY_IDENTICAL_MAX) closeCount++;
+        tierCounts[closenessTier(deltaE)]++;
       } else if (list.every((row) => Number(row.delta_e_score) < NEARLY_IDENTICAL_MAX)) {
         closeCountExact = false;
       }
@@ -867,7 +872,8 @@ export async function getBrandPairChart(
     a.sourceId.localeCompare(b.sourceId)
   );
   const top = pairs.slice(0, limit);
-  if (top.length === 0) return { matches: [], closeCount, closeCountExact };
+  const counts = { closeCount: tierCounts["nearly-identical"], closeCountExact, sourceCount: sources.length, tierCounts };
+  if (top.length === 0) return { matches: [], ...counts };
 
   // Full color rows only for the pairs on the chart: at most 2 x limit ids.
   const ids = [...new Set(top.flatMap((p) => [p.sourceId, p.matchId]))];
@@ -885,7 +891,7 @@ export async function getBrandPairChart(
     }
     return { source, match, deltaE: p.deltaE };
   });
-  return { matches, closeCount, closeCountExact };
+  return { matches, ...counts };
 }
 
 // Keyset pagination avoids overlapping ranges; shared eligibility preserves
