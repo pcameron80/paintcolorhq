@@ -9,6 +9,7 @@
 import mostViewedData from "@/generated/brand-most-viewed.json";
 import { COLOR_OF_THE_YEAR, type ColorOfTheYearPick } from "./color-of-the-year";
 import { isColorIndexable } from "./indexing";
+import type { ColorAvailability } from "./types";
 
 export const MOST_VIEWED_MIN = 12;
 export const MOST_VIEWED_MAX = 24;
@@ -84,11 +85,13 @@ interface ResolvedColor {
   lrv: number | string | null;
   undertone: string | null;
   color_family: string | null;
+  availability?: ColorAvailability;
 }
 
 /**
- * Keep candidates in rank order, drop any that no longer resolve or whose page
- * is noindex (variants, code-only names), cap at MOST_VIEWED_MAX. Fewer than
+ * Keep candidates in rank order, drop any that no longer resolve, are retired
+ * or discontinued, or whose page is noindex (variants, code-only names), cap at
+ * MOST_VIEWED_MAX. The next most viewed candidates fill the gaps. Fewer than
  * MOST_VIEWED_MIN survivors means no section rather than a short list.
  */
 export function pickMostViewed<T extends ResolvedColor>(candidates: string[], resolved: T[]): T[] {
@@ -96,7 +99,7 @@ export function pickMostViewed<T extends ResolvedColor>(candidates: string[], re
   const kept: T[] = [];
   for (const slug of candidates) {
     const c = bySlug.get(slug);
-    if (c && isColorIndexable(c)) kept.push(c);
+    if (c && (c.availability ?? "current") === "current" && isColorIndexable(c)) kept.push(c);
     if (kept.length === MOST_VIEWED_MAX) break;
   }
   return kept.length >= MOST_VIEWED_MIN ? kept : [];
