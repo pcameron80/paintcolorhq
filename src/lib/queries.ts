@@ -356,6 +356,8 @@ async function nearestAsResults(hex: string, brandSlug: string | null, limit: nu
         slug: m.colorSlug,
         hex: m.hex,
         color_number: m.colorNumber,
+        // Set only for retired and discontinued colors; missing means unknown.
+        availability: m.availability,
         brand: { id: "", name: m.brandName, slug: m.brandSlug },
       }) as unknown as ColorWithBrand,
   );
@@ -374,14 +376,14 @@ async function undertoneSearch(text: string, limit: number): Promise<ColorWithBr
     if (!colorPart) continue;
     const { data, error } = await supabase
       .from("colors")
-      .select(COLOR_CARD_FIELDS_WITH_BRAND)
+      .select(SEARCH_FIELDS)
       .in("undertone", labels)
       .eq("color_family", colorPart)
       .limit(limit);
     if (!error && data && data.length > 0) return data as unknown as ColorWithBrand[];
     const { data: nameData, error: nameError } = await supabase
       .from("colors")
-      .select(COLOR_CARD_FIELDS_WITH_BRAND)
+      .select(SEARCH_FIELDS)
       .in("undertone", labels)
       .ilike("name", `%${colorPart.replace(/\bgr[ae]y/g, "gr_y")}%`)
       .limit(limit);

@@ -17,6 +17,17 @@ test("an exact current name beats a partial retired one", () => {
   assert.deepEqual(names(r), ["sw/Repose Gray", "behr/Repose Gray Light"]);
 });
 
+test("the brand in the query does not stop a name being exact", () => {
+  const r = orderDiscontinuedResults([color("Repose Gray Light", "sw", "retired"), color("Repose Gray", "sw", "current")], "sherwin williams repose gray");
+  assert.deepEqual(names(r), ["sw/Repose Gray", "sw/Repose Gray Light"]);
+});
+
+test("a color number keeps the exact code first, whatever its status", () => {
+  const rows = [color("Alabaster", "sw", "current"), color("Partial A", "behr", "retired"), color("Partial B", "behr", "retired")];
+  assert.deepEqual(orderDiscontinuedResults(rows, "7008", "behr"), rows);
+  assert.deepEqual(orderDiscontinuedResults(rows, "SW 7008"), rows);
+});
+
 test("the browsed brand breaks ties, and other ties keep the search order", () => {
   const rows = [color("Clay A", "sw", "retired"), color("Clay B", "behr", "retired"), color("Clay C", "sw", "retired")];
   assert.deepEqual(names(orderDiscontinuedResults(rows, "clay", "behr")), ["behr/Clay B", "sw/Clay A", "sw/Clay C"]);
