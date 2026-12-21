@@ -100,7 +100,6 @@ export function DiscontinuedSearch({ brandSlug }: { brandSlug?: string }) {
                   data-swatch-source="discontinued_search"
                   data-swatch-name={color.name}
                   data-swatch-hex={color.hex}
-                  data-swatch-code={color.color_number ?? undefined}
                   className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-container-low"
                 >
                   <span
