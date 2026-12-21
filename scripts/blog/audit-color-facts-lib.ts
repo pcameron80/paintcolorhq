@@ -53,6 +53,8 @@ export interface AuditColor {
   hex: string;
   lrv: number | null;
   archived: boolean;
+  /** Discontinued by the maker. The site only offers current colors as matches. */
+  retired?: boolean;
   lab: Lab;
   /** null when the importer never computed one; undefined when not loaded (fixtures). */
   undertone?: string | null;
@@ -195,13 +197,13 @@ export class Catalog {
     return cands.reduce((best, c) => (this.de(subject, c) < this.de(subject, best) ? c : best));
   }
 
-  /** Nearest non-archived color in `brand` to `subject`, excluding the subject itself. */
+  /** Nearest color a reader can still buy in `brand`: current, and seen in the last palette scan. */
   best(subject: AuditColor, brand: string): { color: AuditColor; deltaE: number } | null {
     const key = `${subject.id}|${brand}`;
     if (this.bestCache.has(key)) return this.bestCache.get(key)!;
     let out: { color: AuditColor; deltaE: number } | null = null;
     for (const c of this.byBrand.get(brand) ?? []) {
-      if (c.archived || c.id === subject.id) continue;
+      if (c.archived || c.retired || this.notLive(c) || c.id === subject.id) continue;
       const d = this.de(subject, c);
       if (!out || d < out.deltaE) out = { color: c, deltaE: d };
     }
@@ -446,7 +448,8 @@ export function resolveListItem(pre: string, inner: string, cat: Catalog): Audit
 export interface AuditOptions {
   /** Color ids changed in a recent correction; references get an info finding for human review. */
   changedIds?: Set<string>;
-  /** Max ΔE a named match may sit above the brand's nearest before a "closest" claim is flagged. */
+  /** Max ΔE a named match may sit above the brand's nearest before a "closest" claim is flagged
+   *  (default 0.1, a tie to the eye; at 1.0 a claim could go stale by several ranks unnoticed). */
   closestSlack?: number;
 }
 
@@ -458,7 +461,7 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
   const lineOf = (o: number) => lineAt(starts, o);
   const add = (offset: number, severity: Severity, kind: FindingKind, message: string) =>
     findings.push({ file, line: lineOf(offset), severity, kind, message });
-  const slack = opts.closestSlack ?? 1;
+  const slack = opts.closestSlack ?? 0.1;
 
   // 1. Every Swatch hex and every /colors/ href, file-wide.
   const swatchRe = /<Swatch\b[^>]*>/g;
@@ -489,6 +492,7 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
     return " ".repeat(s.length);
   });
   const tableHeads = new Map<number, string[][]>(); // row start → per-column brand slugs
+  const closestCols = new Map<string[][], boolean[]>(); // columns headed "Closest <brand>"
   const headRe = /<thead\b[\s\S]*?<\/thead>[\s\S]*?<\/table>/g;
   while ((m = headRe.exec(text))) {
     const ths = [...m[0].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((t) => decode(t[1]));
@@ -498,6 +502,7 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
         .map(([slug]) => slug),
     );
     tableHeads.set(m.index, cols);
+    closestCols.set(cols, ths.map((t, i) => cols[i].length === 1 && CLOSEST.test(t.replace(/<[^>]+>/g, ""))));
   }
   const headFor = (off: number) => {
     let best: string[][] | undefined;
@@ -523,6 +528,16 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
     lastB = m.index + m[0].length;
   }
   blocks.push({ raw: masked.slice(lastB), start: lastB });
+
+  /** A color named as `subject`'s closest in its brand: still sold, and still the nearest one. */
+  const checkClosest = (offset: number, subject: AuditColor, named: AuditColor) => {
+    const best = cat.best(subject, named.brandSlug);
+    if (!best || best.color.id === named.id) return;
+    const d = cat.de(subject, named);
+    const nearest = `the nearest ${named.brandName} is ${best.color.name} ${best.color.code} at ${best.deltaE.toFixed(2)}`;
+    if (named.retired) add(offset, "warn", "not-closest", `${label(named)} is retired; ${nearest} from ${label(subject)}`);
+    else if (d - best.deltaE > slack) add(offset, "warn", "not-closest", `${label(named)} is ΔE ${d.toFixed(2)} from ${label(subject)}; ${nearest}`);
+  };
 
   const checkUnit = (u: Unit, carried: AuditColor | undefined, cell?: { brands: string[]; subject?: AuditColor }) => {
     const { plain, items } = flatten(u.raw, cat);
@@ -656,12 +671,7 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
       else if (!printed && LOOSE_CLOSE.test(plain) && actual === "Visible difference")
         add(u.start, "warn", "closeness-label",
           `${label(it.color)} vs ${label(subject)}: described as close, ΔE ${d.toFixed(2)} is a visible difference`);
-      if (claimsClosest && it.color.brandSlug !== subject.brandSlug) {
-        const best = cat.best(subject, it.color.brandSlug);
-        if (best && best.color.id !== it.color.id && d - best.deltaE > slack)
-          add(u.start, "warn", "not-closest",
-            `${label(it.color)} is ΔE ${d.toFixed(2)} from ${label(subject)}; the nearest ${it.color.brandName} is ${best.color.name} ${best.color.code} at ${best.deltaE.toFixed(2)}`);
-      }
+      if (claimsClosest && it.color.brandSlug !== subject.brandSlug) checkClosest(u.start, subject, it.color);
       if (opts.changedIds?.has(it.color.id))
         add(u.start, "info", "changed-color", `Mentions ${label(it.color)}, whose swatch changed; check descriptive copy`);
     });
@@ -679,6 +689,11 @@ export function auditText(file: string, text: string, cat: Catalog, opts: AuditO
     cells.forEach((c, i) => {
       const start = r.start + c.index! + c[0].indexOf(c[1]);
       const raw = c[1];
+      if (first && closestCols.get(cols)?.[i]) {
+        const name = decode(raw.replace(/<[^>]+>/g, "")).replace(/\([^)]*\)/g, "").trim();
+        const named = flatten(raw, cat).items[0]?.color ?? cat.resolve(cols[i], name, first);
+        if (named && named.brandSlug === cols[i][0] && named.brandSlug !== first.brandSlug) checkClosest(start, first, named);
+      }
       // plain "Name (label)" cells: resolve the name in the column's brands
       const pm = decode(raw.replace(/<[^>]+>/g, "")).match(/^\s*([A-Z][^()<]{1,40}?)\s*\((nearly identical|very similar|visible difference)\)/i);
       if (pm && !/<(Link|Swatch)\b/.test(raw) && first) {

@@ -56,11 +56,11 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         Agreeable for a warmer, cozier one.
       </p>
       <p>
-        Watch the purple. In low or north light, Repose Gray&apos;s violet undertone can show, especially
-        next to colors with a green base, so sample it on the actual wall before committing a whole
-        floor. It pairs cleanly with both cool and warm whites, which is part of why it&apos;s such a safe
-        whole-house pick. The closest cross-brand matches are Benjamin Moore Apparition and PPG
-        Swirling Smoke, both nearly identical on the wall.
+        Watch the purple. In low or north light, Repose Gray&apos;s violet undertone can show,
+        especially next to colors with a green base, so sample it on the actual wall before
+        committing a whole floor. It pairs cleanly with both cool and warm whites, which is part of
+        why it&apos;s such a safe whole-house pick. Behr Gratifying Gray, Benjamin Moore Apparition
+        and PPG Swirling Smoke are all nearly identical digital matches.
       </p>
       <p>Side by side: <Link href="/blog/agreeable-gray-vs-repose-gray" className="text-primary underline">Agreeable Gray vs Repose Gray</Link>.</p>
     </>
@@ -86,10 +86,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         would feel clinical.
       </p>
       <p>
-        In very warm afternoon light it can push toward tan, so if you want it to stay neutral, keep the
-        trim a clean white and avoid pairing it with strongly yellow woods. It anchors a warm,
-        earthy palette beautifully, terracotta, olive, aged brass. The nearest matches in other
-        brands are Behr Shoreline Haze and PPG Synchronicity, both nearly identical.
+        In very warm afternoon light it can push toward tan, so if you want it to stay neutral, keep
+        the trim a clean white and avoid pairing it with strongly yellow woods. It anchors a warm,
+        earthy palette beautifully, terracotta, olive, aged brass. Behr Shoreline Haze and PPG
+        Synchronicity are both nearly identical digital matches.
       </p>
       <p>Side by side: <Link href="/blog/agreeable-gray-vs-accessible-beige" className="text-primary underline">Agreeable Gray vs Accessible Beige</Link>.</p>
     </>
@@ -186,10 +186,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         black-blue and not a bright royal, which is what keeps it timeless rather than trendy.
       </p>
       <p>
-        Like any very dark color it eats light, so it&apos;s best where there&apos;s daylight to give it depth,
-        or used deliberately for drama on cabinetry and built-ins. It looks expensive with brass,
-        natural wood, and warm whites; against a stark white it can feel a bit harsh. The closest
-        cross-brand equivalent is Benjamin Moore North Sea, nearly identical, so the look crosses the
+        Like any very dark color it eats light, so it&apos;s best where there&apos;s daylight to
+        give it depth, or used deliberately for drama on cabinetry and built-ins. It looks expensive
+        with brass, natural wood, and warm whites; against a stark white it can feel a bit harsh.
+        The closest Benjamin Moore match is North Sea, nearly identical, so the look crosses the
         BM/SW line easily.
       </p>
     </>
@@ -231,8 +231,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         In bright light its brown-gray warmth shows; in shadow it deepens toward black. It pairs
-        naturally with warm whites, wood tones, and black hardware. Behr Broadway and PPG Onyx are its
-        closest cross-brand matches, both nearly identical.
+        naturally with warm whites, wood tones, and black hardware. Behr Broadway and PPG Onyx are
+        both nearly identical cross-brand matches.
       </p>
     </>
   ),
@@ -311,15 +311,15 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "benjamin-moore/chantilly-lace-2121-70": (
     <>
       <p>
-        Chantilly Lace (2121-70) is hex #F4F6F1 with an LRV of 90 (Benjamin Moore publishes 90.04), and
-        it sits in our white family. Benjamin Moore also sells it under the code OC-65; our catalog
-        stores it as 2121-70. Behr Snow Fall (W-F-600) is its closest digital match. The nearest
-        Sherwin-Williams color in our data is UltraWhite (SW 9500), nearly identical and sharing a hex
-        with Dutch Boy Super White (001W). Valspar Cuddle Down (8007-6F), Kilz Ultra Bright White
-        (TB-01) and PPG Delicate White (1001-1) round out the nearly identical group. Our
-        north-facing-room guide lists Chantilly Lace among the pure whites that can feel stark in cool
-        north light, so test a sample in the room before committing. All of these matches compare
-        digital values, not wet paint.
+        Chantilly Lace (2121-70) is hex #F4F6F1 with an LRV of 90 (Benjamin Moore publishes 90.04),
+        and it sits in our white family. Benjamin Moore also sells it under the code OC-65; our
+        catalog stores it as 2121-70. Behr Blanca Peak (HDC-NT-04G) is its closest Behr match and
+        rates nearly identical. The nearest Sherwin-Williams color in our data is UltraWhite (SW
+        9500), nearly identical and sharing a hex with Dutch Boy Super White (001W). Valspar Cuddle
+        Down (8007-6F), Kilz Ultra Bright White (TB-01) and PPG Delicate White (1001-1) round out
+        the nearly identical group. Our north-facing-room guide lists Chantilly Lace among the pure
+        whites that can feel stark in cool north light, so test a sample in the room before
+        committing. All of these matches compare digital values, not wet paint.
       </p>
       <p>
         Chantilly Lace is the modern bright white. At LRV 90 it&apos;s about as clean and crisp as paint
@@ -327,10 +327,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         look: white walls, white trim, lots of light.
       </p>
       <p>
-        That brightness is its strength and its caution: in a low-light room it can read slightly cool
-        or clinical, and it makes any warmer white nearby look dingy, so don&apos;t mix it with creamier
-        whites. It&apos;s stunning in bright, airy rooms and as a crisp trim against deep colors like Hale
-        Navy. Behr Snow Fall is its nearly identical cross-brand match.
+        That brightness is its strength and its caution: in a low-light room it can read slightly
+        cool or clinical, and it makes any warmer white nearby look dingy, so don&apos;t mix it with
+        creamier whites. It&apos;s stunning in bright, airy rooms and as a crisp trim against deep
+        colors like Hale Navy. Behr Blanca Peak is a nearly identical cross-brand match.
       </p>
     </>
   ),
@@ -342,9 +342,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         reads clean in most rooms without the chill of a true cool white.
       </p>
       <p>
-        In strong warm light it can edge slightly yellow, so it&apos;s happiest in rooms with balanced or
-        cooler daylight. It&apos;s a versatile all-rounder for walls and trim together. Behr Palais White is
-        its closest cross-brand match.
+        In strong warm light it can edge slightly yellow, so it&apos;s happiest in rooms with
+        balanced or cooler daylight. It&apos;s a versatile all-rounder for walls and trim together.
+        Its closest Behr match is Polar Bear, which rates nearly identical.
       </p>
     </>
   ),
@@ -397,9 +397,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         It reads almost like a tinted neutral, which is why it works on whole rooms rather than just
-        accents. Because it moves with the light, sample it where it&apos;s going: a north bath and a
-        sunny bedroom will look like two different colors. It pairs beautifully with crisp whites and
-        warm wood. Behr Frosted Jade is its closest match, with Sherwin-Williams Waterscape close behind.
+        accents. Because it moves with the light, sample it where it&apos;s going: a north bath and
+        a sunny bedroom will look like two different colors. It pairs beautifully with crisp whites
+        and warm wood. Its closest Behr match is Nature&apos;s Reflection, nearly
+        identical, with Sherwin-Williams Waterscape close behind.
       </p>
     </>
   ),
@@ -436,15 +437,15 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "sherwin-williams/greek-villa-7551": (
     <>
       <p>
-        Greek Villa (SW 7551) is hex #F0ECE2 with an estimated LRV of 84.0, and
-        it sits in our white family. Hirshfield&apos;s Queen Anne&apos;s Lace (0558) shares its exact
-        hex. Behr Salt Crystal (QE-25), PPG Winter Mood (14-16), Valspar Dove White (7002-7) and Dutch
-        Boy Child of Heaven (DCP-0004) are nearly identical digital matches, and Benjamin Moore Glacier
-        (AC-40), the nearest Benjamin Moore color, is nearly identical too. Its closest relative inside
+        Greek Villa (SW 7551) is hex #F0ECE2 with an estimated LRV of 84.0, and it sits in our white
+        family. Hirshfield&apos;s Queen Anne&apos;s Lace (0558) shares its exact hex. Behr Salt
+        Crystal (QE-25), PPG Winter Mood (14-16), Valspar Dove White (7002-7) and Dutch Boy Pristine
+        Pearl (021W) are nearly identical digital matches, and Benjamin Moore Dune White (968), the
+        nearest Benjamin Moore color, is nearly identical too. Its closest relative inside
         Sherwin-Williams is Alabaster (SW 7008): our famous-whites comparison found the two nearly
-        identical, with Greek Villa slightly lighter at LRV 84.0 against 82.2. If you are stuck between
-        those two, the gap is small. Our white-paint guide pairs Greek Villa with Urbane Bronze (SW
-        7048) for high contrast. Confirm any match with a physical sample.
+        identical, with Greek Villa slightly lighter at LRV 84.0 against 82.2. If you are stuck
+        between those two, the gap is small. Our white-paint guide pairs Greek Villa with Urbane
+        Bronze (SW 7048) for high contrast. Confirm any match with a physical sample.
       </p>
       <p>
         Greek Villa is one of the warmer Sherwin-Williams whites, a soft, creamy white at LRV 84
@@ -453,8 +454,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Its warmth means it glows in lamplight but can look slightly creamy beside cooler whites, so
-        commit to the warm direction throughout. It&apos;s a favorite for trim, millwork, and whole rooms in
-        traditional homes. Dutch Boy Child of Heaven and Behr Salt Crystal are both nearly identical matches.
+        commit to the warm direction throughout. It&apos;s a favorite for trim, millwork, and whole
+        rooms in traditional homes. Dutch Boy Pristine Pearl and Behr Salt Crystal are both nearly
+        identical matches.
       </p>
     </>
   ),
@@ -509,10 +511,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         calm rooms. It&apos;s a true gray, not a greige, so it won&apos;t bring warmth to a room.
       </p>
       <p>
-        That cool base is the consideration: in north light it leans bluer, so it&apos;s strongest in rooms
-        with warm or ample light, or where you want a crisp, cool feel deliberately. It pairs cleanly
-        with white trim and cool-toned finishes. Behr Paving Stones and Sherwin-Williams Sweater Weather
-        are both close cross-brand matches.
+        That cool base is the consideration: in north light it leans bluer, so it&apos;s strongest
+        in rooms with warm or ample light, or where you want a crisp, cool feel deliberately. It
+        pairs cleanly with white trim and cool-toned finishes. Behr Paving Stones and
+        Sherwin-Williams Sweater Weather are both nearly identical cross-brand matches.
       </p>
     </>
   ),
@@ -539,9 +541,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         and cabinetry when you want depth and drama without the hard edge of a pure black.
       </p>
       <p>
-        In bright light its soft charcoal character shows; in shadow it reads essentially black. It pairs
-        beautifully with warm whites, brass, and natural wood. Behr Night Club is its closest
-        cross-brand match.
+        In bright light its soft charcoal character shows; in shadow it reads essentially black. It
+        pairs beautifully with warm whites, brass, and natural wood. Behr Night Club is a nearly
+        identical cross-brand match.
       </p>
     </>
   ),
@@ -569,8 +571,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Like any near-black it needs light to show its character and will read essentially black in
-        shadow. It pairs well with warm whites, wood, and brass. Its closest cross-brand match is
-        Benjamin Moore Cheating Heart, with Sherwin-Williams Peppercorn very similar.
+        shadow. It pairs well with warm whites, wood, and brass. Its closest Benjamin Moore match is
+        Cheating Heart, nearly identical, with Sherwin-Williams Peppercorn very similar.
       </p>
     </>
   ),
@@ -583,8 +585,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Its light, gentle character means it can read nearly white in bright rooms and show a faint
-        greige in softer light. It&apos;s forgiving across most lighting and pairs with both warm and cool
-        accents. Benjamin Moore Woodland White is a close cross-brand match.
+        greige in softer light. It&apos;s forgiving across most lighting and pairs with both warm
+        and cool accents. Benjamin Moore Athena is a nearly identical cross-brand match.
       </p>
     </>
   ),
@@ -627,10 +629,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         the color to ask for by name.
       </p>
       <p>
-        Everything true of Agreeable Gray applies: a warm greige that holds steady across mixed light,
-        pairs with a crisp white trim, and can show a faint green-violet base in cool north light. The
-        practical win is purely about where you shop: same look, Valspar can. Behr Toasty Gray and
-        Benjamin Moore Wish are the equivalents at their stores.
+        Everything true of Agreeable Gray applies: a warm greige that holds steady across mixed
+        light, pairs with a crisp white trim, and can show a faint green-violet base in cool north
+        light. The practical win is purely about where you shop: same look, Valspar can. Behr
+        Tranquil Gray and Benjamin Moore Wish are the nearly identical matches at their stores.
       </p>
     </>
   ),
@@ -703,9 +705,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         room a soft, sea-glass color that still behaves like a sophisticated neutral.
       </p>
       <p>
-        Like all of this family it shifts between green and gray-blue with the light, so sample before
-        committing. It&apos;s lovely in kitchens, bathrooms, and studies, and pairs with white trim and warm
-        metals. Benjamin Moore Sea Haze is its closest cross-brand match.
+        Like all of this family it shifts between green and gray-blue with the light, so sample
+        before committing. It&apos;s lovely in kitchens, bathrooms, and studies, and pairs with
+        white trim and warm metals. Its closest Benjamin Moore match is Sea Haze, which rates nearly
+        identical.
       </p>
     </>
   ),
@@ -760,9 +763,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         neutral that still has a little color to it, especially in rooms that need to feel open.
       </p>
       <p>
-        Its lightness makes it forgiving across lighting, though a faint violet base can show in cool
-        light. It pairs with both warm and cool whites. Its closest cross-brand match is Behr Silver
-        Drop, and it&apos;s nearly identical to Benjamin Moore Balboa Mist.
+        Its lightness makes it forgiving across lighting, though a faint violet base can show in
+        cool light. It pairs with both warm and cool whites. Its closest
+        Behr match is Empire Porcelain, nearly identical, and Benjamin Moore Balboa Mist is nearly
+        identical too.
       </p>
     </>
   ),
@@ -802,9 +806,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         for a crisp, traditional gray that still feels current.
       </p>
       <p>
-        Its cool blue base reads more strongly in north light, so it&apos;s happiest with warm or ample
-        light, or where you want that crisp quality on purpose. It pairs cleanly with white trim and
-        cool-toned finishes. Sherwin-Williams Argos is a close cross-brand match.
+        Its cool blue base reads more strongly in north light, so it&apos;s happiest with warm or
+        ample light, or where you want that crisp quality on purpose. It pairs cleanly with white
+        trim and cool-toned finishes. Sherwin-Williams Argos is a nearly identical cross-brand
+        match.
       </p>
     </>
   ),
@@ -825,15 +830,16 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
   "behr/toasty-gray-n320-2": (
     <>
       <p>
-        Toasty Gray is Behr&apos;s warm greige, and the color most people land on when they want Sherwin-Williams
-        Agreeable Gray at Home Depot. At LRV 61 it&apos;s a nearly identical stand-in for Agreeable Gray
-        (a barely-perceptible difference on the wall), which makes it the practical pick if Behr is the
-        brand your store carries.
+        Toasty Gray is Behr&apos;s warm greige, and the color most people land on when they want
+        Sherwin-Williams Agreeable Gray at Home Depot. At LRV 61 it&apos;s a nearly identical
+        stand-in for Agreeable Gray in digital values, which makes it the practical pick if Behr is
+        the brand your store carries.
       </p>
       <p>
-        Everything true of a warm greige applies: it holds steady across mixed light, pairs with a crisp
-        white trim, and can show a faint cool undertone in heavy north light. Within Behr it&apos;s a
-        flexible whole-house neutral; its closest Benjamin Moore relative is Night Mist.
+        Everything true of a warm greige applies: it holds steady across mixed light, pairs with a
+        crisp white trim, and can show a faint cool undertone in heavy north light. Within Behr
+        it&apos;s a flexible whole-house neutral; its closest Benjamin Moore match is Sea Salt
+        (CSP-95), nearly identical.
       </p>
     </>
   ),
@@ -886,9 +892,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         which makes it the SW pick for that same grounded, organic greige look.
       </p>
       <p>
-        Its balance is the appeal: enough warmth to feel inviting, enough gray to stay current, and a
-        light-mid LRV that works in most rooms. Like its greige siblings it can show a faint green base
-        in cool light. Behr Coliseum Marble is also a close cross-brand match.
+        Its balance is the appeal: enough warmth to feel inviting, enough gray to stay current, and
+        a light-mid LRV that works in most rooms. Like its greige siblings it can show a faint green
+        base in cool light. Behr Coliseum Marble is also a nearly identical cross-brand match.
       </p>
     </>
   ),
@@ -900,9 +906,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         actual color rather than a pale backdrop, especially in well-lit rooms.
       </p>
       <p>
-        At this depth it can go noticeably darker in low light, so check it in your own space before a
-        whole-house commit. It pairs well with white trim and warm wood. Behr Grey Mist and Benjamin
-        Moore Silver Fox are its closest cross-brand matches.
+        At this depth it can go noticeably darker in low light, so check it in your own space before
+        a whole-house commit. It pairs well with white trim and warm wood. Its closest Behr match is
+        Grey Mist and its closest Benjamin Moore match is Silver Fox, both nearly identical.
       </p>
     </>
   ),
@@ -914,9 +920,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         with presence, deep enough to anchor a room, warm enough to stay welcoming.
       </p>
       <p>
-        As with any mid-tone greige, it darkens in low light and shows its warmth in bright light, so
-        sample in place. It pairs with crisp white trim and natural materials. Behr Grey Mist and
-        Benjamin Moore Silver Fox are its closest matches.
+        As with any mid-tone greige, it darkens in low light and shows its warmth in bright light,
+        so sample in place. It pairs with crisp white trim and natural materials. Its closest Behr
+        match is Grey Mist and its closest Benjamin Moore match is Silver Fox, both nearly
+        identical.
       </p>
     </>
   ),
@@ -956,9 +963,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         without feeling juvenile. It&apos;s a muted, grayed blue rather than a bright one.
       </p>
       <p>
-        Because it&apos;s soft and grayed, it reads as a serene near-neutral, though it can lean cooler in
-        north light. It pairs with crisp whites and natural wood. Behr Cloudy Day and Benjamin Moore
-        Smoke are its closest cross-brand matches.
+        Because it&apos;s soft and grayed, it reads as a serene near-neutral, though it can lean
+        cooler in north light. It pairs with crisp whites and natural wood. Its closest Behr match
+        is Cloudy Day and its closest Benjamin Moore match is Smoke, both nearly identical.
       </p>
     </>
   ),
@@ -971,9 +978,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         coastal-feeling rooms.
       </p>
       <p>
-        That shape-shifting means you can&apos;t judge it from the chip: sample it where it&apos;s going. It
-        pairs with crisp whites and warm wood and fights cool grays. Benjamin Moore Silver Marlin and
-        Behr Frosted Jade are its closest cross-brand matches.
+        That shape-shifting means you can&apos;t judge it from the chip: sample it where it&apos;s
+        going. It pairs with crisp whites and warm wood and fights cool grays. Its closest Benjamin
+        Moore match is Silver Marlin and its closest Behr match is Mountain Falls, both nearly
+        identical.
       </p>
     </>
   ),
@@ -986,8 +994,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         Like any deep blue it needs light to keep from collapsing toward black, and it looks richest
-        with warm whites, brass, and wood. It sits in the same deep-blue family as Hale Navy but reads a
-        touch grayer. Behr Harbour is its closest cross-brand match.
+        with warm whites, brass, and wood. It sits in the same deep-blue family as Hale Navy but
+        reads a touch grayer. Its closest Behr match is Infinite Deep Sea, which rates nearly
+        identical.
       </p>
     </>
   ),
@@ -1000,9 +1009,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         true-blue.
       </p>
       <p>
-        As a deep color it&apos;s best with good light or used deliberately for drama on doors, islands, and
-        built-ins. It pairs with crisp and warm whites alike. Behr Harbour is a nearly identical
-        cross-brand match.
+        As a deep color it&apos;s best with good light or used deliberately for drama on doors,
+        islands, and built-ins. It pairs with crisp and warm whites alike. Its closest Behr match is
+        Night Tide, which rates very similar.
       </p>
     </>
   ),
@@ -1014,9 +1023,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         cabinetry, or a study you want to feel enveloping and a little dramatic.
       </p>
       <p>
-        At this depth it shifts noticeably with light (bluer in daylight, grayer and darker in shadow),
-        so sample it in place. It pairs with warm metals and crisp whites. Behr Hypnotic is a very similar
-        cross-brand match, with Benjamin Moore Thousand Oceans very similar.
+        At this depth it shifts noticeably with light (bluer in daylight, grayer and darker in
+        shadow), so sample it in place. It pairs with warm metals and crisp whites. Behr Windsor
+        Haze is a nearly identical cross-brand match, with Benjamin Moore Thousand Oceans very
+        similar.
       </p>
     </>
   ),
@@ -1029,8 +1039,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         As a deep, saturated color it amplifies lighting and needs some daylight to show its depth
-        rather than going near-black. It looks striking with brass, warm wood, and creamy whites. Behr
-        New Navy Blue and Benjamin Moore Blue Note are its closest cross-brand matches.
+        rather than going near-black. It looks striking with brass, warm wood, and creamy whites.
+        Its closest Behr match is New Navy Blue and its closest Benjamin Moore match is Blue Note,
+        both nearly identical.
       </p>
     </>
   ),
@@ -1042,24 +1053,23 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         or an accent wall, in the family of the deep-sage trend but darker and more saturated.
       </p>
       <p>
-        At this depth it needs light to read as green rather than near-black, and it pairs beautifully
-        with warm whites, brass, and natural wood. Benjamin Moore Rainy Afternoon and Behr Pinecone Hill are
-        its closest cross-brand matches.
+        At this depth it needs light to read as green rather than near-black, and it pairs
+        beautifully with warm whites, brass, and natural wood. Its closest Benjamin Moore match is
+        Rainy Afternoon and its closest Behr match is Pinecone Hill, both nearly identical.
       </p>
     </>
   ),
   "sherwin-williams/urbane-bronze-7048": (
     <>
       <p>
-        Urbane Bronze (SW 7048) is hex #54504A with an estimated LRV of 8.1, and our database classifies
-        its undertone as warm (golden). It sits in our gray family. Benjamin Moore Dragon&apos;s Breath
-        (1547) is its closest digital match and nearly identical, followed by Valspar Semi-Sweet (4003-2C),
-        Dunn-Edwards Renwick Brown (DET630) and Behr Black Bean (790D-7), all nearly identical. PPG
-        Deepest Earth Green (30YY 07/041) and Dutch Boy Charred (440-7DB) are very similar rather than
-        direct swaps. Against Iron Ore (SW 7069, LRV 5.6), Urbane Bronze is 2.5
-        points lighter and reads warm. Our white-paint guide pairs it with Greek
-        Villa (SW 7551, LRV 84.0) for high contrast. These are digital matches, so check a physical
-        sample of any substitute before buying.
+        Urbane Bronze (SW 7048) is hex #54504A with an estimated LRV of 8.1, and our database
+        classifies its undertone as warm (golden). It sits in our gray family. Its closest
+        Benjamin Moore match is Dragon&apos;s Breath (1547), nearly identical, followed by Valspar Semi-Sweet (4003-2C), Dunn-Edwards Renwick Brown (DET630) and Behr Black
+        Bean (790D-7), all nearly identical. PPG Deepest Earth Green (30YY 07/041) and Dutch Boy
+        Charred (440-7DB) are very similar rather than direct swaps. Against Iron Ore (SW 7069, LRV
+        5.6), Urbane Bronze is 2.5 points lighter and reads warm. Our white-paint guide pairs it
+        with Greek Villa (SW 7551, LRV 84.0) for high contrast. These are digital matches, so check
+        a physical sample of any substitute before buying.
       </p>
       <p>
         A 2021 Color of the Year, Urbane Bronze is the warm, earthy near-black that anchored the move
@@ -1082,9 +1092,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         pink, and brings a grounded, organic glow to a room without the weight of a true terracotta.
       </p>
       <p>
-        It&apos;s lovely on bedroom and living-room walls and in spaces that get warm afternoon light, where
-        its rosy warmth deepens. Pair it with creamy whites, natural wood, and unlacquered brass. Behr
-        Caramel Cream is its closest cross-brand match, with Benjamin Moore Gaucho Brown very similar.
+        It&apos;s lovely on bedroom and living-room walls and in spaces that get warm afternoon
+        light, where its rosy warmth deepens. Pair it with creamy whites, natural wood, and
+        unlacquered brass. Its closest Behr match is Tribal Pottery and its closest Benjamin Moore
+        match is Gaucho Brown, both very similar.
       </p>
     </>
   ),
@@ -1098,8 +1109,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         It leans more green or more blue depending on the light, so sample it in place. It pairs
-        beautifully with warm whites, wood, and brass for a layered, natural look. Behr Polaris Blue is a
-        nearly identical cross-brand match.
+        beautifully with warm whites, wood, and brass for a layered, natural look. Its closest Behr
+        match is Dragonfly, which rates very similar.
       </p>
     </>
   ),
@@ -1126,9 +1137,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         bedrooms, and laundry rooms where you want a touch of color without commitment.
       </p>
       <p>
-        Like all soft blue-greens it shifts with the light, reading more blue in cool daylight and softer
-        under warm bulbs, so sample where it&apos;s going. It pairs with crisp whites and natural wood. Behr
-        Malaysian Mist and Benjamin Moore Heavenly Blue are its closest cross-brand matches.
+        Like all soft blue-greens it shifts with the light, reading more blue in cool daylight and
+        softer under warm bulbs, so sample where it&apos;s going. It pairs with crisp whites and
+        natural wood. Its closest Behr match is Malaysian Mist and its closest Benjamin Moore match
+        is Heavenly Blue, both nearly identical.
       </p>
     </>
   ),
@@ -1154,9 +1166,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         statement on cabinetry, a kitchen, or a whole room without going dark.
       </p>
       <p>
-        It swings between blue and green with the light, so it&apos;s worth sampling in place. It pairs
-        beautifully with warm whites, brass, and natural wood for a classic, collected look. Behr Urban
-        Putty is its closest cross-brand match, with Sherwin-Williams Hazel close.
+        It swings between blue and green with the light, so it&apos;s worth sampling in place. It
+        pairs beautifully with warm whites, brass, and natural wood for a classic, collected look.
+        Behr Quiet Teal and Sherwin-Williams Hazel are both nearly identical cross-brand matches.
       </p>
     </>
   ),
@@ -1182,9 +1194,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         body color and as an interior choice for accent walls and rooms with good light.
       </p>
       <p>
-        At this depth it reads darker in low light, so check it in your own space. It pairs with white
-        trim and black accents for a grounded, modern look. Behr Silent Film and Benjamin Moore Delray
-        Gray are its closest cross-brand matches.
+        At this depth it reads darker in low light, so check it in your own space. It pairs with
+        white trim and black accents for a grounded, modern look. Behr Iron Wood is its closest
+        cross-brand match, with Benjamin Moore Delray Gray also nearly identical.
       </p>
     </>
   ),
@@ -1196,9 +1208,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         nuanced than a plain greige, gentle enough for bedrooms, refined enough for a whole house.
       </p>
       <p>
-        Its subtle violet base can surface in cool light, so it&apos;s worth sampling against your trim. It
-        pairs with both warm and cool whites. Its nearly identical Sherwin-Williams match is Grey Heron,
-        with Behr Toasty Gray close behind.
+        Its subtle violet base can surface in cool light, so it&apos;s worth sampling against your
+        trim. It pairs with both warm and cool whites. Its nearly identical Sherwin-Williams match
+        is Grey Heron, with Behr Bowstring also nearly identical.
       </p>
     </>
   ),
@@ -1282,9 +1294,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         front door, a dining room, an accent wall, or cabinetry where you want energy and confidence.
       </p>
       <p>
-        Reds intensify under warm light and can read slightly different across the day, so sample before
-        committing a whole room. It pairs strikingly with crisp whites, warm wood, and black. Its closest Behr
-        match is Cherry Tree, which rates very similar.
+        Reds intensify under warm light and can read slightly different across the day, so sample
+        before committing a whole room. It pairs strikingly with crisp whites, warm wood, and black.
+        Its closest Behr color is Red Red Red, a visible difference.
       </p>
     </>
   ),
@@ -1313,8 +1325,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       <p>
         Purple is the most lighting-sensitive family in paint: Shadow can pull more mauve under warm
         bulbs and more blue-violet in daylight, so sampling at several times of day is essential. It
-        pairs with brass, deep wood, and soft whites. Behr Extravagance and Sherwin-Williams Quixotic
-        Plum are its closest cross-brand matches.
+        pairs with brass, deep wood, and soft whites. Its closest Behr match is Deep Merlot and its
+        closest Sherwin-Williams match is Quixotic Plum, both very similar.
       </p>
     </>
   ),
@@ -1327,9 +1339,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         or childish.
       </p>
       <p>
-        Its faint pink warmth can surface more against cool whites, so keep companions warm. It&apos;s most
-        flattering in soft natural light. Behr Pastel China is its closest cross-brand match, with
-        Sherwin-Williams Intimate White very similar.
+        Its faint pink warmth can surface more against cool whites, so keep companions warm.
+        It&apos;s most flattering in soft natural light. Its closest Behr match is
+        Pink Prism, nearly identical, with Sherwin-Williams Intimate White very similar.
       </p>
     </>
   ),
@@ -1342,9 +1354,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         going to black.
       </p>
       <p>
-        As a deep tone it needs some light to show its brown character and reads nearly black in shadow.
-        It pairs beautifully with warm whites, brass, and natural materials. Behr Hickory Grove is its
-        closest cross-brand match, with Benjamin Moore Char Brown very similar.
+        As a deep tone it needs some light to show its brown character and reads nearly black in
+        shadow. It pairs beautifully with warm whites, brass, and natural materials. Its closest
+        Behr match is Hickory Grove, nearly identical, with Benjamin Moore Char Brown very similar.
       </p>
     </>
   ),
@@ -1370,9 +1382,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         statement, grayed enough to behave like a sophisticated neutral rather than a bold green.
       </p>
       <p>
-        It reads greener in good light and nearly charcoal in shadow, so it&apos;s strongest where there&apos;s
-        daylight or where you want the drama. It pairs beautifully with brass, warm wood, and creamy
-        whites. Behr Pastoral is its closest cross-brand match.
+        It reads greener in good light and nearly charcoal in shadow, so it&apos;s strongest where
+        there&apos;s daylight or where you want the drama. It pairs beautifully with brass, warm
+        wood, and creamy whites. Its closest Behr match is Painted Turtle, which rates nearly
+        identical.
       </p>
     </>
   ),
@@ -1384,9 +1397,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         livable. It works as a whole-room color in bedrooms, kitchens, and studies.
       </p>
       <p>
-        Its grayed quality means it reads as a gentle, earthy neutral-green rather than a vivid one, and
-        it pairs naturally with warm whites and wood. It shifts a little greener or grayer with the
-        light. Benjamin Moore Nature and Behr Dill Seed are its closest cross-brand matches.
+        Its grayed quality means it reads as a gentle, earthy neutral-green rather than a vivid one,
+        and it pairs naturally with warm whites and wood. It shifts a little greener or grayer with
+        the light. Its closest Behr match is Bay Water, nearly identical, and its closest Benjamin
+        Moore match is Weekend Getaway, very similar.
       </p>
     </>
   ),
@@ -1400,8 +1414,8 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
       </p>
       <p>
         At this depth it needs light to read clearly as green rather than near-brown, and it pairs
-        beautifully with creamy whites, brass, and wood. Behr Cactus Garden is its closest cross-brand
-        match.
+        beautifully with creamy whites, brass, and wood. Its closest Behr match is Cactus Garden,
+        which rates very similar.
       </p>
     </>
   ),
@@ -1427,9 +1441,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         tones return, working as a cozy whole-house color in traditional and transitional homes.
       </p>
       <p>
-        Its warmth can edge slightly peachy in strong warm light, so keep companions warm and sample in
-        place. It pairs with creamy whites and wood. Benjamin Moore Adobe Beige is its nearly identical
-        cross-brand match, with Behr Riviera Retreat close behind.
+        Its warmth can edge slightly peachy in strong warm light, so keep companions warm and sample
+        in place. It pairs with creamy whites and wood. Benjamin Moore Adobe Beige is its nearly
+        identical cross-brand match, with Behr Lentil close behind.
       </p>
     </>
   ),
@@ -1498,9 +1512,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         keeps a room feeling soft and open.
       </p>
       <p>
-        Like any light warm neutral it can look faintly creamy next to a stark white, so keep companions
-        warm. It&apos;s forgiving across most lighting. Benjamin Moore Classic Gray is its nearly identical
-        cross-brand match, with Behr Coconut Ice close behind.
+        Like any light warm neutral it can look faintly creamy next to a stark white, so keep
+        companions warm. It&apos;s forgiving across most lighting. Benjamin Moore Classic Gray is
+        its nearly identical cross-brand match, with Behr Mission White also nearly identical.
       </p>
     </>
   ),
@@ -1621,9 +1635,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         cabinetry, and accent walls where you want depth with an earthy, warm character.
       </p>
       <p>
-        In good light its warm brown-charcoal shows; in shadow it deepens toward black. It pairs with
-        warm whites, wood, and brass. Benjamin Moore Midsummer Night is its closest cross-brand match,
-        with Behr Espresso Beans close behind.
+        In good light its warm brown-charcoal shows; in shadow it deepens toward black. It pairs
+        with warm whites, wood, and brass. Its closest Benjamin Moore match is Midsummer Night, with
+        Behr Espresso Beans also nearly identical.
       </p>
     </>
   ),
@@ -1649,9 +1663,10 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         still behaving like a serene neutral, and suits exteriors, shutters, and quiet interiors.
       </p>
       <p>
-        Its blue base reads stronger in cool light, so it&apos;s strongest with warm or balanced light, or
-        where you want the coastal feel deliberately. It pairs with crisp whites and natural materials.
-        Sherwin-Williams Mineral Deposit is its closest cross-brand match.
+        Its blue base reads stronger in cool light, so it&apos;s strongest with warm or balanced
+        light, or where you want the coastal feel deliberately. It pairs with crisp whites and
+        natural materials. Its closest Sherwin-Williams match is Mineral Deposit, which rates nearly
+        identical.
       </p>
     </>
   ),
@@ -1663,9 +1678,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         door, or an accent wall when you want moody color without going all the way to navy.
       </p>
       <p>
-        As a deeper blue it reads its richest with good light and deepens toward charcoal-blue in shadow.
-        It pairs beautifully with warm whites, brass, and natural wood. Behr Rush Hour and Benjamin Moore
-        Blue Spruce are its closest cross-brand matches.
+        As a deeper blue it reads its richest with good light and deepens toward charcoal-blue in
+        shadow. It pairs beautifully with warm whites, brass, and natural wood. Its closest Behr
+        match is NYPD and its closest Benjamin Moore match is Blue Spruce, both very similar.
       </p>
     </>
   ),
@@ -1677,9 +1692,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         it a flexible statement color for a bedroom, a study, or cabinetry.
       </p>
       <p>
-        It shifts a touch greener or grayer with the light, so sample in place. It pairs with crisp and
-        warm whites, wood, and brass. Behr Raindance is its closest cross-brand match, with Benjamin Moore
-        Aegean Teal very similar.
+        It shifts a touch greener or grayer with the light, so sample in place. It pairs with crisp
+        and warm whites, wood, and brass. Its closest Behr match is Dragonfly and its closest
+        Benjamin Moore match is Aegean Teal, both very similar.
       </p>
     </>
   ),
@@ -1691,9 +1706,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         sophisticated gray with just a whisper of blue.
       </p>
       <p>
-        Its cool base reads slightly bluer in north light. It pairs with crisp whites and pale wood for a
-        serene, modern feel. Behr Flint Smoke and Benjamin Moore Nimbus Gray are its closest cross-brand
-        matches.
+        Its cool base reads slightly bluer in north light. It pairs with crisp whites and pale wood
+        for a serene, modern feel. Its closest Behr match is Porch Ceiling and its closest Benjamin
+        Moore match is Beneath the Clouds, both nearly identical.
       </p>
     </>
   ),
@@ -1705,9 +1720,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         powder room, or an accent wall where you want immersive, watery color.
       </p>
       <p>
-        At this depth it needs light to show its blue-green character rather than going near-charcoal. It
-        pairs beautifully with brass, warm wood, and creamy whites. Benjamin Moore Garden Oasis is its
-        closest cross-brand match.
+        At this depth it needs light to show its blue-green character rather than going
+        near-charcoal. It pairs beautifully with brass, warm wood, and creamy whites. Its closest
+        Benjamin Moore match is Garden Oasis, which rates very similar.
       </p>
     </>
   ),
@@ -1719,9 +1734,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         Evergreen Fog but lighter and grayer, a calm choice for bedrooms, studies, and cabinetry.
       </p>
       <p>
-        Its grayed quality keeps it earthy rather than vivid, shifting a little greener or grayer with the
-        light. It pairs with creamy whites and warm wood. Benjamin Moore Heather Gray is its closest
-        cross-brand match.
+        Its grayed quality keeps it earthy rather than vivid, shifting a little greener or grayer
+        with the light. It pairs with creamy whites and warm wood. Its closest Benjamin Moore match
+        is Heather Gray, which rates very similar.
       </p>
     </>
   ),
@@ -1733,9 +1748,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         exterior, in the deep-green family with Pewter Green but warmer and more olive.
       </p>
       <p>
-        At this depth it reads clearly as green only with light, deepening toward near-black in shadow. It
-        pairs beautifully with brass, warm wood, and creamy whites. Benjamin Moore Aegean Olive is its
-        closest cross-brand match.
+        At this depth it reads clearly as green only with light, deepening toward near-black in
+        shadow. It pairs beautifully with brass, warm wood, and creamy whites. Its closest Benjamin
+        Moore match is Aegean Olive, which rates nearly identical.
       </p>
     </>
   ),
@@ -1747,9 +1762,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         room and gives it definition rather than a pale, recede-into-the-background neutral.
       </p>
       <p>
-        At this depth it darkens noticeably in low light, so sample in place. It anchors a room against
-        white trim and pairs with warm wood. Behr Smoked Tan and Benjamin Moore Quicksand are its closest
-        cross-brand matches.
+        At this depth it darkens noticeably in low light, so sample in place. It anchors a room
+        against white trim and pairs with warm wood. Behr Smoked Tan and Benjamin Moore Quicksand
+        are both nearly identical cross-brand matches.
       </p>
     </>
   ),
@@ -1831,9 +1846,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         still behaving like a calm, livable neutral, and suits bedrooms, bathrooms, and trim accents.
       </p>
       <p>
-        Its blue base reads stronger in cool light, so it&apos;s strongest with warm or balanced light. It
-        pairs with crisp whites and natural materials. Behr Morning Parlor is a nearly identical match, with
-        Sherwin-Williams Rain close behind.
+        Its blue base reads stronger in cool light, so it&apos;s strongest with warm or balanced
+        light. It pairs with crisp whites and natural materials. Behr Greenwich Village is a nearly
+        identical match, with Sherwin-Williams Rain close behind.
       </p>
     </>
   ),
@@ -1873,9 +1888,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         greige that grounds a room and reads as an intentional color rather than a pale backdrop.
       </p>
       <p>
-        That violet-taupe base can surface in cool light, so sample against your trim. At this depth it
-        darkens in low light. It pairs with white trim and warm wood. Behr Abbey Stone is its closest
-        cross-brand match.
+        That violet-taupe base can surface in cool light, so sample against your trim. At this depth
+        it darkens in low light. It pairs with white trim and warm wood. Its closest Behr match is
+        Quail Ridge, which rates nearly identical.
       </p>
     </>
   ),
@@ -1971,9 +1986,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         trim, and cabinets without reading cold or clinical.
       </p>
       <p>
-        Its subtle warmth means it can look faintly creamy beside a true cool white, so keep the whites
-        consistent. It&apos;s a versatile all-rounder for bright rooms. Behr Elderflower is its nearly identical
-        cross-brand match.
+        Its subtle warmth means it can look faintly creamy beside a true cool white, so keep the
+        whites consistent. It&apos;s a versatile all-rounder for bright rooms. Behr Mirage White is
+        its nearly identical cross-brand match.
       </p>
     </>
   ),
@@ -2069,9 +2084,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         a room gentle definition and pairs easily with most finishes.
       </p>
       <p>
-        It holds its neutral character fairly well across lighting. It pairs with white trim and warm or
-        cool accents. Benjamin Moore Marina Gray is its nearly identical cross-brand match, with Behr Lunar
-        Surface close behind.
+        It holds its neutral character fairly well across lighting. It pairs with white trim and
+        warm or cool accents. Benjamin Moore Marina Gray is its nearly identical cross-brand match,
+        with Behr Meteor Shower also nearly identical.
       </p>
     </>
   ),
@@ -2083,9 +2098,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         more presence than a pale tan, suited to homes that lean warm and traditional.
       </p>
       <p>
-        At this depth it can go a touch deeper in low light and warmer in warm light, so sample in place.
-        It pairs with creamy whites and wood. Behr Basketry and Benjamin Moore Broken Arrow are its
-        closest cross-brand matches.
+        At this depth it can go a touch deeper in low light and warmer in warm light, so sample in
+        place. It pairs with creamy whites and wood. Behr Merino and Benjamin Moore Broken Arrow are
+        its closest cross-brand matches.
       </p>
     </>
   ),
@@ -2097,9 +2112,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         transitional homes, a tan with enough depth to feel like a color.
       </p>
       <p>
-        Its warmth can edge slightly gold in strong warm light, so keep companions warm. It pairs with
-        creamy whites and wood. Benjamin Moore Warm is its nearly identical match, with Behr Elemental Tan
-        close behind.
+        Its warmth can edge slightly gold in strong warm light, so keep companions warm. It pairs
+        with creamy whites and wood. Benjamin Moore Warm Sand is its nearly identical match, with
+        Behr Elemental Tan close behind.
       </p>
     </>
   ),
@@ -2111,9 +2126,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         accent wall, or an exterior where you want depth with an earthy, warm character.
       </p>
       <p>
-        At this depth it reads nearly black in shadow and shows its warm brown in good light. It pairs
-        beautifully with warm whites, brass, and natural wood. Behr French Roast is its closest cross-brand
-        match.
+        At this depth it reads nearly black in shadow and shows its warm brown in good light. It
+        pairs beautifully with warm whites, brass, and natural wood. Its closest Behr match is
+        French Roast, which rates nearly identical.
       </p>
     </>
   ),
@@ -2125,8 +2140,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         cabinetry, or an exterior, rather than a light, recede-into-the-wall neutral.
       </p>
       <p>
-        At this depth it darkens in low light and shows its taupe warmth in good light. It pairs with
-        creamy whites, wood, and warm metals. Benjamin Moore River Silt is its closest cross-brand match.
+        At this depth it darkens in low light and shows its taupe warmth in good light. It pairs
+        with creamy whites, wood, and warm metals. Its closest Benjamin Moore match is River Silt,
+        which rates nearly identical.
       </p>
     </>
   ),
@@ -2138,9 +2154,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         a hint of warmth, for both interiors and exteriors.
       </p>
       <p>
-        It holds a fairly steady character across lighting, leaning a touch warm or green in some light.
-        It pairs with white trim and warm or cool accents. Behr Keystone Gray and Benjamin Moore Sea Haze
-        are its closest cross-brand matches.
+        It holds a fairly steady character across lighting, leaning a touch warm or green in some
+        light. It pairs with white trim and warm or cool accents. Its closest Behr match is Heirloom
+        Silver and its closest Benjamin Moore match is Sea Haze, both nearly identical.
       </p>
     </>
   ),
@@ -2152,9 +2168,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         where you want a soothing blue that still reads as a sophisticated near-neutral.
       </p>
       <p>
-        Its blue base reads a touch stronger in cool light. It pairs with crisp whites and natural wood
-        for a serene feel. Behr Alluring Blue is its closest cross-brand match, with Benjamin Moore Marlboro
-        Blue close behind.
+        Its blue base reads a touch stronger in cool light. It pairs with crisp whites and natural
+        wood for a serene feel. Its closest Behr match is Sydney Harbour and its closest Benjamin
+        Moore match is Marlboro Blue, both nearly identical.
       </p>
     </>
   ),
@@ -2208,9 +2224,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         for bathrooms and bedrooms for that calm, coastal quality.
       </p>
       <p>
-        Its chameleon nature means a sample is essential: it can look quite different across rooms and
-        bulbs. It pairs with crisp whites and natural wood. Behr Dew is its nearly identical cross-brand
-        match.
+        Its chameleon nature means a sample is essential: it can look quite different across rooms
+        and bulbs. It pairs with crisp whites and natural wood. Behr Rocky Mountain Sky is its
+        nearly identical cross-brand match.
       </p>
     </>
   ),
@@ -2250,9 +2266,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         presence on an accent wall, cabinetry, or an exterior.
       </p>
       <p>
-        At this depth it reads darker and bluer in low light, so sample in place. It pairs with crisp
-        white trim and cool-toned finishes. Benjamin Moore Rainstorm is its closest cross-brand match,
-        with Behr Dusk Blue close.
+        At this depth it reads darker and bluer in low light, so sample in place. It pairs with
+        crisp white trim and cool-toned finishes. Its closest Benjamin Moore match is Rainstorm,
+        nearly identical, and its closest Behr match is Shark Fin, very similar.
       </p>
     </>
   ),
@@ -2264,9 +2280,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         read as gray, not greige, without going dark.
       </p>
       <p>
-        Its cool base reads slightly bluer in north light, so it&apos;s happiest with warm or balanced light.
-        It pairs with cool whites and modern finishes. Behr Burnished Metal and Benjamin Moore Pelican
-        Gray are its closest cross-brand matches.
+        Its cool base reads slightly bluer in north light, so it&apos;s happiest with warm or
+        balanced light. It pairs with cool whites and modern finishes. Behr Burnished Metal and
+        Benjamin Moore Pelican Gray are both nearly identical cross-brand matches.
       </p>
     </>
   ),
@@ -2278,9 +2294,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         cabinetry, a library, or a traditional exterior, reading as a deep, timeless green.
       </p>
       <p>
-        At this depth it needs light to read clearly as green rather than near-black. It pairs beautifully
-        with creamy whites, brass, and warm wood. Behr River Forest is its closest cross-brand match, with
-        Benjamin Moore Vintage Vogue close behind.
+        At this depth it needs light to read clearly as green rather than near-black. It pairs
+        beautifully with creamy whites, brass, and warm wood. Behr Windsor Moss is its closest
+        cross-brand match, with Benjamin Moore Vintage Vogue close behind.
       </p>
     </>
   ),
@@ -2320,9 +2336,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         that want a soft, restful white over a crisp, bright one.
       </p>
       <p>
-        Its softness keeps it easy to live with, though it can look gentle beside a true bright white. It
-        pairs with warm and cool neutrals alike. Behr Aspen Snow is its nearly identical cross-brand match, with
-        Sherwin-Williams Cold Foam close behind.
+        Its softness keeps it easy to live with, though it can look gentle beside a true bright
+        white. It pairs with warm and cool neutrals alike. Behr Snowy Egret is its nearly identical
+        cross-brand match, with Sherwin-Williams Cold Foam close behind.
       </p>
     </>
   ),
@@ -2334,9 +2350,9 @@ export const COLOR_EDITORIAL: Record<string, ReactNode> = {
         while staying calm and collected rather than bold.
       </p>
       <p>
-        It swings between blue and green with the light, so sample in place. It pairs beautifully with
-        warm whites, brass, and natural wood for a classic look. Sherwin-Williams Marine and Behr Lotus
-        Leaf are its closest cross-brand matches.
+        It swings between blue and green with the light, so sample in place. It pairs beautifully
+        with warm whites, brass, and natural wood for a classic look. Its closest Sherwin-Williams
+        match is Marine and its closest Behr match is Green Meets Blue, both nearly identical.
       </p>
     </>
   ),

@@ -26,6 +26,8 @@
  *   --scan-dir=<dir>         palette feeds for the lightest-whites check (default: the
  *                            newest data/brand-scans/<date> here or in the main checkout)
  *   --json=<path>            write every finding as JSON
+ *   --cache=<path>           save the colors table here, or read it from here if the file
+ *                            exists, so repeated runs read the database once
  *   --verbose                print every DB-row finding, not the first few per rule
  *   --strict                 exit 1 on warnings too, not only errors
  *
@@ -146,6 +148,18 @@ function walk(dir: string): string[] {
   return out;
 }
 
+/** --cache=<path>: reuse one download of the colors table while fixing findings. */
+async function loadColorsCached(): Promise<{ colors: AuditColor[]; brandRows: number }> {
+  const cache = arg("cache");
+  if (cache && fs.existsSync(cache)) {
+    console.log(`Colors read from ${cache} (saved ${fs.statSync(cache).mtime.toISOString()}), not the database.`);
+    return JSON.parse(fs.readFileSync(cache, "utf8"));
+  }
+  const loaded = await loadColors();
+  if (cache) fs.writeFileSync(cache, JSON.stringify(loaded));
+  return loaded;
+}
+
 async function loadColors(): Promise<{ colors: AuditColor[]; brandRows: number }> {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, key);
@@ -154,7 +168,7 @@ async function loadColors(): Promise<{ colors: AuditColor[]; brandRows: number }
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await sb
       .from("colors")
-      .select("id, slug, name, color_number, hex, lrv, lab_l, lab_a, lab_b_val, is_archived, undertone, last_seen_live_on, brands!inner(slug, name)")
+      .select("id, slug, name, color_number, hex, lrv, lab_l, lab_a, lab_b_val, is_archived, availability, undertone, last_seen_live_on, brands!inner(slug, name)")
       .order("id")
       .range(from, from + PAGE - 1);
     if (error) throw new Error(`colors query failed: ${error.message}`);
@@ -170,6 +184,7 @@ async function loadColors(): Promise<{ colors: AuditColor[]; brandRows: number }
         hex: r.hex,
         lrv: r.lrv == null ? null : Number(r.lrv),
         archived: Boolean(r.is_archived),
+        retired: r.availability !== "current",
         lab: { L: Number(r.lab_l), a: Number(r.lab_a), b: Number(r.lab_b_val) },
         undertone: r.undertone ?? null,
         lastSeenLive: r.last_seen_live_on ?? null,
@@ -190,7 +205,7 @@ async function main() {
     ? new Set<string>((JSON.parse(fs.readFileSync(path.resolve(changedPath), "utf8")) as { id: string }[]).map((r) => r.id))
     : undefined;
 
-  const { colors, brandRows } = await loadColors();
+  const { colors, brandRows } = await loadColorsCached();
   const cat = new Catalog(colors, deltaE2000);
   console.log(`Loaded ${colors.length} colors and ${brandRows} brands${changedIds ? `; ${changedIds.size} marked changed` : ""}.\n`);
 

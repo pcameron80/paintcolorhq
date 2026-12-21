@@ -990,7 +990,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Benjamin Moore green paint colors for walls</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore calls Kennebunkport Green &quot;a versatile medium green with a cool cast,&quot; and our data agrees on both counts. Its undertone is classed cool (green), and at LRV 31.3 it reflects about a third of the light that reaches it, so it reads as color on every wall without going dark. Behr <Swatch hex="#8e9b7c" name="Herbal Scent" brand="Behr" href="/colors/behr/herbal-scent-icc-76" /> is a nearly identical digital match (confirm with a physical sample).
+          Benjamin Moore calls Kennebunkport Green &quot;a versatile medium green with a cool cast,&quot; and our data agrees on both counts. Its undertone is classed cool (green), and at LRV 31.3 it reflects about a third of the light that reaches it, so it reads as color on every wall without going dark. Behr <Swatch hex="#92a18a" name="Athenian Green" brand="Behr" href="/colors/behr/athenian-green-440f-4" /> is a nearly identical digital match (confirm with a physical sample).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Three of the eight colors here sit in our <Link href="/colors/family/green" className="text-brand-blue hover:underline">green color family</Link>. The other five are greens muted with gray, and our database groups four of them in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> and Soft Fern with neutrals. LRV, the percentage of light a color reflects, then tells you how much of that green shows on the wall. Benjamin Moore&apos;s sage page says to &quot;look to undertones to differentiate between hues,&quot; and adds that gray brings a soothing effect while yellow or brown brings earthiness.
@@ -1081,7 +1081,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#929e83" name="Kennebunkport Green" brand="BM HC-123" href="/colors/benjamin-moore/kennebunkport-green-hc-123" /></td>
                 <td className="py-2 pr-4">31.3</td>
                 <td className="py-2 pr-4">Cool (Green), green</td>
-                <td className="py-2"><Swatch hex="#8e9b7c" name="Herbal Scent" brand="Behr ICC-76" href="/colors/behr/herbal-scent-icc-76" /></td>
+                <td className="py-2"><Swatch hex="#92a18a" name="Athenian Green" brand="Behr 440F-4" href="/colors/behr/athenian-green-440f-4" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#596b55" name="Peale Green" brand="BM HC-121" href="/colors/benjamin-moore/peale-green-hc-121" /></td>
@@ -1315,6 +1315,7 @@ const blogPosts: BlogPost[] = [
     slug: "farmhouse-paint-colors",
     title: "Farmhouse Paint Colors: Whites, Greiges, Greens",
     date: "2026-11-26",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Farmhouse paint colors from Sherwin-Williams and Benjamin Moore, with LRV, measured yellowness and Behr and Valspar matches for whites, greiges and greens.",
@@ -1404,7 +1405,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#f7f7ee" name="Simply White" brand="BM 2143-70" href="/colors/benjamin-moore/simply-white-2143-70" /></td>
                 <td className="py-2 pr-4">89.5</td>
                 <td className="py-2 pr-4">4.3</td>
-                <td className="py-2 pr-4">Palais White</td>
+                <td className="py-2 pr-4">Polar Bear</td>
                 <td className="py-2 pr-4">Ewe</td>
                 <td className="py-2">High Reflective White</td>
               </tr>
@@ -1511,7 +1512,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#b9bbb7" name="Coventry Gray" brand="BM HC-169" href="/colors/benjamin-moore/coventry-gray-hc-169" /></td>
                 <td className="py-2 pr-4">48.2</td>
                 <td className="py-2 pr-4">1.8</td>
-                <td className="py-2 pr-4">Quiet Time</td>
+                <td className="py-2 pr-4">Lunar Surface</td>
                 <td className="py-2 pr-4">Urban Sunrise</td>
                 <td className="py-2">Argos</td>
               </tr>
@@ -1519,7 +1520,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#b4b6ac" name="Sea Haze" brand="BM 2137-50" href="/colors/benjamin-moore/sea-haze-2137-50" /></td>
                 <td className="py-2 pr-4">45.4</td>
                 <td className="py-2 pr-4">4.8</td>
-                <td className="py-2 pr-4">Stone Mill</td>
+                <td className="py-2 pr-4">Heirloom Silver</td>
                 <td className="py-2 pr-4">Gray-Green Linen</td>
                 <td className="py-2">Sensible Hue</td>
               </tr>
@@ -1527,7 +1528,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#aca79e" name="Dorian Gray" brand="SW 7017" href="/colors/sherwin-williams/dorian-gray-7017" /></td>
                 <td className="py-2 pr-4">38.9</td>
                 <td className="py-2 pr-4">5.3</td>
-                <td className="py-2 pr-4">Stingray Gray</td>
+                <td className="py-2 pr-4">Downtown Gray</td>
                 <td className="py-2 pr-4">Graceful Gray</td>
                 <td className="py-2">Upper West Side</td>
               </tr>
@@ -1575,7 +1576,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#d6d4b9" name="Spa" brand="BM AF-435" href="/colors/benjamin-moore/spa-af-435" /></td>
                 <td className="py-2 pr-4">62.6</td>
                 <td className="py-2 pr-4">13.6</td>
-                <td className="py-2 pr-4">Pale Cucumber</td>
+                <td className="py-2 pr-4">Pale Sagebrush</td>
                 <td className="py-2 pr-4">Lunar Tide</td>
                 <td className="py-2">Acanthus (very similar)</td>
               </tr>
@@ -1639,7 +1640,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#313031" name="Caviar" brand="SW 6990" href="/colors/sherwin-williams/caviar-6990" /></td>
                 <td className="py-2 pr-4">3.0</td>
                 <td className="py-2 pr-4">-0.5</td>
-                <td className="py-2 pr-4">Limousine Leather (very similar)</td>
+                <td className="py-2 pr-4">Black (very similar)</td>
                 <td className="py-2 pr-4">Noir</td>
                 <td className="py-2">Black</td>
               </tr>
@@ -1917,6 +1918,7 @@ const blogPosts: BlogPost[] = [
     slug: "painted-brick-house-colors",
     title: "Painting a Brick House: Decide This First",
     date: "2026-11-19",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Paint, limewash or mineral paint? Data-sheet temperatures, wait times and permeance, then 12 colors for painted brick with trim and door ideas.",
@@ -2235,7 +2237,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#d1cbc1" name="Agreeable Gray" brand="SW 7029" href="/colors/sherwin-williams/agreeable-gray-7029" /></td>
                 <td className="py-2 pr-4">60.1</td>
                 <td className="py-2 pr-4">5.7</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/toasty-gray-n320-2" className="text-brand-blue hover:underline">Toasty Gray</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/tranquil-gray-dc-007" className="text-brand-blue hover:underline">Tranquil Gray</Link> (nearly identical)</td>
                 <td className="py-2 pr-4"><Link href="/colors/valspar/heritage-gray-7007-24" className="text-brand-blue hover:underline">Heritage Gray</Link> (nearly identical)</td>
                 <td className="py-2"><Link href="/colors/benjamin-moore/wish-af-680" className="text-brand-blue hover:underline">Wish</Link> (nearly identical)</td>
               </tr>
@@ -2298,7 +2300,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#2f2f30" name="Tricorn Black" brand="SW 6258" href="/colors/sherwin-williams/tricorn-black-6258" /></td>
                 <td className="py-2 pr-4">2.9</td>
                 <td className="py-2 pr-4">-0.6</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/raven-black-ppf-59" className="text-brand-blue hover:underline">Raven Black</Link> (very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/limousine-leather-mq5-05" className="text-brand-blue hover:underline">Limousine Leather</Link> (very similar)</td>
                 <td className="py-2 pr-4"><Link href="/colors/valspar/tomcat-8006-12g" className="text-brand-blue hover:underline">Tomcat</Link> (nearly identical)</td>
                 <td className="py-2"><Link href="/colors/benjamin-moore/black-hc-190" className="text-brand-blue hover:underline">Black</Link> (nearly identical)</td>
               </tr>
@@ -2562,6 +2564,7 @@ const blogPosts: BlogPost[] = [
     slug: "weirdest-paint-color-names",
     title: "The Weirdest Paint Color Names, Measured",
     date: "2026-11-17",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "We searched 26,720 paint colors for the weirdest names, from Lizard Breath to Dead Salmon, with each one's LRV and a normally named match at another brand.",
@@ -2603,12 +2606,12 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these names</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          We searched every current color name for food, animal, monster and body words, then chose the 25 we found strangest. That is a judgment call, not a ranking, and your list would differ. What is measured is everything beside the name: the hex value, the LRV, and the closest match at another brand. Closeness uses CIEDE2000, a standard color-difference formula, and we report it in words: <em>nearly identical</em>, <em>very similar</em> or <em>visible difference</em>. Every substitute below is a digital match, so confirm it with a physical sample before you buy.
+          We searched every current color name for food, animal, monster and body words, then chose the 25 we found strangest. That is a judgment call, not a ranking, and your list would differ. What is measured is everything beside the name: the hex value, the LRV, and a match at another brand. Closeness uses CIEDE2000, a standard color-difference formula, and we report it in words: <em>nearly identical</em>, <em>very similar</em> or <em>visible difference</em>. Every substitute below is a digital match, so confirm it with a physical sample before you buy.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Food names</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Food supplies the most odd names. This set runs from the lightest color on this page to the darkest: Mayonnaise reflects 88.1 percent of light and Pancake Syrup only 8.4. Hot Dog Relish is the only food name here whose closest match is merely very similar, not nearly identical. Mayonnaise is an off-white, and the many brands that sell near-copies of that kind of shade are mapped in our study of <Link href="/blog/most-duplicated-paint-color" className="text-brand-blue hover:underline">the most duplicated paint color</Link>.
+          Food supplies the most odd names. This set runs from the lightest color on this page to the darkest: Mayonnaise reflects 88.1 percent of light and Pancake Syrup only 8.4. All six food names here have a nearly identical match at another brand. Mayonnaise is an off-white, and the many brands that sell near-copies of that kind of shade are mapped in our study of <Link href="/blog/most-duplicated-paint-color" className="text-brand-blue hover:underline">the most duplicated paint color</Link>.
         </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm border-collapse">
@@ -2616,7 +2619,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Closest normally named color elsewhere</th>
+                <th className="py-2 pr-4 font-semibold">A normally named match elsewhere</th>
                 <th className="py-2 font-semibold">How close</th>
               </tr>
             </thead>
@@ -2648,8 +2651,8 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#717c3e" name="Hot Dog Relish" brand="Behr" href="/colors/behr/hot-dog-relish-hdc-sm16-11" /></td>
                 <td className="py-2 pr-4">18.0</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/timson-green-cw-470" className="text-brand-blue hover:underline">Timson Green</Link> (Benjamin Moore)</td>
-                <td className="py-2 whitespace-nowrap text-gray-600">Very similar</td>
+                <td className="py-2 pr-4"><Link href="/colors/ppg/lucky-1118-7" className="text-brand-blue hover:underline">Lucky</Link> (PPG)</td>
+                <td className="py-2 whitespace-nowrap text-gray-600">Nearly identical</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#724336" name="Pancake Syrup" brand="Benjamin Moore" href="/colors/benjamin-moore/pancake-syrup-2104-10" /></td>
@@ -2674,7 +2677,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Closest normally named color elsewhere</th>
+                <th className="py-2 pr-4 font-semibold">A normally named match elsewhere</th>
                 <th className="py-2 font-semibold">How close</th>
               </tr>
             </thead>
@@ -2735,7 +2738,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Closest normally named color elsewhere</th>
+                <th className="py-2 pr-4 font-semibold">A normally named match elsewhere</th>
                 <th className="py-2 font-semibold">How close</th>
               </tr>
             </thead>
@@ -2749,13 +2752,13 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#525e68" name="Goblin" brand="PPG" href="/colors/ppg/goblin-1040-7" /></td>
                 <td className="py-2 pr-4">10.8</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/thunder-bay-ecc-35-3" className="text-brand-blue hover:underline">Thunder Bay</Link> (Behr)</td>
+                <td className="py-2 pr-4"><Link href="/colors/dunn-edwards/outer-space-de5824" className="text-brand-blue hover:underline">Outer Space</Link> (Dunn-Edwards)</td>
                 <td className="py-2 whitespace-nowrap text-gray-600">Nearly identical</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#a79954" name="Gremlin" brand="PPG" href="/colors/ppg/gremlin-1110-5" /></td>
                 <td className="py-2 pr-4">31.6</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/spring-moss-390d-6" className="text-brand-blue hover:underline">Spring Moss</Link> (Behr)</td>
+                <td className="py-2 pr-4"><Link href="/colors/dunn-edwards/organic-matter-de5509" className="text-brand-blue hover:underline">Organic Matter</Link> (Dunn-Edwards)</td>
                 <td className="py-2 whitespace-nowrap text-gray-600">Nearly identical</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -2784,7 +2787,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Closest normally named color elsewhere</th>
+                <th className="py-2 pr-4 font-semibold">A normally named match elsewhere</th>
                 <th className="py-2 font-semibold">How close</th>
               </tr>
             </thead>
@@ -2798,7 +2801,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#d1bf98" name="Bone Meal" brand="Dutch Boy" href="/colors/dutch-boy/bone-meal-320-3db" /></td>
                 <td className="py-2 pr-4">53.1</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/white-oak-hdc-nt-02" className="text-brand-blue hover:underline">White Oak</Link> (Behr)</td>
+                <td className="py-2 pr-4"><Link href="/colors/ppg/sandy-pail-1104-4" className="text-brand-blue hover:underline">Sandy Pail</Link> (PPG)</td>
                 <td className="py-2 whitespace-nowrap text-gray-600">Nearly identical</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -2821,7 +2824,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
                 <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Closest normally named color elsewhere</th>
+                <th className="py-2 pr-4 font-semibold">A normally named match elsewhere</th>
                 <th className="py-2 font-semibold">How close</th>
               </tr>
             </thead>
@@ -2905,6 +2908,7 @@ const blogPosts: BlogPost[] = [
     slug: "kitchen-cabinet-paint-colors",
     title: "Kitchen Cabinet Paint Colors, Measured",
     date: "2026-11-12",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Cabinet whites ranked by measured yellowness, plus deep greens, blues and charcoals. How to judge each against your countertop and floor, and where to buy it.",
@@ -3205,7 +3209,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4">Simply White (BM)</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/high-reflective-white-7757" className="text-brand-blue hover:underline">High Reflective White</Link> (SW), nearly identical</td>
-                <td className="py-2"><Link href="/colors/behr/palais-white-gr-w15" className="text-brand-blue hover:underline">Palais White</Link>, nearly identical</td>
+                <td className="py-2"><Link href="/colors/behr/polar-bear-75" className="text-brand-blue hover:underline">Polar Bear</Link>, nearly identical</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4">Hale Navy (BM)</td>
@@ -4451,6 +4455,7 @@ const blogPosts: BlogPost[] = [
     slug: "accent-wall-colors",
     title: "Accent Wall Colors and What to Pair Them With",
     date: "2026-10-29",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Green, blue, brown and rust accent wall colors, each paired with the base color for the other three walls, plus the LRV gap between them measured.",
@@ -4707,7 +4712,7 @@ const blogPosts: BlogPost[] = [
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Accent</th>
                 <th className="py-2 pr-4 font-semibold">Closest Behr</th>
-                <th className="py-2 font-semibold">Closest other brand</th>
+                <th className="py-2 font-semibold">Another brand</th>
               </tr>
             </thead>
             <tbody className="text-gray-800">
@@ -4738,7 +4743,7 @@ const blogPosts: BlogPost[] = [
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4">Cavern Clay</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/mojave-sunset-220d-7" className="text-brand-blue hover:underline">Mojave Sunset</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/orange-flambe-mq1-28" className="text-brand-blue hover:underline">Orange Flambe</Link> (very similar)</td>
                 <td className="py-2"><Link href="/colors/benjamin-moore/audubon-russet-hc-51" className="text-brand-blue hover:underline">Audubon Russet</Link>, Benjamin Moore (nearly identical)</td>
               </tr>
             </tbody>
@@ -4761,6 +4766,7 @@ const blogPosts: BlogPost[] = [
     slug: "small-bathroom-paint-colors",
     title: "Small Bathroom Paint Colors by Natural Light",
     date: "2026-10-27",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Small bathroom paint colors sorted by daylight: pale picks at LRV 60 or higher for windowless rooms, mid-tones for windowed ones, one dark option, and matches.",
@@ -5373,7 +5379,7 @@ const blogPosts: BlogPost[] = [
     slug: "front-door-paint-colors",
     title: "Front Door Paint Colors for Siding and Brick",
     date: "2026-10-20",
-    modifiedDate: "2026-10-26",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "15 front door colors with their closest Behr and Valspar matches, the colors paint makers pair with each, door paint specs, and the storm-door rule for dark doors.",
@@ -5455,7 +5461,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#3d4450" name="Charcoal Blue" brand="SW 2739" href="/colors/sherwin-williams/charcoal-blue-2739" /></td>
                 <td className="py-2 pr-4">Hale Navy (very similar)</td>
-                <td className="py-2 pr-4">Stiletto (nearly identical)</td>
+                <td className="py-2 pr-4">Starless Night (nearly identical)</td>
                 <td className="py-2">Downing Street (very similar)</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -5467,7 +5473,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#28372f" name="Essex Green" brand="BM HC-188" href="/colors/benjamin-moore/essex-green-hc-188" /></td>
                 <td className="py-2 pr-4">Roycroft Bottle Green (very similar)</td>
-                <td className="py-2 pr-4">Trellised Ivy (visible difference)</td>
+                <td className="py-2 pr-4">Hidden Forest (visible difference)</td>
                 <td className="py-2">Aged Pine (very similar)</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -5485,7 +5491,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#8b2829" name="Caliente" brand="BM AF-290" href="/colors/benjamin-moore/caliente-af-290" /></td>
                 <td className="py-2 pr-4">Red Bay (very similar)</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/cherry-tree-ecc-32-3" className="text-brand-blue hover:underline">Cherry Tree</Link> (very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/red-red-red-bic-49" className="text-brand-blue hover:underline">Red Red Red</Link> (visible difference)</td>
                 <td className="py-2">Fabulous Red (very similar)</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -6092,6 +6098,7 @@ const blogPosts: BlogPost[] = [
     slug: "how-to-match-paint-color",
     title: "How to Match Paint Color on a Wall",
     date: "2026-10-11",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Identify the paint already on your wall, match it in any brand, and decide between a touch-up and a full repaint. Lid labels, store scans, photos and sheen.",
@@ -6201,7 +6208,7 @@ const blogPosts: BlogPost[] = [
         </p>
         <ul className="mt-4 list-disc space-y-3 pl-6 text-gray-700 leading-relaxed">
           <li>
-            <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="SW 7029" href="/colors/sherwin-williams/agreeable-gray-7029" />: the closest <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> color is <Swatch hex="#D0CBC3" name="Wish" brand="AF-680" href="/colors/benjamin-moore/wish-af-680" />, and the closest Behr color is <Swatch hex="#D1CCC0" name="Toasty Gray" brand="N320-2" href="/colors/behr/toasty-gray-n320-2" />. Both rate as nearly identical in digital values. The full side-by-side is on the <Link href="/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore" className="text-brand-blue hover:underline">Agreeable Gray to Benjamin Moore match page</Link>.
+            <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="SW 7029" href="/colors/sherwin-williams/agreeable-gray-7029" />: the closest <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> color is <Swatch hex="#D0CBC3" name="Wish" brand="AF-680" href="/colors/benjamin-moore/wish-af-680" />, and the closest Behr color is <Swatch hex="#d0cbc0" name="Tranquil Gray" brand="DC-007" href="/colors/behr/tranquil-gray-dc-007" />. Both rate as nearly identical in digital values. The full side-by-side is on the <Link href="/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore" className="text-brand-blue hover:underline">Agreeable Gray to Benjamin Moore match page</Link>.
           </li>
           <li>
             <Swatch hex="#EFEEE5" name="White Dove" brand="BM OC-17" href="/colors/benjamin-moore/white-dove-oc-17" />: the closest Sherwin-Williams color is <Swatch hex="#EFECE3" name="Cold Foam" brand="SW 9504" href="/colors/sherwin-williams/cold-foam-9504" />, rated nearly identical. Behr <Swatch hex="#EEEDE4" name="Harmonious White" brand="DC-013" href="/colors/behr/harmonious-white-dc-013" /> is closer still. See the <Link href="/match/benjamin-moore/white-dove-oc-17-to-sherwin-williams" className="text-brand-blue hover:underline">White Dove to Sherwin-Williams match page</Link>.
@@ -6501,7 +6508,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "hale-navy-bm-hc-154",
-    modifiedDate: "2026-10-26",
+    modifiedDate: "2026-12-21",
     title: "Hale Navy (BM HC-154): Undertones, Coordinating Colors & Cross-Brand Matches",
     date: "2026-09-04",
     author: "Philip Cameron",
@@ -6555,7 +6562,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Closest Match in Every Brand</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          If you love Hale Navy but buy a different brand, here are its closest equivalents: scored by how similar they actually look rather than by name. The nearest of all is Sherwin-Williams <Swatch hex="#434a54" name="Sea Mariner" brand="Sherwin-Williams" href="/colors/sherwin-williams/sea-mariner-9640" /> (SW 9640): nearly identical, and a much closer Sherwin-Williams match than the better-known Naval. Valspar <Swatch hex="#424d58" name="Rogue Blue" brand="Valspar" href="/colors/valspar/rogue-blue-5009-2" /> and Kilz <Swatch hex="#444d5a" name="Prussian Blue" brand="Kilz" href="/colors/kilz/prussian-blue-rd100-02" /> are also nearly identical. Behr <Swatch hex="#404b57" name="Dark Night" brand="Behr" href="/colors/behr/dark-night-ppf-58" /> and Dunn-Edwards <Swatch hex="#444d56" name="Deepest Sea" brand="Dunn-Edwards" href="/colors/dunn-edwards/deepest-sea-de5825" /> both land close enough to read as the same color in a room. PPG <Swatch hex="#3f4c5a" name="Cavalry" brand="PPG" href="/colors/ppg/cavalry-1041-7" /> and Dutch Boy <Swatch hex="#3e4b54" name="Navigation" brand="Dutch Boy" href="/colors/dutch-boy/navigation-432-7db" /> are the nearest their lines offer, but both drift a visible step cooler and grayer: worth a side-by-side check before you treat either as a swap. The one to watch is Farrow &amp; Ball <Swatch hex="#45484b" name="Railings" brand="Farrow & Ball" href="/colors/farrow-ball/railings-31" />: it rates very similar to Hale Navy but reads more charcoal than navy, so do not treat the two as interchangeable. The full deep-navy range lives in <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue paint colors</Link>, and (for the gray-undertone reason above) Hale Navy itself files under <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray paint colors</Link>.
+          If you love Hale Navy but buy a different brand, here are its closest equivalents: scored by how similar they actually look rather than by name. The nearest of all is Sherwin-Williams <Swatch hex="#434a54" name="Sea Mariner" brand="Sherwin-Williams" href="/colors/sherwin-williams/sea-mariner-9640" /> (SW 9640): nearly identical, and a much closer Sherwin-Williams match than the better-known Naval. Valspar <Swatch hex="#424d58" name="Rogue Blue" brand="Valspar" href="/colors/valspar/rogue-blue-5009-2" /> and Kilz <Swatch hex="#444d5a" name="Prussian Blue" brand="Kilz" href="/colors/kilz/prussian-blue-rd100-02" /> are also nearly identical. Behr <Swatch hex="#404b57" name="Dark Night" brand="Behr" href="/colors/behr/dark-night-ppf-58" /> and Dunn-Edwards <Swatch hex="#444d56" name="Deepest Sea" brand="Dunn-Edwards" href="/colors/dunn-edwards/deepest-sea-de5825" /> are nearly identical too. PPG <Swatch hex="#3f4c5a" name="Cavalry" brand="PPG" href="/colors/ppg/cavalry-1041-7" /> and Dutch Boy <Swatch hex="#3e4b54" name="Navigation" brand="Dutch Boy" href="/colors/dutch-boy/navigation-432-7db" /> are the nearest their lines offer, but both rate only very similar and drift cooler: worth a side-by-side check before you treat either as a swap. The one to watch is Farrow &amp; Ball <Swatch hex="#45484b" name="Railings" brand="Farrow & Ball" href="/colors/farrow-ball/railings-31" />: it rates very similar to Hale Navy but reads more charcoal than navy, so do not treat the two as interchangeable. The full deep-navy range lives in <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue paint colors</Link>, and (for the gray-undertone reason above) Hale Navy itself files under <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Coordinating Colors</h2>
@@ -6646,7 +6653,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "agreeable-gray-sw-7029",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-21",
     title: "Agreeable Gray SW 7029: LRV 60.1, Undertone and Matches",
     date: "2026-08-21",
     author: "Philip Cameron",
@@ -6709,7 +6716,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Agreeable Gray in Every Brand</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The value of a color like this is knowing what to buy when your store doesn&apos;t carry Sherwin-Williams. Agreeable Gray has unusually tight matches across the board, which tells you the greige recipe is close to universal. The following colors have similar published digital values: <Link href="/colors/dutch-boy/doves-wings-443-1db" className="text-brand-blue hover:underline">Dutch Boy Doves Wings</Link> (#d1cbc1) and <Link href="/colors/valspar/heritage-gray-7007-24" className="text-brand-blue hover:underline">Valspar Heritage Gray</Link> (#d1cbc1) share its exact hex value, and <Link href="/colors/ppg/whiskers-1025-3" className="text-brand-blue hover:underline">PPG Whiskers</Link> (#d1ccc2) and <Link href="/colors/behr/toasty-gray-n320-2" className="text-brand-blue hover:underline">Behr Toasty Gray</Link> (#d1ccc0) are nearly identical. Benjamin Moore&apos;s closest is <Link href="/colors/benjamin-moore/wish-af-680" className="text-brand-blue hover:underline">Wish</Link> (AF-680, #d0cbc3): nearly identical and the color to ask for at a BM counter. <Link href="/colors/farrow-ball/cornforth-white-228" className="text-brand-blue hover:underline">Farrow &amp; Ball Cornforth White</Link> (#d1cbc3) is nearly identical if you&apos;re speccing British paint. The loosest match in the set is <Link href="/colors/kilz/starched-linen-lk210" className="text-brand-blue hover:underline">Kilz Starched Linen</Link> (#dad2c7), which sits a shade lighter and warmer. If you&apos;re matching between the two big names specifically, the full <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams to Benjamin Moore</Link> match list does this for every SW shade.
+          The value of a color like this is knowing what to buy when your store doesn&apos;t carry Sherwin-Williams. Agreeable Gray has nearly identical matches at most brands, which tells you the greige recipe is close to universal. The following colors have similar published digital values: <Link href="/colors/dutch-boy/doves-wings-443-1db" className="text-brand-blue hover:underline">Dutch Boy Doves Wings</Link> (#d1cbc1) and <Link href="/colors/valspar/heritage-gray-7007-24" className="text-brand-blue hover:underline">Valspar Heritage Gray</Link> (#d1cbc1) share its exact hex value, and <Link href="/colors/ppg/whiskers-1025-3" className="text-brand-blue hover:underline">PPG Whiskers</Link> (#d1ccc2) and <Link href="/colors/behr/tranquil-gray-dc-007" className="text-brand-blue hover:underline">Behr Tranquil Gray</Link> (#d0cbc0) are nearly identical. Benjamin Moore&apos;s closest is <Link href="/colors/benjamin-moore/wish-af-680" className="text-brand-blue hover:underline">Wish</Link> (AF-680, #d0cbc3): nearly identical and the color to ask for at a BM counter. <Link href="/colors/farrow-ball/cornforth-white-228" className="text-brand-blue hover:underline">Farrow &amp; Ball Cornforth White</Link> (#d1cbc3) is nearly identical if you&apos;re speccing British paint. The loosest match in the set is <Link href="/colors/kilz/starched-linen-lk210" className="text-brand-blue hover:underline">Kilz Starched Linen</Link> (#dad2c7), which sits a shade lighter and warmer. If you&apos;re matching between the two big names specifically, the full <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams to Benjamin Moore</Link> match list does this for every SW shade.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Colors That Coordinate with Agreeable Gray</h2>
@@ -7472,7 +7479,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-benjamin-moore-bedroom-colors",
     title: "The Best Benjamin Moore Bedroom Paint Colors (2027)",
     date: "2026-08-14",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "The best Benjamin Moore bedroom paint colors (restful greiges, soft grays, muted blues and greens, plus a deep navy feature wall), each with its LRV and closest match.",
@@ -7498,7 +7505,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the Behr equivalent of Revere Pewter?",
         answer:
-          "The closest Behr equivalent to Benjamin Moore Revere Pewter (HC-172) is Coliseum Marble (PPU8-16), a nearly identical match. The closest Sherwin-Williams equivalent is Simple Stone, which is even closer. Both land within a barely-perceptible difference of Revere Pewter's greige, so either gets you the same restful wall.",
+          "The closest Behr equivalent to Benjamin Moore Revere Pewter (HC-172) is Coliseum Marble (PPU8-16), a nearly identical match. The closest Sherwin-Williams equivalent is Simple Stone, which is even closer. Both rate nearly identical to Revere Pewter in digital values, so confirm your pick with a physical sample.",
       },
     ],
     content: () => (
@@ -7516,25 +7523,25 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Greiges for Bedrooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ccc7b9" name="Revere Pewter" brand="Benjamin Moore" href="/colors/benjamin-moore/revere-pewter-hc-172" /> (HC-172, LRV 55) is a warm, neutral greige: grounded, flexible, and easy to pair with both warm woods and cool linens. Its closest Sherwin-Williams match is Simple Stone (a barely-perceptible difference) and its Behr match Coliseum Marble is nearly identical. A shade lighter and warmer, <Swatch hex="#e1dfd1" name="November Rain" brand="Benjamin Moore" href="/colors/benjamin-moore/november-rain-2142-60" /> (2142-60, LRV 71) is the soft greige-white for bedrooms that want more light without going stark: Behr Shark Tooth and SW Nonchalant White are both nearly identical. If you are weighing brands, the breakdown in{" "}
+          <Swatch hex="#ccc7b9" name="Revere Pewter" brand="Benjamin Moore" href="/colors/benjamin-moore/revere-pewter-hc-172" /> (HC-172, LRV 55) is a warm, neutral greige: grounded, flexible, and easy to pair with both warm woods and cool linens. Its closest Sherwin-Williams match is Simple Stone and its closest Behr match is Coliseum Marble, both nearly identical. A shade lighter and warmer, <Swatch hex="#e1dfd1" name="November Rain" brand="Benjamin Moore" href="/colors/benjamin-moore/november-rain-2142-60" /> (2142-60, LRV 71) is the soft greige-white for bedrooms that want more light without going stark: Behr Shark Tooth and SW Nonchalant White are both nearly identical. If you are weighing brands, the breakdown in{" "}
           <Link href="/blog/behr-vs-sherwin-williams-vs-benjamin-moore" className="text-brand-blue hover:underline">Behr vs Sherwin-Williams vs Benjamin Moore</Link> compares the three head to head. More options in{" "}
           <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Grays for Bedrooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#d4d5cd" name="Gray Owl" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-owl-2137-60" /> (2137-60, LRV 65) is the cool, airy gray with a faint green cast that keeps it from going cold, suited to light-filled bedrooms. Its Behr match Close Knit is nearly identical and SW Silverpointe is a barely-perceptible difference. Slightly deeper and bluer, <Swatch hex="#cbccc6" name="Stonington Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/stonington-gray-hc-170" /> (HC-170, LRV 59) is the classic mid-light blue-gray that reads serene without feeling stark: SW Sweater Weather and Behr Paving Stones are both nearly identical. For the softest, most light-forward option, <Swatch hex="#d6dcd3" name="Healing Aloe" brand="Benjamin Moore" href="/colors/benjamin-moore/healing-aloe-1562" /> (1562, LRV 68) leans gently green-gray and reads almost like a tinted white: SW Kingston and Behr Nurture are its closest matches.
+          <Swatch hex="#d4d5cd" name="Gray Owl" brand="Benjamin Moore" href="/colors/benjamin-moore/gray-owl-2137-60" /> (2137-60, LRV 65) is the cool, airy gray with a faint green cast that keeps it from going cold, suited to light-filled bedrooms. Behr Close Knit and SW Silverpointe are both nearly identical. Slightly deeper and bluer, <Swatch hex="#cbccc6" name="Stonington Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/stonington-gray-hc-170" /> (HC-170, LRV 59) is the classic mid-light blue-gray that reads serene without feeling stark: SW Sweater Weather and Behr Paving Stones are both nearly identical. For the softest, most light-forward option, <Swatch hex="#d6dcd3" name="Healing Aloe" brand="Benjamin Moore" href="/colors/benjamin-moore/healing-aloe-1562" /> (1562, LRV 68) leans gently green-gray and reads almost like a tinted white: SW Kingston and Behr Brook Green are its closest matches in those brands, both nearly identical.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Soft Blues and Greens for Bedrooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Muted blues and greens are the most restful color you can put in a bedroom: present enough to feel intentional, quiet enough to sleep under. <Swatch hex="#c8d0c9" name="Quiet Moments" brand="Benjamin Moore" href="/colors/benjamin-moore/quiet-moments-1563" /> (1563, LRV 61) is the standout: a soft green-gray with a cool undertone that shifts between pale gray and sea glass depending on the light. Its SW match Sea Spray is nearly identical and Behr Shy Green is nearly identical too. <Swatch hex="#bbc9ca" name="Smoke" brand="Benjamin Moore" href="/colors/benjamin-moore/smoke-2122-40" /> (2122-40, LRV 56) is the dusty, restful blue that designers reach for in bedrooms: Behr Dusted Blue is nearly identical and SW Sleepy Blue is nearly identical too. For more depth, <Swatch hex="#adc0be" name="Wedgewood Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/wedgewood-gray-hc-146" /> (HC-146, LRV 50) is the soft blue-green that sits at the calm end of the mid-LRV range: Behr Morning Parlor is nearly identical, with SW Rain close behind. Browse the full set in{" "}
+          Muted blues and greens are the most restful color you can put in a bedroom: present enough to feel intentional, quiet enough to sleep under. <Swatch hex="#c8d0c9" name="Quiet Moments" brand="Benjamin Moore" href="/colors/benjamin-moore/quiet-moments-1563" /> (1563, LRV 61) is the standout: a soft green-gray with a cool undertone that shifts between pale gray and sea glass depending on the light. Its SW match Sea Spray is nearly identical and Behr Shy Green is nearly identical too. <Swatch hex="#bbc9ca" name="Smoke" brand="Benjamin Moore" href="/colors/benjamin-moore/smoke-2122-40" /> (2122-40, LRV 56) is the dusty, restful blue that designers reach for in bedrooms: Behr Dusted Blue is nearly identical and SW Sleepy Blue is nearly identical too. For more depth, <Swatch hex="#adc0be" name="Wedgewood Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/wedgewood-gray-hc-146" /> (HC-146, LRV 50) is the soft blue-green that sits at the calm end of the mid-LRV range: Behr Greenwich Village and SW Rain are both nearly identical. Browse the full set in{" "}
           <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Deep Navy Feature Wall: Hale Navy</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#444c57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8) is the navy benchmark: slightly softer and grayer than a true royal, which is exactly why it works behind a bed without feeling heavy. At LRV 8 it is too dark for all four walls in most bedrooms, but on a single feature wall (usually the headboard wall) it adds depth and a cocooning, hotel-suite quality while the other three walls stay light. Its closest Sherwin-Williams match is Sea Mariner (a barely-perceptible difference) and Behr Dark Night is nearly identical. Pair it with crisp white trim and bedding to keep the contrast clean, or warm woods and brass for something softer.
+          <Swatch hex="#444c57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8) is the navy benchmark: slightly softer and grayer than a true royal, which is exactly why it works behind a bed without feeling heavy. At LRV 8 it is too dark for all four walls in most bedrooms, but on a single feature wall (usually the headboard wall) it adds depth and a cocooning, hotel-suite quality while the other three walls stay light. Its closest Sherwin-Williams match, Sea Mariner, and its closest Behr match, Dark Night, are both nearly identical. Pair it with crisp white trim and bedding to keep the contrast clean, or warm woods and brass for something softer.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore White for Bedroom Ceilings and Trim</h2>
@@ -7745,7 +7752,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-sherwin-williams-bathroom-colors",
     title: "The Best Sherwin-Williams Bathroom Paint Colors (2027)",
     date: "2026-08-07",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "The best Sherwin-Williams bathroom paint colors (spa-like greens and blues plus clean neutrals), each with its LRV and its closest cross-brand match.",
@@ -7788,17 +7795,17 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Spa-Like Greens for the Bathroom</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Sea Salt (SW 6204, LRV 63) leads the whole category: its closest matches are Dutch Boy White Rapids (a nearly identical hex match) and Benjamin Moore Gray Cashmere, with Behr Silver Setting nearly identical for a Home Depot option; see all of them on its <Link href="/colors/sherwin-williams/sea-salt-6204" className="text-brand-blue hover:underline">color page</Link>. A shade greener and a touch deeper, <Swatch hex="#c2cdc5" name="Rainwashed" brand="Sherwin-Williams" href="/colors/sherwin-williams/rainwashed-6211" /> (SW 6211, LRV 59) is the sea-glass option: its nearly identical Valspar match is Ocean Froth, with Dutch Boy Coastal Mist close behind. For more depth on a small powder-room wall, <Swatch hex="#adbbb2" name="Quietude" brand="Sherwin-Williams" href="/colors/sherwin-williams/quietude-6212" /> (SW 6212, LRV 48) drops into a mid-tone green-gray: Behr Zen is its closest match. Browse the full range in <Link href="/colors/family/green" className="text-brand-blue hover:underline">green paint colors</Link>.
+          Sea Salt (SW 6204, LRV 63) leads the whole category: its closest matches are Dutch Boy White Rapids (the same hex) and PPG Bay of Fundy; Benjamin Moore Gray Cashmere is nearly identical too, as is Behr Silver Setting for a Home Depot option; see all of them on its <Link href="/colors/sherwin-williams/sea-salt-6204" className="text-brand-blue hover:underline">color page</Link>. A shade greener and a touch deeper, <Swatch hex="#c2cdc5" name="Rainwashed" brand="Sherwin-Williams" href="/colors/sherwin-williams/rainwashed-6211" /> (SW 6211, LRV 59) is the sea-glass option: its nearly identical Valspar match is Ocean Froth, with Dutch Boy Coastal Mist close behind. For more depth on a small powder-room wall, <Swatch hex="#adbbb2" name="Quietude" brand="Sherwin-Williams" href="/colors/sherwin-williams/quietude-6212" /> (SW 6212, LRV 48) drops into a mid-tone green-gray: Behr Zen is its closest match. Browse the full range in <Link href="/colors/family/green" className="text-brand-blue hover:underline">green paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Cool Blues &amp; Blue-Grays</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          For a green-gray with a cooler, more silver cast, <Swatch hex="#b0b8b2" name="Silvermist" brand="Sherwin-Williams" href="/colors/sherwin-williams/silvermist-7621" /> (SW 7621, LRV 47) is the restful mid-tone: its Behr match Verdigris is nearly identical, and Dutch Boy Trout Gray is a nearly identical hex match. Leaning bluer, <Swatch hex="#c2cfcf" name="Tradewind" brand="Sherwin-Williams" href="/colors/sherwin-williams/tradewind-6218" /> (SW 6218, LRV 61) is the soft coastal blue-gray that stays calm rather than going cold: Dutch Boy Rochester Gray matches it exactly, with Behr Urban Raincoat close. <Swatch hex="#cad0d2" name="North Star" brand="Sherwin-Williams" href="/colors/sherwin-williams/north-star-6246" /> (SW 6246, LRV 62) is the palest, airiest blue-gray of the set: its closest match is Benjamin Moore Early Frost. For a genuinely deeper bathroom, <Swatch hex="#98a9b7" name="Aleutian" brand="Sherwin-Williams" href="/colors/sherwin-williams/aleutian-6241" /> (SW 6241, LRV 39) is a dusty slate-blue that reads moody in low light: Behr Blue Willow and Farrow &amp; Ball Kittiwake are its closest cross-brand matches. More options in <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue paint colors</Link>.
+          For a green-gray with a cooler, more silver cast, <Swatch hex="#b0b8b2" name="Silvermist" brand="Sherwin-Williams" href="/colors/sherwin-williams/silvermist-7621" /> (SW 7621, LRV 47) is the restful mid-tone: its Behr match Verdigris is nearly identical, and Dutch Boy Trout Gray is a nearly identical hex match. Leaning bluer, <Swatch hex="#c2cfcf" name="Tradewind" brand="Sherwin-Williams" href="/colors/sherwin-williams/tradewind-6218" /> (SW 6218, LRV 61) is the soft coastal blue-gray that stays calm rather than going cold: Dutch Boy Rochester Gray shares its hex, and Behr Urban Raincoat is nearly identical. <Swatch hex="#cad0d2" name="North Star" brand="Sherwin-Williams" href="/colors/sherwin-williams/north-star-6246" /> (SW 6246, LRV 62) is the palest, airiest blue-gray of the set: its closest Benjamin Moore match, Early Frost, is nearly identical. For a genuinely deeper bathroom, <Swatch hex="#98a9b7" name="Aleutian" brand="Sherwin-Williams" href="/colors/sherwin-williams/aleutian-6241" /> (SW 6241, LRV 39) is a dusty slate-blue that reads moody in low light: Behr Blue Willow and Farrow &amp; Ball Kittiwake are its closest cross-brand matches. More options in <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Bright &amp; Clean Neutrals</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          If you want the bathroom to read crisp and bright rather than spa-soft, start with <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82): the warm white that flatters fixtures and trim without going stark. Its nearly identical match is Dutch Boy Swan White, with PPG Winter Mood and Behr Arcade White both close. For a warm greige that grounds a bathroom without darkening it, <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60) is the dependable neutral: its Valspar match Heritage Gray and Dutch Boy Doves Wings are both nearly identical hex matches. A half-step beige-r, <Swatch hex="#cec6bb" name="Worldly Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/worldly-gray-7043" /> (SW 7043, LRV 57) is the warmer greige for rooms that want a little more softness: Behr Wheat Bread matches it almost exactly. See more in <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray paint colors</Link>, and for the full neutral lineup our <Link href="/blog/best-sherwin-williams-paint-colors" className="text-brand-blue hover:underline">best Sherwin-Williams paint colors</Link> guide goes deeper on greiges.
+          If you want the bathroom to read crisp and bright rather than spa-soft, start with <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82): the warm white that flatters fixtures and trim without going stark. Its nearly identical match is Dutch Boy Swan White, with PPG Winter Mood and Behr Arcade White both close. For a warm greige that grounds a bathroom without darkening it, <Swatch hex="#d1cbc1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60) is the dependable neutral: its Valspar match Heritage Gray and Dutch Boy Doves Wings are both nearly identical hex matches. A half-step beige-r, <Swatch hex="#cec6bb" name="Worldly Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/worldly-gray-7043" /> (SW 7043, LRV 57) is the warmer greige for rooms that want a little more softness: Behr Wheat Bread is nearly identical. See more in <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray paint colors</Link>, and for the full neutral lineup our <Link href="/blog/best-sherwin-williams-paint-colors" className="text-brand-blue hover:underline">best Sherwin-Williams paint colors</Link> guide goes deeper on greiges.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Spa-Calm or Bright-and-Clean: Picking a Direction</h2>
@@ -7822,7 +7829,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-black-paint-colors",
     title: "The Best Black Paint Colors for Doors, Trim & Walls (2027)",
     date: "2026-07-31",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "The best black paint colors for front doors, trim, cabinets, and walls (true black, soft black, and blue-black), each with its LRV and closest cross-brand match.",
@@ -7833,7 +7840,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the best black paint color?",
         answer:
-          "Tricorn Black (SW 6258) is our pick for a true black: a clean, near-neutral black at LRV 2.9 for doors, trim, and cabinets. Its Benjamin Moore twin is Black (HC-190), a nearly identical match. For a softer, warmer black on whole walls, Iron Ore (SW 7069) and Wrought Iron (BM 2124-10) read as charcoal-blacks rather than absolute black.",
+          "Tricorn Black (SW 6258) is our pick for a true black: a clean, near-neutral black at LRV 2.9 for doors, trim, and cabinets. Its closest Benjamin Moore match is Black (HC-190), which is nearly identical. For a softer, warmer black on whole walls, Iron Ore (SW 7069) and Wrought Iron (BM 2124-10) read as charcoal-blacks rather than absolute black.",
       },
       {
         question: "What does LRV mean for a black paint color?",
@@ -7866,8 +7873,8 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best True Blacks (LRV 3&ndash;5)</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2f2f30" name="Tricorn Black" brand="Sherwin-Williams" href="/colors/sherwin-williams/tricorn-black-6258" /> (SW 6258, LRV 2.9) is the benchmark true black: neutral, crisp, and the safest choice when you want black to actually look black. Its closest match is{" "}
-          <Swatch hex="#313132" name="Black" brand="Benjamin Moore" href="/colors/benjamin-moore/black-hc-190" /> (HC-190, LRV 4.6), a nearly identical twin, so the two are interchangeable across the Sherwin-Williams / Benjamin Moore divide. Both pair beautifully with Dutch Boy True Black, a nearly identical hex match for big-box shoppers.
+          <Swatch hex="#2f2f30" name="Tricorn Black" brand="Sherwin-Williams" href="/colors/sherwin-williams/tricorn-black-6258" /> (SW 6258, LRV 2.9) is the benchmark true black: neutral, crisp, and the safest choice when you want black to actually look black. Its closest Benjamin Moore match is{" "}
+          <Swatch hex="#313132" name="Black" brand="Benjamin Moore" href="/colors/benjamin-moore/black-hc-190" /> (HC-190, LRV 4.6), which is nearly identical. Dutch Boy True Black is closer still: it shares Tricorn Black&apos;s hex.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#313031" name="Caviar" brand="Sherwin-Williams" href="/colors/sherwin-williams/caviar-6990" /> (SW 6990, LRV 3) is Sherwin-Williams&apos; other true black: a hair warmer than Tricorn Black and a nearly identical match for Benjamin Moore Black (HC-190). Use Caviar when you want the faintest warmth so the black doesn&apos;t feel clinical. All three of these read as absolute black on a front door or cabinet; on a full wall they create the deepest, most enveloping effect.
@@ -7875,15 +7882,15 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Soft &amp; Warm Blacks (LRV 5&ndash;8)</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Soft blacks suit walls and large surfaces: they carry the drama of black but show subtle dimension instead of going flat. <Swatch hex="#434341" name="Iron Ore" brand="Sherwin-Williams" href="/colors/sherwin-williams/iron-ore-7069" /> (SW 7069, LRV 5.6) is the one to start with: a warm charcoal-black that reads black indoors but softens to deep gray in bright light, which makes it far more forgiving on whole walls and exteriors. Its closest match is{" "}
-          <Link href="/colors/behr/broadway-ppu18-20" className="text-brand-blue hover:underline">Behr Broadway</Link> (a nearly identical match at Home Depot), with Benjamin Moore Notre Dame close behind.
+          Soft blacks suit walls and large surfaces: they carry the drama of black but show subtle dimension instead of going flat. <Swatch hex="#434341" name="Iron Ore" brand="Sherwin-Williams" href="/colors/sherwin-williams/iron-ore-7069" /> (SW 7069, LRV 5.6) is the one to start with: a warm charcoal-black that reads black indoors but softens to deep gray in bright light, which makes it far more forgiving on whole walls and exteriors. Two nearly identical matches are{" "}
+          <Link href="/colors/behr/broadway-ppu18-20" className="text-brand-blue hover:underline">Behr Broadway</Link> (sold at Home Depot) and Benjamin Moore Notre Dame.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#4a4b4c" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" /> (BM 2124-10, LRV 8) is the soft black designers use instead of pure black when they want depth without harshness: it&apos;s the warmer, grayer cousin to Iron Ore. Behr Night Club is its closest match, with Farrow &amp; Ball Liquorice nearly identical. <Swatch hex="#3a3837" name="Black Beauty" brand="Benjamin Moore" href="/colors/benjamin-moore/black-beauty-2128-10" /> (BM 2128-10, LRV 5) splits the difference: deeper than Wrought Iron but warmer than a true black, with a faint brown softness. Its closest match is{" "}
-          <Swatch hex="#3b3938" name="Pitch Black" brand="Farrow & Ball" href="/colors/farrow-ball/pitch-black-256" /> (F&amp;B 256, LRV 4.1), an almost-perfect twin, so if you love the Farrow &amp; Ball name but want it tinted at a US store, Black Beauty gets you there.
+          <Swatch hex="#4a4b4c" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" /> (BM 2124-10, LRV 8) is the soft black designers use instead of pure black when they want depth without harshness: it&apos;s the warmer, grayer cousin to Iron Ore. Behr Night Club and Farrow &amp; Ball Liquorice are both nearly identical. <Swatch hex="#3a3837" name="Black Beauty" brand="Benjamin Moore" href="/colors/benjamin-moore/black-beauty-2128-10" /> (BM 2128-10, LRV 5) splits the difference: deeper than Wrought Iron but warmer than a true black, with a faint brown softness. Its closest match is{" "}
+          <Swatch hex="#3b3938" name="Pitch Black" brand="Farrow & Ball" href="/colors/farrow-ball/pitch-black-256" /> (F&amp;B 256, LRV 4.1), nearly identical, so if you love the Farrow &amp; Ball name but want it tinted at a US store, Black Beauty gets you there.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          For one of the lightest picks here, <Swatch hex="#4f5152" name="Cracked Pepper" brand="Behr" href="/colors/behr/cracked-pepper-ppu18-01" /> (Behr PPU18-01, LRV 8) is technically the edge of black, almost a charcoal, which makes it the most livable on full walls in rooms that don&apos;t get much light. Its closest match is Benjamin Moore Cheating Heart, with Sherwin-Williams Peppercorn close behind.
+          For one of the lightest picks here, <Swatch hex="#4f5152" name="Cracked Pepper" brand="Behr" href="/colors/behr/cracked-pepper-ppu18-01" /> (Behr PPU18-01, LRV 8) is technically the edge of black, almost a charcoal, which makes it the most livable on full walls in rooms that don&apos;t get much light. Its closest Benjamin Moore match, Cheating Heart, is nearly identical; Sherwin-Williams Peppercorn is very similar.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Blue-Black: Inkwell</h2>
@@ -7920,7 +7927,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-beige-paint-colors",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     title: "The Best Beige & Warm Neutral Paint Colors (2027)",
     date: "2026-07-24",
     author: "Philip Cameron",
@@ -8065,7 +8072,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">17.0</td>
                 <td className="py-2 pr-4">Same brand</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/warm-csp-280" className="text-brand-blue hover:underline">Warm Sand</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/behr/wildwood-bxc-80" className="text-brand-blue hover:underline">Wildwood</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/elemental-tan-mq2-21" className="text-brand-blue hover:underline">Elemental Tan</Link> (nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#cec1a9" name="Bleeker Beige" brand="BM HC-80" href="/colors/benjamin-moore/bleeker-beige-hc-80" /></td>
@@ -8172,7 +8179,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-gray-paint-colors",
     title: "The Best Gray Paint Colors for Every Room (2027)",
     date: "2026-07-17",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "The best true gray paint colors, light to charcoal: each with its LRV, undertone, and closest cross-brand match, plus a guide to choosing gray by room light.",
@@ -8233,7 +8240,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Mid-Tone Grays (LRV 38–50)</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Mid-tone grays give a room more depth and weight: strong enough for a feature wall, still livable across a whole room with good light. <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (SW 7016, LRV 48, neutral) is the next step deeper than Repose Gray, with more presence. Its PPG match Ghost Writer is nearly identical and Benjamin Moore <Link href="/colors/benjamin-moore/thunder-af-685" className="text-brand-blue hover:underline">Thunder</Link> is a nearly identical second. <Swatch hex="#b9bbb7" name="Coventry Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/coventry-gray-hc-169" /> (BM HC-169, LRV 48, neutral) is the cooler, cleaner mid-gray: its Sherwin-Williams match is <Link href="/colors/sherwin-williams/argos-7065" className="text-brand-blue hover:underline">Argos</Link> and PPG Gray Stone is nearly identical too. <Swatch hex="#aca79e" name="Dorian Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/dorian-gray-7017" /> (SW 7017, LRV 39, warm) leans a touch warm, which makes it the most forgiving mid-gray in cool north light: its Benjamin Moore match is Upper West Side, with Behr Stingray Gray close behind.
+          Mid-tone grays give a room more depth and weight: strong enough for a feature wall, still livable across a whole room with good light. <Swatch hex="#bcb7ad" name="Mindful Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mindful-gray-7016" /> (SW 7016, LRV 48, neutral) is the next step deeper than Repose Gray, with more presence. Its PPG match Ghost Writer is nearly identical and Benjamin Moore <Link href="/colors/benjamin-moore/thunder-af-685" className="text-brand-blue hover:underline">Thunder</Link> is a nearly identical second. <Swatch hex="#b9bbb7" name="Coventry Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/coventry-gray-hc-169" /> (BM HC-169, LRV 48, neutral) is the cooler, cleaner mid-gray: its Sherwin-Williams match is <Link href="/colors/sherwin-williams/argos-7065" className="text-brand-blue hover:underline">Argos</Link> and PPG Gray Stone is nearly identical too. <Swatch hex="#aca79e" name="Dorian Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/dorian-gray-7017" /> (SW 7017, LRV 39, warm) leans a touch warm, which makes it the most forgiving mid-gray in cool north light: its Benjamin Moore match is Upper West Side, with Behr Downtown Gray close behind.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Charcoal Grays (LRV under 25)</h2>
@@ -8426,7 +8433,7 @@ const blogPosts: BlogPost[] = [
 
   {
     slug: "best-sage-green-paint-colors",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     title: "The Best Sage Green Paint Colors for Every Room (2027)",
     date: "2026-07-10",
     author: "Philip Cameron",
@@ -8566,7 +8573,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">-2.7</td>
                 <td className="py-2 pr-4">Same brand</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/fieldstone-1558" className="text-brand-blue hover:underline">Fieldstone</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/behr/winter-rye-ecc-48-1" className="text-brand-blue hover:underline">Winter Rye</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/old-celadon-ppu25-05" className="text-brand-blue hover:underline">Old Celadon</Link> (nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#acad97" name="Clary Sage" brand="SW 6178" href="/colors/sherwin-williams/clary-sage-6178" /></td>
@@ -8637,7 +8644,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Deep sage greens for cabinets, doors and accent walls</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#5e6259" name="Pewter Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/pewter-green-6208" /> (SW 6208, LRV 11.8) is the darkest sage here, close to charcoal, with a warm golden undertone; it suits islands, lower cabinets and front doors. <Swatch hex="#828167" name="Tate Olive" brand="Benjamin Moore" href="/colors/benjamin-moore/tate-olive-hc-112" /> (HC-112, LRV 21.6) is the olive end of the category: its yellowness (b* 14.3) is the highest of the gray-greens, which is what makes it read olive rather than gray. <Swatch hex="#95978a" name="Evergreen Fog" brand="Sherwin-Williams" href="/colors/sherwin-williams/evergreen-fog-9130" /> (SW 9130, LRV 30.4), Sherwin-Williams&apos; 2022 Color of the Year, is the lightest of the three and the one that still works on all four walls of a well-lit room. Two more deep sages to sample: Benjamin Moore <Swatch hex="#7c7766" name="Gloucester Sage" brand="Benjamin Moore" href="/colors/benjamin-moore/gloucester-sage-hc-100" /> (HC-100, LRV 19.3), whose closest Behr match, Amazon River, is nearly identical. Behr <Swatch hex="#7b8472" name="Sage Green" brand="Behr" href="/colors/behr/sage-green-icc-77" /> (ICC-77, LRV 22) is the other; its closest Sherwin-Williams match, Privilege Green, is nearly identical.
+          <Swatch hex="#5e6259" name="Pewter Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/pewter-green-6208" /> (SW 6208, LRV 11.8) is the darkest sage here, close to charcoal, with a warm golden undertone; it suits islands, lower cabinets and front doors. <Swatch hex="#828167" name="Tate Olive" brand="Benjamin Moore" href="/colors/benjamin-moore/tate-olive-hc-112" /> (HC-112, LRV 21.6) is the olive end of the category: its yellowness (b* 14.3) is the highest of the gray-greens, which is what makes it read olive rather than gray. <Swatch hex="#95978a" name="Evergreen Fog" brand="Sherwin-Williams" href="/colors/sherwin-williams/evergreen-fog-9130" /> (SW 9130, LRV 30.4), Sherwin-Williams&apos; 2022 Color of the Year, is the lightest of the three and the one that still works on all four walls of a well-lit room. Two more deep sages to sample: Benjamin Moore <Swatch hex="#7c7766" name="Gloucester Sage" brand="Benjamin Moore" href="/colors/benjamin-moore/gloucester-sage-hc-100" /> (HC-100, LRV 19.3), whose closest Behr match, Spanish Galleon, is very similar. Behr <Swatch hex="#7b8472" name="Sage Green" brand="Behr" href="/colors/behr/sage-green-icc-77" /> (ICC-77, LRV 22) is the other; its closest Sherwin-Williams match, Privilege Green, is nearly identical.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Mid-tone sage greens for whole rooms</h2>
@@ -8680,7 +8687,7 @@ const blogPosts: BlogPost[] = [
           Each color page lists the closest equivalents in every brand we track, scored by how similar the colors look rather than by name. They are digital matches, so confirm with a physical sample. To compare two candidates directly, use the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>; for the full lists, see the <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">Sherwin-Williams to Benjamin Moore</Link> match page or browse <Link href="/colors/family/green" className="text-brand-blue hover:underline">green paint colors</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Beyond the three brands in the table: October Mist&apos;s closest PPG match is <Link href="/colors/ppg/pine-crush-1028-3" className="text-brand-blue hover:underline">Pine Crush</Link>, Softened Green&apos;s closest Farrow &amp; Ball match is <Link href="/colors/farrow-ball/vert-de-terre-234" className="text-brand-blue hover:underline">Vert de Terre</Link>, Clary Sage&apos;s closest Valspar match is <Link href="/colors/valspar/cool-pine-8003-30d" className="text-brand-blue hover:underline">Cool Pine</Link>, and Oyster Bay&apos;s closest Dutch Boy match is <Link href="/colors/dutch-boy/woodsy-gray-425-3db" className="text-brand-blue hover:underline">Woodsy Gray</Link>; all four are nearly identical. Behr <Link href="/colors/behr/woodland-moss-ppf-45" className="text-brand-blue hover:underline">Woodland Moss</Link> is a very similar second option for Pewter Green. Dutch Boy shoppers after a deeper green accent can also look at <Link href="/colors/dutch-boy/acadian-green-226-6db" className="text-brand-blue hover:underline">Acadian Green</Link> (226-6DB) and <Link href="/colors/dutch-boy/minnesota-pines-328-7db" className="text-brand-blue hover:underline">Minnesota Pines</Link> (328-7DB), an olive and a forest green; they are separate colors, not sage substitutes.
+          Beyond the three brands in the table: October Mist&apos;s closest PPG match is <Link href="/colors/ppg/pine-crush-1028-3" className="text-brand-blue hover:underline">Pine Crush</Link>, Softened Green&apos;s closest Farrow &amp; Ball match is <Link href="/colors/farrow-ball/vert-de-terre-234" className="text-brand-blue hover:underline">Vert de Terre</Link>, Clary Sage&apos;s closest Valspar match is <Link href="/colors/valspar/cool-pine-8003-30d" className="text-brand-blue hover:underline">Cool Pine</Link>, and Oyster Bay&apos;s closest Dutch Boy match is <Link href="/colors/dutch-boy/woodsy-gray-425-3db" className="text-brand-blue hover:underline">Woodsy Gray</Link>; all four are nearly identical. Behr <Link href="/colors/behr/black-bamboo-n380-7" className="text-brand-blue hover:underline">Black Bamboo</Link> is a very similar second option for Pewter Green. Dutch Boy shoppers after a deeper green accent can also look at <Link href="/colors/dutch-boy/acadian-green-226-6db" className="text-brand-blue hover:underline">Acadian Green</Link> (226-6DB) and <Link href="/colors/dutch-boy/minnesota-pines-328-7db" className="text-brand-blue hover:underline">Minnesota Pines</Link> (328-7DB), an olive and a forest green; they are separate colors, not sage substitutes.
         </p>
       </>
     ),
@@ -8689,7 +8696,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-dutch-boy-paint-colors",
     title: "10 Best Dutch Boy Paint Colors (2027)",
     date: "2026-07-03",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "10 Dutch Boy picks, from Swan White to Ocean's Depth, each with its LRV and closest Sherwin-Williams or Behr match. Plus where to buy it (hint: Menards).",
@@ -8710,7 +8717,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "Is Dutch Boy a good paint brand?",
         answer:
-          "Dutch Boy is a value brand: lower price than Sherwin-Williams or Benjamin Moore, sold mainly at Menards and independent dealers. The paint film and durability sit below the premium lines, but the colors are well-formulated and most of them match a premium-brand shade almost exactly, which is why this guide pairs each one with its closest SW, BM, or Behr equivalent.",
+          "Dutch Boy is a value brand: lower price than Sherwin-Williams or Benjamin Moore, sold mainly at Menards and independent dealers. The paint film and durability sit below the premium lines, but the colors are well-formulated and many of them have a nearly identical match in a premium brand, which is why this guide pairs each one with its closest SW, BM, or Behr equivalent.",
       },
       {
         question: "How do I match a Dutch Boy color to another brand?",
@@ -8732,17 +8739,17 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Dutch Boy Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#edeae0" name="Swan White" brand="Dutch Boy" href="/colors/dutch-boy/swan-white-024w" /> (024W, LRV 82.2) is the soft warm white to reach for first: bright but not stark, with a faint cream warmth that keeps trim and walls from feeling clinical. Its published digital values match those of <Link href="/colors/sherwin-williams/alabaster-7008" className="text-brand-blue hover:underline">Sherwin-Williams Alabaster</Link>, with Benjamin Moore Glacier White a near-twin. For a cooler, cleaner white, <Swatch hex="#eceae3" name="Crisped White" brand="Dutch Boy" href="/colors/dutch-boy/crisped-white-022w" /> (022W, LRV 82.2) drops the cream: its closest matches are Behr First Snow and Sherwin-Williams Pure White, both within a barely-perceptible difference. Use Swan White in north-facing rooms where cool light can turn a stark white gray, and Crisped White in bright, south-facing rooms that can carry a crisper tone. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>, and a deeper breakdown in our <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">guide to the best white paint colors</Link>.
+          <Swatch hex="#edeae0" name="Swan White" brand="Dutch Boy" href="/colors/dutch-boy/swan-white-024w" /> (024W, LRV 82.2) is the soft warm white to reach for first: bright but not stark, with a faint cream warmth that keeps trim and walls from feeling clinical. Its published digital values match those of <Link href="/colors/sherwin-williams/alabaster-7008" className="text-brand-blue hover:underline">Sherwin-Williams Alabaster</Link>, with Benjamin Moore Glacier White nearly identical. For a cooler, cleaner white, <Swatch hex="#eceae3" name="Crisped White" brand="Dutch Boy" href="/colors/dutch-boy/crisped-white-022w" /> (022W, LRV 82.2) drops the cream: its closest matches are Behr First Snow and Sherwin-Williams Pure White, both nearly identical. Use Swan White in north-facing rooms where cool light can turn a stark white gray, and Crisped White in bright, south-facing rooms that can carry a crisper tone. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>, and a deeper breakdown in our <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">guide to the best white paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Dutch Boy Greige: Doves Wings</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Doves Wings (443-1DB, LRV 60.1) is the color most people should start with. At hex #d1cbc1 it is a <em>nearly identical</em> match for <Link href="/colors/sherwin-williams/agreeable-gray-7029" className="text-brand-blue hover:underline">Sherwin-Williams Agreeable Gray</Link>, same hex, and Valspar Heritage Gray is nearly identical too. Benjamin Moore Wish and Behr Toasty Gray round out the close field. A greige holds steady across changing light without lurching purple or green, which is why this one suits open-plan main rooms, hallways, and whole-house schemes. It also lands among the <Link href="/blog/most-popular-paint-colors-2025" className="text-brand-blue hover:underline">most popular paint colors</Link>, by way of its Agreeable Gray twin.
+          Doves Wings (443-1DB, LRV 60.1) is the color most people should start with. At hex #d1cbc1 it is a <em>nearly identical</em> match for <Link href="/colors/sherwin-williams/agreeable-gray-7029" className="text-brand-blue hover:underline">Sherwin-Williams Agreeable Gray</Link>, same hex, and Valspar Heritage Gray is nearly identical too. Benjamin Moore Wish and Behr Tranquil Gray are nearly identical as well. A greige holds steady across changing light without lurching purple or green, which is why this one suits open-plan main rooms, hallways, and whole-house schemes. It also lands among the <Link href="/blog/most-popular-paint-colors-2025" className="text-brand-blue hover:underline">most popular paint colors</Link>, by way of its Agreeable Gray match.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Dutch Boy Beiges</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#d4c9b9" name="Sandstone Tint" brand="Dutch Boy" href="/colors/dutch-boy/sandstone-tint-441-2db" /> (441-2DB, LRV 59.3) is the warm, flexible beige for living rooms and bedrooms: soft enough to read neutral, warm enough to feel inviting. Its closest match is Behr Even Better Beige, with <Link href="/colors/sherwin-williams/accessible-beige-7036" className="text-brand-blue hover:underline">Sherwin-Williams Accessible Beige</Link> and Benjamin Moore Litchfield Gray right behind. <Swatch hex="#d8d0bc" name="Elemental White" brand="Dutch Boy" href="/colors/dutch-boy/elemental-white-421-1db" /> (421-1DB, LRV 63.3) is the lighter, creamier option that sits between white and beige: its closest matches are Sherwin-Williams Warm Oats and Benjamin Moore Jute. For a deeper, earthier tone, <Swatch hex="#c0b2a1" name="Grayed Pebble" brand="Dutch Boy" href="/colors/dutch-boy/grayed-pebble-441-3db" /> (441-3DB, LRV 45.6) is a mid-tone greige-beige that grounds a room: it matches Sherwin-Williams Balanced Beige most closely, with Behr Pasha Brown a near-twin. Browse the full range in <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige paint colors</Link>.
+          <Swatch hex="#d4c9b9" name="Sandstone Tint" brand="Dutch Boy" href="/colors/dutch-boy/sandstone-tint-441-2db" /> (441-2DB, LRV 59.3) is the warm, flexible beige for living rooms and bedrooms: soft enough to read neutral, warm enough to feel inviting. Its closest match is Behr Even Better Beige, with <Link href="/colors/sherwin-williams/accessible-beige-7036" className="text-brand-blue hover:underline">Sherwin-Williams Accessible Beige</Link> and Benjamin Moore Litchfield Gray right behind. <Swatch hex="#d8d0bc" name="Elemental White" brand="Dutch Boy" href="/colors/dutch-boy/elemental-white-421-1db" /> (421-1DB, LRV 63.3) is the lighter, creamier option that sits between white and beige: Sherwin-Williams Warm Oats and Benjamin Moore Jute are both nearly identical. For a deeper, earthier tone, <Swatch hex="#c0b2a1" name="Grayed Pebble" brand="Dutch Boy" href="/colors/dutch-boy/grayed-pebble-441-3db" /> (441-3DB, LRV 45.6) is a mid-tone greige-beige that grounds a room: it matches Sherwin-Williams Balanced Beige most closely, with Behr Pasha Brown nearly identical. Browse the full range in <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Dutch Boy Soft Gray: White Rapids</h2>
@@ -8757,7 +8764,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Dutch Boy Blacks &amp; Charcoals</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2f2f30" name="True Black" brand="Dutch Boy" href="/colors/dutch-boy/true-black-438-7db" /> (438-7DB, LRV 2.9) is the near-black for doors, trim, and statement walls: soft enough to avoid the flatness of a pure black. Its published digital values match those of <Link href="/colors/sherwin-williams/tricorn-black-6258" className="text-brand-blue hover:underline">Sherwin-Williams Tricorn Black</Link>, the designer benchmark, with Valspar Tomcat and Benjamin Moore Black both nearly identical. For a softer charcoal that reads less stark, <Swatch hex="#41403e" name="Cauldron" brand="Dutch Boy" href="/colors/dutch-boy/cauldron-437-7db" /> (437-7DB, LRV 5.1) is the warm near-black designers use instead of true black: its closest matches are <Link href="/colors/sherwin-williams/iron-ore-7069" className="text-brand-blue hover:underline">Sherwin-Williams Iron Ore</Link> and Behr Evening Canyon.
+          <Swatch hex="#2f2f30" name="True Black" brand="Dutch Boy" href="/colors/dutch-boy/true-black-438-7db" /> (438-7DB, LRV 2.9) is the near-black for doors, trim, and statement walls: soft enough to avoid the flatness of a pure black. Its published digital values match those of <Link href="/colors/sherwin-williams/tricorn-black-6258" className="text-brand-blue hover:underline">Sherwin-Williams Tricorn Black</Link>, the designer benchmark, with Valspar Tomcat and Benjamin Moore Black both nearly identical. For a softer charcoal that reads less stark, <Swatch hex="#41403e" name="Cauldron" brand="Dutch Boy" href="/colors/dutch-boy/cauldron-437-7db" /> (437-7DB, LRV 5.1) is the warm near-black designers use instead of true black: its closest matches are <Link href="/colors/sherwin-williams/iron-ore-7069" className="text-brand-blue hover:underline">Sherwin-Williams Iron Ore</Link> and Behr Blackout.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Dutch Boy Color of the Year</h2>
@@ -9026,7 +9033,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-benjamin-moore-paint-colors",
     title: "The Best Benjamin Moore Paint Colors for Every Room (2027)",
     date: "2026-06-17",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "The best Benjamin Moore paint colors (whites, greiges, grays, a blue-green, and a navy), each with its LRV and its closest match at Home Depot or Sherwin-Williams.",
@@ -9069,7 +9076,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          White Dove (OC-17, LRV 83) leads the whole category: see its closest matches across 13 brands on its <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">color page</Link>. For a crisp, bright white instead of a warm one, <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the modern standard: its Behr match Snow Fall is a nearly identical match. <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" /> (2143-70, LRV 90) is the warmer bright white (a former Color of the Year); Behr Polar Bear is its closest Behr match, nearly identical in our digital data. And <Swatch hex="#F3F2E7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85) is the soft creamy white for trim and millwork: nearly identical to Behr Swiss Coffee. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
+          White Dove (OC-17, LRV 83) leads the whole category: see its closest matches across 13 brands on its <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">color page</Link>. For a crisp, bright white instead of a warm one, <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the modern standard: its closest Behr match, Blanca Peak, is nearly identical. <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" /> (2143-70, LRV 90) is the warmer bright white (a former Color of the Year); Behr Polar Bear is its closest Behr match, nearly identical in our digital data. And <Swatch hex="#F3F2E7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85) is the soft creamy white for trim and millwork: nearly identical to Behr Swiss Coffee. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Greiges</h2>
@@ -9084,12 +9091,12 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Blue-Green: Palladian Blue</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#C2D2CA" name="Palladian Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/palladian-blue-hc-144" /> (HC-144, LRV 60) is the soft, restful blue-green that turned into a designer staple for bathrooms, bedrooms, and powder rooms: it shifts between pale blue and sea-glass green depending on the light. Its closest Behr match is Frosted Jade, with SW Waterscape close behind.
+          <Swatch hex="#C2D2CA" name="Palladian Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/palladian-blue-hc-144" /> (HC-144, LRV 60) is the soft, restful blue-green that turned into a designer staple for bathrooms, bedrooms, and powder rooms: it shifts between pale blue and sea-glass green depending on the light. Its closest Behr match, Nature&apos;s Reflection, is nearly identical, with SW Waterscape close behind.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Navy &amp; Charcoal</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#444C57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8) is the navy benchmark: slightly softer and grayer than a true royal, which is why it works on everything from islands to front doors. Behr Starless Night and SW Sea Mariner are its closest cross-brand matches. For a near-black, <Swatch hex="#4A4B4C" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" /> (2124-10, LRV 8) is the soft charcoal designers use instead of pure black: Behr Night Club is its closest match.
+          <Swatch hex="#444C57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" /> (HC-154, LRV 8) is the navy benchmark: slightly softer and grayer than a true royal, which is why it works on everything from islands to front doors. Its closest Behr match, Dark Night, and its closest SW match, Sea Mariner, are both nearly identical. For a near-black, <Swatch hex="#4A4B4C" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" /> (2124-10, LRV 8) is the soft charcoal designers use instead of pure black: Behr Night Club is nearly identical.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Getting the Benjamin Moore Look Elsewhere</h2>
@@ -9272,7 +9279,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-sherwin-williams-paint-colors",
     title: "The Best Sherwin-Williams Paint Colors for Every Room (2027)",
     date: "2026-06-13",
-    modifiedDate: "2026-12-20",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "The best Sherwin-Williams paint colors (whites, greiges, grays, a navy, and blacks), each with its LRV and its closest match in the brand you can buy.",
@@ -9327,17 +9334,17 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDEAE0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82) is the warm white that made the category: soft, creamy, and forgiving on trim and whole rooms alike. Its closest Benjamin Moore color is Glacier White (OC-37) and its closest Behr color is Arcade White (GR-W08), both nearly identical. For a cleaner, brighter white, <Swatch hex="#EEEFEA" name="Extra White" brand="Sherwin-Williams" href="/colors/sherwin-williams/extra-white-7006" /> (SW 7006, LRV 86) reads crisp and slightly cool: its closest match is Benjamin Moore White Christmas.
+          <Swatch hex="#EDEAE0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82) is the warm white that made the category: soft, creamy, and forgiving on trim and whole rooms alike. Its closest Benjamin Moore color is Glacier White (OC-37) and its closest Behr color is Arcade White (GR-W08), both nearly identical. For a cleaner, brighter white, <Swatch hex="#EEEFEA" name="Extra White" brand="Sherwin-Williams" href="/colors/sherwin-williams/extra-white-7006" /> (SW 7006, LRV 86) reads crisp and slightly cool: its closest Benjamin Moore match, White Christmas, is nearly identical.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> (SW 7005, LRV 84) is the no-fuss trim white designers default to: it matches PPG Commercial White almost exactly and sits a hair from Dunn-Edwards Frostbite. <Swatch hex="#EDEAE5" name="Snowbound" brand="Sherwin-Williams" href="/colors/sherwin-williams/snowbound-7004" /> (SW 7004, LRV 83) is the slightly greige-leaning white for homes that want warmth without cream; PPG Silver Feather is its closest twin. And <Swatch hex="#F0ECE2" name="Greek Villa" brand="Sherwin-Williams" href="/colors/sherwin-williams/greek-villa-7551" /> (SW 7551, LRV 84) is the warmest of the set: its Dutch Boy match Child of Heaven and Valspar Dove White are both nearly identical. Browse more in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
+          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> (SW 7005, LRV 84) is the no-fuss trim white designers default to: PPG Commercial White and Dunn-Edwards Frostbite are both nearly identical. <Swatch hex="#EDEAE5" name="Snowbound" brand="Sherwin-Williams" href="/colors/sherwin-williams/snowbound-7004" /> (SW 7004, LRV 83) is the slightly greige-leaning white for homes that want warmth without cream; Behr Chalk shares its hex, and PPG Silver Feather is nearly identical. And <Swatch hex="#F0ECE2" name="Greek Villa" brand="Sherwin-Williams" href="/colors/sherwin-williams/greek-villa-7551" /> (SW 7551, LRV 84) is the warmest of the set: its Dutch Boy match Pristine Pearl and Valspar Dove White are both nearly identical. Browse more in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Greiges</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Agreeable Gray (SW 7029, LRV 60) leads here too: its Behr equivalent is{" "}
           <Link href="/match/sherwin-williams/agreeable-gray-7029-to-behr" className="text-brand-blue hover:underline">Tranquil Gray</Link>, its Benjamin Moore equivalent{" "}
-          <Link href="/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore" className="text-brand-blue hover:underline">Wish</Link>, and its Valspar match Heritage Gray is a nearly identical hex match at Lowe&apos;s prices. Half a step beige-r, <Swatch hex="#D1C7B8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (SW 7036, LRV 58) is the greige for warmer rooms: Behr Shoreline Haze and PPG Synchronicity are nearly identical. <Swatch hex="#CEC6BB" name="Worldly Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/worldly-gray-7043" /> (SW 7043, LRV 57) splits the difference between the two, matching Behr Wheat Bread almost exactly.
+          <Link href="/match/sherwin-williams/agreeable-gray-7029-to-benjamin-moore" className="text-brand-blue hover:underline">Wish</Link>, and its Valspar match Heritage Gray is a nearly identical hex match at Lowe&apos;s prices. Half a step beige-r, <Swatch hex="#D1C7B8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" /> (SW 7036, LRV 58) is the greige for warmer rooms: Behr Shoreline Haze and PPG Synchronicity are nearly identical. <Swatch hex="#CEC6BB" name="Worldly Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/worldly-gray-7043" /> (SW 7043, LRV 57) splits the difference between the two, with Behr Wheat Bread nearly identical.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Grays</h2>
@@ -9352,7 +9359,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Navy: Naval</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2F3D4C" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" /> (SW 6244, LRV 5) is the deep, classic navy behind half the moody dining rooms and front doors on the internet. Its closest cross-brand match is Benjamin Moore North Sea, nearly identical, making it easy to get the look on either side of the BM/SW divide.
+          <Swatch hex="#2F3D4C" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" /> (SW 6244, LRV 5) is the deep, classic navy behind half the moody dining rooms and front doors on the internet. Its closest Benjamin Moore match is North Sea, nearly identical, making it easy to get the look on either side of the BM/SW divide.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Sherwin-Williams Blacks &amp; Charcoals</h2>
@@ -9376,7 +9383,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-behr-paint-colors",
     title: "13 Best Behr Paint Colors (2027)",
     date: "2026-06-10",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "13 Behr picks, from Swiss Coffee to Hidden Gem, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
@@ -9470,7 +9477,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#4F5152" name="Cracked Pepper" brand="Behr" href="/colors/behr/cracked-pepper-ppu18-01" />: PPU18-01, LRV 8. Behr&apos;s 2024 Color of the Year: a soft charcoal-black that grounds lighter palettes: ideal for trim, doors, cabinetry, and powder rooms. It is close to <Link href="/colors/benjamin-moore/cheating-heart-1617" className="text-brand-blue hover:underline">Benjamin Moore Cheating Heart</Link> and <Link href="/colors/sherwin-williams/peppercorn-7674" className="text-brand-blue hover:underline">Sherwin-Williams Peppercorn</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#744347" name="Rumors" brand="Behr" href="/colors/behr/rumors-mq1-15" />: MQ1-15, LRV 8. Behr&apos;s 2025 Color of the Year: a deep ruby red for a dramatic dining room or a bold front door. Its closest match is <Link href="/colors/benjamin-moore/ruby-dusk-1267" className="text-brand-blue hover:underline">Benjamin Moore Ruby Dusk</Link>.
+          <Swatch hex="#744347" name="Rumors" brand="Behr" href="/colors/behr/rumors-mq1-15" />: MQ1-15, LRV 8. Behr&apos;s 2025 Color of the Year: a deep ruby red for a dramatic dining room or a bold front door. Its closest Benjamin Moore match is <Link href="/colors/benjamin-moore/ruby-dusk-1267" className="text-brand-blue hover:underline">Ruby Dusk</Link>, which rates very similar.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to Match a Behr Color to Another Brand</h2>
@@ -9487,7 +9494,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-ppg-paint-colors",
     title: "15 Best PPG Paint Colors (2027)",
     date: "2026-06-07",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "15 PPG picks, from Commercial White to Night Watch, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
@@ -9537,7 +9544,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" /> (SW 7005), so this is the PPG route to that look. Also close to <Link href="/colors/behr/gallery-white-ppu12-12" className="text-brand-blue hover:underline">Behr Gallery White</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F1F2EE" name="Delicate White" brand="PPG" href="/colors/ppg/delicate-white-1001-1" />: 1001-1, LRV 88. A bright, soft white for trim, ceilings, and modern rooms that want crisp contrast. Closest matches are <Link href="/colors/sherwin-williams/extra-white-7006" className="text-brand-blue hover:underline">Sherwin-Williams Extra White</Link> and <Link href="/colors/benjamin-moore/white-christmas-872" className="text-brand-blue hover:underline">Benjamin Moore White Christmas</Link>. Browse the full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link> for more.
+          <Swatch hex="#F1F2EE" name="Delicate White" brand="PPG" href="/colors/ppg/delicate-white-1001-1" />: 1001-1, LRV 88. A bright, soft white for trim, ceilings, and modern rooms that want crisp contrast. Closest matches are <Link href="/colors/sherwin-williams/extra-white-7006" className="text-brand-blue hover:underline">Sherwin-Williams Extra White</Link> and <Link href="/colors/benjamin-moore/super-white-oc-152" className="text-brand-blue hover:underline">Benjamin Moore Super White</Link>. Browse the full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link> for more.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#E1DACA" name="Antique White" brand="PPG" href="/colors/ppg/antique-white-1024-2" />: 1024-2, LRV 70. A warm, creamy classic for traditional and farmhouse rooms. It matches <Link href="/colors/benjamin-moore/white-sand-964" className="text-brand-blue hover:underline">Benjamin Moore White Sand</Link> and <Link href="/colors/behr/vintage-linen-ppu7-16" className="text-brand-blue hover:underline">Behr Vintage Linen</Link>.
@@ -9559,7 +9566,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#B7B9B5" name="Gray Stone" brand="PPG" href="/colors/ppg/gray-stone-1009-4" />: 1009-4, LRV 48. A balanced, true mid-gray with no strong blue or green cast: the reliable whole-room gray. It is a nearly identical match for <Link href="/colors/benjamin-moore/coventry-gray-hc-169" className="text-brand-blue hover:underline">Benjamin Moore Coventry Gray</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ACADAD" name="Flagstone" brand="PPG" href="/colors/ppg/flagstone-1001-4" />: 1001-4, LRV 42. A deeper neutral gray that works indoors and out, especially on exteriors and trim. Closest matches are <Link href="/colors/behr/soft-pebble-hdc-nt-27a" className="text-brand-blue hover:underline">Behr Soft Pebble</Link> and <Link href="/colors/sherwin-williams/gris-7659" className="text-brand-blue hover:underline">Sherwin-Williams Gris</Link>. See the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray color family</Link> for more.
+          <Swatch hex="#ACADAD" name="Flagstone" brand="PPG" href="/colors/ppg/flagstone-1001-4" />: 1001-4, LRV 42. A deeper neutral gray that works indoors and out, especially on exteriors and trim. Closest matches are <Link href="/colors/behr/flannel-gray-n520-3" className="text-brand-blue hover:underline">Behr Flannel Gray</Link> and <Link href="/colors/sherwin-williams/gris-7659" className="text-brand-blue hover:underline">Sherwin-Williams Gris</Link>. See the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray color family</Link> for more.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#5C5D5D" name="Knight's Armor" brand="PPG" href="/colors/ppg/knights-armor-1001-6" />: 1001-6, LRV 11. A deep charcoal for moody walls, islands, and cabinetry. It lands close to <Link href="/colors/benjamin-moore/ambler-slate-cw-685" className="text-brand-blue hover:underline">Benjamin Moore Ambler Slate</Link> and <Link href="/colors/sherwin-williams/forged-steel-9565" className="text-brand-blue hover:underline">Sherwin-Williams Forged Steel</Link>.
@@ -9567,7 +9574,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Best PPG Greens</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#89928A" name="Gray Heron" brand="PPG" href="/colors/ppg/gray-heron-1033-5" />: 1033-5, LRV 28. A muted gray-green that reads sophisticated and quiet: good for studies and cabinetry. Closest matches are <Link href="/colors/behr/peaceful-glade-ppf-34" className="text-brand-blue hover:underline">Behr Peaceful Glade</Link> and <Link href="/colors/benjamin-moore/rushing-river-1574" className="text-brand-blue hover:underline">Benjamin Moore Rushing River</Link>.
+          <Swatch hex="#89928A" name="Gray Heron" brand="PPG" href="/colors/ppg/gray-heron-1033-5" />: 1033-5, LRV 28. A muted gray-green that reads sophisticated and quiet: good for studies and cabinetry. Closest matches, both very similar, are <Link href="/colors/behr/valley-hills-710f-5" className="text-brand-blue hover:underline">Behr Valley Hills</Link> and <Link href="/colors/benjamin-moore/rushing-river-1574" className="text-brand-blue hover:underline">Benjamin Moore Rushing River</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#3C504F" name="Night Watch" brand="PPG" href="/colors/ppg/night-watch-1145-7" />: 1145-7, LRV 7. PPG&apos;s well-known deep, moody green (a former Color of the Year): dramatic on full walls or color-drenched rooms. It is close to <Link href="/colors/benjamin-moore/hidden-falls-714" className="text-brand-blue hover:underline">Benjamin Moore Hidden Falls</Link> and <Link href="/colors/behr/black-evergreen-mq6-44" className="text-brand-blue hover:underline">Behr Black Evergreen</Link>. See the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green color family</Link> for more.
@@ -9586,7 +9593,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#414040" name="Black Magic" brand="PPG" href="/colors/ppg/black-magic-1001-7" />: 1001-7, LRV 5. A soft true black for front doors, trim, and cabinetry. It is a nearly identical match for <Link href="/colors/benjamin-moore/black-jack-2133-20" className="text-brand-blue hover:underline">Benjamin Moore Black Jack</Link> and close to <Link href="/colors/sherwin-williams/iron-ore-7069" className="text-brand-blue hover:underline">Sherwin-Williams Iron Ore</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#C6BB68" name="Secret Safari" brand="PPG" href="/colors/ppg/secret-safari-1110-4" />: 1110-4, LRV 49. PPG&apos;s global 2026 Color of the Year: a versatile yellow-green that brings warmth and personality to an accent wall or built-ins. Its closest match is <Link href="/colors/behr/go-go-lime-p350-5" className="text-brand-blue hover:underline">Behr Go Go Lime</Link>.
+          <Swatch hex="#C6BB68" name="Secret Safari" brand="PPG" href="/colors/ppg/secret-safari-1110-4" />: 1110-4, LRV 49. PPG&apos;s global 2026 Color of the Year: a versatile yellow-green that brings warmth and personality to an accent wall or built-ins. Its closest Benjamin Moore match is <Link href="/colors/benjamin-moore/sweet-vibrations-391" className="text-brand-blue hover:underline">Sweet Vibrations</Link>, nearly identical.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           For 2027, Glidden and Pittsburgh Paints named 
@@ -9607,7 +9614,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-dunn-edwards-paint-colors",
     title: "14 Best Dunn-Edwards Paint Colors (2027)",
     date: "2026-06-03",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "14 Dunn-Edwards picks, from Swiss Coffee to Midnight Garden, each with its LRV and closest Sherwin-Williams, Benjamin Moore and Behr match.",
@@ -9667,7 +9674,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#E9E2D7" name="Crisp Muslin" brand="Dunn-Edwards" href="/colors/dunn-edwards/crisp-muslin-de6212" />: DE6212, LRV 71. A light, soft off-white with the faintest brown-gray warmth that avoids looking stark. It is nearly identical to <Link href="/colors/ppg/indian-muslin-1075-2" className="text-brand-blue hover:underline">PPG Alley Caty</Link> and also nearly identical to <Link href="/colors/sherwin-williams/white-heron-7627" className="text-brand-blue hover:underline">Sherwin-Williams White Heron</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#D8CFC1" name="Fine Grain" brand="Dunn-Edwards" href="/colors/dunn-edwards/fine-grain-de6213" />: DE6213, LRV 59. A light greige that works in contemporary, farmhouse, and transitional rooms alike. Its closest matches are <Link href="/colors/benjamin-moore/cedar-key-982" className="text-brand-blue hover:underline">Benjamin Moore Cedar Key</Link> and <Link href="/colors/behr/aged-beige-ppu7-09" className="text-brand-blue hover:underline">Behr Aged Beige</Link>.
+          <Swatch hex="#D8CFC1" name="Fine Grain" brand="Dunn-Edwards" href="/colors/dunn-edwards/fine-grain-de6213" />: DE6213, LRV 59. A light greige that works in contemporary, farmhouse, and transitional rooms alike. Two nearly identical matches are <Link href="/colors/benjamin-moore/cedar-key-982" className="text-brand-blue hover:underline">Benjamin Moore Cedar Key</Link> and <Link href="/colors/behr/aged-beige-ppu7-09" className="text-brand-blue hover:underline">Behr Aged Beige</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#E8DECE" name="Stucco Tan" brand="Dunn-Edwards" href="/colors/dunn-edwards/stucco-tan-de6205" />: DE6205, LRV 68. A warm, light tan that suits Southwest and Mediterranean interiors and reads especially well in warm natural light. It matches <Link href="/colors/sherwin-williams/aged-white-9180" className="text-brand-blue hover:underline">Sherwin-Williams Aged White</Link> and <Link href="/colors/benjamin-moore/first-crush-csp-310" className="text-brand-blue hover:underline">Benjamin Moore First Crush</Link>.
@@ -9696,12 +9703,12 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#BFC9D0" name="Upward" brand="Sherwin-Williams" href="/colors/sherwin-williams/upward-6239" /> (SW 6239). The two share a hex value, though Dunn-Edwards publishes LRV 53 for Bay of Hope and our record for Upward reads 57.4, so sample both before you commit. Either way, the look travels to any Sherwin-Williams store. It&apos;s also close to <Link href="/colors/benjamin-moore/iced-slate-2130-60" className="text-brand-blue hover:underline">Benjamin Moore Iced Slate</Link>. Browse the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue color family</Link> for more.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#343B4E" name="Old Mill" brand="Dunn-Edwards" href="/colors/dunn-edwards/old-mill-dea185" />: DEA185, LRV 5. A deep, near-black navy for cabinetry, islands, front doors, and dramatic accent walls. Its closest matches are <Link href="/colors/benjamin-moore/old-navy-2063-10" className="text-brand-blue hover:underline">Benjamin Moore Old Navy</Link> and <Link href="/colors/behr/indigo-ink-hdc-cl-26a" className="text-brand-blue hover:underline">Behr Indigo Ink</Link>.
+          <Swatch hex="#343B4E" name="Old Mill" brand="Dunn-Edwards" href="/colors/dunn-edwards/old-mill-dea185" />: DEA185, LRV 5. A deep, near-black navy for cabinetry, islands, front doors, and dramatic accent walls. Its closest matches are <Link href="/colors/benjamin-moore/old-navy-2063-10" className="text-brand-blue hover:underline">Benjamin Moore Winding Waterway</Link> and <Link href="/colors/behr/indigo-ink-hdc-cl-26a" className="text-brand-blue hover:underline">Behr Indigo Ink</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Dunn-Edwards Color of the Year: Midnight Garden</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#637057" name="Midnight Garden" brand="Dunn-Edwards" href="/colors/dunn-edwards/midnight-garden-de5657" />: DE5657, LRV 14. Dunn-Edwards&apos; 2026 Color of the Year: a deep, muted, earthy green that works on walls, cabinetry, and exteriors. It is a nearly identical match for <Link href="/colors/behr/willow-leaf-qe-39" className="text-brand-blue hover:underline">Behr Willow Leaf</Link> and close to <Link href="/colors/sherwin-williams/greenfield-6439" className="text-brand-blue hover:underline">Sherwin-Williams Greenfield</Link>.
+          <Swatch hex="#637057" name="Midnight Garden" brand="Dunn-Edwards" href="/colors/dunn-edwards/midnight-garden-de5657" />: DE5657, LRV 14. Dunn-Edwards&apos; 2026 Color of the Year: a deep, muted, earthy green that works on walls, cabinetry, and exteriors. <Link href="/colors/benjamin-moore/alligator-alley-441" className="text-brand-blue hover:underline">Benjamin Moore Alligator Alley</Link> is a nearly identical match, and <Link href="/colors/sherwin-williams/greenfield-6439" className="text-brand-blue hover:underline">Sherwin-Williams Greenfield</Link> is very similar.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           For 2027, Dunn-Edwards named 
@@ -9882,7 +9889,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-valspar-paint-colors",
     title: "16 Best Valspar Paint Colors (2027)",
     date: "2026-05-31",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "16 Valspar picks, from Ultra White to Renew Blue, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
@@ -9928,13 +9935,13 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Valspar Whites &amp; Off-Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F6F7F4" name="Ultra White" brand="Valspar" href="/colors/valspar/ultra-white-7006-24" />: 7006-24, LRV 93. Valspar&apos;s clean, bright benchmark white with no obvious undertone. Use it for trim, ceilings, and modern rooms that want crisp contrast. Its closest match across brands is <Link href="/colors/sherwin-williams/ultrawhite-9500" className="text-brand-blue hover:underline">Sherwin-Williams UltraWhite</Link>, with <Link href="/colors/benjamin-moore/distant-gray-2124-70" className="text-brand-blue hover:underline">Benjamin Moore Distant Gray</Link> and <Link href="/colors/behr/ultra-pure-white-upw" className="text-brand-blue hover:underline">Behr Ultra Pure White</Link> nearly as close, so this is an easy color to source anywhere.
+          <Swatch hex="#F6F7F4" name="Ultra White" brand="Valspar" href="/colors/valspar/ultra-white-7006-24" />: 7006-24, LRV 93. Valspar&apos;s clean, bright benchmark white with no obvious undertone. Use it for trim, ceilings, and modern rooms that want crisp contrast. Its closest match across brands is <Link href="/colors/kilz/ultra-bright-white-tb-01" className="text-brand-blue hover:underline">Kilz Ultra Bright White</Link>. <Link href="/colors/benjamin-moore/distant-gray-2124-70" className="text-brand-blue hover:underline">Benjamin Moore Distant Gray</Link>, <Link href="/colors/sherwin-williams/ultrawhite-9500" className="text-brand-blue hover:underline">Sherwin-Williams UltraWhite</Link> and <Link href="/colors/behr/blanca-peak-hdc-nt-04g" className="text-brand-blue hover:underline">Behr Blanca Peak</Link> are nearly identical too, so this is an easy color to source anywhere.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#F2F0EA" name="Swiss Coffee" brand="Valspar" href="/colors/valspar/swiss-coffee-7002-16" />: 7002-16, LRV 87. The warm, soft white for walls that should feel inviting rather than stark. It is a nearly identical match for <Link href="/colors/benjamin-moore/alabaster-876" className="text-brand-blue hover:underline">Benjamin Moore Alabaster</Link> (and <Link href="/colors/behr/whisper-white-hdc-md-08" className="text-brand-blue hover:underline">Behr Whisper White</Link>): this is the Lowe&apos;s route to the same look.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F1EEE4" name="Dove White" brand="Valspar" href="/colors/valspar/dove-white-7002-7" />: 7002-7, LRV 86. A soft creamy white that sits between Ultra White and a true off-white. It matches <Link href="/colors/ppg/atrium-white-1020-1" className="text-brand-blue hover:underline">PPG Atrium White</Link> almost exactly and lands close to <Link href="/colors/benjamin-moore/dune-white-968" className="text-brand-blue hover:underline">Benjamin Moore Dune White</Link>. Browse the full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link> for more options.
+          <Swatch hex="#F1EEE4" name="Dove White" brand="Valspar" href="/colors/valspar/dove-white-7002-7" />: 7002-7, LRV 86. A soft creamy white that sits between Ultra White and a true off-white. It shares its hex with <Link href="/colors/ppg/atrium-white-1020-1" className="text-brand-blue hover:underline">PPG Atrium White</Link> and is nearly identical to <Link href="/colors/benjamin-moore/dune-white-968" className="text-brand-blue hover:underline">Benjamin Moore Dune White</Link>. Browse the full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link> for more options.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Valspar Warm Neutrals &amp; Greiges</h2>
@@ -9973,7 +9980,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#99B6B3" name="Renew Blue" brand="Valspar" href="/colors/valspar/renew-blue-8003-37d" />: 8003-37D, LRV 44. Valspar&apos;s 2024 Color of the Year: a balanced blue with a grayed sea-green cast that reads spa-like in a bathroom or bedroom. Closest matches are <Link href="/colors/benjamin-moore/kensington-green-710" className="text-brand-blue hover:underline">Benjamin Moore Kensington Green</Link> and <Link href="/colors/behr/opal-silk-ppu12-08" className="text-brand-blue hover:underline">Behr Opal Silk</Link>.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#1F4C68" name="Indigo Cloth" brand="Valspar" href="/colors/valspar/indigo-cloth-4009-7" />: 4009-7, LRV 6.5. A rich, saturated deep blue for cabinetry, islands, and dramatic accent walls. It is very similar to <Link href="/colors/benjamin-moore/champion-cobalt-2061-20" className="text-brand-blue hover:underline">Benjamin Moore Champion Cobalt</Link> and <Link href="/colors/behr/outerspace-ecc-53-3" className="text-brand-blue hover:underline">Behr Outerspace</Link>: a versatile navy alternative.
+          <Swatch hex="#1F4C68" name="Indigo Cloth" brand="Valspar" href="/colors/valspar/indigo-cloth-4009-7" />: 4009-7, LRV 6.5. A rich, saturated deep blue for cabinetry, islands, and dramatic accent walls. It is very similar to <Link href="/colors/benjamin-moore/champion-cobalt-2061-20" className="text-brand-blue hover:underline">Benjamin Moore Cefal&uacute; Beach</Link> and <Link href="/colors/behr/outerspace-ecc-53-3" className="text-brand-blue hover:underline">Behr Outerspace</Link>: a versatile navy alternative.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Valspar Statement Colors</h2>
@@ -10007,7 +10014,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-paint-colors-for-laundry-rooms",
     title: "The Best Paint Colors for Laundry Rooms (14 Picks That Actually Work Under Cool LEDs)",
     date: "2026-04-29",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "A laundry room's harsh overhead lighting wrecks most paint colors. Here are 14 shades that hold up, with LRVs, finish recommendations, and what to skip.",
@@ -10043,7 +10050,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" />: LRV 90. A clean, bright <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> white that measures close to neutral, with very little tint either way. That restraint makes it a sound pick for a windowless laundry room where you cannot predict bulb behavior. If you only paint one room in the house with Chantilly Lace, the laundry room is a defensible choice.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />: LRV 83.7. Slightly warmer than Chantilly Lace, with a faint cream undertone. The right pick if your laundry room has wood cabinetry, butcher-block folding counters, brass hardware, or warm-toned tile: Pure White lets those warm elements stay warm without fighting them. The closest <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore equivalent</Link> rates very similar, so confirm with a sample before committing.
+          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />: LRV 83.7. Slightly warmer than Chantilly Lace, with a faint cream undertone. The right pick if your laundry room has wood cabinetry, butcher-block folding counters, brass hardware, or warm-toned tile: Pure White lets those warm elements stay warm without fighting them. The closest <Link href="/match/sherwin-williams/to/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore equivalent</Link> rates nearly identical, but confirm with a sample before committing.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" />: LRV 89.5. The middle ground. Just a whisper of warmth without obvious cream. Bright enough to brighten a dim space, warm enough to avoid clinical chill. My default pick when the cabinetry and flooring have not been finalized yet, because it adapts to either direction. For more white options, see our <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">best white paint colors guide</Link> or browse the full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link>.
@@ -10160,7 +10167,7 @@ const blogPosts: BlogPost[] = [
     slug: "2026-colors-of-the-year-every-brand-compared",
     title: "2026 Colors of the Year: Every Major Brand Compared",
     date: "2026-01-08",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "See every major paint brand's 2026 Color of the Year side by side (from earthy greens to warm neutrals) with closest cross-brand matches.",
@@ -10243,7 +10250,7 @@ const blogPosts: BlogPost[] = [
           and describes as a versatile yellow-green. It is the only green among the 2026 picks light enough for a whole room, and the one with the most visible yellow, so it reads brighter in warm light and greener in cool daylight.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          It pairs with warm whites, natural wood and woven textures; a stark white trim pushes it toward lime. Three big brands have a Nearly identical match: <Link href="/colors/behr/go-go-lime-p350-5" className="text-brand-blue hover:underline">Behr Go Go Lime</Link> (P350-5), <Link href="/colors/benjamin-moore/sweet-vibrations-391" className="text-brand-blue hover:underline">Benjamin Moore Sweet Vibrations</Link> (391) and <Link href="/colors/valspar/greek-tapenade-6008-6b" className="text-brand-blue hover:underline">Valspar Greek Tapenade</Link> (6008-6B). The closest Sherwin-Williams color, <Link href="/colors/sherwin-williams/lim-n-fresco-9030" className="text-brand-blue hover:underline">Limón Fresco</Link> (SW 9030), rates Very similar. These are digital matches, so confirm with a physical sample. Our <Link href="/blog/best-ppg-paint-colors" className="text-brand-blue hover:underline">best PPG paint colors</Link> guide covers the rest of the PPG range.
+          It pairs with warm whites, natural wood and woven textures; a stark white trim pushes it toward lime. Two big brands have a Nearly identical match: <Link href="/colors/benjamin-moore/sweet-vibrations-391" className="text-brand-blue hover:underline">Benjamin Moore Sweet Vibrations</Link> (391) and <Link href="/colors/valspar/greek-tapenade-6008-6b" className="text-brand-blue hover:underline">Valspar Greek Tapenade</Link> (6008-6B). The closest Behr color, <Link href="/colors/behr/fresh-sprout-ppu9-07" className="text-brand-blue hover:underline">Fresh Sprout</Link> (PPU9-07), rates Very similar, as does the closest Sherwin-Williams color, <Link href="/colors/sherwin-williams/lim-n-fresco-9030" className="text-brand-blue hover:underline">Limón Fresco</Link> (SW 9030). These are digital matches, so confirm with a physical sample. Our <Link href="/blog/best-ppg-paint-colors" className="text-brand-blue hover:underline">best PPG paint colors</Link> guide covers the rest of the PPG range.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Valspar: Warm Eucalyptus</h2>
@@ -11078,7 +11085,7 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 7 ──────────────── */
   {
     slug: "how-to-find-perfect-color-match-across-brands",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-21",
     title: "How to Find the Equivalent of a Paint Color in Another Brand",
     date: "2025-12-11",
     author: "Philip Cameron",
@@ -11177,11 +11184,11 @@ const blogPosts: BlogPost[] = [
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <strong>Finding the Behr equivalent of Agreeable Gray.</strong>{" "}
-          <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (LRV 60, hex #D1CBC1) is a light warm greige. The closest Behr equivalent is <Swatch hex="#D1CCC0" name="Toasty Gray" brand="Behr" href="/colors/behr/toasty-gray-n320-2" /> (N320-2): a warm greige that rates nearly identical, meaning the two colors are hard to tell apart on a wall.
+          <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (LRV 60, hex #D1CBC1) is a light warm greige. The closest Behr equivalent is <Swatch hex="#d0cbc0" name="Tranquil Gray" brand="Behr" href="/colors/behr/tranquil-gray-dc-007" /> (DC-007): a light greige at the same LRV that rates nearly identical, so confirm it with a physical sample.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <strong>Matching Edgecomb Gray across brands.</strong>{" "}
-          <Swatch hex="#DAD4C5" name="Edgecomb Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" /> (HC-173, LRV 63) is a light warm greige. Its closest Sherwin-Williams match is <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60) which rates very similar: close but perceptible side by side. Head to the Edgecomb Gray page to see all cross-brand matches ranked from closest to farthest.
+          <Swatch hex="#DAD4C5" name="Edgecomb Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" /> (HC-173, LRV 63) is a light warm greige. Its closest Sherwin-Williams match is <Swatch hex="#d8d0c1" name="Dumpling" brand="Sherwin-Williams" href="/colors/sherwin-williams/dumpling-9616" /> (SW 9616, LRV 64), which rates nearly identical. The better-known Agreeable Gray (SW 7029, LRV 60) is only very similar. Head to the Edgecomb Gray page to see all cross-brand matches ranked from closest to farthest.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           <strong>Budget-friendly alternative to Farrow &amp; Ball.</strong> Love <Swatch hex="#D1CBC3" name="Cornforth White" brand="Farrow & Ball" href="/colors/farrow-ball/cornforth-white-228" /> (No. 228) but want a lower-priced brand? Its closest Sherwin-Williams match rates nearly identical, a close digital match to confirm with a sample. Check the Cornforth White page for all cross-brand matches ranked from closest to farthest.
@@ -11758,7 +11765,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "Can I use a Behr or Benjamin Moore color instead?",
         answer:
-          "Only as a digital match, and only after a physical sample. Behr Shoreline Haze is nearly identical to Accessible Beige, and Behr Ball Gown is nearly identical to Mineral Gray. Screens and paint chips differ from a painted wall in daylight, so confirm with a physical sample on your siding.",
+          "Only as a digital match, and only after a physical sample. Behr Shoreline Haze is nearly identical to Accessible Beige, and Benjamin Moore Evening Dove is nearly identical to Mineral Gray. Screens and paint chips differ from a painted wall in daylight, so confirm with a physical sample on your siding.",
       },
     ],
     content: () => (
@@ -11799,7 +11806,7 @@ const blogPosts: BlogPost[] = [
           <Swatch hex="#91999c" name="Cadet" brand="Sherwin-Williams" href="/colors/sherwin-williams/cadet-9143" /> (LRV 31.2) is about 6 LRV points darker than Network Gray, and our database reads its undertone as cool blue. Sherwin-Williams&apos; exterior accent colors page calls it a versatile blue-gray, and its coordinating colors include Alabaster. Benjamin Moore&apos;s <Swatch hex="#919799" name="Tucker Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/tucker-gray-cw-705" /> is a nearly identical digital match.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#515763" name="Mineral Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mineral-gray-2740" /> (LRV 9.5) is what Sherwin-Williams calls a deep navy gray. At that depth it is a door, shutter or full dark siding color. Behr&apos;s <Swatch hex="#525661" name="Ball Gown" brand="Behr" href="/colors/behr/ball-gown-mq5-06" /> is nearly identical as a digital match.
+          <Swatch hex="#515763" name="Mineral Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/mineral-gray-2740" /> (LRV 9.5) is what Sherwin-Williams calls a deep navy gray. At that depth it is a door, shutter or full dark siding color. Benjamin Moore&apos;s <Swatch hex="#525b68" name="Evening Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/evening-dove-2128-30" /> is nearly identical as a digital match.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">A soft green</h2>
@@ -11877,7 +11884,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4"><Swatch hex="#515763" name="Mineral Gray" brand="SW 2740" href="/colors/sherwin-williams/mineral-gray-2740" /></td>
                 <td className="py-2 pr-4">9.5</td>
                 <td className="py-2 pr-4">Gray, neutral</td>
-                <td className="py-2"><Swatch hex="#525661" name="Ball Gown" brand="Behr MQ5-06" href="/colors/behr/ball-gown-mq5-06" /></td>
+                <td className="py-2"><Swatch hex="#525b68" name="Evening Dove" brand="BM 2128-30" href="/colors/benjamin-moore/evening-dove-2128-30" /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#cdd2ca" name="Sea Salt" brand="SW 6204" href="/colors/sherwin-williams/sea-salt-6204" /></td>
@@ -12247,7 +12254,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-nursery-paint-colors",
     title: "13 Best Nursery Paint Colors for 2027 (Gender-Neutral Picks That Last)",
     date: "2026-01-29",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "13 gender-neutral nursery paint colors in soft greens, dusty blues, warm whites and muted pinks, with LRVs, cross-brand matches and what to check on the label.",
@@ -12430,7 +12437,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">10.1</td>
                 <td className="py-2 pr-4">Same brand</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/stone-hearth-984" className="text-brand-blue hover:underline">Stone Hearth</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/behr/matrix-t13-8" className="text-brand-blue hover:underline">Matrix</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/castle-path-730c-3" className="text-brand-blue hover:underline">Castle Path</Link> (nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#b8a992" name="Universal Khaki" brand="SW 6150" href="/colors/sherwin-williams/universal-khaki-6150" /></td>
@@ -12455,9 +12462,9 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">75.9</td>
                 <td className="py-2 pr-4">Neutral</td>
                 <td className="py-2 pr-4">3.5</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/patient-white-6301" className="text-brand-blue hover:underline">Patient White</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/intimate-white-6322" className="text-brand-blue hover:underline">Intimate White</Link> (very similar)</td>
                 <td className="py-2 pr-4">Same brand</td>
-                <td className="py-2"><Link href="/colors/behr/pastel-china-700a-1" className="text-brand-blue hover:underline">Pastel China</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/pink-prism-rd-w01" className="text-brand-blue hover:underline">Pink Prism</Link> (nearly identical)</td>
               </tr>
             </tbody>
           </table>
@@ -12485,7 +12492,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft pink and mauve, done right</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Pink works best in a nursery when it has enough gray or white in it to read as a neutral. <Swatch hex="#c5bcc1" name="Iced Mauve" brand="Benjamin Moore" href="/colors/benjamin-moore/iced-mauve-2115-50" /> (2115-50, LRV 50.6) is a mauve-gray with a warm (pink) undertone, the only pink-undertone pick here; its closest Behr match, Mulberry Stain, is nearly identical, while the closest Sherwin-Williams, Veiled Violet, is only very similar. <Swatch hex="#f0e3df" name="First Light" brand="Benjamin Moore" href="/colors/benjamin-moore/first-light-2102-70" /> (2102-70, LRV 75.9) is a blush so pale it reads close to a warm white; Behr Pastel China is nearly identical. See the <Link href="/colors/family/pink" className="text-brand-blue hover:underline">pink family</Link> for more.
+          Pink works best in a nursery when it has enough gray or white in it to read as a neutral. <Swatch hex="#c5bcc1" name="Iced Mauve" brand="Benjamin Moore" href="/colors/benjamin-moore/iced-mauve-2115-50" /> (2115-50, LRV 50.6) is a mauve-gray with a warm (pink) undertone, the only pink-undertone pick here; its closest Behr match, Mulberry Stain, is nearly identical, while the closest Sherwin-Williams, Veiled Violet, is only very similar. <Swatch hex="#f0e3df" name="First Light" brand="Benjamin Moore" href="/colors/benjamin-moore/first-light-2102-70" /> (2102-70, LRV 75.9) is a blush so pale it reads close to a warm white; Behr Pink Prism is nearly identical. See the <Link href="/colors/family/pink" className="text-brand-blue hover:underline">pink family</Link> for more.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">More nursery colors to sample</h2>
@@ -13448,7 +13455,7 @@ const blogPosts: BlogPost[] = [
     slug: "paint-color-trends-2026",
     title: "Paint Color Trends 2026: What the Colors of the Year Show",
     date: "2026-03-13",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "Eight paint brands named a 2026 Color of the Year. Grouped and measured: four greens, two warm neutrals and two deep warm darks, each with its closest match in four big brands.",
@@ -13514,7 +13521,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">20.6</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/dried-thyme-6186" className="text-brand-blue hover:underline">Dried Thyme</Link> (Nearly identical)</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/rooftop-garden-csp-765" className="text-brand-blue hover:underline">Rooftop Garden</Link> (Very similar)</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/lizard-green-ppu10-18" className="text-brand-blue hover:underline">Lizard Green</Link> (Very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/cactus-garden-ppu11-18" className="text-brand-blue hover:underline">Cactus Garden</Link> (Very similar)</td>
                 <td className="py-2">Same brand</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -13522,7 +13529,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">14.9</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/greenfield-6439" className="text-brand-blue hover:underline">Greenfield</Link> (Very similar)</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/alligator-alley-441" className="text-brand-blue hover:underline">Alligator Alley</Link> (Nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/willow-leaf-qe-39" className="text-brand-blue hover:underline">Willow Leaf</Link> (Nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/scallion-ppu10-01" className="text-brand-blue hover:underline">Scallion</Link> (Very similar)</td>
                 <td className="py-2"><Link href="/colors/valspar/april-arbor-5008-4c" className="text-brand-blue hover:underline">April Arbor</Link> (Very similar)</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -13530,7 +13537,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">48.5</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/lim-n-fresco-9030" className="text-brand-blue hover:underline">Limón Fresco</Link> (Very similar)</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/sweet-vibrations-391" className="text-brand-blue hover:underline">Sweet Vibrations</Link> (Nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/go-go-lime-p350-5" className="text-brand-blue hover:underline">Go Go Lime</Link> (Nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/fresh-sprout-ppu9-07" className="text-brand-blue hover:underline">Fresh Sprout</Link> (Very similar)</td>
                 <td className="py-2"><Link href="/colors/valspar/greek-tapenade-6008-6b" className="text-brand-blue hover:underline">Greek Tapenade</Link> (Nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -13538,7 +13545,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">40.6</td>
                 <td className="py-2 pr-4">Same brand</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/rocky-beach-csp-190" className="text-brand-blue hover:underline">Rocky Beach</Link> (Nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/nile-sand-ul170-19" className="text-brand-blue hover:underline">Nile Sand</Link> (Nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/safari-vest-ppu7-22" className="text-brand-blue hover:underline">Safari Vest</Link> (Nearly identical)</td>
                 <td className="py-2"><Link href="/colors/valspar/oyster-shoal-8005-5d" className="text-brand-blue hover:underline">Oyster Shoal</Link> (Nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -13562,7 +13569,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">7.6</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/red-barn-7591" className="text-brand-blue hover:underline">Red Barn</Link> (Very similar)</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/pancake-syrup-2104-10" className="text-brand-blue hover:underline">Pancake Syrup</Link> (Nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/florence-red-bxc-76" className="text-brand-blue hover:underline">Florence Red</Link> (Very similar)</td>
+                <td className="py-2 pr-4"><Link href="/colors/behr/fire-roasted-s150-7" className="text-brand-blue hover:underline">Fire Roasted</Link> (Very similar)</td>
                 <td className="py-2"><Link href="/colors/valspar/chocolate-cherry-2003-7a" className="text-brand-blue hover:underline">Chocolate Cherry</Link> (Very similar)</td>
               </tr>
             </tbody>
@@ -14300,7 +14307,7 @@ const blogPosts: BlogPost[] = [
     slug: "best-paint-colors-east-facing-rooms",
     title: "The Best Paint Colors for East-Facing Rooms",
     date: "2025-12-26",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
       "East-facing rooms get direct morning sun and cool afternoon light. Thirteen colors that hold up in both, with LRV, measured warmth and SW, BM and Behr matches.",
@@ -14446,7 +14453,7 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">5.7</td>
                 <td className="py-2 pr-4">Same brand</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/wish-af-680" className="text-brand-blue hover:underline">Wish</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/behr/toasty-gray-n320-2" className="text-brand-blue hover:underline">Toasty Gray</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/tranquil-gray-dc-007" className="text-brand-blue hover:underline">Tranquil Gray</Link> (nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#dad4c5" name="Edgecomb Gray" brand="BM HC-173" href="/colors/benjamin-moore/edgecomb-gray-hc-173" /></td>
@@ -14498,9 +14505,9 @@ const blogPosts: BlogPost[] = [
                 <td className="py-2 pr-4">71.8</td>
                 <td className="py-2 pr-4">Neutral</td>
                 <td className="py-2 pr-4">-1.6</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/lauren-s-surprise-6791" className="text-brand-blue hover:underline">Lauren&apos;s Surprise</Link> (nearly identical)</td>
+                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/blue-horizon-6497" className="text-brand-blue hover:underline">Blue Horizon</Link> (nearly identical)</td>
                 <td className="py-2 pr-4">Same brand</td>
-                <td className="py-2"><Link href="/colors/behr/spa-retreat-ppl-72" className="text-brand-blue hover:underline">Spa Retreat</Link> (nearly identical)</td>
+                <td className="py-2"><Link href="/colors/behr/crystalline-falls-mq3-51" className="text-brand-blue hover:underline">Crystalline Falls</Link> (nearly identical)</td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#c8d0c9" name="Quiet Moments" brand="BM 1563" href="/colors/benjamin-moore/quiet-moments-1563" /></td>
