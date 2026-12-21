@@ -67,7 +67,10 @@ const OUT_DIR = path.resolve(__dirname, "../public/match-data");
 // regeneration.
 const CACHE_DIR = path.resolve(__dirname, "../.next/cache/match-data");
 const CACHE_MARKER = path.join(CACHE_DIR, ".hash");
-const HASH_VERSION = "v4";
+// Bump this after any in-place edit of cross_brand_matches scores or ranks:
+// the fingerprint cannot see those. v5: 2,392 boundary scores corrected by
+// fix-boundary-deltae.ts on 2026-12-20.
+const HASH_VERSION = "v5";
 const TOP_N_PER_COLOR = 50;
 const MATCHES_PER_TARGET_BRAND = 5; // compute-matches.ts TOP_N
 const PAGE_SIZE = 1000; // PostgREST max rows per request
@@ -226,6 +229,11 @@ async function matchIdRange(): Promise<string> {
  * script. The v2 key was row counts only, so every in-place correction
  * shipped stale files; v3 missed reseeds that kept the row count (found in
  * the 2026-11 data audit).
+ *
+ * Not covered: an in-place UPDATE of cross_brand_matches (same ids, same
+ * count). Hashing 1.5M scores would mean reading the whole table on every
+ * build, so bump HASH_VERSION after one. v4 shipped stale scores this way
+ * on 2026-12-21.
  *
  * The frozen list and snapshots are deliberately not part of it: they are
  * applied after the cache (applyFrozen), so editing them never forces a

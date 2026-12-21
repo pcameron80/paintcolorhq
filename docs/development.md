@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22.3+ (Vercel and CI run 24)
 - npm
 - A Supabase project with the schema applied
 
