@@ -315,7 +315,7 @@ export async function getCrossBrandMatchesToBrand(
 // then partial codes. Prefix and contains tiers are alphabetical, as the match
 // pickers sorted before. A query that names a brand is filtered to it, and runs
 // again without the brand when that finds nothing.
-const SEARCH_FIELDS = "id, name, slug, hex, color_number, brand:brand_id!inner (id, name, slug)";
+const SEARCH_FIELDS = "id, name, slug, hex, color_number, availability, brand:brand_id!inner (id, name, slug)";
 
 export interface SearchResponse {
   results: ColorWithBrand[];
