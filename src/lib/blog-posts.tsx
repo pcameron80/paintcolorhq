@@ -2,7 +2,7 @@ import { seaSaltFacts } from "./color-facts";
 import { type ReactNode } from "react";
 import Link from "next/link";
 import { isLive, canRender } from "./blog-publish";
-import { getEcosAwinUrl } from "./affiliate";
+import { getAmazonSearchUrl, getEcosAwinUrl, getWallshoppeAwinUrl } from "./affiliate";
 import { closenessLabel } from "./closeness";
 import { hexToRgb, rgbToLab, deltaE2000 } from "./color-utils";
 
@@ -480,7 +480,7 @@ function CrossBrandMostSearchedTable({ colors }: { colors: CrossBrandMostSearche
 /* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
-/*  Bathroom guide picks (best-bathroom-paint-colors, 2026-12-22)      */
+/*  Room guide picks (bathroom 2026-12-22, bedroom 2026-12-22)          */
 /* ------------------------------------------------------------------ */
 
 // Every hex, LRV, a*/b* and Delta E here is from the colors and
@@ -488,9 +488,9 @@ function CrossBrandMostSearchedTable({ colors }: { colors: CrossBrandMostSearche
 // corrected classification (scripts/lib/undertone.ts + undertone-display.ts),
 // stated only where the maker's own description agrees; otherwise the copy
 // describes behavior in light. Re-run audit-colors after any data change.
-interface BathroomSwatch { name: string; brand: string; href: string; hex: string; lrv: number }
-interface BathroomMatch { brand: string; name: string; href: string; hex: string; deltaE: number }
-interface BathroomPick {
+interface RoomSwatch { name: string; brand: string; href: string; hex: string; lrv: number }
+interface RoomMatch { brand: string; name: string; href: string; hex: string; deltaE: number }
+interface RoomPick {
   slug: string;
   situation: string;
   heading: string;
@@ -504,13 +504,15 @@ interface BathroomPick {
   b: number;
   undertoneShort: string;
   body: ReactNode[];
-  matches: BathroomMatch[];
-  trim: BathroomSwatch;
-  accent: BathroomSwatch;
+  matches: RoomMatch[];
+  trim: RoomSwatch;
+  accent: RoomSwatch;
   accentUse: string;
+  /** Optional block after the palette, e.g. the shop-this-look scene. */
+  extra?: ReactNode;
 }
 
-const BATHROOM_PICKS: BathroomPick[] = [
+const BATHROOM_PICKS: RoomPick[] = [
   {
     slug: "windowless",
     situation: "Small or windowless",
@@ -653,14 +655,240 @@ const BATHROOM_PICKS: BathroomPick[] = [
   },
 ];
 
+// Bedroom guide picks (best-bedroom-paint-colors, 2026-12-22). Same sources and
+// rules as the bathroom picks: hex, LRV, CIELAB a* and b*, and Delta E from
+// Supabase (read 2026-12-22), undertone stated only where the corrected
+// classifier and the maker agree.
+const BEDROOM_SCENE_PAPER = {
+  name: "Odette",
+  colorway: "Aged Olive",
+  url: "https://www.wallshoppe.com/products/odette-wallpaper-by-wallshoppe-aged-olive",
+};
+const BEDROOM_SECOND_PAPER = {
+  name: "Deer",
+  designer: "Nathan Turner",
+  colorway: "Green",
+  url: "https://www.wallshoppe.com/products/deer-wallpaper-by-nathan-turner-green",
+};
+// Plain decor in the scene. Amazon search links, not product pages: the image
+// was drawn from text, so these are "shop similar", never "the pictured item".
+const BEDROOM_SCENE_DECOR: { label: string; query: string }[] = [
+  { label: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade" },
+  { label: "White linen duvet cover set", query: "white linen duvet cover set" },
+  { label: "Light oak nightstand with one drawer", query: "light oak nightstand with drawer" },
+  { label: "Small matte white ceramic vase", query: "small matte white ceramic bud vase" },
+  { label: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket" },
+];
+
+function BedroomShopTheLook() {
+  const sponsored = "sponsored nofollow noopener noreferrer";
+  return (
+    <div className="mt-8 rounded-lg border border-gray-200 p-4">
+      <h3 className="text-lg font-semibold text-gray-900">Shop this look: Willowleaf with a leaf-chain wallpaper</h3>
+      <figure className="mt-3">
+        <img
+          src="/blog/scenes/bedroom-willowleaf-odette.webp"
+          srcSet="/blog/scenes/bedroom-willowleaf-odette-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette.webp 1200w"
+          sizes="(min-width: 768px) 720px, 100vw"
+          width={1200}
+          height={805}
+          loading="lazy"
+          decoding="async"
+          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind the bed, white linen bedding, a light oak nightstand and a brass lamp."
+          className="w-full h-auto rounded-md"
+        />
+        <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
+          <span className="font-semibold text-gray-800">AI-generated image. Actual products may differ.</span>
+          <span>
+            Exact paint color: <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams SW 9649" href="/colors/sherwin-williams/willowleaf-9649" />
+          </span>
+        </figcaption>
+      </figure>
+      <p className="mt-3 text-sm text-gray-600">
+        We checked the render against the paint: on the lit wall the paint reads very similar to Willowleaf&apos;s published hex, and the shaded wall reads darker, as a real wall would. A screen still cannot show you paint, so judge the color from a physical sample.
+      </p>
+      <h4 className="mt-4 font-semibold text-gray-900">In the picture</h4>
+      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
+        <li>
+          Walls: <Link href="/colors/sherwin-williams/willowleaf-9649" className="text-brand-blue hover:underline">Sherwin-Williams Willowleaf SW 9649</Link>, sold in Sherwin-Williams&apos; Designer Color Collection paints.
+        </li>
+        <li>
+          Wallpaper: <a href={getWallshoppeAwinUrl(BEDROOM_SCENE_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SCENE_PAPER.name}&apos; by Wallshoppe in {BEDROOM_SCENE_PAPER.colorway}</a>, drawn from Wallshoppe&apos;s product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family rather than an exact match. Wallshoppe sells 8 by 8 inch samples.
+        </li>
+      </ul>
+      <h4 className="mt-4 font-semibold text-gray-900">Shop similar decor on Amazon</h4>
+      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
+        {BEDROOM_SCENE_DECOR.map((d) => (
+          <li key={d.query}>
+            <a href={getAmazonSearchUrl(d.query)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.label}</a>
+          </li>
+        ))}
+      </ul>
+      <h4 className="mt-4 font-semibold text-gray-900">Another paper in the same green</h4>
+      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
+        <li>
+          <a href={getWallshoppeAwinUrl(BEDROOM_SECOND_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SECOND_PAPER.name}&apos; by {BEDROOM_SECOND_PAPER.designer} in {BEDROOM_SECOND_PAPER.colorway}</a>, a tonal fawn-spot print. Its main green measures very similar to Willowleaf in the product image. Not pictured above.
+        </li>
+      </ul>
+      <p className="mt-4 text-sm text-gray-500">
+        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you. The Amazon links are searches for similar items, not the exact items pictured.
+      </p>
+    </div>
+  );
+}
+
+const BEDROOM_PICKS: RoomPick[] = [
+  {
+    slug: "north-facing",
+    situation: "North-facing",
+    heading: "North-facing bedroom: Sherwin-Williams Greek Villa",
+    name: "Greek Villa", brand: "Sherwin-Williams", number: "SW 7551", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2",
+    lrv: 84, a: -0.4, b: 5.3,
+    undertoneShort: "Warm white",
+    body: [
+      "Sherwin-Williams says north-facing rooms get the least light through the day and cool light at that, and advises a warm neutral with a higher LRV. Greek Villa is on its own north-facing list, and at LRV 84.0 it is the lightest pick in this guide. Its b* of 5.3 gives it a small yellow lean, which our measurements read as warm, in line with that advice. Benjamin Moore makes the same call for north rooms, a clean white with a hint of yellow.",
+      <>Farrow &amp; Ball adds the caution for lighter shades: northern light brings out cooler tones, so avoid a blue or gray base. If you want a creamier wall, Sherwin-Williams Antique White (LRV 72.4) carries more than twice the yellow. Our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link> goes deeper on this direction.</>,
+    ],
+    matches: [
+      { brand: "Behr", name: "Salt Crystal", href: "/colors/behr/salt-crystal-qe-25", hex: "#efebe0", deltaE: 0.5 },
+      { brand: "PPG", name: "Winter Mood", href: "/colors/ppg/winter-mood-14-16", hex: "#efece2", deltaE: 0.5 },
+      { brand: "Valspar", name: "Dove White", href: "/colors/valspar/dove-white-7002-7", hex: "#f1eee4", deltaE: 0.63 },
+    ],
+    trim: { name: "Extra White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/extra-white-7006", hex: "#eeefea", lrv: 85.9 },
+    accent: { name: "Urbane Bronze", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a", lrv: 8.1 },
+    accentUse: "door or headboard wall",
+  },
+  {
+    slug: "south-facing",
+    situation: "South-facing",
+    heading: "South-facing bedroom: Valspar Elevation",
+    name: "Elevation", brand: "Valspar", number: "8004-39B", href: "/colors/valspar/elevation-8004-39b", hex: "#c5d8de",
+    lrv: 66, a: -5.2, b: -5.1,
+    undertoneShort: "Cool (blue)",
+    body: [
+      "Benjamin Moore says southern light is strong and often warm, and suggests blue-toned grays, blues and greens to counter the amber cast. Sherwin-Williams calls south rooms the easy case, since most colors work there. Elevation is on Valspar's list of top bedroom colors, and Valspar describes it as a softened blue with a cool white undertone. Our measurements agree: its b* of -5.1 is on the blue side and its a* of -5.2 adds some green.",
+      "At LRV 66 it stays light, so it reads as a pale blue rather than a mid-tone. A south room is the direction where warm daylight is most likely to keep a cool color from looking cold. Check the sample at midday and again under your bedside lamps, since evening is when you see a bedroom most.",
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Balmy", href: "/colors/sherwin-williams/balmy-6512", hex: "#c5d8de", deltaE: 0.01 },
+      { brand: "Benjamin Moore", name: "Heaven on Earth", href: "/colors/benjamin-moore/heaven-on-earth-1661", hex: "#c4d8de", deltaE: 0.36 },
+      { brand: "Behr", name: "Cloudy Sky", href: "/colors/behr/cloudy-sky-s470-1", hex: "#c2d5da", deltaE: 0.88 },
+    ],
+    trim: { name: "Chantilly Lace", brand: "Benjamin Moore", href: "/colors/benjamin-moore/chantilly-lace-2121-70", hex: "#F4F6F1", lrv: 90 },
+    accent: { name: "Hale Navy", brand: "Benjamin Moore", href: "/colors/benjamin-moore/hale-navy-hc-154", hex: "#444c57", lrv: 8.4 },
+    accentUse: "headboard wall or door",
+  },
+  {
+    slug: "east-facing",
+    situation: "East-facing",
+    heading: "East-facing bedroom: Benjamin Moore Ballet White",
+    name: "Ballet White", brand: "Benjamin Moore", number: "OC-9", href: "/colors/benjamin-moore/ballet-white-oc-9", hex: "#e5e0d0",
+    lrv: 72, a: -1, b: 8.4,
+    undertoneShort: "Leans warm",
+    body: [
+      "East rooms change the most through the day. Benjamin Moore says they get direct light in the morning and more muted, cooler light past noon, and recommends clean, warm whites and mid-tones that balance bright mornings and dim afternoons. Its example of a bedroom is one where you dress in the morning light. Ballet White is on its list for this direction, and Benjamin Moore calls it an off-white with just the right amount of color.",
+      "Benjamin Moore does not name its undertone. Our measurements give it a b* of 8.4, a yellow lean that reads as warm, and an LRV of 72 that keeps it light without the glare of a bright white in strong morning sun. Farrow & Ball splits the advice by use: if you are in the room mostly in the evening, it suggests light blues and greens or a deep shade instead.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Antarctic Ice", href: "/colors/ppg/antarctic-ice-70yy-73-083", hex: "#e5e0d1", deltaE: 0.41 },
+      { brand: "Behr", name: "Off White", href: "/colors/behr/off-white-73", hex: "#e7e2d2", deltaE: 0.45 },
+      { brand: "Sherwin-Williams", name: "Arrowroote", href: "/colors/sherwin-williams/arrowroote-9502", hex: "#e4decf", deltaE: 0.82 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Pashmina", brand: "Benjamin Moore", href: "/colors/benjamin-moore/pashmina-af-100", hex: "#bcb3a2", lrv: 44.2 },
+    accentUse: "headboard wall",
+  },
+  {
+    slug: "west-facing",
+    situation: "West-facing",
+    heading: "West-facing bedroom: Benjamin Moore Metropolitan",
+    name: "Metropolitan", brand: "Benjamin Moore", number: "AF-690", href: "/colors/benjamin-moore/metropolitan-af-690", hex: "#bbbeb9",
+    lrv: 50, a: -2, b: 2.2,
+    undertoneShort: "Near-neutral gray",
+    body: [
+      "Benjamin Moore says west rooms get muted light in the morning and stronger, warmer, often amber light past noon, and suggests cool-toned colors to even that out. Metropolitan is one of its west-facing picks, and Benjamin Moore describes it as a gray with cool undertones. Our measurements put it closer to neutral than that: a b* of 2.2, the lowest yellowness of the four whites and neutrals in this guide, and an a* of -2.0, a slight green lean.",
+      "That low yellowness is the point in a west room, where afternoon sun adds warmth for you. At LRV 50.0 it is the deepest of the four direction picks, so it holds its color in strong sun. Sherwin-Williams adds that for a bedroom used at all hours a neutral gives a balanced feel. Check the sample at 5 p.m. and again under your evening bulbs.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Solstice", href: "/colors/ppg/solstice-1010-3", hex: "#babdb8", deltaE: 0.27 },
+      { brand: "Valspar", name: "Granite Dust", href: "/colors/valspar/granite-dust-5006-1c", hex: "#babcb6", deltaE: 0.8 },
+      { brand: "Behr", name: "Quiet Time", href: "/colors/behr/quiet-time-t18-19", hex: "#b8bcb8", deltaE: 0.84 },
+    ],
+    trim: { name: "Chantilly Lace", brand: "Benjamin Moore", href: "/colors/benjamin-moore/chantilly-lace-2121-70", hex: "#F4F6F1", lrv: 90 },
+    accent: { name: "Kendall Charcoal", brand: "Benjamin Moore", href: "/colors/benjamin-moore/kendall-charcoal-hc-166", hex: "#686763", lrv: 14.6 },
+    accentUse: "door or built-ins",
+  },
+  {
+    slug: "lamp-lit",
+    situation: "Used mostly at night",
+    heading: "A bedroom you use mostly at night: Sherwin-Williams Neutral Ground",
+    name: "Neutral Ground", brand: "Sherwin-Williams", number: "SW 7568", href: "/colors/sherwin-williams/neutral-ground-7568", hex: "#e2daca",
+    lrv: 70.6, a: 0, b: 8.9,
+    undertoneShort: "Warm (khaki)",
+    body: [
+      "Most bedrooms are seen by lamp light more than daylight. Sherwin-Williams says that with little natural light you should choose a color by the lighting you use: warm bulbs suit the colors you would pick for a south-facing room, and white or cool bulbs suit north-facing colors. On its bedroom page it names Neutral Ground as a warm white that can make a bedroom feel warm and cozy, and its color page credits khaki undertones for that warmth.",
+      "Our measurements agree: a b* of 8.9 puts more yellow in it than any other light pick here, with an a* of 0.0, so it is warm without leaning pink. At LRV 70.6 it stays light by day. Under warm bulbs that yellow may read stronger, so look at the sample at night with your own lamps on.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Light Raffia", href: "/colors/valspar/light-raffia-3008-10b", hex: "#e1d9c8", deltaE: 0.48 },
+      { brand: "PPG", name: "Antique White", href: "/colors/ppg/antique-white-1024-2", hex: "#e1daca", deltaE: 0.49 },
+      { brand: "Behr", name: "Varnished Ivory", href: "/colors/behr/varnished-ivory-mq3-40", hex: "#e3daca", deltaE: 0.5 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Willowleaf", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/willowleaf-9649", hex: "#85877b", lrv: 23.7 },
+    accentUse: "headboard wall",
+  },
+  {
+    slug: "green",
+    situation: "Green, with wallpaper",
+    heading: "A green bedroom: Sherwin-Williams Willowleaf",
+    name: "Willowleaf", brand: "Sherwin-Williams", number: "SW 9649", href: "/colors/sherwin-williams/willowleaf-9649", hex: "#85877b",
+    lrv: 23.7, a: -3, b: 6.2,
+    undertoneShort: "Green with gray",
+    body: [
+      "Sherwin-Williams' bedroom page names Willowleaf as a green neutral with a subtle but refreshing energy, and its color page describes a soft green with a cool gray undertone. Our measurements agree that it is a green: its hue sits on the green side (a* of -3.0) with a low chroma that reads as grayed. It is sold only in Sherwin-Williams' Designer Color Collection paints, so check that line when you order.",
+      "At LRV 23.7 it is a mid-dark color, the second deepest pick here, so it makes a darker, enclosed room rather than an airy one. That suits a bedroom with a good window or one you use mostly at night. In a small north room, use it on one wall and keep the rest light, or pair it with Neutral Ground, the warm white Sherwin-Williams names on the same bedroom page.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Cottage Lattice Green", href: "/colors/valspar/cottage-lattice-green-5003-2a", hex: "#808374", deltaE: 2.21 },
+      { brand: "Benjamin Moore", name: "Antique Pewter", href: "/colors/benjamin-moore/antique-pewter-1560", hex: "#8c8b7c", deltaE: 2.42 },
+      { brand: "Behr", name: "Naturalist Gray", href: "/colors/behr/naturalist-gray-n380-5", hex: "#8b8c83", deltaE: 2.51 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Neutral Ground", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/neutral-ground-7568", hex: "#e2daca", lrv: 70.6 },
+    accentUse: "ceiling",
+    extra: <BedroomShopTheLook />,
+  },
+  {
+    slug: "dark",
+    situation: "Dark and cozy",
+    heading: "A dark bedroom: Behr Starless Night",
+    name: "Starless Night", brand: "Behr", number: "PPU14-20", href: "/colors/behr/starless-night-ppu14-20", hex: "#3e4855",
+    lrv: 6, a: -0.7, b: -9.1,
+    undertoneShort: "Deep navy",
+    body: [
+      "The paint makers agree that a dark bedroom works, with a condition that depends on direction. Benjamin Moore says a south-facing room gets enough light to carry moodier colors. Sherwin-Williams says a dark color in a north room should still have warm undertones, while Farrow & Ball suggests embracing north light with a deep shade. Behr lists bedrooms among the rooms for Starless Night, a navy at LRV 6.",
+      "Its b* of -9.1 makes it the bluest pick here, so it reads as navy rather than charcoal. At LRV 6 it reflects about 6 percent of the light that reaches it, and the bulbs decide how much of the blue you see. Plan bedside lamps and a light ceiling with it. By Sherwin-Williams' rule, a north bedroom suits a warmer deep color such as Urbane Bronze better than a navy.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Royal Navy", href: "/colors/valspar/royal-navy-4011-4", hex: "#414a55", deltaE: 1.21 },
+      { brand: "PPG", name: "Cavalry", href: "/colors/ppg/cavalry-1041-7", hex: "#3f4c5a", deltaE: 1.68 },
+      { brand: "Sherwin-Williams", name: "Charcoal Blue", href: "/colors/sherwin-williams/charcoal-blue-2739", hex: "#3d4450", deltaE: 1.76 },
+    ],
+    trim: { name: "Polar Bear", brand: "Behr", href: "/colors/behr/polar-bear-75", hex: "#f5f4ec", lrv: 90 },
+    accent: { name: "Blank Canvas", brand: "Behr", href: "/colors/behr/blank-canvas-dc-003", hex: "#f1ede1", lrv: 84 },
+    accentUse: "ceiling",
+  },
+];
+
 const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
-function BathroomQuickPicks() {
+function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
   return (
     <>
     {/* Below md (768px): one card per pick. The five-column table breaks words at 700px. */}
     <ul className="mt-6 list-none! space-y-3 p-0! md:hidden">
-      {BATHROOM_PICKS.map((p) => (
+      {picks.map((p) => (
         <li key={p.slug} className="rounded-lg border border-gray-200 p-3 text-sm text-gray-800">
           <a href={`#${p.slug}`} className="font-semibold text-brand-blue hover:underline">{p.situation}</a>
           <div className="mt-1"><Swatch hex={p.hex} name={p.name} brand={p.brand} href={p.href} /></div>
@@ -681,7 +909,7 @@ function BathroomQuickPicks() {
           </tr>
         </thead>
         <tbody className="text-gray-800">
-          {BATHROOM_PICKS.map((p) => (
+          {picks.map((p) => (
             <tr key={p.slug} className="border-b border-gray-100 align-top">
               <td className="py-2 pr-4"><a href={`#${p.slug}`} className="text-brand-blue hover:underline">{p.situation}</a></td>
               <td className="py-2 pr-4 whitespace-nowrap"><Swatch hex={p.hex} name={p.name} href={p.href} /><div className="text-xs text-gray-500">{p.brand}</div></td>
@@ -701,7 +929,7 @@ function BathroomQuickPicks() {
 // articleSwatches() reads element props without rendering components, so this is how the chip
 // row and compare link see the seven picks. The component ignores them.
 type SwatchProps = { name?: string; brand?: string; hex?: string; href?: string };
-function BathroomPickSection({ pick }: { pick: BathroomPick } & SwatchProps) {
+function RoomPickSection({ pick, room }: { pick: RoomPick; room: string } & SwatchProps) {
   return (
     <section id={pick.slug} className="scroll-mt-24">
       <h2 className="mt-10 text-2xl font-bold text-gray-900">{pick.heading}</h2>
@@ -728,9 +956,10 @@ function BathroomPickSection({ pick }: { pick: BathroomPick } & SwatchProps) {
         <li>Accent, {pick.accentUse}: <Swatch hex={pick.accent.hex} name={pick.accent.name} brand={pick.accent.brand} href={pick.accent.href} /> (LRV {fmtLrv(pick.accent.lrv)})</li>
       </ul>
       <p className="mt-2 text-sm text-gray-500">
-        Our pairing, not the manufacturer&apos;s. Try the set on a bathroom wall in the{" "}
+        Our pairing, not the manufacturer&apos;s. Try the set on a {room} wall in the{" "}
         <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
       </p>
+      {pick.extra}
     </section>
   );
 }
@@ -4473,476 +4702,92 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Bedroom paint colors by window direction (2026-11-03) ──────────────── */
+  /* ──────────────── Bedroom paint colors (refreshed 2026-12-22) ──────────────── */
   {
     slug: "best-bedroom-paint-colors",
-    title: "Bedroom Paint Colors by Window Direction",
+    title: "Bedroom paint colors: 7 picks by window, lamp light and mood",
     date: "2026-11-03",
-    modifiedDate: "2026-12-21",
+    modifiedDate: "2026-12-22",
     author: "Philip Cameron",
     excerpt:
-      "Bedroom paint colors sorted by window direction and LRV, using paint-maker light guidance for north, south, east and west rooms, plus dark picks.",
+      "Seven bedroom paint colors picked by situation: north, south, east or west windows, lamp-lit evenings, a green and a dark room. With LRV and matches.",
     coverColor: "#cdd2ca",
     coverImage: "/blog/best-bedroom-paint-colors.webp",
     tags: ["Bedroom", "Guide", "Tips"],
     faq: [
       {
-        question: "What are the best bedroom paint colors?",
+        question: "What is the best paint color for a bedroom?",
         answer:
-          "It depends on which way the bedroom windows face. Sherwin-Williams advises warm neutrals with a higher LRV for north-facing rooms. Benjamin Moore suggests cool-leaning whites, grays and greiges for the warm light of south- and west-facing rooms, and clean warm whites for east-facing rooms. Check the direction first, then sample two or three colors on the wall.",
+          "It depends on which way the windows face and when you use the room. Our picks: Sherwin-Williams Greek Villa (LRV 84) for north light, Valspar Elevation (66) for south light, Benjamin Moore Ballet White (72) for east light, Benjamin Moore Metropolitan (50) for west light, and Sherwin-Williams Neutral Ground (70.6) for a room you see mostly by lamp light. LRVs are estimates from published color data.",
       },
       {
         question: "What color should a north-facing bedroom be?",
         answer:
-          "Sherwin-Williams says to avoid cool undertones in a north-facing room and choose a warm neutral instead, with a higher LRV. Its own north-facing picks are Antique White, Worldly Gray and Greek Villa. Benjamin Moore suggests a white with a hint of yellow, and Farrow & Ball says to avoid blue or gray bases in lighter shades.",
+          "A warm neutral with a high LRV. Sherwin-Williams says north rooms get the least light, and cool light at that, and advises avoiding cool undertones. Greek Villa (LRV 84) is on its north-facing list. Benjamin Moore suggests a clean white with a hint of yellow, and Farrow & Ball says to avoid blue or gray bases in lighter shades.",
       },
       {
         question: "What color is best for a bedroom that gets afternoon sun?",
         answer:
-          "Benjamin Moore says west-facing rooms get stronger, warmer light after noon and suggests cool-toned whites, grays and greiges to even it out. Its west-facing easy picks are White Dove, Metropolitan and Revere Pewter. Sherwin-Williams adds that if you use a west-facing bedroom at all hours, a neutral gives a balanced feel through the day.",
+          "A cool-leaning or near-neutral color. Benjamin Moore says west rooms get stronger, warmer light past noon and suggests cool-toned colors to even it out. Metropolitan is one of its west-facing picks. It measures close to neutral, with little yellow, and at LRV 50 it holds its color in strong sun.",
       },
       {
         question: "Can you paint a bedroom a dark color?",
         answer:
-          "Yes. Benjamin Moore says a south-facing room gets enough light to carry moodier, darker colors and lists Coastline, Mulberry Wine and Evening Dove. For a north-facing room, Sherwin-Williams says a bold dark color should still have warm undertones, while Farrow & Ball suggests embracing the cool light with a deep color such as Railings or Down Pipe.",
-      },
-      {
-        question: "What LRV should bedroom paint have?",
-        answer:
-          "LRV, light reflectance value, runs from 0 (black) to 100 (white). Sherwin-Williams says to look at higher-LRV colors in north-facing rooms. In this guide the light picks run from 87.4 (Super White) down to 50.0 (Metropolitan), and the dark picks fall between 14.6 (Kendall Charcoal) and 5.6 (Iron Ore).",
+          "Yes. Benjamin Moore says a south-facing room gets enough light to carry moodier colors. Sherwin-Williams says a dark color in a north room should still have warm undertones, so a navy such as Behr Starless Night (LRV 6) suits a south or west bedroom better than a north one. Plan bedside lamps and a light ceiling with any dark wall.",
       },
       {
         question: "Does a bedroom paint color look different at night?",
         answer:
-          "Yes, because electric light replaces daylight. Sherwin-Williams says that with little natural light you should choose colors by the lighting you use: warm bulbs suit the colors you would pick for a south-facing room, and white or cool bulbs suit north-facing colors. Test your sample under the bulbs you use in the evening.",
+          "Yes, because your bulbs replace daylight. Sherwin-Williams says that with little natural light you should choose by your lighting: warm bulbs suit the colors you would pick for a south-facing room, and white or cool bulbs suit north-facing colors. Test every sample under your own bedside lamps.",
+      },
+      {
+        question: "Can I use a match from another brand instead?",
+        answer:
+          "Yes, as a starting point. Every pick in this guide lists its closest color at three other brands from our CIEDE2000 match data. Most are nearly identical; the matches for Willowleaf are very similar. They are digital matches, so paint a physical sample of the substitute before you buy.",
       },
     ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The best bedroom paint color depends on which way the windows face. Paint makers give different advice for each direction: warm neutrals with a higher light reflectance value (LRV) for north light, cool-leaning whites and grays for the warm light of south and west rooms, and clean warm whites for east rooms. Below are picks for each direction with their LRV, plus dark bedroom colors and the closest matches in other brands.
+          The best bedroom paint color depends on which way the windows face and when you use the room. For a north-facing bedroom we pick <Link href="/colors/sherwin-williams/greek-villa-7551" className="text-brand-blue hover:underline">Sherwin-Williams Greek Villa</Link> (LRV 84). For south light, <Link href="/colors/valspar/elevation-8004-39b" className="text-brand-blue hover:underline">Valspar Elevation</Link> (66). For east light, <Link href="/colors/benjamin-moore/ballet-white-oc-9" className="text-brand-blue hover:underline">Benjamin Moore Ballet White</Link> (72). For west light, <Link href="/colors/benjamin-moore/metropolitan-af-690" className="text-brand-blue hover:underline">Benjamin Moore Metropolitan</Link> (50). For a room you see mostly by lamp light, <Link href="/colors/sherwin-williams/neutral-ground-7568" className="text-brand-blue hover:underline">Sherwin-Williams Neutral Ground</Link> (70.6). For a green bedroom, <Link href="/colors/sherwin-williams/willowleaf-9649" className="text-brand-blue hover:underline">Sherwin-Williams Willowleaf</Link> (23.7). For a dark one, <Link href="/colors/behr/starless-night-ppu14-20" className="text-brand-blue hover:underline">Behr Starless Night</Link> (6).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Each pick below comes with its closest color at three other brands and a wall, trim and accent set. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Start with the direction your windows face</h2>
+        <RoomQuickPicks picks={BEDROOM_PICKS} />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these bedroom paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Sherwin-Williams tells you to point a compass at the largest windows in the room: whichever way the dial points is the room&apos;s orientation. Benjamin Moore explains why it matters. The light from each direction has a different intensity and cast, and that changes how a paint color looks on the wall, most of all for whites, grays and neutrals.
+          Window direction decides most of it. Sherwin-Williams tells you to point a compass at the largest window: whichever way it points is the room&apos;s orientation. Benjamin Moore explains why that matters. Light from each direction has a different strength and cast, and that changes how a color looks on the wall, most of all for whites, grays and neutrals. A bedroom adds one thing most rooms do not: you see it mostly in the evening, under lamps. So four picks cover the four window directions and three cover the evening, a green and a dark room.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Each section below summarizes what Sherwin-Williams, Benjamin Moore and Farrow &amp; Ball say about that direction, then lists colors in a table. Two measured numbers sit beside each color. <strong>LRV</strong> is the share of light a color reflects, from 0 to 100, and every color page on Paint Color HQ lists it. <strong>Yellowness</strong> is the b* value of the color&apos;s published color data, the yellow-to-blue axis of the CIELAB color space. A higher number is yellower, zero is neither, and a negative number leans blue.
+          For each color we give two CIELAB measurements computed from its published hex value: a* (negative is greener, positive is redder) and b* (positive is yellower, negative is bluer). Where the maker describes the undertone and our measurements agree, we state it. Where they differ, as with Metropolitan, we say so. The trim and accent colors are our pairings, not the manufacturer&apos;s.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">North-facing bedrooms</h2>
+        {BEDROOM_PICKS.map((pick) => (
+          <RoomPickSection key={pick.slug} pick={pick} room="bedroom" name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
+        ))}
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How light or dark should a bedroom be?</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Sherwin-Williams says north-facing rooms receive the least light through the day and have cool lighting. It advises avoiding cool undertones, which make the room look colder, and choosing a warm neutral or a color with warm undertones. Its tip for judging this is to look at LRV and favor higher numbers. Benjamin Moore recommends a clean white with a hint of yellow and says north light can be muted. Farrow &amp; Ball says northern light brings out cooler tones, so a lighter shade should avoid a blue or gray base.
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">Color</th>
-                <th className="py-2 pr-4 font-semibold">Who lists it</th>
-                <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 font-semibold">Yellowness (b*)</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#f0ece2" name="Greek Villa" brand="SW 7551" href="/colors/sherwin-williams/greek-villa-7551" /></td>
-                <td className="py-2 pr-4">Sherwin-Williams, north-facing list</td>
-                <td className="py-2 pr-4">84.0</td>
-                <td className="py-2">5.3</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#eeece1" name="Swiss Coffee" brand="BM OC-45" href="/colors/benjamin-moore/swiss-coffee-oc-45" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, off-white pick</td>
-                <td className="py-2 pr-4">81.9</td>
-                <td className="py-2">5.6</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#e8dcc6" name="Antique White" brand="SW 6119" href="/colors/sherwin-williams/antique-white-6119" /></td>
-                <td className="py-2 pr-4">Sherwin-Williams, north-facing list</td>
-                <td className="py-2 pr-4">72.4</td>
-                <td className="py-2">12.3</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#d4d5cd" name="Gray Owl" brand="BM 2137-60" href="/colors/benjamin-moore/gray-owl-2137-60" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, gray pick</td>
-                <td className="py-2 pr-4">64.5</td>
-                <td className="py-2">3.8</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#cec6bb" name="Worldly Gray" brand="SW 7043" href="/colors/sherwin-williams/worldly-gray-7043" /></td>
-                <td className="py-2 pr-4">Sherwin-Williams, north-facing list</td>
-                <td className="py-2 pr-4">57.1</td>
-                <td className="py-2">6.5</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#cec1a9" name="Bleeker Beige" brand="BM HC-80" href="/colors/benjamin-moore/bleeker-beige-hc-80" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, neutral pick</td>
-                <td className="py-2 pr-4">51.7</td>
-                <td className="py-2">13.7</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore&apos;s three picks on its north page are described as versatile across exposures, not as north-only colors, so read them as safe starting points. The data shows the pattern the paint makers describe. Every color in the table is at LRV 51.7 or higher, and all six carry some yellow, from 3.8 for Gray Owl to 13.7 for Bleeker Beige. If you want the brightest north bedroom, the two whites at 81.9 and 84.0 reflect the most light. For a warmer, creamier wall, Antique White carries more than twice the yellow of Greek Villa. The <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">guide to the best paint colors for north-facing rooms</Link> goes deeper on this direction.
+          The light picks here run from LRV 84 (Greek Villa) down to 50 (Metropolitan). Sherwin-Williams says to look at higher-LRV colors in north rooms, so stay at 50 or above there unless you are going dark on purpose. Willowleaf (23.7) and Starless Night (6) sit well below that band. At those levels the wall reflects a quarter of the light or less, so the room reads darker and more enclosed, and the lamps and a light ceiling carry more of the work.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">South-facing bedrooms</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Sherwin-Williams says south-facing rooms get consistent warm light and are the easy case, because most colors work. Its caution is not to pick something so warm that it feels too bold at points in the day. Benjamin Moore says southern light is strong and often warmer, and recommends a white with a hint of gray or blue to counter the amber cast, a blue-toned gray, and greens, blues and violets. It also says slightly darker hues keep colors from washing out.
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">Color</th>
-                <th className="py-2 pr-4 font-semibold">Who lists it</th>
-                <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 font-semibold">Yellowness (b*)</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#f1f0e7" name="Steam" brand="BM AF-15" href="/colors/benjamin-moore/steam-af-15" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, off-white pick</td>
-                <td className="py-2 pr-4">84.2</td>
-                <td className="py-2">4.5</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#c2cdc5" name="Rainwashed" brand="SW 6211" href="/colors/sherwin-williams/rainwashed-6211" /></td>
-                <td className="py-2 pr-4">Sherwin-Williams, south-facing list</td>
-                <td className="py-2 pr-4">59.2</td>
-                <td className="py-2">2.7</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#bfc9d0" name="Upward" brand="SW 6239" href="/colors/sherwin-williams/upward-6239" /></td>
-                <td className="py-2 pr-4">Sherwin-Williams, south-facing list</td>
-                <td className="py-2 pr-4">57.4</td>
-                <td className="py-2">-4.7</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#ccc9c0" name="Repose Gray" brand="SW 7015" href="/colors/sherwin-williams/repose-gray-7015" /></td>
-                <td className="py-2 pr-4">Sherwin-Williams, south-facing list</td>
-                <td className="py-2 pr-4">58.4</td>
-                <td className="py-2">4.9</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#d5cab0" name="Hush" brand="BM AF-95" href="/colors/benjamin-moore/hush-af-95" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, neutral pick</td>
-                <td className="py-2 pr-4">57.1</td>
-                <td className="py-2">14.4</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#686763" name="Kendall Charcoal" brand="BM HC-166" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, gray pick</td>
-                <td className="py-2 pr-4">14.6</td>
-                <td className="py-2">2.4</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Upward is the only color in this table with a negative score, so it is the one that leans blue, which matches Benjamin Moore&apos;s advice to counter amber light. Rainwashed is the one with a green lean, at an a* (the green-to-red axis) of -5.2. If you want that look a step lighter, <Link href="/colors/sherwin-williams/sea-salt-6204" className="text-brand-blue hover:underline">Sea Salt</Link> (LRV 63.3, a* -3.2) is not on Sherwin-Williams&apos; south list but sits in the same green-gray range. Since south light is the strongest, it is also the direction where a mid or deep color holds up, which is why the dark section below leans on it. Mid-tone blue-grays and greens are collected in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue</Link> and <Link href="/colors/family/green" className="text-brand-blue hover:underline">green</Link> families.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">East-facing bedrooms</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          East rooms change the most through the day. Benjamin Moore says they get more direct light in the morning and more muted, indirect light past noon, with a cooler cast in the afternoon. It recommends clean, warm whites, a lighter gray with a hint of warmth, and mid-tones that balance bright mornings and dim afternoons. Its example of a bedroom is one where you dress in the bright morning. Farrow &amp; Ball splits the advice by use: if you are in the room mostly in the evening, it suggests light blues and greens or a deep shade, and if you use it by day, brighter shades that suit the morning sun.
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">Color</th>
-                <th className="py-2 pr-4 font-semibold">Who lists it</th>
-                <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 font-semibold">Yellowness (b*)</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#f1f2ee" name="Super White" brand="BM OC-152" href="/colors/benjamin-moore/super-white-oc-152" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, off-white pick</td>
-                <td className="py-2 pr-4">87.4</td>
-                <td className="py-2">1.8</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#e5e0d0" name="Ballet White" brand="BM OC-9" href="/colors/benjamin-moore/ballet-white-oc-9" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, neutral pick</td>
-                <td className="py-2 pr-4">72.0</td>
-                <td className="py-2">8.4</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#d4e2e2" name="Ocean Air" brand="BM 2123-50" href="/colors/benjamin-moore/ocean-air-2123-50" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, lighter and airier</td>
-                <td className="py-2 pr-4">71.8</td>
-                <td className="py-2">-1.6</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#efd5cf" name="Pleasant Pink" brand="BM 2094-60" href="/colors/benjamin-moore/pleasant-pink-2094-60" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, lighter and airier</td>
-                <td className="py-2 pr-4">68.9</td>
-                <td className="py-2">6.3</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#cbccc6" name="Stonington Gray" brand="BM HC-170" href="/colors/benjamin-moore/stonington-gray-hc-170" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, gray pick</td>
-                <td className="py-2 pr-4">59.4</td>
-                <td className="py-2">2.9</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#c8ceae" name="Spring Meadow" brand="BM 486" href="/colors/benjamin-moore/spring-meadow-486" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, lighter and airier</td>
-                <td className="py-2 pr-4">56.9</td>
-                <td className="py-2">15.2</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore&apos;s east advice and its west advice point in opposite directions: clean warm whites for east, cool-toned whites for west. Super White has the lowest yellowness of any white in this guide at 1.8, so it is the cleanest of the east options, while Ballet White at 8.4 is the creamiest. Sherwin-Williams treats east and west together and says that for a bedroom, which is used at all hours, a neutral gives a balanced feel. That points to a mid-value neutral such as <Link href="/colors/sherwin-williams/accessible-beige-7036" className="text-brand-blue hover:underline">Accessible Beige</Link> (LRV 57.9, yellowness 8.8) if you cannot decide which time of day matters most. More like it are in the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">West-facing bedrooms</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore says west rooms get indirect, somewhat muted light in the morning and stronger, warmer, often amber light past noon. Its advice is cool-toned colors to even that out: whites with cool blue tones, a slightly cool gray, or a greige with cool undertones. Farrow &amp; Ball notes west light is cooler in the morning and brighter in the afternoon, and says warm tones such as Middleton Pink suit the late golden light.
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">Color</th>
-                <th className="py-2 pr-4 font-semibold">Who lists it</th>
-                <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 font-semibold">Yellowness (b*)</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#EFEEE5" name="White Dove" brand="BM OC-17" href="/colors/benjamin-moore/white-dove-oc-17" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, off-white pick</td>
-                <td className="py-2 pr-4">83.2</td>
-                <td className="py-2">4.5</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#ccc7b9" name="Revere Pewter" brand="BM HC-172" href="/colors/benjamin-moore/revere-pewter-hc-172" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, neutral pick</td>
-                <td className="py-2 pr-4">55.1</td>
-                <td className="py-2">7.6</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#bbbeb9" name="Metropolitan" brand="BM AF-690" href="/colors/benjamin-moore/metropolitan-af-690" /></td>
-                <td className="py-2 pr-4">Benjamin Moore, gray pick</td>
-                <td className="py-2 pr-4">50.0</td>
-                <td className="py-2">2.2</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Metropolitan is the cleanest and the deepest of the three (LRV 50.0, yellowness 2.2). Revere Pewter is the warmest, so if you choose it in a west room, expect it to read warmer under afternoon sun than the cool-toned colors Benjamin Moore describes. Recommendation: for a west bedroom you use mostly at night, take the lower-yellowness options, Metropolitan or Sea Salt (yellowness 3.4, LRV 63.3), and check them with a sample at 5 p.m. and again under the lamps you use.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Choose your LRV band</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Direction tells you the cast. LRV tells you how light or dark the room will feel. Sorting every pick in the tables by LRV gives four bands:
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">LRV band</th>
-                <th className="py-2 font-semibold">Picks from this guide (LRV)</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">70 and above</td>
-                <td className="py-2">Super White (87.4), Steam (84.2), Greek Villa (84.0), White Dove (83.2), Swiss Coffee (81.9), Antique White (72.4), Ballet White (72.0), Ocean Air (71.8)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">50 to 69.9</td>
-                <td className="py-2">Pleasant Pink (68.9), <Swatch hex="#ddd9ce" name="Pale Oak" brand="BM OC-20" href="/colors/benjamin-moore/pale-oak-oc-20" /> (68.6), Gray Owl (64.5), Sea Salt (63.3), Stonington Gray (59.4), Rainwashed (59.2), Repose Gray (58.4), Accessible Beige (57.9), Upward (57.4), Hush (57.1), Worldly Gray (57.1), Spring Meadow (56.9), Revere Pewter (55.1), Bleeker Beige (51.7), Metropolitan (50.0)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">30 to 49.9</td>
-                <td className="py-2"><Swatch hex="#b7b9a6" name="October Mist" brand="BM 1495" href="/colors/benjamin-moore/october-mist-1495" /> (46.5), Coastline (33.9), <Swatch hex="#95978a" name="Evergreen Fog" brand="SW 9130" href="/colors/sherwin-williams/evergreen-fog-9130" /> (30.4)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Under 30</td>
-                <td className="py-2">Kendall Charcoal (14.6), Evening Dove (12.0), Hale Navy (8.4), <Swatch hex="#54504a" name="Urbane Bronze" brand="SW 7048" href="/colors/sherwin-williams/urbane-bronze-7048" /> (8.1), <Swatch hex="#434341" name="Iron Ore" brand="SW 7069" href="/colors/sherwin-williams/iron-ore-7069" /> (5.6)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Recommendation, based on the Sherwin-Williams advice to favor higher LRV in north rooms: in a north bedroom, stay at 50 or above unless you are deliberately going dark. In a south bedroom the whole range is open. In an east or west room, the 50 to 70 band gives the most stable result across the day, since it is neither washed out by morning sun nor swallowed by evening shadow. That last point is our reasoning from the paint makers&apos; descriptions of shifting light, not a published rule, so confirm it with a sample. The <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">undertones guide</Link> explains why two colors with the same LRV can still look different on a wall.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Dark bedroom paint colors</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          The paint makers agree that dark bedrooms work, with a condition that depends on direction. Benjamin Moore says a south-facing room gets enough light to carry moodier colors and lists Coastline, Mulberry Wine and Evening Dove. Sherwin-Williams says that in a north room a bold dark color should still have warm undertones. Farrow &amp; Ball takes the other route for north: embrace the cool light with a deep color such as Railings or Down Pipe.
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">Color</th>
-                <th className="py-2 pr-4 font-semibold">LRV</th>
-                <th className="py-2 pr-4 font-semibold">Yellowness (b*)</th>
-                <th className="py-2 font-semibold">Direction note</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#929ea9" name="Coastline" brand="BM AF-570" href="/colors/benjamin-moore/coastline-af-570" /></td>
-                <td className="py-2 pr-4">33.9</td>
-                <td className="py-2 pr-4">-7.2</td>
-                <td className="py-2">Benjamin Moore, south-facing dark list</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#525b68" name="Evening Dove" brand="BM 2128-30" href="/colors/benjamin-moore/evening-dove-2128-30" /></td>
-                <td className="py-2 pr-4">12.0</td>
-                <td className="py-2 pr-4">-8.6</td>
-                <td className="py-2">Benjamin Moore, south-facing dark list</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#444c57" name="Hale Navy" brand="BM HC-154" href="/colors/benjamin-moore/hale-navy-hc-154" /></td>
-                <td className="py-2 pr-4">8.4</td>
-                <td className="py-2 pr-4">-7.6</td>
-                <td className="py-2">Deep blue, strongest blue lean of our dark picks after Evening Dove</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#686763" name="Kendall Charcoal" brand="BM HC-166" href="/colors/benjamin-moore/kendall-charcoal-hc-166" /></td>
-                <td className="py-2 pr-4">14.6</td>
-                <td className="py-2 pr-4">2.4</td>
-                <td className="py-2">Benjamin Moore gray pick, any direction</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#54504a" name="Urbane Bronze" brand="SW 7048" href="/colors/sherwin-williams/urbane-bronze-7048" /></td>
-                <td className="py-2 pr-4">8.1</td>
-                <td className="py-2 pr-4">4.1</td>
-                <td className="py-2">Recommendation for north: the most yellow of the deep picks</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><Swatch hex="#434341" name="Iron Ore" brand="SW 7069" href="/colors/sherwin-williams/iron-ore-7069" /></td>
-                <td className="py-2 pr-4">5.6</td>
-                <td className="py-2 pr-4">1.2</td>
-                <td className="py-2">Near-neutral, the lowest LRV here</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          For a north bedroom, test Urbane Bronze first. Sherwin-Williams&apos; rule is about warm undertones, and we measure warmth as yellowness: Urbane Bronze scores 4.1, the highest of the deep picks and more than three times Iron Ore&apos;s 1.2. A color at LRV 5.6 to 8.4 reflects under 10 percent of the light that hits it, so plan lamps or sconces for the room. If you do not want four dark walls, put the deep color on one wall and a light color from the north list on the rest, and try the combination in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Closest matches in other brands</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          If the color you want is in a brand your store does not carry, these are the closest matches from our database, labeled by how close they read. These are digital matches, so confirm each with a physical sample before buying gallons.
-        </p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="text-left text-gray-500 border-b border-gray-200">
-                <th className="py-2 pr-4 font-semibold">Pick</th>
-                <th className="py-2 pr-4 font-semibold">Behr</th>
-                <th className="py-2 pr-4 font-semibold">Sherwin-Williams / Benjamin Moore</th>
-                <th className="py-2 font-semibold">Farrow &amp; Ball</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Swiss Coffee</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/ivory-mist-750c-1" className="text-brand-blue hover:underline">Ivory Mist</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/cotton-9581" className="text-brand-blue hover:underline">Cotton</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/au-lait-cb9" className="text-brand-blue hover:underline">Au Lait</Link> (nearly identical)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Greek Villa</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/salt-crystal-qe-25" className="text-brand-blue hover:underline">Salt Crystal</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/dune-white-968" className="text-brand-blue hover:underline">Dune White</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/au-lait-cb9" className="text-brand-blue hover:underline">Au Lait</Link> (nearly identical)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Sea Salt</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/silver-setting-pwl-89" className="text-brand-blue hover:underline">Silver Setting</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/gray-cashmere-2138-60" className="text-brand-blue hover:underline">Gray Cashmere</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/skylight-205" className="text-brand-blue hover:underline">Skylight</Link> (very similar)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Pale Oak</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/campfire-ash-n320-1" className="text-brand-blue hover:underline">Campfire Ash</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/oat-milk-9501" className="text-brand-blue hover:underline">Oat Milk</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/ammonite-274" className="text-brand-blue hover:underline">Ammonite</Link> (nearly identical)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Repose Gray</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/gratifying-gray-dc-008" className="text-brand-blue hover:underline">Gratifying Gray</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/apparition-860" className="text-brand-blue hover:underline">Apparition</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/cornforth-white-228" className="text-brand-blue hover:underline">Cornforth White</Link> (nearly identical)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Revere Pewter</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/coliseum-marble-ppu8-16" className="text-brand-blue hover:underline">Coliseum Marble</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/simple-stone-9521" className="text-brand-blue hover:underline">Simple Stone</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/cromarty-285" className="text-brand-blue hover:underline">Cromarty</Link> (very similar)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Hale Navy</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/dark-night-ppf-58" className="text-brand-blue hover:underline">Dark Night</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/sea-mariner-9640" className="text-brand-blue hover:underline">Sea Mariner</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/railings-31" className="text-brand-blue hover:underline">Railings</Link> (very similar)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Kendall Charcoal</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/mined-coal-ppu18-18" className="text-brand-blue hover:underline">Mined Coal</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/storm-warning-9555" className="text-brand-blue hover:underline">Storm Warning</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/down-pipe-26" className="text-brand-blue hover:underline">Down Pipe</Link> (very similar)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Urbane Bronze</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/black-bean-790d-7" className="text-brand-blue hover:underline">Black Bean</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/dragons-breath-1547" className="text-brand-blue hover:underline">Dragon&apos;s Breath</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/liquorice-cb10" className="text-brand-blue hover:underline">Liquorice</Link> (very similar)</td>
-              </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4">Evergreen Fog</td>
-                <td className="py-2 pr-4"><Link href="/colors/behr/shady-willow-ecc-36-1" className="text-brand-blue hover:underline">Shady Willow</Link> (nearly identical)</td>
-                <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/storm-cloud-gray-2140-40" className="text-brand-blue hover:underline">Storm Cloud Gray</Link> (nearly identical)</td>
-                <td className="py-2"><Link href="/colors/farrow-ball/pigeon-25" className="text-brand-blue hover:underline">Pigeon</Link> (very similar)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          In this table the Farrow &amp; Ball column is where pairs most often fall to very similar rather than nearly identical, so those are the ones most worth sampling. Our <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link> shows any two of these side by side with both LRVs. Each color page also lists the closest match in every other brand. For a bedroom color that is not in the table, <Link href="/match" className="text-brand-blue hover:underline">choose its brand and the brand your store sells</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">More bedroom picks by brand and mood</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          This guide sorts by light. Our other bedroom guides sort by something else:
-        </p>
-        <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-700 leading-relaxed">
-          <li><Link href="/blog/calming-bedroom-paint-colors" className="text-brand-blue hover:underline">Designer-favorite bedroom colors in soft blues, greens and warm neutrals</Link> if mood is your first filter.</li>
-          <li><Link href="/blog/best-benjamin-moore-bedroom-colors" className="text-brand-blue hover:underline">The best Benjamin Moore bedroom colors</Link>, with a deep navy feature wall. All brand details are on the <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore brand page</Link>.</li>
-          <li><Link href="/blog/best-behr-colors-for-bedrooms" className="text-brand-blue hover:underline">The best Behr bedroom colors</Link> if you are buying at a home center.</li>
-          <li><Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">The best paint colors for north-facing rooms</Link> for the full north-light write-up.</li>
-        </ul>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Sherwin-Williams colors in this guide are also on the <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams brand page</Link>, and the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray</Link> and <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige</Link> families list every neutral by LRV.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to choose in five steps</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a bedroom color before you paint</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
-          <li>Find your window direction with a compass pointed at the largest window.</li>
-          <li>Pick the direction&apos;s table above and note the cast it needs: warm for north, cool-leaning for south and west, clean and warm for east.</li>
-          <li>Choose an LRV band. Stay at 50 or above in a north room unless you are going dark on purpose.</li>
-          <li>Preview two or three colors in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, then build the full scheme, including trim, in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.</li>
-          <li>Put a sample on the wall and look at it in the morning, in the afternoon and under your evening bulbs.</li>
+          <li>Find your window direction with a compass pointed at the largest window, then pick the matching section above.</li>
+          <li>Preview two or three candidates on a bedroom wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, and build the trim and accent in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.</li>
+          <li>Paint a large sample on the wall you see from the bed.</li>
+          <li>Look at it in the morning, in the late afternoon and at night with your bedside lamps on.</li>
+          <li>If you are buying a match at another brand, sample the match itself, not the original.</li>
+          <li>Estimate quantities with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>.</li>
         </ol>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More bedroom guides</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          For softer, lower-contrast picks, read our <Link href="/blog/calming-bedroom-paint-colors" className="text-brand-blue hover:underline">calming bedroom paint colors</Link>. If you already shop one brand, see the <Link href="/blog/best-benjamin-moore-bedroom-colors" className="text-brand-blue hover:underline">best Benjamin Moore bedroom colors</Link> or the <Link href="/blog/best-behr-colors-for-bedrooms" className="text-brand-blue hover:underline">best Behr colors for bedrooms</Link>. For a north room in any part of the house, the <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link> goes deeper. To check two candidates side by side, use the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>.
+        </p>
       </>
     ),
   },
@@ -12150,7 +11995,7 @@ const blogPosts: BlogPost[] = [
           Each pick below comes with its closest color at three other brands and a wall, trim and accent set. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <BathroomQuickPicks />
+        <RoomQuickPicks picks={BATHROOM_PICKS} />
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these bathroom paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
@@ -12161,7 +12006,7 @@ const blogPosts: BlogPost[] = [
         </p>
 
         {BATHROOM_PICKS.map((pick) => (
-          <BathroomPickSection key={pick.slug} pick={pick} name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
+          <RoomPickSection key={pick.slug} pick={pick} room="bathroom" name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
         ))}
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Paint for a humid bathroom</h2>

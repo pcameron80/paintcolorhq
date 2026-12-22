@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getEcosAwinUrl, getSampleLinks } from "./affiliate";
+import { getEcosAwinUrl, getSampleLinks, getWallshoppeAwinUrl } from "./affiliate";
 import { HEAD_COLOR_PUSH } from "./head-colors";
 
 const info = (
@@ -21,6 +21,13 @@ test("ECOS Awin link carries the program, publisher, encoded destination and sur
   assert.equal(
     getEcosAwinUrl("https://ecospaints.net/browse-all/lullaby-eggshell-paint", "nursery-guide"),
     "https://www.awin1.com/cread.php?awinmid=92075&awinaffid=3135251&ued=https%3A%2F%2Fecospaints.net%2Fbrowse-all%2Flullaby-eggshell-paint&clickref=nursery-guide",
+  );
+});
+
+test("Wallshoppe Awin link uses advertiser 126215 and our publisher id", () => {
+  assert.equal(
+    getWallshoppeAwinUrl("https://www.wallshoppe.com/products/odette-wallpaper-by-wallshoppe-aged-olive", "bedroom-guide"),
+    "https://www.awin1.com/cread.php?awinmid=126215&awinaffid=3135251&ued=https%3A%2F%2Fwww.wallshoppe.com%2Fproducts%2Fodette-wallpaper-by-wallshoppe-aged-olive&clickref=bedroom-guide",
   );
 });
 

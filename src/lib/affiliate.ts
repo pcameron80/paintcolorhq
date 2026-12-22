@@ -78,6 +78,8 @@ const AMAZON_TAG = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || "paintcolorhq
 const AWIN_PUBLISHER_ID = process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID || "3135251";
 // ECOS Paints on Awin (8%, 60-day cookie). ECOS is not a catalog brand.
 const ECOS_AWIN_MERCHANT_ID = "92075";
+// Wallshoppe on Awin (advertiser 126215), joined 2026-12. Wallpaper only.
+const WALLSHOPPE_AWIN_MERCHANT_ID = "126215";
 const HOMEDEPOT_PREFIX = process.env.NEXT_PUBLIC_HOMEDEPOT_AFFILIATE_PREFIX;
 const LOWES_PREFIX = process.env.NEXT_PUBLIC_LOWES_AFFILIATE_PREFIX;
 const ACE_PREFIX = process.env.NEXT_PUBLIC_ACE_AFFILIATE_PREFIX;
@@ -110,6 +112,15 @@ export function getAmazonSearchUrl(query: string): string {
  */
 export function getEcosAwinUrl(destination: string, clickref: string): string {
   return `https://www.awin1.com/cread.php?awinmid=${ECOS_AWIN_MERCHANT_ID}&awinaffid=${AWIN_PUBLISHER_ID}&ued=${encodeURIComponent(destination)}&clickref=${encodeURIComponent(clickref)}`;
+}
+
+/**
+ * Awin deep link to a page on wallshoppe.com, same shape as getEcosAwinUrl.
+ * Every page that carries one needs a visible disclosure naming Wallshoppe
+ * and Awin next to the link.
+ */
+export function getWallshoppeAwinUrl(destination: string, clickref: string): string {
+  return `https://www.awin1.com/cread.php?awinmid=${WALLSHOPPE_AWIN_MERCHANT_ID}&awinaffid=${AWIN_PUBLISHER_ID}&ued=${encodeURIComponent(destination)}&clickref=${encodeURIComponent(clickref)}`;
 }
 
 /**
