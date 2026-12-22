@@ -108,16 +108,21 @@ async function main() {
   if (!apply) { console.log("\n(dry run, no DB writes)"); return; }
 
   // Backup every Behr row's prior values, then write matched rows only.
-  const backupFile = path.join(DATA_DIR, `samplize-behr-backup-${today}.json`);
-  fs.writeFileSync(backupFile, JSON.stringify(colors.map((c) => ({ id: c.id, samplize_available: c.samplize_available, samplize_handle: c.samplize_handle })), null, 0) + "\n");
+  // Timestamped and created exclusively, so a second apply never overwrites the
+  // first run's pre-sync state.
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const backupFile = path.join(DATA_DIR, `samplize-behr-backup-${stamp}.json`);
+  fs.writeFileSync(backupFile, JSON.stringify(colors.map((c) => ({ id: c.id, samplize_available: c.samplize_available, samplize_handle: c.samplize_handle })), null, 0) + "\n", { flag: "wx" });
   console.log(`Backup of ${colors.length} Behr rows -> ${path.relative(process.cwd(), backupFile)}`);
 
   let written = 0;
   for (const m of result.matches) {
-    const { error } = await supabase.from("colors")
+    const { data, error } = await supabase.from("colors")
       .update({ samplize_available: true, samplize_handle: m.handle })
-      .eq("id", m.id).eq("brand_id", brandId);
+      .eq("id", m.id).eq("brand_id", brandId)
+      .select("id");
     if (error) throw error;
+    if (data?.length !== 1) throw new Error(`update of ${m.slug} touched ${data?.length ?? 0} rows`);
     written++;
   }
   console.log(`Written: ${written}`);
@@ -131,8 +136,9 @@ async function main() {
     if (h) { if (c.samplize_available === true && c.samplize_handle === h) ok++; else wrong++; }
     else if (c.samplize_available !== null || c.samplize_handle !== null) unexpected++;
   }
-  console.log(`Reconcile: ${ok} match the plan, ${wrong} differ, ${unexpected} unplanned Behr rows flagged`);
-  if (wrong || unexpected) process.exit(2);
+  const missing = planned.size - ok - wrong;
+  console.log(`Reconcile: ${ok} of ${planned.size} match the plan, ${wrong} differ, ${missing} missing on reread, ${unexpected} unplanned Behr rows flagged`);
+  if (ok !== planned.size || unexpected) process.exit(2);
 }
 
 main().catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

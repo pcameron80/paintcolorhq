@@ -602,12 +602,12 @@ export default async function ColorPage({ params }: PageProps) {
                         {altSamples.map((l) => (
                           <li key={l.id} className="flex flex-wrap items-center gap-3">
                             <span className="h-10 w-10 shrink-0 rounded-md border border-outline-variant/30" style={{ backgroundColor: l.hex }} aria-hidden="true" />
-                            <span className="min-w-0 flex-1">
+                            <span className="min-w-[8rem] flex-1">
                               <span className="block font-headline text-sm font-bold text-on-surface">{l.name}</span>
                               <span className="block text-xs text-on-surface-variant">{l.brandName} &middot; {l.closeness}</span>
                             </span>
                             <a href={l.url} target="_blank" rel={`${l.affiliate ? "sponsored " : ""}nofollow noopener noreferrer`} data-color-name={l.name}
-                              className="rounded-xl bg-secondary px-4 py-2 font-headline text-sm font-bold text-on-secondary shadow-lg shadow-secondary/20 transition-shadow hover:shadow-xl">
+                              className="w-full rounded-xl bg-secondary px-4 py-2 text-center font-headline text-sm font-bold text-on-secondary shadow-lg shadow-secondary/20 transition-shadow hover:shadow-xl sm:w-auto">
                               Order a peel-and-stick sample
                             </a>
                           </li>
