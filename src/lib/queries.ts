@@ -9,6 +9,7 @@ import { supabase } from "./supabase";
 import type { Brand, Color, ColorWithBrand, CrossBrandMatchWithColor, ColorFamily } from "./types";
 import { expandUndertoneFilter, UNDERTONE_CATEGORIES } from "./undertone-utils";
 import { getHueBand, inHueBand, labPrefilter } from "./hue-bands";
+import { dropSnapshotNonCurrent, overlayAll, overlayAvailability, overlayMatches, snapshotStatus } from "./availability-snapshot";
 
 // Egress reduction: explicitly narrow SELECTs to the fields actually rendered.
 // Migration 004 + the SEO push (Apr 2026) made egress the project's #1 cost
@@ -111,7 +112,9 @@ export async function getColorBySlug(
     if (error.code === "PGRST116") return null;
     throw error;
   }
-  return { ...(data as unknown as Color), brand };
+  // The row may come from the 24-hour fetch cache; the build snapshot has the
+  // availability as of this deployment (availability-snapshot.ts).
+  return overlayAvailability({ ...(data as unknown as Color), brand });
 }
 
 // Batch fetch — same return shape as N parallel getColorBySlug calls but
@@ -141,7 +144,7 @@ export async function getColorsBySlugList(
   return colorSlugs
     .map((slug) => bySlug.get(slug))
     .filter((c): c is Color => c !== undefined)
-    .map((c) => ({ ...c, brand }));
+    .map((c) => overlayAvailability({ ...c, brand }));
 }
 
 export interface FamilyDemandColor {
@@ -222,7 +225,7 @@ export async function getCrossBrandMatches(
   // last build).
   if (isProductionBuild()) {
     const text = readBuiltMatchFile(colorId);
-    if (text) return JSON.parse(text) as CrossBrandMatchWithColor[];
+    if (text) return overlayMatches(JSON.parse(text) as CrossBrandMatchWithColor[]);
   }
 
   const url = matchDataUrl(colorId);
@@ -230,7 +233,8 @@ export async function getCrossBrandMatches(
     try {
       const r = await fetch(url, { next: { revalidate: 86400 } });
       if (r.ok) {
-        return (await r.json()) as CrossBrandMatchWithColor[];
+        // A preview reads production's files, so lay this build's snapshot over them.
+        return overlayMatches((await r.json()) as CrossBrandMatchWithColor[]);
       }
     } catch {
       // network error — fall through to Supabase
@@ -261,7 +265,7 @@ export async function getCrossBrandMatches(
   if (error) throw error;
 
   // PostgREST returns nested embeds with looser types; cast at the boundary.
-  return (data ?? []) as unknown as CrossBrandMatchWithColor[];
+  return overlayMatches((data ?? []) as unknown as CrossBrandMatchWithColor[]);
 }
 
 /**
@@ -304,7 +308,7 @@ export async function getCrossBrandMatchesToBrand(
     .limit(5);
 
   if (error) throw error;
-  return (data ?? []) as unknown as CrossBrandMatchWithColor[];
+  return overlayMatches((data ?? []) as unknown as CrossBrandMatchWithColor[]);
 }
 
 // Site search (/api/search) and the match pickers (brand-scoped).
@@ -336,7 +340,7 @@ async function searchRows(
 ): Promise<ColorWithBrand[]> {
   const { data, error } = await apply(searchBase(brandSlug)).limit(limit);
   if (error) throw error;
-  return (data ?? []) as unknown as ColorWithBrand[];
+  return overlayAll((data ?? []) as unknown as ColorWithBrand[]);
 }
 
 function likeToRegExp(pattern: string): RegExp {
@@ -381,14 +385,14 @@ async function undertoneSearch(text: string, limit: number): Promise<ColorWithBr
       .in("undertone", labels)
       .eq("color_family", colorPart)
       .limit(limit);
-    if (!error && data && data.length > 0) return data as unknown as ColorWithBrand[];
+    if (!error && data && data.length > 0) return overlayAll(data as unknown as ColorWithBrand[]);
     const { data: nameData, error: nameError } = await supabase
       .from("colors")
       .select(SEARCH_FIELDS)
       .in("undertone", labels)
       .ilike("name", `%${colorPart.replace(/\bgr[ae]y/g, "gr_y")}%`)
       .limit(limit);
-    if (!nameError && nameData && nameData.length > 0) return nameData as unknown as ColorWithBrand[];
+    if (!nameError && nameData && nameData.length > 0) return overlayAll(nameData as unknown as ColorWithBrand[]);
   }
   return null;
 }
@@ -662,7 +666,7 @@ export async function getColorById(id: string): Promise<ColorWithBrand | null> {
     .single();
 
   if (error) return null;
-  return data as unknown as ColorWithBrand;
+  return overlayAvailability(data as unknown as ColorWithBrand);
 }
 
 export type NearbyColor = Pick<Color, "id" | "name" | "slug" | "hex" | "color_number" | "lab_l" | "lab_a" | "lab_b_val" | "lrv" | "availability">;
@@ -690,7 +694,7 @@ export async function getNearbyColorsFromSameBrand(color: Color, limit = 6): Pro
     for (const [column, low, high] of bounds) query = query.gte(column, low).lte(column, high);
     const { data, error } = await query.order("id").limit(1000);
     if (error) throw error;
-    return (data ?? []) as unknown as NearbyColor[];
+    return overlayAll((data ?? []) as unknown as NearbyColor[]);
   };
 
   const pool = await readBox(NARROW_BOX);
@@ -807,7 +811,8 @@ async function getCurrentColors(brandId: string): Promise<{ id: string; name: st
       .order("id") // unordered pagination drops/repeats rows
       .range(from, from + PAGE - 1);
     if (error) throw brandPairError(`Current colors for brand ${brandId}`, error, status);
-    colors.push(...(data ?? []));
+    // Pages read from the 24-hour fetch cache; drop colors retired since.
+    colors.push(...dropSnapshotNonCurrent(data ?? [], (c) => c.id));
     if (!data || data.length < PAGE) break;
   }
   return colors;
@@ -854,7 +859,7 @@ export async function getBrandPairChart(
     if (bySource.size < batch.length) closeCountExact = false;
     for (const [sourceId, list] of bySource) {
       // Ordered by rank, so the first current row is the closest current color.
-      const best = list.find((row) => row.match_color.availability === "current");
+      const best = list.find((row) => snapshotStatus(row.match_color_id, row.match_color.availability) === "current");
       if (best) {
         const deltaE = Number(best.delta_e_score);
         pairs.push({ sourceId, matchId: best.match_color_id, deltaE });
@@ -883,7 +888,7 @@ export async function getBrandPairChart(
     .select(BRAND_PAIR_COLOR_FIELDS)
     .in("id", ids);
   if (error) throw brandPairError(`Brand pair colors ${sourceBrandId} to ${targetBrandId}`, error, status);
-  const byId = new Map(((data ?? []) as unknown as ColorWithBrand[]).map((c) => [c.id, c]));
+  const byId = new Map(overlayAll((data ?? []) as unknown as ColorWithBrand[]).map((c) => [c.id, c]));
   const matches = top.map((p) => {
     const source = byId.get(p.sourceId);
     const match = byId.get(p.matchId);

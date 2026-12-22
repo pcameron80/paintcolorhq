@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { getAllBrands } from "@/lib/queries";
+import { dropSnapshotNonCurrent } from "@/lib/availability-snapshot";
 
 // Data for /tools/lrv-finder: current colors from the four brands whose LRVs
 // we hold as manufacturer-published values, filtered by LRV
@@ -103,7 +104,10 @@ export async function findColorsByLrv(filters: LrvFilters): Promise<LrvFinderRes
     .limit(FETCH_LIMIT);
   if (error) throw error;
 
-  const all = ((data ?? []) as unknown as Row[]).map((r): LrvFinderColor => {
+  // Rows can come from the 24-hour fetch cache: drop colors retired since.
+  const rows = (data ?? []) as unknown as Row[];
+  const live = dropSnapshotNonCurrent(rows, (r) => r.id);
+  const all = live.map((r): LrvFinderColor => {
     const brand = Array.isArray(r.brand) ? r.brand[0] : r.brand;
     return {
       id: r.id,
@@ -130,5 +134,5 @@ export async function findColorsByLrv(filters: LrvFilters): Promise<LrvFinderRes
     if (colors.length === LRV_FINDER_LIMIT) break;
   }
 
-  return { colors, total: count ?? colors.length };
+  return { colors, total: count == null ? colors.length : Math.max(count - (rows.length - live.length), colors.length) };
 }

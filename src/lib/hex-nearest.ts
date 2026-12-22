@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 import { getAllBrands } from "@/lib/queries";
 import { hexToRgb, rgbToLab, deltaE2000 } from "@/lib/color-utils";
 import { roundDeltaE } from "@/lib/closeness";
+import { dropSnapshotNonCurrent, snapshotStatus } from "@/lib/availability-snapshot";
 import type { Lab } from "@/lib/color-utils";
 
 // The closest CURRENT color in each brand for one hex. Backs the
@@ -118,7 +119,10 @@ async function poolFor(input: Lab, brandSlug: string, version: "v1" | "v2"): Pro
   const fn = version === "v2" ? "nearest_colors_by_lab_v2" : "nearest_colors_by_lab";
   const { data, error } = await supabase.rpc(fn, args, { get: true });
   if (error) throw error;
-  return (data ?? []) as CandidateRow[];
+  const rows = (data ?? []) as CandidateRow[];
+  // v2 is current-only in SQL, but the answer can be a day old in the fetch
+  // cache: drop colors the build snapshot marks retired or discontinued.
+  return version === "v2" ? dropSnapshotNonCurrent(rows, (r) => r.id) : rows;
 }
 
 function isMissingFunction(error: unknown): boolean {
@@ -133,7 +137,7 @@ async function readAvailability(ids: string[]): Promise<Map<string, string | nul
   if (ids.length === 0) return out;
   const { data, error } = await supabase.from("colors").select("id, availability").in("id", [...new Set(ids)]);
   if (error) throw error;
-  for (const r of (data ?? []) as { id: string; availability: string | null }[]) out.set(r.id, r.availability);
+  for (const r of (data ?? []) as { id: string; availability: string | null }[]) out.set(r.id, snapshotStatus(r.id, r.availability));
   return out;
 }
 
