@@ -22,6 +22,7 @@ export interface BlogPost {
   modifiedDate?: string; // "YYYY-MM-DD": omit if same as date
   tags: string[];
   noindex?: boolean; // true = exclude from sitemap and add noindex meta
+  chipLimit?: number; // colors shown in the chip row under the cover (default 6); room guides set it to their pick count
   content: () => ReactNode;
   // Optional FAQ items emitted as FAQPage JSON-LD for AI engine citation
   // (Perplexity, AI Overviews, ChatGPT). Google restricted FAQPage rich
@@ -4721,6 +4722,7 @@ const blogPosts: BlogPost[] = [
     coverColor: "#cdd2ca",
     coverImage: "/blog/best-bedroom-paint-colors.webp",
     tags: ["Bedroom", "Guide", "Tips"],
+    chipLimit: BEDROOM_PICKS.length,
     faq: [
       {
         question: "What is the best paint color for a bedroom?",
@@ -11966,6 +11968,7 @@ const blogPosts: BlogPost[] = [
     coverColor: "#7BAFB4",
     coverImage: "/blog/best-bathroom-paint-colors.webp",
     tags: ["Bathroom", "Guide", "Tips"],
+    chipLimit: BATHROOM_PICKS.length,
     faq: [
       {
         question: "What is the best paint color for a bathroom?",
