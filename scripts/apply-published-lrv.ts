@@ -45,7 +45,12 @@
  *   tsx scripts/apply-published-lrv.ts --scan-dir=... --brand=dunn-edwards --verbose        # every row, per-prefix tally
  *   tsx scripts/apply-published-lrv.ts --scan-dir=... --min-diff=0.5 --max-delta=15         # thresholds
  *   tsx scripts/apply-published-lrv.ts --scan-dir=... --brand=benjamin-moore --apply       # writes, backup first
- *   tsx scripts/apply-published-lrv.ts --revert=scripts/data/backups/published-lrv-<ts>.json
+ *   tsx scripts/apply-published-lrv.ts --revert=scripts/data/backups/published-lrv-<ts>-applied.json
+ *
+ * --apply writes published-lrv-<ts>.json (every planned change) before any
+ * write, then published-lrv-<ts>-applied.json (only the rows actually
+ * written). Revert from the -applied file: a planned row that was skipped
+ * because someone else changed it must not be rolled back.
  */
 
 import * as fs from 'fs';
@@ -139,7 +144,8 @@ async function loadBrandRows(supabase: SupabaseClient, brandId: string): Promise
   }
 }
 
-async function writeAll(supabase: SupabaseClient, updates: Update[]): Promise<number> {
+async function writeAll(supabase: SupabaseClient, updates: Update[]): Promise<Update[]> {
+  const applied: Update[] = [];
   let done = 0;
   let skipped = 0;
   let failed = 0;
@@ -153,13 +159,14 @@ async function writeAll(supabase: SupabaseClient, updates: Update[]): Promise<nu
     } else if (count !== 1) {
       skipped++;
       console.warn(`  skip ${u.slug}: lrv changed since it was read`);
-    } else if (++done % 500 === 0) {
-      console.log(`  ${done}/${updates.length}`);
+    } else {
+      applied.push(u);
+      if (++done % 500 === 0) console.log(`  ${done}/${updates.length}`);
     }
   });
   if (skipped) console.warn(`${skipped} rows skipped (edited concurrently).`);
-  if (failed) throw new Error(`${failed} updates failed; ${done} applied. Re-run is safe (applied rows match and are skipped).`);
-  return done;
+  if (failed) console.error(`${failed} updates failed; ${done} applied. Re-run is safe (applied rows match and are skipped).`);
+  return applied;
 }
 
 async function main() {
@@ -174,7 +181,7 @@ async function main() {
   if (revertFile) {
     const backup = JSON.parse(fs.readFileSync(revertFile, 'utf8')) as Update[];
     // Revert swaps from/to so the conditional write only touches rows still at the applied value.
-    const n = await writeAll(supabase, backup.map((u) => ({ ...u, from: u.to, to: u.from as number })));
+    const n = (await writeAll(supabase, backup.map((u) => ({ ...u, from: u.to, to: u.from as number })))).length;
     console.log(`Reverted ${n} of ${backup.length} rows.`);
     return;
   }
@@ -207,6 +214,8 @@ async function main() {
       fs.existsSync(hexFile) ? (JSON.parse(fs.readFileSync(hexFile, 'utf8')) as { slug?: string }[]).map((h) => h.slug) : [],
     );
 
+    const notInScan: string[] = [];
+    const hexOwnedRows: string[] = [];
     const tally = { rows: 0, matched: 0, hexOwned: 0, nameMismatch: 0, truncatedName: 0, same: 0, update: 0, over1: 0, over3: 0 };
     const mismatches: string[] = [];
     // Every skipped row, by rule, so the run can be checked by hand.
@@ -218,9 +227,9 @@ async function main() {
     for (const r of await loadBrandRows(supabase, b.id)) {
       tally.rows++;
       const c = r.color_number ? byCode.get(key(r.color_number)) : undefined;
-      if (!c) continue;
+      if (!c) { notInScan.push(`${r.slug.padEnd(40)} ${r.color_number ?? '(no code)'} "${r.name}"`); continue; }
       tally.matched++;
-      if (hexOwned.has(r.slug)) { tally.hexOwned++; continue; }
+      if (hexOwned.has(r.slug)) { tally.hexOwned++; hexOwnedRows.push(r.slug); continue; }
       // Prefix match tolerates names truncated at import ("Almond" for CC-280 Almond Bisque).
       const [dbName, feedName] = [nameKey(r.name), nameKey(c.name)];
       if (!dbName || !feedName.startsWith(dbName)) {
@@ -270,6 +279,14 @@ async function main() {
       console.log(`  skipped, ${ruleText[rule]}: ${list.length}`);
       for (const o of list) console.log(`    ${o}`);
     }
+    if (notInScan.length) {
+      console.log(`  skipped, code not in the scan: ${notInScan.length}`);
+      for (const m of notInScan) console.log(`    ${m}`);
+    }
+    if (hexOwnedRows.length) {
+      console.log(`  skipped, listed in ${b.slug}-hex-changed.json (apply-hex-corrections.ts owns them): ${hexOwnedRows.length}`);
+      for (const m of hexOwnedRows) console.log(`    ${m}`);
+    }
     if (mismatches.length) {
       console.log(`  skipped, name mismatch: ${mismatches.length}`);
       for (const m of mismatches) console.log(`    ${m}`);
@@ -289,8 +306,12 @@ async function main() {
   const backupPath = path.join(backupDir, `published-lrv-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
   fs.writeFileSync(backupPath, JSON.stringify(updates, null, 1));
   console.log(`Backup: ${path.relative(process.cwd(), backupPath)}`);
-  const n = await writeAll(supabase, updates);
-  console.log(`Updated ${n} rows. Redeploy (or revalidate) so color pages pick up the new values.`);
+  const applied = await writeAll(supabase, updates);
+  const appliedPath = backupPath.replace(/\.json$/, '-applied.json');
+  fs.writeFileSync(appliedPath, JSON.stringify(applied, null, 1));
+  console.log(`Applied: ${path.relative(process.cwd(), appliedPath)} (revert from this file)`);
+  console.log(`Updated ${applied.length} of ${updates.length} rows. Deploy more than 24 hours later (fetch cache) so color pages pick up the new values.`);
+  if (applied.length !== updates.length) process.exitCode = 1;
 }
 
 main().catch((err) => {
