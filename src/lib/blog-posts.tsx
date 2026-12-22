@@ -314,15 +314,18 @@ export function searchRank(colors: { searches: number }[], searches: number): nu
 const WHOLE_WORDS = "[overflow-wrap:normal]!";
 
 /** Name over code over closeness, so the three color columns fit the article width. */
-function MostSearchedCell({ brandSlug, color, closeness }: {
+function MostSearchedCell({ brandSlug, color, closeness, brandName }: {
   brandSlug: string;
   color: { name: string; code: string; slug: string; hex: string };
   closeness?: string;
+  /** Shown above the name in the cross-brand table, where rows mix brands. */
+  brandName?: string;
 }) {
   return (
     <span className={`flex items-start gap-2 ${WHOLE_WORDS}`}>
       <span className="mt-0.5 h-5 w-5 shrink-0 rounded border border-gray-300" style={{ backgroundColor: color.hex }} aria-hidden="true" />
       <span>
+        {brandName && <span className="block whitespace-nowrap text-xs text-gray-500">{brandName}</span>}
         <Link href={`/colors/${brandSlug}/${color.slug}`} data-swatch-hex={color.hex} className={`${PAIR_LINK} ${WHOLE_WORDS}`}>{color.name}</Link>
         <span className="block whitespace-nowrap text-xs text-gray-500">{color.code}</span>
         {closeness && <span className="block whitespace-nowrap text-xs text-gray-500">{closeness}</span>}
@@ -392,11 +395,153 @@ const BEHR_TABLE_COLUMNS: [MostSearchedColumn<BehrMostSearchedColor>, MostSearch
 
 const PAIR_LINK = "text-brand-blue hover:underline";
 
+interface CrossBrandMatch extends MostSearchedMatch {
+  brandSlug: string;
+  brandName: string;
+}
+
+export interface CrossBrandMostSearchedColor extends MostSearchedBase {
+  brandSlug: string;
+  brandName: string;
+  /** Closest Benjamin Moore color for a Sherwin-Williams row, and the reverse. */
+  otherBigBrand: CrossBrandMatch;
+  behr: MostSearchedMatch;
+}
+
+/** Lowest volume shown in the cross-brand ranking (Google's 18,100 band). */
+export const CROSS_BRAND_CUTOFF = 18100;
+
+/**
+ * Cross-brand ranking: the union of the brand lists above at 18,100 searches a
+ * month or more, by volume, ties by name. No Behr color reaches the cutoff
+ * (top: Swiss Coffee, 14,800), nor any Farrow & Ball, Valspar, PPG,
+ * Dunn-Edwards or Dutch Boy color in the 2026-12-22 pull
+ * (scripts/seo/snapshots/cross-brand-most-searched-2026-12-22.json; top:
+ * Farrow & Ball French Gray and Setting Plaster, 5,400). Same method, LRVs
+ * and rank-1 matches as the brand lists.
+ */
+export const CROSS_BRAND_MOST_SEARCHED: CrossBrandMostSearchedColor[] = [
+  ...SW_MOST_SEARCHED.map(({ benjaminMoore, behr, ...c }) => ({
+    ...c,
+    brandSlug: "sherwin-williams",
+    brandName: "Sherwin-Williams",
+    otherBigBrand: { ...benjaminMoore, brandSlug: "benjamin-moore", brandName: "Benjamin Moore" },
+    behr,
+  })),
+  ...BM_MOST_SEARCHED.map(({ sherwinWilliams, behr, ...c }) => ({
+    ...c,
+    brandSlug: "benjamin-moore",
+    brandName: "Benjamin Moore",
+    otherBigBrand: { ...sherwinWilliams, brandSlug: "sherwin-williams", brandName: "Sherwin-Williams" },
+    behr,
+  })),
+]
+  .filter((c) => c.searches >= CROSS_BRAND_CUTOFF)
+  .sort((a, b) => b.searches - a.searches || a.name.localeCompare(b.name));
+
+/** Like MostSearchedTable, with a brand line in each cell because rows mix brands. */
+function CrossBrandMostSearchedTable({ colors }: { colors: CrossBrandMostSearchedColor[] }) {
+  const th = `py-2 pr-3 font-semibold ${WHOLE_WORDS}`;
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full min-w-[580px] text-sm border-collapse">
+        <thead>
+          <tr className="text-left text-gray-500 border-b border-gray-200">
+            <th className={th}>Rank</th>
+            <th className={th}>Color</th>
+            <th className={th}>Searches a month</th>
+            <th className={th}>LRV</th>
+            <th className={th}>Closest Sherwin-Williams or Benjamin Moore</th>
+            <th className={th}>Closest Behr</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-800">
+          {colors.map((c) => (
+            <tr key={`${c.brandSlug}/${c.slug}`} className="border-b border-gray-100 align-top">
+              <td className="py-2 pr-3">{searchRank(colors, c.searches)}</td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug={c.brandSlug} brandName={c.brandName} color={c} /></td>
+              <td className="py-2 pr-3 whitespace-nowrap">{c.searches.toLocaleString("en-US")}</td>
+              <td className="py-2 pr-3 whitespace-nowrap">{c.lrv}</td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug={c.otherBigBrand.brandSlug} brandName={c.otherBigBrand.brandName} color={c.otherBigBrand} closeness={closenessLabel(c.otherBigBrand.deltaE)} /></td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug="behr" color={c.behr} closeness={closenessLabel(c.behr.deltaE)} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Posts                                                               */
 /* ------------------------------------------------------------------ */
 
 const blogPosts: BlogPost[] = [
+  /* ──────────────── Most popular paint colors, all brands (2026-12-22) ──────────────── */
+  {
+    slug: "most-popular-paint-colors",
+    title: "Most Popular Paint Colors, Ranked by US Google Searches",
+    date: "2026-12-22",
+    author: "Philip Cameron",
+    excerpt:
+      "The most searched paint colors in the US across eight brands, not the best sellers: Sherwin-Williams Alabaster leads. Each with its LRV and closest matches.",
+    coverColor: "#D1C7B8",
+    tags: ["Guide", "Sherwin-Williams", "Benjamin Moore"],
+    faq: [
+      {
+        question: "What is the most popular paint color?",
+        answer:
+          "By US search interest, Sherwin-Williams Alabaster (SW 7008). It averaged about 90,500 Google searches a month from December 2025 through November 2026, nearly twice Sherwin-Williams Accessible Beige (SW 7036) and Benjamin Moore Pale Oak (OC-20) at 49,500 each. Agreeable Gray, Greek Villa, Iron Ore, Sea Salt and Benjamin Moore Swiss Coffee tie next at 40,500. That counts searches, not gallons sold. We found no sales figures by color that compare brands.",
+      },
+      {
+        question: "What is the most popular white paint color?",
+        answer:
+          "Sherwin-Williams Alabaster (SW 7008, LRV 82.2), at about 90,500 US searches a month. The next whites are Sherwin-Williams Greek Villa (SW 7551) and Benjamin Moore Swiss Coffee (OC-45) at 40,500 each, then Benjamin Moore White Dove (OC-17) at 33,100. Behr's most searched color, its own Swiss Coffee (12), averages 14,800.",
+      },
+    ],
+    content: () => (
+      <>
+        <p className="text-lg leading-relaxed text-gray-800">
+          <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82.2) is the most searched paint color in the US, at about 90,500 Google searches a month. Sherwin-Williams Accessible Beige and Benjamin Moore Pale Oak tie for second at 49,500, and five colors share fourth at 40,500: Agreeable Gray, Greek Villa, Iron Ore, Sea Salt and Benjamin Moore Swiss Coffee. All 17 colors searched at least 18,100 times a month come from those two brands, 13 from Sherwin-Williams and 4 from Benjamin Moore.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The 17 most searched paint colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The table ranks every color with at least 18,100 searches a month among the eight brands we checked. Each row gives the color&apos;s LRV, the share of light it reflects on a 0 to 100 scale, and its closest current match in the other of the two big brands and in Behr, taken from the color&apos;s own page.
+        </p>
+        <CrossBrandMostSearchedTable colors={CROSS_BRAND_MOST_SEARCHED} />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The matches are digital, so confirm any of them with a physical sample before you buy. Two pairs are very similar rather than nearly identical: Clary Sage&apos;s closest Benjamin Moore color, Nature Lover, and Pewter Green&apos;s closest Benjamin Moore color, Dark Olive. For both, the Behr match is the closer one.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The most popular white paint color</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Alabaster is also the most searched white, by a wide margin. Its 90,500 searches a month are more than twice the next whites, Sherwin-Williams Greek Villa and Benjamin Moore Swiss Coffee at 40,500 each. Benjamin Moore White Dove follows at 33,100, then Benjamin Moore Chantilly Lace and Sherwin-Williams Shoji White at 27,100, Pure White at 22,200 and Snowbound at 18,100. Those eight whites and off-whites, each with an LRV of 74 or higher, are nearly half the list and account for 299,100 of its 607,000 monthly searches.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Alabaster&apos;s closest digital matches are <Link href="/colors/benjamin-moore/glacier-white-oc-37" className="text-brand-blue hover:underline">Benjamin Moore Glacier White</Link> (OC-37) and <Link href="/colors/behr/arcade-white-gr-w08" className="text-brand-blue hover:underline">Behr Arcade White</Link> (GR-W08), both nearly identical. For a brighter white, <Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link> has the highest LRV on the list, at 90.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Why only two brands make the list</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          We checked the best-known current colors of six other brands the same way, and none comes close to the cutoff. Behr&apos;s top color, <Link href="/colors/behr/swiss-coffee-12" className="text-brand-blue hover:underline">Swiss Coffee</Link>, averages 14,800 searches a month. Farrow &amp; Ball&apos;s top two, French Gray and Setting Plaster, average 5,400 each. Dunn-Edwards Swiss Coffee reaches 1,600, Valspar&apos;s Swiss Coffee and Warm Eucalyptus 1,300 each, and PPG Whiskers 390. None of the Dutch Boy names we checked registered a measurable volume.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Swiss Coffee shows why the brand matters. Benjamin Moore, Behr, Dunn-Edwards and Valspar each sell a color by that name, mixed to their own formulas, so a search for Swiss Coffee alone could mean any of the four. Match a chip by brand and code, not by name.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How the ranking works</h2>
+        <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+          This ranking measures search interest, not sales. We found no sales figures by color that compare brands. Each number is the average monthly US Google search volume for the brand plus the color name, such as &quot;sherwin williams alabaster&quot;, from December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 20 to 22, 2026. We checked 578 current color names across eight brands. Google groups volumes into bands, which is why several colors tie. Searches that leave out the brand are not counted, so colors people often search by name alone score lower than their real interest, and so do names several brands share.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Brand by brand</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Each brand&apos;s own ranking goes further down its list, with the same method and matches: the most popular <Link href="/blog/best-sherwin-williams-paint-colors" className="text-brand-blue hover:underline">Sherwin-Williams colors</Link>, <Link href="/blog/best-benjamin-moore-paint-colors" className="text-brand-blue hover:underline">Benjamin Moore colors</Link> and <Link href="/blog/best-behr-paint-colors" className="text-brand-blue hover:underline">Behr colors</Link>. To check any two colors side by side, put them into our <Link href="/compare" className="text-brand-blue hover:underline">color compare tool</Link>.
+        </p>
+      </>
+    ),
+  },
   /* ──────────────── Shoji White vs Alabaster (2026-12-16) ──────────────── */
   {
     slug: "shoji-white-vs-alabaster",

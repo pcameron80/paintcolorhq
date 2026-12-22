@@ -1,0 +1,3575 @@
+{
+ "pulled": "2026-12-22",
+ "source": "OpenSEO get_keyword_metrics and research_keywords (DataForSEO, Google Ads, United States, English), project d357feca-3867-43f5-9d52-a8d5775590af. search_volume is the average monthly US volume over the 12 months 2025-12 to 2026-11.",
+ "method": "Cross-brand check for the 'most popular paint colors' post. The Sherwin-Williams (pulled 2026-12-20), Benjamin Moore and Behr (scripts/seo/snapshots/*-most-searched-2026-12-21.json) lists are reused. This pull adds exact phrases '<brand phrase> <color name>' for well-known current colors of Farrow & Ball ('farrow and ball'), Valspar, PPG, Dunn-Edwards ('dunn edwards') and Dutch Boy, chosen from wildcard research_keywords seeds and checked against current names in our database, plus 32 Sherwin-Williams names as a re-check. No color outside Sherwin-Williams and Benjamin Moore reaches the 18,100 cutoff; the highest are Behr Swiss Coffee 14,800 and Farrow & Ball French Gray and Setting Plaster 5,400 each.",
+ "cutoff": 18100,
+ "exact": [
+  {
+   "keyword": "sherwin williams alabaster",
+   "search_volume": 90500
+  },
+  {
+   "keyword": "sherwin williams shoji white",
+   "search_volume": 27100
+  },
+  {
+   "keyword": "sherwin williams drift of mist",
+   "search_volume": 14800
+  },
+  {
+   "keyword": "sherwin williams evergreen fog",
+   "search_volume": 14800
+  },
+  {
+   "keyword": "sherwin williams repose gray",
+   "search_volume": 14800
+  },
+  {
+   "keyword": "sherwin williams creamy",
+   "search_volume": 12100
+  },
+  {
+   "keyword": "sherwin williams tricorn black",
+   "search_volume": 12100
+  },
+  {
+   "keyword": "sherwin williams black fox",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams dover white",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams in the navy",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams natural choice",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams naval",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams neutral ground",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams oyster bay",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "sherwin williams egret white",
+   "search_volume": 8100
+  },
+  {
+   "keyword": "sherwin williams natural tan",
+   "search_volume": 8100
+  },
+  {
+   "keyword": "sherwin williams retreat",
+   "search_volume": 8100
+  },
+  {
+   "keyword": "sherwin williams rosemary",
+   "search_volume": 8100
+  },
+  {
+   "keyword": "sherwin williams smoky blue",
+   "search_volume": 8100
+  },
+  {
+   "keyword": "sherwin williams extra white",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "sherwin williams gossamer veil",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "sherwin williams mindful gray",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "sherwin williams universal khaki",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "sherwin williams worldly gray",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "farrow and ball french gray",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "farrow and ball setting plaster",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "sherwin williams eider white",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "sherwin williams light french gray",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "sherwin williams origami white",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "farrow and ball pigeon",
+   "search_volume": 4400
+  },
+  {
+   "keyword": "sherwin williams jogging path",
+   "search_volume": 4400
+  },
+  {
+   "keyword": "farrow and ball dead salmon",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "farrow and ball green smoke",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "sherwin williams cavern clay",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "sherwin williams kilim beige",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "farrow and ball hague blue",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "farrow and ball skimming stone",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "farrow and ball slipper satin",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "sherwin williams westhighland white",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "farrow and ball brinjal",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "farrow and ball pointing",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "farrow and ball studio green",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "farrow and ball mizzle",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "farrow and ball oval room blue",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "dunn edwards swiss coffee",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "farrow and ball card room green",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "farrow and ball de nimes",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "farrow and ball elephants breath",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "farrow and ball inchyra blue",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "farrow and ball pink ground",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "farrow and ball cromarty",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "farrow and ball lichen",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "farrow and ball railings",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "sherwin williams silverpointe",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "valspar swiss coffee",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "valspar warm eucalyptus",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "farrow and ball blue gray",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "farrow and ball drop cloth",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "farrow and ball stiffkey blue",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "farrow and ball white tie",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "valspar cream in my coffee",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "farrow and ball ammonite",
+   "search_volume": 880
+  },
+  {
+   "keyword": "farrow and ball breakfast room green",
+   "search_volume": 880
+  },
+  {
+   "keyword": "farrow and ball green blue",
+   "search_volume": 880
+  },
+  {
+   "keyword": "farrow and ball india yellow",
+   "search_volume": 880
+  },
+  {
+   "keyword": "farrow and ball oxford stone",
+   "search_volume": 880
+  },
+  {
+   "keyword": "farrow and ball stony ground",
+   "search_volume": 880
+  },
+  {
+   "keyword": "farrow and ball calamine",
+   "search_volume": 720
+  },
+  {
+   "keyword": "farrow and ball farrows cream",
+   "search_volume": 720
+  },
+  {
+   "keyword": "farrow and ball scallop",
+   "search_volume": 720
+  },
+  {
+   "keyword": "farrow and ball shaded white",
+   "search_volume": 720
+  },
+  {
+   "keyword": "valspar warm putty",
+   "search_volume": 720
+  },
+  {
+   "keyword": "dunn edwards whisper",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball bancha",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball jitney",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball lulworth blue",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball matchstick",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball moles breath",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball sulking room pink",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball tallow",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball treron",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball wimborne white",
+   "search_volume": 590
+  },
+  {
+   "keyword": "valspar ultra white",
+   "search_volume": 590
+  },
+  {
+   "keyword": "farrow and ball all white",
+   "search_volume": 480
+  },
+  {
+   "keyword": "farrow and ball hardwick white",
+   "search_volume": 480
+  },
+  {
+   "keyword": "farrow and ball light gray",
+   "search_volume": 480
+  },
+  {
+   "keyword": "farrow and ball strong white",
+   "search_volume": 480
+  },
+  {
+   "keyword": "farrow and ball sudbury yellow",
+   "search_volume": 480
+  },
+  {
+   "keyword": "farrow and ball wevet",
+   "search_volume": 480
+  },
+  {
+   "keyword": "valspar dove white",
+   "search_volume": 480
+  },
+  {
+   "keyword": "valspar filtered shade",
+   "search_volume": 480
+  },
+  {
+   "keyword": "dunn edwards cool december",
+   "search_volume": 390
+  },
+  {
+   "keyword": "dunn edwards warm white",
+   "search_volume": 390
+  },
+  {
+   "keyword": "farrow and ball charleston gray",
+   "search_volume": 390
+  },
+  {
+   "keyword": "farrow and ball cornforth white",
+   "search_volume": 390
+  },
+  {
+   "keyword": "ppg whiskers",
+   "search_volume": 390
+  },
+  {
+   "keyword": "valspar cottage door",
+   "search_volume": 390
+  },
+  {
+   "keyword": "valspar seashell gray",
+   "search_volume": 390
+  },
+  {
+   "keyword": "dunn edwards fine grain",
+   "search_volume": 320
+  },
+  {
+   "keyword": "farrow and ball purbeck stone",
+   "search_volume": 320
+  },
+  {
+   "keyword": "ppg delicate white",
+   "search_volume": 320
+  },
+  {
+   "keyword": "valspar du jour",
+   "search_volume": 320
+  },
+  {
+   "keyword": "dunn edwards cottage white",
+   "search_volume": 260
+  },
+  {
+   "keyword": "farrow and ball babouche",
+   "search_volume": 260
+  },
+  {
+   "keyword": "farrow and ball off black",
+   "search_volume": 260
+  },
+  {
+   "keyword": "valspar bistro white",
+   "search_volume": 260
+  },
+  {
+   "keyword": "dunn edwards white picket fence",
+   "search_volume": 210
+  },
+  {
+   "keyword": "farrow and ball down pipe",
+   "search_volume": 210
+  },
+  {
+   "keyword": "valspar smoked oyster",
+   "search_volume": 210
+  },
+  {
+   "keyword": "dunn edwards droplets",
+   "search_volume": 170
+  },
+  {
+   "keyword": "dunn edwards weathered brown",
+   "search_volume": 170
+  },
+  {
+   "keyword": "dunn edwards birchwood",
+   "search_volume": 140
+  },
+  {
+   "keyword": "dunn edwards hickory",
+   "search_volume": 140
+  },
+  {
+   "keyword": "dunn edwards midnight garden",
+   "search_volume": 140
+  },
+  {
+   "keyword": "farrow and ball lamp room gray",
+   "search_volume": 140
+  },
+  {
+   "keyword": "ppg gypsum",
+   "search_volume": 140
+  },
+  {
+   "keyword": "valspar cozy white",
+   "search_volume": 140
+  },
+  {
+   "keyword": "dunn edwards baked potato",
+   "search_volume": 110
+  },
+  {
+   "keyword": "valspar notre dame",
+   "search_volume": 110
+  },
+  {
+   "keyword": "dunn edwards black bean",
+   "search_volume": 90
+  },
+  {
+   "keyword": "dunn edwards fossil",
+   "search_volume": 90
+  },
+  {
+   "keyword": "ppg night watch",
+   "search_volume": 70
+  },
+  {
+   "keyword": "ppg olive sprig",
+   "search_volume": 70
+  },
+  {
+   "keyword": "ppg gray stone",
+   "search_volume": 50
+  },
+  {
+   "keyword": "dunn edwards spanish white",
+   "search_volume": 40
+  },
+  {
+   "keyword": "dunn edwards vanilla shake",
+   "search_volume": 30
+  },
+  {
+   "keyword": "ppg chinese porcelain",
+   "search_volume": 20
+  },
+  {
+   "keyword": "ppg vining ivy",
+   "search_volume": 20
+  },
+  {
+   "keyword": "ppg transcend",
+   "search_volume": 10
+  },
+  {
+   "keyword": "dunn edwards sandal",
+   "search_volume": null
+  },
+  {
+   "keyword": "dutch boy buttermilk cream",
+   "search_volume": null
+  },
+  {
+   "keyword": "dutch boy dusky gray",
+   "search_volume": null
+  },
+  {
+   "keyword": "farrow and ball school house white",
+   "search_volume": null
+  }
+ ],
+ "requested_no_row_returned": [
+  "ppg big chill",
+  "dutch boy lifes whirlwind",
+  "dutch boy antique white",
+  "dutch boy white"
+ ],
+ "wildcard_seeds": [
+  {
+   "seed": "farrow and ball *",
+   "rows": [
+    {
+     "keyword": "farrow and ball paint",
+     "search_volume": 18100
+    },
+    {
+     "keyword": "farrow and ball french gray",
+     "search_volume": 5400
+    },
+    {
+     "keyword": "farrow and ball light blue",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "farrow and ball paint colors",
+     "search_volume": 3600
+    },
+    {
+     "keyword": "farrow and ball dead salmon",
+     "search_volume": 3600
+    },
+    {
+     "keyword": "farrow and ball wallpaper",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "farrow and ball paint near me",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "farrow and ball near me",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "farrow and ball pointing",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "farrow and ball paint samples",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "farrow and ball brinjal",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "where to buy farrow and ball paint",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "farrow and ball mizzle",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "farrow and ball oval room blue",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "where do you buy farrow and ball paint",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "farrow and ball colours",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball colors",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball green",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball green colours",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball downpipe",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball pink ground",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball colours blue",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball elephants breath",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball blue colors",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball blues",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "farrow and ball lichen",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "farrow and ball railings",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "farrow and ball cromarty",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "farrow and ball blue gray",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "farrow and ball stiffkey blue",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "farrow and ball london stone",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "farrow and ball white tie",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "farrow and ball paint hague blue",
+     "search_volume": 880
+    },
+    {
+     "keyword": "farrow and ball green blue",
+     "search_volume": 880
+    },
+    {
+     "keyword": "farrow and ball breakfast room green",
+     "search_volume": 880
+    },
+    {
+     "keyword": "farrow and ball stony ground",
+     "search_volume": 880
+    },
+    {
+     "keyword": "farrow and ball oxford stone",
+     "search_volume": 880
+    },
+    {
+     "keyword": "farrow and ball calamine",
+     "search_volume": 720
+    },
+    {
+     "keyword": "farrow and ball schoolhouse white",
+     "search_volume": 720
+    },
+    {
+     "keyword": "farrow and ball farrow's cream",
+     "search_volume": 720
+    },
+    {
+     "keyword": "farrow and ball pink",
+     "search_volume": 720
+    },
+    {
+     "keyword": "farrow and ball scallop",
+     "search_volume": 720
+    },
+    {
+     "keyword": "farrow and ball moles breath",
+     "search_volume": 590
+    },
+    {
+     "keyword": "farrow and ball tallow",
+     "search_volume": 590
+    },
+    {
+     "keyword": "farrow and ball bancha",
+     "search_volume": 590
+    },
+    {
+     "keyword": "farrow and ball matchstick",
+     "search_volume": 590
+    },
+    {
+     "keyword": "farrow and ball lulworth blue",
+     "search_volume": 590
+    },
+    {
+     "keyword": "farrow and ball jitney",
+     "search_volume": 590
+    },
+    {
+     "keyword": "farrow and ball yellows",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball strong white",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball lime white",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball off white",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball white colors",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball joa's white",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball all white",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball samples",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball yellow colours",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball light gray",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball paint pointing",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball paint elephant's breath",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball whites",
+     "search_volume": 480
+    },
+    {
+     "keyword": "farrow and ball charleston gray",
+     "search_volume": 390
+    },
+    {
+     "keyword": "farrow and ball colours chart",
+     "search_volume": 390
+    },
+    {
+     "keyword": "where to buy farrow and ball paint near me",
+     "search_volume": 390
+    },
+    {
+     "keyword": "farrow and ball arsenic",
+     "search_volume": 390
+    },
+    {
+     "keyword": "farrow and ball charleston grey",
+     "search_volume": 390
+    },
+    {
+     "keyword": "farrow and ball colour card",
+     "search_volume": 390
+    },
+    {
+     "keyword": "farrow and ball color card",
+     "search_volume": 390
+    },
+    {
+     "keyword": "farrow and ball red colours",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball purbeck stone",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball green paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball paint colours blue",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball paint prices",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball cord",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball nyc",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball finishes",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball pelt",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball blue paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball reds",
+     "search_volume": 320
+    },
+    {
+     "keyword": "cost of farrow and ball paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball green paint colors",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball bone",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball eddy",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball wallpaper lotus",
+     "search_volume": 320
+    },
+    {
+     "keyword": "farrow and ball brassica",
+     "search_volume": 320
+    },
+    {
+     "keyword": "who sells farrow and ball paint near me",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball estate emulsion",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball mahogany",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball clunch",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball blackened",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball yeabridge green",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball greenwich ct",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball middleton pink",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball brown",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball off black",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball vardo",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball greenwich",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball paint estate emulsion",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball chicago",
+     "search_volume": 260
+    },
+    {
+     "keyword": "who sells farrow and ball paint",
+     "search_volume": 260
+    },
+    {
+     "keyword": "farrow and ball us",
+     "search_volume": 260
+    },
+    {
+     "keyword": "is farrow and ball paint worth it",
+     "search_volume": 210
+    },
+    {
+     "keyword": "where to get farrow and ball paint",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball brooklyn",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball paint skylight",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball tailor tack",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball paint ammonite",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball yellow ground",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball white tie paint",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball light blue paint",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball cardamom",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball olive",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball pasadena",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball paint outdoor",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball paint modern emulsion",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball dallas",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball cola",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball paint exterior",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball paint finish",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball berkeley",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball bethesda",
+     "search_volume": 210
+    },
+    {
+     "keyword": "farrow and ball old white paint",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball fan deck",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball stripe wallpaper",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball greys",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball carriage green",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball primer undercoat",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball grays",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball douter",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball dead flat",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball duster",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball store locations",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball beige",
+     "search_volume": 170
+    },
+    {
+     "keyword": "best farrow and ball colors",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball beverly",
+     "search_volume": 170
+    },
+    {
+     "keyword": "most popular farrow and ball colours",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball pavilion blue",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball sardine",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball great white",
+     "search_volume": 170
+    },
+    {
+     "keyword": "most popular farrow and ball colors",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball beige colours",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball purples",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball beige colors",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball blue ground",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball stores",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball dealers",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball dark greens",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball black blue",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball wallpaper wisteria",
+     "search_volume": 170
+    },
+    {
+     "keyword": "farrow and ball sheen",
+     "search_volume": 170
+    }
+   ]
+  },
+  {
+   "seed": "valspar *",
+   "rows": [
+    {
+     "keyword": "valspar paint",
+     "search_volume": 60500
+    },
+    {
+     "keyword": "valspar championship",
+     "search_volume": 40500
+    },
+    {
+     "keyword": "tickets for valspar championship",
+     "search_volume": 27100
+    },
+    {
+     "keyword": "valspar leaderboard",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "valspar paint colors",
+     "search_volume": 12100
+    },
+    {
+     "keyword": "valspar championship 2026",
+     "search_volume": 9900
+    },
+    {
+     "keyword": "valspar leaderboard 2026",
+     "search_volume": 6600
+    },
+    {
+     "keyword": "valspar championship leaderboard",
+     "search_volume": 3600
+    },
+    {
+     "keyword": "valspar signature paint",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "lowes valspar paint",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "valspar paint samples",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "valspar golf",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "valspar 2026",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "valspar championship 2025",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "valspar warm eucalyptus",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar exterior paint",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar championship picks",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "where is the valspar championship being played",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "pga valspar leaderboard",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "who sell valspar paint",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar corporation",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "pga tour valspar leaderboard",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar colour",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar swiss coffee",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar colors",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "valspar ultra",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "valspar cabinet paint",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "6 golfers withdraw valspar championship",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "valspar reserve paint",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "valspar golf tournament",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "valspar cream in my coffee",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "is valspar paint good",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "valspar versus behr",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar stain",
+     "search_volume": 880
+    },
+    {
+     "keyword": "where is the valspar championship",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar duramax exterior paint",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar payout",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar ceiling paint",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar paint vs behr",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar color of the year 2026",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar vs sherwin williams",
+     "search_volume": 880
+    },
+    {
+     "keyword": "valspar green paint colors",
+     "search_volume": 720
+    },
+    {
+     "keyword": "pga tour valspar championship",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar 2000",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar open",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar concrete bonding primer",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar all-in-one wood prep",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar 2000 paint",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar paint near me",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar anti-skid porch and floor paint",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar cabinet and furniture paint",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar deck stain",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar bonding primer",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar concrete stain",
+     "search_volume": 720
+    },
+    {
+     "keyword": "lowes valspar paint colors",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar lowes paint colors",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar warm putty",
+     "search_volume": 720
+    },
+    {
+     "keyword": "valspar championship 2026 field",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar one coat exterior stain and sealer",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar gray paint colors",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar semi transparent stain colors",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar venetian plaster",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar gray paints",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar storm coat",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar ultra paint",
+     "search_volume": 590
+    },
+    {
+     "keyword": "where to buy valspar paint",
+     "search_volume": 590
+    },
+    {
+     "keyword": "pga valspar championship",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar tournament",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar golf tournament 2026",
+     "search_volume": 590
+    },
+    {
+     "keyword": "matt fitzpatrick valspar win",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar grey paint",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar color visualizer",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar grey paint colors",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar ultra white",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar tickets",
+     "search_volume": 590
+    },
+    {
+     "keyword": "valspar concrete paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar blue paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar championship location",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar white paints",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar primer",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar stain colors",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar reserve",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar lowes",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar seasonflex",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar porch and floor paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar 2000 vs 4000",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar duramax",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar semi transparent stain",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar reserve interior paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar neutral base",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar season flex",
+     "search_volume": 480
+    },
+    {
+     "keyword": "macintyre valspar championship withdrawal",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar paint colors interior",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar concrete stain semi transparent",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar porch floor and patio paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar duck egg blue",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar white dove",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar championship odds",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar swiss coffee paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar white paint colors",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar stain and sealer",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar signature interior paint",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar sage green",
+     "search_volume": 480
+    },
+    {
+     "keyword": "valspar storm coat exterior paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar seashell gray",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar spring daffodil",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar direct to metal paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar championship payout",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar and sherwin williams",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar ultra vs signature",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar wet look sealer",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar seashell grey",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar ancient burgundy",
+     "search_volume": 390
+    },
+    {
+     "keyword": "who carries valspar paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar cottage door",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar concrete sealer",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar ultra white paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar championship 2024",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar alabaster",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar paint home depot",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar paint visualizer",
+     "search_volume": 390
+    },
+    {
+     "keyword": "who makes valspar paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar ultra interior paint primer",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar deck cleaner",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar tee times",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar car paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar golf leaderboard",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar purse",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar concrete solid stain",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar automotive paint",
+     "search_volume": 390
+    },
+    {
+     "keyword": "valspar primer paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar canyon brown",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar 2000 interior paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar master stone",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar ultra interior paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar color swatches",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar ivory brown",
+     "search_volume": 320
+    },
+    {
+     "keyword": "where is the valspar golf tournament being played",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar bronze glitter",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar 4000 interior paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "who won the valspar golf tournament",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar spray paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar championship purse",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar ultra interior paint and primer",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar primer and paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar antique white",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar gravity",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar direct-to-metal acrylic paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar colour chart",
+     "search_volume": 320
+    },
+    {
+     "keyword": "valspar stain blocking bonding primer/sealer",
+     "search_volume": 320
+    }
+   ]
+  },
+  {
+   "seed": "ppg *",
+   "rows": [
+    {
+     "keyword": "ppg cartoon",
+     "search_volume": 368000
+    },
+    {
+     "keyword": "pittsburgh pa ppg paints arena",
+     "search_volume": 90500
+    },
+    {
+     "keyword": "ppg paints arena",
+     "search_volume": 90500
+    },
+    {
+     "keyword": "ppg arena pittsburgh",
+     "search_volume": 90500
+    },
+    {
+     "keyword": "ppg paint arena pittsburgh",
+     "search_volume": 90500
+    },
+    {
+     "keyword": "ppg paint locations",
+     "search_volume": 60500
+    },
+    {
+     "keyword": "ppg paint store",
+     "search_volume": 60500
+    },
+    {
+     "keyword": "ppg paint distributor",
+     "search_volume": 60500
+    },
+    {
+     "keyword": "ppg paint dealers",
+     "search_volume": 60500
+    },
+    {
+     "keyword": "ppg leaders nba",
+     "search_volume": 49500
+    },
+    {
+     "keyword": "pittsburgh zoo & ppg aquarium",
+     "search_volume": 33100
+    },
+    {
+     "keyword": "ppg paint",
+     "search_volume": 27100
+    },
+    {
+     "keyword": "ppg stock",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "ppg share",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "ppg ms bellum",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "ppg industries stocks",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "ppg paints stores near me",
+     "search_volume": 12100
+    },
+    {
+     "keyword": "ppg industries",
+     "search_volume": 8100
+    },
+    {
+     "keyword": "ppg industries inc",
+     "search_volume": 8100
+    },
+    {
+     "keyword": "ppg corporate",
+     "search_volume": 8100
+    },
+    {
+     "keyword": "ppg company",
+     "search_volume": 8100
+    },
+    {
+     "keyword": "ppg paints arena events",
+     "search_volume": 6600
+    },
+    {
+     "keyword": "pittsburgh ppg place",
+     "search_volume": 6600
+    },
+    {
+     "keyword": "ppg arena events",
+     "search_volume": 6600
+    },
+    {
+     "keyword": "ppg place",
+     "search_volume": 6600
+    },
+    {
+     "keyword": "ppg paints arena fifth avenue pittsburgh pa",
+     "search_volume": 6600
+    },
+    {
+     "keyword": "ppg industries stock price",
+     "search_volume": 5400
+    },
+    {
+     "keyword": "penguins ppg paints arena",
+     "search_volume": 5400
+    },
+    {
+     "keyword": "pittsburgh penguins ppg paints arena",
+     "search_volume": 5400
+    },
+    {
+     "keyword": "ppg stock price",
+     "search_volume": 5400
+    },
+    {
+     "keyword": "ppg paints arena seat view",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg auto paint",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg automotive paint",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg paints near me",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg jobs",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg car paint",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg aerospace",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg industries careers",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg paints arena seating chart",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg careers",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg aviation",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg arena seating chart",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg paints arena garage parking",
+     "search_volume": 4400
+    },
+    {
+     "keyword": "ppg near me",
+     "search_volume": 3600
+    },
+    {
+     "keyword": "ppg family medicine",
+     "search_volume": 3600
+    },
+    {
+     "keyword": "the upmc rink at ppg place",
+     "search_volume": 3600
+    },
+    {
+     "keyword": "hotels near ppg paints arena",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "hotels closest to ppg paints arena",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "hotels near ppg arena pittsburgh",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "hotels near ppg arena",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "ppg public parking",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "hotels in pittsburgh pa near ppg paints arena",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "hotels in pittsburgh near ppg paints arena",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "ppg industries near me",
+     "search_volume": 2900
+    },
+    {
+     "keyword": "ppg paints arena upcoming events",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "ppg arena parking",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "ppg princess",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "ppg paints arena parking",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "ppg episodes",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "ppg meaning",
+     "search_volume": 2400
+    },
+    {
+     "keyword": "bubbles ppg costume",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "ppg love island",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "restaurants near ppg arena pittsburgh",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "ppg skating",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "restaurants near ppg paints arena",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "ppg airport",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "ppg ice skating",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "restaurants near ppg paints arena pittsburgh",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "ppg porter paint",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "ppg paints arena bag policy",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "ppg paints bag policy",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "ppg garage",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "blossom ppg costume",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "what does ppg stand for",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "ppg nyse",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "ppg paints arena concerts",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "ppg paint colors",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "wintergarden at ppg place",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "ppg anime",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "ppg paints arena parking east lot",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "ppg refinish usa",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "ppg rules",
+     "search_volume": 1300
+    },
+    {
+     "keyword": "nba ppg team",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "highest ppg in nba history",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg paints arena tickets",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg property management",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg paints arena seating capacity",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "photoplethysmography ppg sensor",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg permanizer exterior paint",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg stock price today",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "rink at ppg place",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg sensor",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg aerospace store",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg paints arena capacity",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg coatings services metokote",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg clear coat",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg ice rink",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ice rink at ppg place",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg paints arena seating",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg paints arena parking south lot",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "ppg primers",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg training",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg speedhide",
+     "search_volume": 880
+    },
+    {
+     "keyword": "highest ppg nba",
+     "search_volume": 880
+    },
+    {
+     "keyword": "one ppg place pittsburgh pa",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg youtube channel",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg cartoon network",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg d",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg industries distribution center",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg doujinshi",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg ob gyn",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg logo",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg x rrb",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg porter paints near me",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg paint primer",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg place building",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg place garage",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg average nba",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg in huntsville al",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg professor",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg collision repair center",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg sylmar",
+     "search_volume": 880
+    },
+    {
+     "keyword": "ppg coatings",
+     "search_volume": 720
+    },
+    {
+     "keyword": "what is ppg in basketball",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg industries pittsburgh pa",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg store",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg paints arena 1001 fifth ave pittsburgh pa 15219",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg pittsburgh",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg epoxy primer",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg paint store photos",
+     "search_volume": 720
+    },
+    {
+     "keyword": "lebron ppg this season",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg paints arena calendar of events",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg industrial coatings",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg duranar sunstorm",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg obituaries",
+     "search_volume": 720
+    },
+    {
+     "keyword": "home depot ppg paint",
+     "search_volume": 720
+    },
+    {
+     "keyword": "what does ppg mean",
+     "search_volume": 720
+    },
+    {
+     "keyword": "parking near ppg arena",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg paint breakthrough",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg ultralast paint",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg store near me",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg events",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg research and development center",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg 2016",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg breakthrough",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg basketball",
+     "search_volume": 720
+    },
+    {
+     "keyword": "ppg mojave",
+     "search_volume": 590
+    },
+    {
+     "keyword": "ppg cleveland",
+     "search_volume": 590
+    },
+    {
+     "keyword": "ppg rink",
+     "search_volume": 590
+    },
+    {
+     "keyword": "ppg bubbles crying",
+     "search_volume": 590
+    }
+   ]
+  },
+  {
+   "seed": "dunn edwards *",
+   "rows": [
+    {
+     "keyword": "dunn edwards paints",
+     "search_volume": 110000
+    },
+    {
+     "keyword": "dunn edwards near me",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "dunn edwards paint near me",
+     "search_volume": 14800
+    },
+    {
+     "keyword": "dunn edwards paint colors",
+     "search_volume": 1900
+    },
+    {
+     "keyword": "dunn edwards locations",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "dunn edwards swiss coffee",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "dunn edwards paint store",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "dunn edwards paint locations",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "dunn edwards store",
+     "search_volume": 1600
+    },
+    {
+     "keyword": "dunn edwards paint sample",
+     "search_volume": 1000
+    },
+    {
+     "keyword": "dunn edwards stores near me",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards store near me",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards jobs",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards hiring",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards paint jobs",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards careers",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards paint careers",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards exterior paint",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards whisper",
+     "search_volume": 590
+    },
+    {
+     "keyword": "dunn edwards sheens",
+     "search_volume": 480
+    },
+    {
+     "keyword": "dunn edwards evershield",
+     "search_volume": 480
+    },
+    {
+     "keyword": "dunn edwards paint tucson",
+     "search_volume": 480
+    },
+    {
+     "keyword": "dunn edwards paint sheens",
+     "search_volume": 480
+    },
+    {
+     "keyword": "dunn edwards tucson",
+     "search_volume": 480
+    },
+    {
+     "keyword": "dunn edwards pasadena",
+     "search_volume": 480
+    },
+    {
+     "keyword": "dunn edwards warm white",
+     "search_volume": 390
+    },
+    {
+     "keyword": "dunn edwards exterior paint colors",
+     "search_volume": 390
+    },
+    {
+     "keyword": "dunn edwards primers",
+     "search_volume": 390
+    },
+    {
+     "keyword": "dunn edwards hours",
+     "search_volume": 390
+    },
+    {
+     "keyword": "dunn edwards vs sherwin williams",
+     "search_volume": 390
+    },
+    {
+     "keyword": "dunn edwards paint vs sherwin williams",
+     "search_volume": 390
+    },
+    {
+     "keyword": "dunn edwards aristoshield",
+     "search_volume": 320
+    },
+    {
+     "keyword": "dunn edwards colors",
+     "search_volume": 320
+    },
+    {
+     "keyword": "dunn edwards evershield exterior paint",
+     "search_volume": 320
+    },
+    {
+     "keyword": "dunn edwards fine grain",
+     "search_volume": 320
+    },
+    {
+     "keyword": "dunn edwards mission hills",
+     "search_volume": 320
+    },
+    {
+     "keyword": "dunn edwards cottage white",
+     "search_volume": 260
+    },
+    {
+     "keyword": "dunn edwards oxnard",
+     "search_volume": 260
+    },
+    {
+     "keyword": "dunn edwards whites",
+     "search_volume": 260
+    },
+    {
+     "keyword": "dunn edwards glendale",
+     "search_volume": 260
+    },
+    {
+     "keyword": "dunn edwards ontario",
+     "search_volume": 260
+    },
+    {
+     "keyword": "dunn edwards culver city",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards phoenix",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards shirts",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards costa mesa",
+     "search_volume": 210
+    },
+    {
+     "keyword": "where can i buy dunn edwards paint",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards long beach ca",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards prices",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards santa monica",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards indio",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards paint prices",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards paint phoenix az",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards scottsdale",
+     "search_volume": 210
+    },
+    {
+     "keyword": "where to buy dunn edwards paint",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards white picket fence",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards spartawall",
+     "search_volume": 210
+    },
+    {
+     "keyword": "is dunn edwards good paint",
+     "search_volume": 210
+    },
+    {
+     "keyword": "dunn edwards droplets",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards cathedral city",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards cabinet paint",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards colton",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards logo",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards gray colors",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards weathered brown",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards las vegas",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards palm springs",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards lake forest",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards grey",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards modesto",
+     "search_volume": 170
+    },
+    {
+     "keyword": "dunn edwards midnight garden",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards bakersfield",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards sacramento",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards tempe az",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards paints bakersfield",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards chandler az",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards temecula ca",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards vista",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards rancho cucamonga",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards paint recycling",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards encinitas",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards north hollywood",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards birchwood",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards hoa paint colors",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards tempe",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards chandler",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards upland",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards hoa colors",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards temecula",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards tustin",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards corona",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards hickory",
+     "search_volume": 140
+    },
+    {
+     "keyword": "dunn edwards whittier",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards rosemead",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards seal beach",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards corporate address",
+     "search_volume": 110
+    },
+    {
+     "keyword": "who sells dunn edwards paint",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards bermuda dunes",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards vs benjamin moore",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards suprema",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards torrance",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards san juan capistrano",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards paint colors interior",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards poway",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards paints fresno",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards paint vs benjamin moore",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards placentia",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards buena park",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards peoria",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards paint sale",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards las cruces",
+     "search_volume": 110
+    },
+    {
+     "keyword": "home depot dunn edwards paint",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards home depot",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards maywood",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards encino",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards moreno valley",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards la canada",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards prescott",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards near me now",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards hoover",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards fountain valley",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards alhambra",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards baked potato",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards hoa",
+     "search_volume": 110
+    },
+    {
+     "keyword": "dunn edwards decoglo",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards black",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards daly city",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards san diego",
+     "search_volume": 90
+    },
+    {
+     "keyword": "nearest dunn edwards paint",
+     "search_volume": 90
+    },
+    {
+     "keyword": "behr vs dunn edwards paint",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards paint norwalk ca",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards albuquerque",
+     "search_volume": 90
+    },
+    {
+     "keyword": "nearest dunn edwards paint store",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards paint finishes",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards black bean",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards queen creek",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards finishes",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards palm desert",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards del mar",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards west covina",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards norwalk",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards fossil",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards pearl white paint",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards lawndale",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards san ramon",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards el paso",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards acri-hues",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards login",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards laguna hills",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards santa rosa",
+     "search_volume": 90
+    },
+    {
+     "keyword": "dunn edwards color-ark",
+     "search_volume": 90
+    }
+   ]
+  },
+  {
+   "seed": "dutch boy *",
+   "rows": [
+    {
+     "keyword": "dutch boy semi gloss paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy names",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cookie jar value",
+     "search_volume": null
+    },
+    {
+     "keyword": "where can i buy dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy rosy glow",
+     "search_volume": null
+    },
+    {
+     "keyword": "long dutch boy haircut",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy picture",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy foggy day",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy porch and floor paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint coupons 2017",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy oils",
+     "search_volume": null
+    },
+    {
+     "keyword": "does kmart sell dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy life's whirlwind",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy drum corps 1991",
+     "search_volume": null
+    },
+    {
+     "keyword": "best dutch boy gray paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy diamond white",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy vs pittsburgh paint interior",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy platinum plus",
+     "search_volume": null
+    },
+    {
+     "keyword": "how-to open a dutch boy paint can",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy haircut man",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy drywall primer",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy dusky gray",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy poem",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy color of the year 2020",
+     "search_volume": null
+    },
+    {
+     "keyword": "menards dutch boy paint visualizer",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners coupons",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy porch and deck",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy names 1800s",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy old world plaster",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy near me",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy ships anchor",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint calculator",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint can",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy acrylic enamel",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy buttermilk cream",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy yellow",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy dura clean ceiling paint review",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint ratings",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners reviews",
+     "search_volume": null
+    },
+    {
+     "keyword": "menards dutch boy paint samples",
+     "search_volume": null
+    },
+    {
+     "keyword": "delft blue dutch boy and girl",
+     "search_volume": null
+    },
+    {
+     "keyword": "mccoy dutch boy cookie jar",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy platinum plus coverage",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint colors 2019",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy skid resistant porch and floor",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy cookies flavors",
+     "search_volume": null
+    },
+    {
+     "keyword": "who sells dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cliffside gray",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint colors 2021",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cabinet paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint beirut",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy names starting with l",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners coupons printable",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy chalk paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy poised neutral",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy meaning in hindi",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy maxbond menards",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy forever paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy navigation",
+     "search_volume": null
+    },
+    {
+     "keyword": "best dutch boy paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy colonial cobblestone",
+     "search_volume": null
+    },
+    {
+     "keyword": "pennsylvania dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint grades",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy trout gray",
+     "search_volume": null
+    },
+    {
+     "keyword": "who carries dutch boy paint near me",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy architectural paint reviews",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy maxbond exterior paint instructions",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint finishes",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy platinum plus paint gallon",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy platinum plus price",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy chalk paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint retailers",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy danish nut crescent cookies",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy seafoam bubbles",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy and girl concrete statues",
+     "search_volume": null
+    },
+    {
+     "keyword": "does ace hardware carry dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "home depot dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy chalky finish paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy names and meanings",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy color of the year 2019",
+     "search_volume": null
+    },
+    {
+     "keyword": "where to buy little dutch boy holiday cookies",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy peridot sparkle",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy bakery fancy assorted cookies",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint route 66",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy chromed",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy and girl figurines made in occupied japan",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy dura clean vs platinum",
+     "search_volume": null
+    },
+    {
+     "keyword": "kissing dutch boy and girl",
+     "search_volume": null
+    },
+    {
+     "keyword": "walk the line dutch boy quote",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint reviews 2019",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy hat",
+     "search_volume": null
+    },
+    {
+     "keyword": "vintage concrete dutch boy and girl",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy refresh paint reviews",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy bakery",
+     "search_volume": null
+    },
+    {
+     "keyword": "the brave dutch boy story",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint blue",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners cibolo texas",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy classic one paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy fancy assorted cookies",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy pictures",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners san antonio",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy dura clean ultra white",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy soft white ceiling paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy logo",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy haircut pictures",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy and girl lawn ornaments",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy purple",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy onions",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy maxbond for concrete",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy floor paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "popular dutch boy paint colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy gray colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cookie jar 1940's",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy statue",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy geostorm",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy oil based paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy green colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint color of the year 2019",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy interior satin ultra white",
+     "search_volume": null
+    },
+    {
+     "keyword": "mini dutch boy pancakes",
+     "search_volume": null
+    },
+    {
+     "keyword": "lambright dutch boy loveseat recliner",
+     "search_volume": null
+    },
+    {
+     "keyword": "does lowe's sell dutch boy paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy twist pour paint container",
+     "search_volume": null
+    },
+    {
+     "keyword": "youtube homes under the hammer dutch boy 2020",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy whiskers",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy coming to age",
+     "search_volume": null
+    },
+    {
+     "keyword": "concrete kissing dutch boy and girl",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy greige colors",
+     "search_volume": null
+    },
+    {
+     "keyword": "best dutch boy interior paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy weatherworn gray",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy dura clean reviews",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy herring",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy haircut reagan",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy bamboo paint color",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy dura clean cabinet door and trim",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy interior paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy duraclean exterior",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners jobs",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners san antonio tx 78247",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy paint with primer",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy light blue paint",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy kitchen and bath paint reviews",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy nantucket mist",
+     "search_volume": null
+    },
+    {
+     "keyword": "little dutch boy christmas cookies",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cabinet paint menards",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy cleaners boerne tx",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy mapped blue",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy and girl quilt pattern",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy auto body solder",
+     "search_volume": null
+    },
+    {
+     "keyword": "dutch boy bath waffles",
+     "search_volume": null
+    }
+   ]
+  }
+ ],
+ "wildcard_sherwin_williams": "Seed 'sherwin williams *' at 300 rows (2026-12-22, not saved row by row). Its exact brand-plus-name color rows agree with the 2026-12-20 list (Alabaster 90,500, Accessible Beige 49,500, Agreeable Gray 40,500, Greek Villa 40,500, Iron Ore 40,500, Sea Salt 40,500, Pure White 22,200, Clary Sage 18,100, Snowbound 18,100). Longer variants are not counted: 'sherwin williams evergreen fog paint' shows 22,200 while the exact 'sherwin williams evergreen fog' is 14,800, so Evergreen Fog stays below the cutoff, the same rule the brand lists use.",
+ "no_row_returned_note": "DataForSEO returned no row for these phrases, which we read as no measurable volume."
+}
