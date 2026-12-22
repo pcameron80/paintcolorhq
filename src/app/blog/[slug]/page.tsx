@@ -76,7 +76,7 @@ function JsonLd({ data }: { data: object }) {
 }
 
 // Reuse explicitly authored swatch data; never infer a paint from a photo.
-function articleSwatches(node: ReactNode): {name: string; brand?: string; hex: string; href: string}[] {
+function articleSwatches(node: ReactNode, limit = 6): {name: string; brand?: string; hex: string; href: string}[] {
   const found = new Map<string, {name: string; brand?: string; hex: string; href: string}>();
   function visit(children: ReactNode) {
     Children.forEach(children, child => {
@@ -87,7 +87,7 @@ function articleSwatches(node: ReactNode): {name: string; brand?: string; hex: s
     });
   }
   visit(node);
-  return [...found.values()].slice(0, 6);
+  return [...found.values()].slice(0, limit);
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -96,7 +96,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const articleContent = post.content();
-  const swatches = articleSwatches(articleContent);
+  const swatches = articleSwatches(articleContent, post.chipLimit);
   // Compare CTA: first two distinct swatch colors, resolved to IDs because /compare
   // takes color1/color2 ids. Only shown when the post has 2+ distinct colors.
   const compareSwatches = swatches.filter((c, i, a) => a.findIndex((o) => o.hex.toLowerCase() === c.hex.toLowerCase()) === i).slice(0, 2);
