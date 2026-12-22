@@ -43,6 +43,7 @@ jobs:
           cp ci/sitemap.fixture.json src/generated/sitemap.json
           cp ci/search-words.fixture.json src/generated/search-words.json
           cp ci/paint-catalog.fixture.json src/generated/paint-catalog.json
+          cp ci/color-availability.fixture.json src/generated/color-availability.json
 
       - name: Typecheck
         run: npx tsc --noEmit

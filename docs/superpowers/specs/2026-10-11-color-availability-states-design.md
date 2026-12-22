@@ -110,6 +110,25 @@ merge.
 Steps 1 and 2 are separate PRs so the spot-check results can be reviewed
 before any color moves.
 
+### Making a status change visible (added 2026-12-21)
+
+Tag the colors in the database, then deploy. Nothing else is needed.
+
+Database reads go through a 24-hour fetch cache (`src/lib/supabase.ts`) that
+survives deployments, so a same-day redeploy used to rebuild pages from rows
+that still said `current`: 16 Behr colors tagged on 2026-12-21 stayed
+unlabeled after one. Now `scripts/build-match-data.ts` also writes
+`src/generated/color-availability.json` at prebuild (every retired and
+discontinued color id, from the read it already makes), and
+`src/lib/availability-snapshot.ts` lays it over cached rows: the color page
+notice, similar and lighter/darker colors, brand-page most viewed, match
+badges, brand-to-brand charts, search and hex-to-paint. Reads filtered to
+current colors in SQL also drop ids the snapshot marks retired. The LRV
+finder, which shows an exact count of current colors, instead reads through
+`supabasePerDeploy`, whose fetch cache key changes with each deployment. A color moved back to current is relabeled at once but only
+reappears in those current-only lists when the cached read refreshes. The
+plan is in `docs/superpowers/plans/2026-12-21-availability-snapshot.md`.
+
 ## Decisions needed from you
 
 1. **Retired colors in match lists, labeled.** I recommend yes: they are

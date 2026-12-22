@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
+import { deployVersion } from "./deploy-version";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -40,14 +41,45 @@ async function fetchWithRetry(url: RequestInfo | URL, init?: RequestInit): Promi
 // Bumped to 24h (was 1h) as part of the egress reduction work — color
 // data is extremely stable (only changes when scripts/compute-matches.ts
 // or scripts/import-*.ts re-run, both rare). 24h was the recommended
-// follow-up from the egress investigation handoff. If a manual edit
-// needs to propagate faster, redeploy to bust the ISR cache.
+// follow-up from the egress investigation handoff.
+//
+// This cache outlives deployments, so a redeploy alone does not refresh rows
+// edited in the last 24 hours. Color availability is the exception: prebuild
+// snapshots it straight from Supabase and pages lay that snapshot over these
+// rows (src/lib/availability-snapshot.ts), so tag colors and then redeploy.
+// Any other manual edit shows up as the cached reads expire, up to 24 hours.
 export const supabase: SupabaseClient = createClient(
   supabaseUrl || "https://placeholder.supabase.co",
   supabaseAnonKey || "placeholder",
   {
     global: {
       fetch: fetchWithRetry,
+    },
+  }
+);
+
+type Env = Record<string, string | undefined>;
+
+/**
+ * Request header that puts a deployment id in Next's fetch cache key (the key
+ * includes request headers; PostgREST ignores the header). Reads through
+ * supabasePerDeploy are therefore cached for 24 hours within one deployment
+ * and read fresh once after each deploy.
+ */
+export function perDeployHeaders(env: Env = process.env): Record<string, string> {
+  return { "x-pchq-deploy": deployVersion(env) ?? "local" };
+}
+
+// For the few reads that must reflect database changes as soon as a deploy
+// goes live, such as the LRV finder's current-only list and its count. Each
+// deploy refetches every such read once, so keep it off high-volume pages.
+export const supabasePerDeploy: SupabaseClient = createClient(
+  supabaseUrl || "https://placeholder.supabase.co",
+  supabaseAnonKey || "placeholder",
+  {
+    global: {
+      fetch: fetchWithRetry,
+      headers: perDeployHeaders(),
     },
   }
 );

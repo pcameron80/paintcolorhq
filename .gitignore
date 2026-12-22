@@ -121,6 +121,8 @@ docs/research/
 /src/generated/search-words.json.tmp
 /src/generated/paint-catalog.json
 /src/generated/paint-catalog.json.tmp
+/src/generated/color-availability.json
+/src/generated/color-availability.json.tmp
 
 # DB row backups from one-off fix scripts (local only, never commit)
 scripts/backups/

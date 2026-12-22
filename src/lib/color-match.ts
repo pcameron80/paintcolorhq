@@ -4,6 +4,7 @@ import { roundDeltaE } from "@/lib/closeness";
 import type { Lab } from "@/lib/color-utils";
 import type { ColorAvailability } from "@/lib/types";
 import { pickBestPerBrand, missingBigThree } from "@/lib/best-per-brand";
+import { overlayAll } from "@/lib/availability-snapshot";
 
 // Core cross-brand color matcher. Extracted so BOTH the public REST route
 // (src/app/api/color-match/route.ts) and the MCP agent tool (src/app/api/mcp)
@@ -97,7 +98,8 @@ async function nearestCandidates(
 
   if (Date.now() >= v2MissingUntil) {
     const v2 = await supabase.rpc(RPC_V2, args, { get: true });
-    if (!v2.error) return (v2.data ?? []) as CandidateRow[];
+    // v2 rows carry availability, possibly from the 24-hour fetch cache.
+    if (!v2.error) return overlayAll((v2.data ?? []) as CandidateRow[]);
     if (!FUNCTION_MISSING.has(v2.error.code ?? "")) throw v2.error;
     v2MissingUntil = Date.now() + V2_RECHECK_MS;
   }

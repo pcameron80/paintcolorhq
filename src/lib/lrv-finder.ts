@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { supabasePerDeploy } from "@/lib/supabase";
 import { getAllBrands } from "@/lib/queries";
 
 // Data for /tools/lrv-finder: current colors from the four brands whose LRVs
@@ -87,7 +87,10 @@ export async function findColorsByLrv(filters: LrvFilters): Promise<LrvFinderRes
   const brandIds = brands.filter((b) => wanted.includes(b.slug)).map((b) => b.id);
   if (brandIds.length === 0) return { colors: [], total: 0 };
 
-  let q = supabase
+  // Filtered to current colors in SQL, and the count is shown as exact, so
+  // this read refreshes with each deployment (supabasePerDeploy) instead of
+  // serving a list from before the latest retirements for up to 24 hours.
+  let q = supabasePerDeploy
     .from("colors")
     .select("id, name, slug, hex, color_number, lrv, color_family, brand:brand_id (name, slug)", { count: "exact" })
     .in("brand_id", brandIds)

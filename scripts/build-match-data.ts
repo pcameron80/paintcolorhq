@@ -25,6 +25,11 @@
  *   6. Overlay frozen sources (scripts/data/frozen-match-sources.json) with
  *      their production snapshots while the entry's `until` is in the future.
  *
+ * After step 1 it also writes src/generated/color-availability.json, every
+ * retired and discontinued color id from the same read. Pages lay it over
+ * rows from Supabase's 24-hour fetch cache (src/lib/availability-snapshot.ts),
+ * so a redeploy shows newly tagged colors at once.
+ *
  * The cache marker lives in .next/cache only. It is never copied to public/.
  *
  * Usage: tsx scripts/build-match-data.ts
@@ -67,6 +72,8 @@ const OUT_DIR = path.resolve(__dirname, "../public/match-data");
 // regeneration.
 const CACHE_DIR = path.resolve(__dirname, "../.next/cache/match-data");
 const CACHE_MARKER = path.join(CACHE_DIR, ".hash");
+// Non-current colors from this build's own read, for src/lib/availability-snapshot.ts.
+const AVAILABILITY_OUT = path.resolve(__dirname, "../src/generated/color-availability.json");
 // Bump this after any in-place edit of cross_brand_matches scores or ranks:
 // the fingerprint cannot see those. v5: 2,392 boundary scores corrected by
 // fix-boundary-deltae.ts on 2026-12-20.
@@ -154,6 +161,24 @@ function copyJsonFiles(src: string, dest: string): number {
 
 function clearJsonFiles(dir: string) {
   for (const f of jsonFiles(dir)) fs.unlinkSync(path.join(dir, f));
+}
+
+/**
+ * Writes the availability snapshot from the colors just loaded. Runs on cache
+ * hits too: the match files can be reused, availability must not be.
+ */
+function writeAvailabilitySnapshot(colors: ColorRow[]) {
+  const nonCurrent: Record<string, "retired" | "discontinued"> = {};
+  for (const c of colors) {
+    const a = c.availability ?? "current";
+    if (a === "retired" || a === "discontinued") nonCurrent[c.id] = a;
+    else if (a !== "current") fail(`color ${c.id} has unknown availability "${a}"`);
+  }
+  const file = { complete: true, generatedAt: new Date().toISOString(), nonCurrent };
+  fs.mkdirSync(path.dirname(AVAILABILITY_OUT), { recursive: true });
+  fs.writeFileSync(`${AVAILABILITY_OUT}.tmp`, JSON.stringify(file));
+  fs.renameSync(`${AVAILABILITY_OUT}.tmp`, AVAILABILITY_OUT);
+  console.log(`  color-availability.json: ${Object.keys(nonCurrent).length} non-current of ${colors.length} colors`);
 }
 
 async function loadBrands(): Promise<BrandRow[]> {
@@ -303,6 +328,7 @@ async function main() {
   const matchCount = await countRows("cross_brand_matches");
   const colorCount = await countRows("colors");
   if (colorCount !== colors.length) fail(`loaded ${colors.length} colors but the table holds ${colorCount}`);
+  writeAvailabilitySnapshot(colors);
 
   // Integrity gate, before anything is generated or served from cache.
   const expected = expectedMatchCount(colors.length, brandsWithColors, MATCHES_PER_TARGET_BRAND);
