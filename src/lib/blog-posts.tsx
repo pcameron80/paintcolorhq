@@ -679,13 +679,26 @@ const BEDROOM_SECOND_PAPER = {
 type SceneDecorItem = { item: string; query: string; title?: string; asin?: string };
 const BEDROOM_SCENE_DECOR: SceneDecorItem[] = [
   { item: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade", title: "Gold table lamp with a white linen shade", asin: "B0GVMGTJ2L" },
-  { item: "White linen duvet cover set, queen", query: "white linen duvet cover set queen", title: "EMME muslin cotton duvet cover set, cream white, queen", asin: "B0F1Y1KXWL" },
+  { item: "Cream muslin cotton duvet cover set, queen", query: "cream muslin cotton duvet cover set queen", title: "EMME muslin cotton duvet cover set, cream white, queen", asin: "B0F1Y1KXWL" },
   { item: "Light oak nightstand", query: "light oak nightstand with drawer" },
   { item: "Small matte white ceramic vase", query: "small matte white ceramic bud vase", title: "6 inch frosted ceramic vase, white", asin: "B08YJK5NKJ" },
   { item: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket", title: "L'AGRATY chunky knit throw, 50 x 60 inches, ivory", asin: "B0BR728TB6" },
 ];
 const sceneDecorLink = (d: SceneDecorItem) => (d.asin ? getAmazonProductUrl(d.asin) : getAmazonSearchUrl(d.query));
 const sceneDecorSimilar = BEDROOM_SCENE_DECOR.filter((d) => !d.asin).map((d) => d.item.toLowerCase());
+const sceneDecorProductCount = BEDROOM_SCENE_DECOR.length - sceneDecorSimilar.length;
+// Disclosure sentences for the decor list, correct for any mix of product and search links.
+function sceneDecorDisclosure(): string {
+  const parts: string[] = [];
+  if (sceneDecorSimilar.length > 0) {
+    parts.push(`The ${sceneDecorSimilar.join(" and ")} ${sceneDecorSimilar.length === 1 ? "link is a search" : "links are searches"} for similar items.`);
+  }
+  if (sceneDecorProductCount > 0) {
+    const subject = sceneDecorSimilar.length === 0 ? "The Amazon links go" : sceneDecorProductCount === 1 ? "The other Amazon link goes" : "The other Amazon links go";
+    parts.push(`${subject} to ${sceneDecorProductCount === 1 ? "the product" : "the products"} shown, and the image was generated from ${sceneDecorProductCount === 1 ? "its product photo" : "their product photos"}, so details may differ from what arrives.`);
+  }
+  return parts.join(" ");
+}
 
 function BedroomShopTheLook() {
   const sponsored = "sponsored nofollow noopener noreferrer";
@@ -738,7 +751,7 @@ function BedroomShopTheLook() {
         </li>
       </ul>
       <p className="mt-4 text-sm text-gray-500">
-        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{sceneDecorSimilar.length > 0 && ` The ${sceneDecorSimilar.join(" and ")} ${sceneDecorSimilar.length === 1 ? "link is a search" : "links are searches"} for similar items.`}{" "}{sceneDecorSimilar.length > 0 ? "The other Amazon links go" : "The Amazon links go"} to the products shown, and the image was generated from their product photos, so details may differ from what arrives.
+        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{" "}{sceneDecorDisclosure()}
       </p>
     </div>
   );
