@@ -11,20 +11,29 @@ const balboaMist = {
   brandName: "Benjamin Moore", brandSlug: "benjamin-moore", samplizeAvailable: true, samplizeHandle: "balboa-mist-oc-27-9x1475",
 };
 
-test("both Samplize colors: two links, source first, one sid for the match page", () => {
+const PREFIX = process.env.NEXT_PUBLIC_SAMPLIZE_AFFILIATE_PREFIX;
+
+test("both Samplize colors: two links, source first, handle override used", () => {
   const links = sampleBothLinks(agreeableGray, balboaMist);
   assert.ok(links);
   assert.deepEqual(links.map((l) => l.name), ["Agreeable Gray", "Balboa Mist"]);
-  for (const l of links) assert.match(l.url, /&sid=match-agreeable-gray-7029$/);
-  assert.ok(links[0].url.includes(encodeURIComponent("https://samplize.com/products/agreeable-gray-7029-12x12")));
-  // A samplize_handle override is used verbatim.
-  assert.ok(links[1].url.includes(encodeURIComponent("https://samplize.com/products/balboa-mist-oc-27-9x1475")));
+  const target = (l: { url: string }) => (PREFIX ? decodeURIComponent(l.url) : l.url);
+  assert.ok(target(links[0]).includes("https://samplize.com/products/agreeable-gray-7029-12x12"));
+  assert.ok(target(links[1]).includes("https://samplize.com/products/balboa-mist-oc-27-9x1475"));
 });
 
-test("CJ prefix set: links are affiliate-wrapped", () => {
+test("CJ wrapping follows the prefix: wrapped with sid match-<source>, else plain", () => {
   const links = sampleBothLinks(agreeableGray, balboaMist)!;
-  const prefix = process.env.NEXT_PUBLIC_SAMPLIZE_AFFILIATE_PREFIX;
-  if (prefix) for (const l of links) { assert.ok(l.url.startsWith(prefix)); assert.equal(l.affiliate, true); }
+  for (const l of links) {
+    if (PREFIX) {
+      assert.ok(l.url.startsWith(PREFIX));
+      assert.match(l.url, /&sid=match-agreeable-gray-7029$/);
+      assert.equal(l.affiliate, true);
+    } else {
+      assert.match(l.url, /^https:\/\/samplize\.com\/products\//);
+      assert.equal(l.affiliate, false);
+    }
+  }
 });
 
 test("no block unless both colors qualify", () => {
