@@ -179,6 +179,11 @@ export default function ApiDocsPage() {
             against the color&apos;s LAB values, temperature only (&ldquo;Warm&rdquo;) for muted greiges and yellow-green sages, and{" "}
             <code className="font-mono">null</code> for saturated colors or a label the LAB values contradict.
           </p>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            <code className="font-mono">lrv</code> is an estimate: it may be calculated from the color&apos;s hex value rather
+            than taken from the manufacturer&apos;s published LRV. The response&apos;s top-level{" "}
+            <code className="font-mono">lrvNote</code> says so in words. Confirm with the brand&apos;s own chip.
+          </p>
           <Code>{`{
   "matches": [
     {
@@ -190,7 +195,8 @@ export default function ApiDocsPage() {
       "undertone": "Cool (Green)", "undertoneDisplay": "Cool (Green)",
       "lrv": 31.4, "colorFamily": "green"
     }
-  ]
+  ],
+  "lrvNote": "Estimated light reflectance value. ..."
 }`}</Code>
           <a
             href={RAPIDAPI_URL}
@@ -228,7 +234,7 @@ export default function ApiDocsPage() {
             <li>Match accuracy uses CIEDE2000: see our <Link href="/methodology" className="text-secondary underline underline-offset-2 hover:no-underline">methodology</Link>. Always confirm a final choice with a physical sample.</li>
             <li>Color data spans 26,000+ colors across 13 brands and is updated as brand palettes change.</li>
             <li>Prefer no code? The same matcher is available as a free <Link href="/embed" className="text-secondary underline underline-offset-2 hover:no-underline">embeddable widget</Link>.</li>
-            <li>Need the single closest current color in every brand instead of a ranked list? <code className="font-mono">GET /api/hex-nearest?hex=A8A29A</code> returns one result per brand with a plain-language closeness label and LRV, under the same free terms. It powers the <Link href="/tools/hex-to-paint-color" className="text-secondary underline underline-offset-2 hover:no-underline">hex to paint color tool</Link>.</li>
+            <li>Need the single closest current color in every brand instead of a ranked list? <code className="font-mono">GET /api/hex-nearest?hex=A8A29A</code> returns one result per brand with a plain-language closeness label and an estimated LRV (explained in <code className="font-mono">lrvNote</code>), under the same free terms. It powers the <Link href="/tools/hex-to-paint-color" className="text-secondary underline underline-offset-2 hover:no-underline">hex to paint color tool</Link>.</li>
           </ul>
         </section>
       </main>

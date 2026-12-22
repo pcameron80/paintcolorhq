@@ -157,7 +157,7 @@ export function buildColorFaq(color: ColorWithBrand, matches: CrossBrandMatchWit
 
 export function buildPinDescription(color: ColorWithBrand, isHead: boolean): string {
   const pinFamily = color.color_family ? ` ${color.color_family}` : "";
-  const pinLrv = color.lrv != null ? `, LRV ${Math.round(Number(color.lrv))}` : "";
+  const pinLrv = color.lrv != null ? `, est. LRV ${Math.round(Number(color.lrv))}` : "";
   const undertone = pageUndertone(color, isHead);
   const pinUndertone = undertone ? `, ${undertone.toLowerCase()} undertone` : "";
   const brandHashtag = `#${color.brand.name.toLowerCase().replace(/[^a-z0-9]/g, "")}`;

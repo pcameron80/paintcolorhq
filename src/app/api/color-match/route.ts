@@ -3,6 +3,7 @@ import { findColorMatches, findColorMatchesWithBestPerBrand } from "@/lib/color-
 import { logUsageEvent, usageMetaFromRequest, isOnSiteReferer } from "@/lib/usage-log";
 import { logRequestReferrer } from "@/lib/referrer-log";
 import { ATTRIBUTION } from "@/lib/attribution";
+import { LRV_NOTE } from "@/lib/lrv-note";
 
 // Public read-only cross-brand match API. CORS-open so it can be called from any
 // origin — the embeddable widget, the on-site tools, third-party integrations,
@@ -19,7 +20,8 @@ import { ATTRIBUTION } from "@/lib/attribution";
 //
 // PAID tier (valid X-RapidAPI-Proxy-Secret, set via RAPIDAPI_PROXY_SECRET): the
 // enhanced response — up to 50 matches, optional batch (comma-separated hex), and
-// extra color-science fields (LAB, RGB, undertone, LRV, family). Gated so the paid
+// extra color-science fields (LAB, RGB, undertone, LRV, family), plus a top-level
+// `lrvNote` saying the LRV is an estimate (additive). Gated so the paid
 // response only flows through RapidAPI (where calls are metered/billed). Not
 // CDN-cached, and free responses Vary on the secret header so the two never mix.
 //
@@ -106,7 +108,8 @@ export async function GET(request: NextRequest) {
     const results = await Promise.all(
       hexes.map(async (h) => ({ hex: h, matches: await findColorMatches(h, brand, limit, paid) })),
     );
-    return NextResponse.json({ results }, { headers });
+    // Paid batches carry LRV per match; free ones do not, so their shape is unchanged.
+    return NextResponse.json(paid ? { results, lrvNote: LRV_NOTE } : { results }, { headers });
   }
 
   // Free, unfiltered, perBrand=1 (the on-site tools and the widget): the same
@@ -118,6 +121,6 @@ export async function GET(request: NextRequest) {
   }
 
   const matches = await findColorMatches(hexes[0], brand, limit, paid);
-  if (paid) return NextResponse.json({ matches }, { headers });
+  if (paid) return NextResponse.json({ matches, lrvNote: LRV_NOTE }, { headers });
   return NextResponse.json({ matches, attribution: ATTRIBUTION }, { headers });
 }

@@ -69,7 +69,7 @@ const m = (name: string, brand: string, slug: string, de: number) =>
 test("matches description uses closeness labels, skips Colorhouse, and keeps the caveat", () => {
   const d = colorMatchesDescription({ name: "Ash", lrv: 60, undertone: "Neutral" }, [m("Odd", "Colorhouse", "colorhouse", 0.4), m("Wings", "Dutch Boy", "dutch-boy", 1.1), m("Wish", "Behr", "behr", 3)])!;
   assert.match(d, /^Closest match to Ash: Dutch Boy Wings \(nearly identical\)\./);
-  assert.match(d, /3 other brands, plus LRV 60 and neutral undertone/);
+  assert.match(d, /3 other brands, plus est. LRV 60 and neutral undertone/);
   assert.ok(d.length <= 160);
   // The caveat is added when it fits; a long name gives it up before the nearest match.
   const short = colorMatchesDescription({ name: "Ash", lrv: null }, [m("Wings", "Behr", "behr", 3)])!;
