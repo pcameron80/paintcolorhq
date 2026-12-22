@@ -16,7 +16,9 @@
 // (src/lib/head-colors.ts) keep the string they had on 2026-11-03, including
 // whichever arm they hashed to, until their own read: titleArm(),
 // legacyMatchesArmTitle() and legacyMatchesArmDescription() below exist only
-// for them and must not change.
+// for them. The head freeze ended 2026-11-27; titles stay as they are, and
+// on 2026-12-22 the descriptions' LRV became "est. LRV" (colors.lrv has no
+// source column, so it may be calculated rather than published).
 
 import { closenessLabel } from "@/lib/closeness";
 import { UNVERIFIED_BUY_BRANDS } from "@/lib/popular-colors";
@@ -124,14 +126,17 @@ export function colorMatchesDescription(
   const brands = `${n} other brand${n === 1 ? "" : "s"}`;
   const lrv = color.lrv != null ? Math.round(Number(color.lrv)) : null;
   const undertone = colorUndertone(color);
-  const detail = lrv != null ? `, plus LRV ${lrv}${undertone ? ` and ${undertone.toLowerCase()} undertone` : ""}` : undertone ? `, plus ${undertone.toLowerCase()} undertone` : "";
+  const detail = lrv != null ? `, plus est. LRV ${lrv}${undertone ? ` and ${undertone.toLowerCase()} undertone` : ""}` : undertone ? `, plus ${undertone.toLowerCase()} undertone` : "";
   const caveat = "Digital match, confirm with a physical sample.";
   // The tested copy was lead + nearest + LRV/undertone, so that stays first;
   // the digital-match caveat is added when it fits, and outranks the LRV and
-  // undertone detail once the name is long enough that only one fits.
+  // undertone detail once the name is long enough that only one fits. When the
+  // full detail does not fit, the undertone goes before the estimated LRV.
+  const lrvOnly = lrv != null && undertone ? `${lead} See the nearest color in ${brands}, plus est. LRV ${lrv}.` : null;
   const options = [
     `${lead} See the nearest color in ${brands}${detail}. ${caveat}`,
     `${lead} See the nearest color in ${brands}${detail}.`,
+    ...(lrvOnly ? [lrvOnly] : []),
     `${lead} See the nearest color in ${brands}. ${caveat}`,
     `${lead} ${caveat}`,
     lead,
@@ -161,7 +166,7 @@ export function legacyMatchesArmDescription(
   const best = nearestPerBrand[0];
   if (!best) return null;
   const score = Number(best.delta_e_score);
-  const lrvPart = lrv != null ? `, plus LRV ${lrv} and undertone` : "";
+  const lrvPart = lrv != null ? `, plus est. LRV ${lrv} and undertone` : "";
   const text = `Closest match to ${name}: ${best.match_color.brand.name} ${best.match_color.name}, ${legacyClosenessPhrase(score)}. See the nearest color in ${nearestPerBrand.length} other brands${lrvPart}.`;
   return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, "")}...`;
 }

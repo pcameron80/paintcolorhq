@@ -140,7 +140,7 @@ function generateLegacyMetaDescription(color: ColorWithBrand): string {
   const family = color.color_family || getHueName(hexToHsl(color.hex)[0]);
   const lrv = color.lrv != null ? Math.round(Number(color.lrv)) : null;
   const colorNum = color.color_number ? ` (${color.color_number})` : "";
-  const lrvPart = lrv != null ? `, LRV ${lrv}` : "";
+  const lrvPart = lrv != null ? `, est. LRV ${lrv}` : "";
   const undertone = colorUndertone(color);
   const undertonePart = undertone ? `, ${undertone.toLowerCase()} undertone` : "";
   const compareTo = TOP_BRANDS_FOR_COMPARE.filter((b) => b.name !== color.brand.name).slice(0, 3).map((b) => b.name);
@@ -168,7 +168,7 @@ export function generateMetaDescription(
   const lrv = color.lrv != null ? Math.round(Number(color.lrv)) : null;
   const code = color.color_number ? displayColorNumber(color.brand.slug, color.color_number) : "";
   const colorNum = codeSuffix(color.name, code) ? ` (${code})` : "";
-  const lrvPart = lrv != null ? `, LRV ${lrv}` : "";
+  const lrvPart = lrv != null ? `, est. LRV ${lrv}` : "";
   const undertone = colorUndertone(color);
   const undertonePart = undertone ? `, ${undertone.toLowerCase()} undertone` : "";
 

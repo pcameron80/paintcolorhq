@@ -3,6 +3,7 @@ import { findNearestPerBrand } from "@/lib/hex-nearest";
 import { parseColorInput } from "@/lib/color-input";
 import { closenessLabel } from "@/lib/closeness";
 import { ATTRIBUTION } from "@/lib/attribution";
+import { LRV_NOTE } from "@/lib/lrv-note";
 
 // The closest current color in every brand for one hex or RGB value. Backs the
 // /tools/hex-to-paint-color tool. Read-only, CORS-open and CDN-cached for 24h
@@ -57,7 +58,7 @@ export async function GET(request: NextRequest) {
   }));
 
   return NextResponse.json(
-    { hex, results, attribution: ATTRIBUTION },
+    { hex, results, lrvNote: LRV_NOTE, attribution: ATTRIBUTION },
     {
       headers: {
         ...CORS_HEADERS,

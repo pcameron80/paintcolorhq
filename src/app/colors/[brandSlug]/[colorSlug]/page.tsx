@@ -1,4 +1,5 @@
 import { jsonLd } from "@/lib/json-ld";
+import { lrvSchemaProperty } from "@/lib/lrv-note";
 import { AdUnit } from "@/components/ad-unit";
 import { ColorDecisionGuide } from "@/components/color-decision-guide";
 import { extractVariantSuffix, isColorIndexable } from "@/lib/indexing";
@@ -912,7 +913,7 @@ export default async function ColorPage({ params }: PageProps) {
           additionalProperty: [
             { "@type": "PropertyValue", name: "Hex", value: color.hex.toUpperCase() },
             { "@type": "PropertyValue", name: "RGB", value: `${color.rgb_r}, ${color.rgb_g}, ${color.rgb_b}` },
-            ...(lrv != null ? [{ "@type": "PropertyValue", name: "LRV", value: lrv.toFixed(1) }] : []),
+            ...(lrv != null ? [lrvSchemaProperty(lrv)] : []),
             ...(undertone ? [{ "@type": "PropertyValue", name: "Undertone", value: undertone }] : []),
             ...(color.color_family ? [{ "@type": "PropertyValue", name: "Color Family", value: color.color_family }] : []),
           ],

@@ -107,7 +107,7 @@ test("meta 'and N more' is the other brands with a match minus the named ones", 
   const meta = generateMetaDescription(color(), perBrand(...all.slice(1).map((b, i): [string, number] => [b, i])));
   assert.match(meta, /Compare matches across Benjamin Moore, Behr, PPG, and 8 more\.$/);
   assert.doesNotMatch(meta, /10 more/);
-  assert.match(meta, /^Sherwin-Williams Agreeable Gray \(7029\): gray, LRV 60, neutral undertone\./);
+  assert.match(meta, /^Sherwin-Williams Agreeable Gray \(7029\): gray, est. LRV 60, neutral undertone\./);
 });
 
 test("meta drops 'and N more' when nothing is left and names only brands with a match", () => {
@@ -120,7 +120,7 @@ test("meta drops 'and N more' when nothing is left and names only brands with a 
 
 test("meta uses a colon, not an em dash, and neither does the legacy text", () => {
   assert.doesNotMatch(generateMetaDescription(color(), perBrand(["Behr", 1])), /—/);
-  assert.match(generateMetaDescription(color(), [], { legacy: true }), /\(7029\): gray, LRV 60, neutral undertone\. Compare matches across Benjamin Moore, Behr, PPG, and 10 more\./);
+  assert.match(generateMetaDescription(color(), [], { legacy: true }), /\(7029\): gray, est. LRV 60, neutral undertone\. Compare matches across Benjamin Moore, Behr, PPG, and 10 more\./);
 });
 
 test("capMeta keeps a description with former-name and variant suffixes at 160 or fewer", () => {
