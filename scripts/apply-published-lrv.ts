@@ -14,16 +14,26 @@
  * apply-hex-corrections.ts owns those and sets their LRV with the hex.
  * LRV does not feed Delta E, so matches do not need recomputing.
  *
- * Matching: color_number, then alternate_numbers, both mapped through the
- * brand's normalizeCode from scripts/lib/palette-sources.ts (Behr "PR-W05"
- * and "PR-W5" are one code; PPG's "PPG1104-2" is our "1104-2"). Every DB row
- * holding the code is updated, so duplicate rows stay in step. A row whose
- * name does not match the feed entry's name is reported and skipped.
+ * Matching: the row's own color_number only, mapped through the brand's
+ * normalizeCode from scripts/lib/palette-sources.ts (Behr "PR-W05" and
+ * "PR-W5" are one code; PPG's "PPG1104-2" is our "1104-2"). Never
+ * alternate_numbers: aliases such as BM premixes carry different data than
+ * the colors they alias (changed 2026-12-21). Every DB row holding the code
+ * is updated, so duplicate rows stay in step. A row whose name does not match
+ * the feed entry's name is reported and skipped.
  *
- * Guards: a change under --min-diff (default 0.05) is not written. A change
- * larger than --max-delta (default 10 points) is listed as an outlier for
- * review and not written: a jump that size usually means the code points at
- * a different color, not a corrected LRV.
+ * Guards (scripts/lib/published-lrv.ts, unit-tested): a change under
+ * --min-diff (default 0.05) is not written. A published value missing or 0 is
+ * skipped. A published value within 0.6 of the row's L* that differs from
+ * ours by 2+ is skipped: the brand printed L* in its LRV field. A change of
+ * --max-delta (default 10 points) or more is listed as an outlier for review
+ * and not written: a jump that size usually means the code points at a
+ * different color, not a corrected LRV. Every skipped row is listed.
+ *
+ * Changing lrv bumps colors.content_updated_at (trigger, migration 014), so
+ * each changed color page gets a new sitemap lastmod. Pages read colors
+ * through a 24-hour fetch cache: new values reach pages only through a deploy
+ * made more than 24 hours after the write.
  * Codes in scripts/lib/published-lrv-holds.ts (LRV_HOLD_CODES) are never
  * written: their published value passes the cap but is wrong (a neighbor's
  * value copied, or contradicted by the brand's own hex).
@@ -33,7 +43,7 @@
  * Usage:
  *   tsx scripts/apply-published-lrv.ts --scan-dir=data/brand-scans/2026-10-11              # dry run
  *   tsx scripts/apply-published-lrv.ts --scan-dir=... --brand=dunn-edwards --verbose        # every row, per-prefix tally
- *   tsx scripts/apply-published-lrv.ts --scan-dir=... --min-diff=0.5 --max-delta=10         # thresholds
+ *   tsx scripts/apply-published-lrv.ts --scan-dir=... --min-diff=0.5 --max-delta=15         # thresholds
  *   tsx scripts/apply-published-lrv.ts --scan-dir=... --brand=benjamin-moore --apply       # writes, backup first
  *   tsx scripts/apply-published-lrv.ts --revert=scripts/data/backups/published-lrv-<ts>.json
  */
@@ -44,6 +54,7 @@ import * as dotenv from 'dotenv';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SOURCES } from './lib/palette-sources';
 import { isLrvHeld } from './lib/published-lrv-holds';
+import { decideLrv, type SkipRule } from './lib/published-lrv';
 
 // Env, scan dir and backups resolve from the working directory, so the script
 // can be run from the main checkout even when the file lives in a worktree.
@@ -70,8 +81,8 @@ interface Row {
   slug: string;
   name: string;
   color_number: string | null;
-  alternate_numbers: string[] | null;
   lrv: number | string | null;
+  lab_l: number | string | null;
 }
 interface LiveColor {
   code: string;
@@ -118,7 +129,7 @@ async function loadBrandRows(supabase: SupabaseClient, brandId: string): Promise
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from('colors')
-      .select('id, slug, name, color_number, alternate_numbers, lrv')
+      .select('id, slug, name, color_number, lrv, lab_l')
       .eq('brand_id', brandId)
       .order('slug')
       .range(from, from + 999);
@@ -186,29 +197,27 @@ async function main() {
     const normalize = SOURCES[b.slug]?.normalizeCode;
     const key = (s: string | null | undefined) => code(normalize && s ? normalize(s) : s);
     const byCode = new Map<string, LiveColor>();
-    // Some feeds encode a missing LRV as 0 (Sherwin-Williams 6995 Superwhite); no paint has a published LRV of 0.
+    // A missing or 0 LRV stays in the map so the row is counted under that rule.
     const skipCode = SKIP_CODES[b.slug];
-    const held: string[] = [];
     for (const c of live) {
-      if (c.lrv == null || c.lrv <= 0 || skipCode?.test(code(c.code)) || byCode.has(key(c.code))) continue;
-      // Published values the 2026-11 audit found wrong (scripts/lib/published-lrv-holds.ts).
-      if (isLrvHeld(b.slug, code(c.code))) { held.push(`${c.code} "${c.name}" (${c.lrv})`); continue; }
-      byCode.set(key(c.code), c);
+      if (!byCode.has(key(c.code))) byCode.set(key(c.code), c);
     }
-    if (held.length) console.log(`  [${b.slug}] held by LRV_HOLD_CODES (computed LRV kept): ${held.join(', ')}`);
     const hexFile = path.join(dir, `${b.slug}-hex-changed.json`);
     const hexOwned = new Set(
       fs.existsSync(hexFile) ? (JSON.parse(fs.readFileSync(hexFile, 'utf8')) as { slug?: string }[]).map((h) => h.slug) : [],
     );
 
-    const tally = { rows: 0, matched: 0, hexOwned: 0, nameMismatch: 0, truncatedName: 0, same: 0, update: 0, over1: 0, over3: 0, outlier: 0 };
+    const tally = { rows: 0, matched: 0, hexOwned: 0, nameMismatch: 0, truncatedName: 0, same: 0, update: 0, over1: 0, over3: 0 };
     const mismatches: string[] = [];
-    const outliers: string[] = [];
+    // Every skipped row, by rule, so the run can be checked by hand.
+    const skipped: Record<SkipRule | 'skip-code' | 'held', string[]> = {
+      'no-published-value': [], 'published-is-lstar': [], 'gap-over-max': [], 'skip-code': [], held: [],
+    };
     const byPrefix = new Map<string, { update: number; over3: number; outlier: number; sumAbs: number }>();
     const brandUpdates: Update[] = [];
     for (const r of await loadBrandRows(supabase, b.id)) {
       tally.rows++;
-      const c = byCode.get(key(r.color_number)) ?? (r.alternate_numbers ?? []).map((a) => byCode.get(key(a))).find(Boolean);
+      const c = r.color_number ? byCode.get(key(r.color_number)) : undefined;
       if (!c) continue;
       tally.matched++;
       if (hexOwned.has(r.slug)) { tally.hexOwned++; continue; }
@@ -220,18 +229,23 @@ async function main() {
         continue;
       }
       if (dbName !== feedName) tally.truncatedName++;
-      const to = Math.round(c.lrv! * 10) / 10;
       const from = r.lrv == null ? null : Number(r.lrv);
-      const delta = from === null ? null : Math.abs(from - to);
-      if (delta !== null && delta < Math.max(MIN_DIFF, 1e-9)) { tally.same++; continue; }
+      const lstar = r.lab_l == null ? null : Number(r.lab_l);
+      const line = `${r.slug.padEnd(40)} ${r.color_number} "${r.name}": ours ${from}, published ${c.lrv ?? 'none'}, L* ${lstar} (feed ${c.code})`;
+      if (skipCode?.test(code(c.code))) { skipped['skip-code'].push(line); continue; }
+      // Published values the 2026-11 audit found wrong (scripts/lib/published-lrv-holds.ts).
+      if (isLrvHeld(b.slug, code(c.code))) { skipped.held.push(line); continue; }
+      const decision = decideLrv({ from, published: c.lrv, lstar, minDiff: MIN_DIFF, maxDelta: MAX_DELTA });
+      if (decision.action === 'same') { tally.same++; continue; }
       const p = byPrefix.get(prefixOf(key(r.color_number))) ?? { update: 0, over3: 0, outlier: 0, sumAbs: 0 };
       byPrefix.set(prefixOf(key(r.color_number)), p);
-      if (delta !== null && delta > MAX_DELTA) {
-        tally.outlier++;
-        p.outlier++;
-        outliers.push(`${r.slug.padEnd(40)} ${r.color_number} "${r.name}": ${from} -> ${to} (feed ${c.code} "${c.name}")`);
+      if (decision.action === 'skip') {
+        skipped[decision.rule].push(line);
+        if (decision.rule === 'gap-over-max') p.outlier++;
         continue;
       }
+      const to = decision.to;
+      const delta = from === null ? null : Math.abs(from - to);
       tally.update++;
       p.update++;
       if (delta === null || delta >= 1) tally.over1++;
@@ -239,19 +253,26 @@ async function main() {
       p.sumAbs += delta ?? 0;
       brandUpdates.push({ id: r.id, slug: r.slug, from, to });
     }
-    console.log(`[${b.slug}]`, tally);
+    console.log(`[${b.slug}]`, tally, 'skipped:', Object.fromEntries(Object.entries(skipped).map(([k, v]) => [k, v.length])));
     console.log('  by prefix (update / off by 3+ / outlier / mean shift):');
     for (const [pre, p] of [...byPrefix].sort((x, y) => y[1].update - x[1].update)) {
       console.log(`    ${pre.padEnd(6)} ${String(p.update).padStart(5)} ${String(p.over3).padStart(5)} ${String(p.outlier).padStart(4)}  ${p.update ? (p.sumAbs / p.update).toFixed(2) : '-'}`);
     }
-    if (outliers.length) {
-      console.log(`  outliers over --max-delta=${MAX_DELTA} (not written; review by hand):`);
-      for (const o of outliers) console.log(`    ${o}`);
+    const ruleText: Record<string, string> = {
+      'no-published-value': 'published LRV missing or 0',
+      'published-is-lstar': 'published value is the row\'s L* (within 0.6), 2+ from ours',
+      'gap-over-max': `change of --max-delta=${MAX_DELTA} or more (review by hand)`,
+      'skip-code': 'code family whose pages print a wrong LRV (SKIP_CODES)',
+      held: 'held by LRV_HOLD_CODES (computed LRV kept)',
+    };
+    for (const [rule, list] of Object.entries(skipped)) {
+      if (!list.length) continue;
+      console.log(`  skipped, ${ruleText[rule]}: ${list.length}`);
+      for (const o of list) console.log(`    ${o}`);
     }
     if (mismatches.length) {
-      console.log(`  name mismatches (skipped):`);
-      for (const m of VERBOSE ? mismatches : mismatches.slice(0, 15)) console.log(`    ${m}`);
-      if (!VERBOSE && mismatches.length > 15) console.log(`    ... ${mismatches.length - 15} more (--verbose)`);
+      console.log(`  skipped, name mismatch: ${mismatches.length}`);
+      for (const m of mismatches) console.log(`    ${m}`);
     }
     brandUpdates.sort((x, y) => Math.abs(y.to - (y.from ?? 0)) - Math.abs(x.to - (x.from ?? 0)));
     for (const u of brandUpdates.slice(0, VERBOSE ? Infinity : 8)) console.log(`    ${u.slug.padEnd(40)} ${u.from} -> ${u.to}`);
