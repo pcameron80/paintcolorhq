@@ -17,7 +17,11 @@
 //    The sage band does the same at hue 104 up to (not including) 112 and C* 10
 //    or more (below the C* 20 cutoff): the classifier's golden sector ends at
 //    112, and "Golden" reads wrong on a yellow-leaning sage (BM Burgess Green,
-//    Guilford Green), which designers describe as warm.
+//    Guilford Green), which designers describe as warm. Unlike D8 it only
+//    rewrites a stored "Warm (Golden)": before the relabel these rows are
+//    stored Neutral or Cool (Green), and printing Warm on a color the Cool
+//    filter lists would contradict the visitor's choice. The relabel files
+//    them as Warm (Golden), which switches the rule on.
 // 5. Labels the Lab values contradict print nothing. These caught about 5,100
 //    pages that said "neutral undertone" for colors whose a*/b* plainly lean
 //    one way (Benjamin Moore Shakespeare Tan: Neutral, but b* 24.7).
@@ -84,7 +88,7 @@ export function displayUndertone(color: UndertoneInput, key?: string | null): st
   if (c != null && h != null && c >= D8_CHROMA_MIN && c <= D8_CHROMA_MAX && h >= D8_HUE_MIN && h <= D8_HUE_MAX) {
     return "Warm";
   }
-  if (c != null && h != null && c >= SAGE_CHROMA_MIN && h >= SAGE_HUE_MIN && h < SAGE_HUE_MAX) {
+  if (label === "Warm (Golden)" && c != null && h != null && c >= SAGE_CHROMA_MIN && h >= SAGE_HUE_MIN && h < SAGE_HUE_MAX) {
     return "Warm";
   }
 

@@ -179,8 +179,11 @@ test("sage band chroma edges: 9.9 out, 10 in, 20 still prints nothing", () => {
   assert.equal(du({ undertone: "Warm (Golden)", ...at(20, 108) }), null);
 });
 
-test("sage band prints Warm before the relabel too, and overrides still win", () => {
-  // A stored Neutral with C* 10 or more is otherwise contradicted.
-  assert.equal(du({ undertone: "Neutral", ...at(12, 108) }), "Warm");
-  assert.equal(du({ undertone: "Neutral", ...at(12, 108) }, "farrow-ball/lime-white-1"), "Cool (Green)");
+test("sage band rewrites only a stored Warm (Golden); overrides still win", () => {
+  // Before the relabel these rows are stored Neutral or Cool (Green). Printing
+  // Warm on a color the Cool filter lists would contradict the filter.
+  assert.equal(du({ undertone: "Cool (Green)", ...at(12, 104) }), "Cool (Green)");
+  assert.equal(du({ undertone: "Cool (Green)", ...at(12, 111.9) }), "Cool (Green)");
+  assert.equal(du({ undertone: "Neutral", ...at(12, 108) }), null);
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(12, 108) }, "farrow-ball/lime-white-1"), "Cool (Green)");
 });

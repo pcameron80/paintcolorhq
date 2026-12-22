@@ -176,7 +176,7 @@ export default function ApiDocsPage() {
           <p className="mt-2 text-sm text-on-surface-variant">
             <code className="font-mono">undertone</code> is the stored classification.{" "}
             <code className="font-mono">undertoneDisplay</code> is what PaintColorHQ color pages print: the same label checked
-            against the color&apos;s LAB values, temperature only (&ldquo;Warm&rdquo;) for muted greiges, and{" "}
+            against the color&apos;s LAB values, temperature only (&ldquo;Warm&rdquo;) for muted greiges and yellow-green sages, and{" "}
             <code className="font-mono">null</code> for saturated colors or a label the LAB values contradict.
           </p>
           <Code>{`{
