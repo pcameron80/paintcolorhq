@@ -519,7 +519,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 70, a: -0.9, b: 5.8,
     undertoneShort: "Leans warm",
     body: [
-      "Silver Drop is a pale greige at LRV 70, the lightest pick in this guide, so it returns the most of whatever light a small room has. With no window, that light is all from fixtures. Its b* of 5.8 gives it a mild yellow lean, which our measurements read as warm: under warm bulbs it reads closer to a soft cream, and under cool white LEDs it reads as a light gray-beige.",
+      "Silver Drop is a pale greige at LRV 70, the lightest pick in this guide, so it returns the most of whatever light a small room has. With no window, that light is all from fixtures. Its b* of 5.8 gives it a mild yellow lean, which our measurements read as warm. Warm bulbs add to that lean and cool white LEDs reduce it, so check a sample under the bulbs you will actually use.",
       "Sherwin-Williams says that with little natural light you should pick by your lighting: warm bulbs suit colors you would choose for a south-facing room, and white or cool bulbs suit north-facing colors. Silver Drop works with either, which is why it is our default for a room you cannot see by daylight.",
     ],
     matches: [
@@ -539,7 +539,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 60.1, a: 0.3, b: 5.7,
     undertoneShort: "Warm (beige)",
     body: [
-      "North light is cool and indirect, and Sherwin-Williams advises a higher LRV and fewer cool undertones for north-facing rooms. Agreeable Gray answers both. Sherwin-Williams says it has \"a beige undertone,\" and our measurements agree: its a* of 0.3 is the only one on the red side among the light picks here, and its b* of 5.7 adds yellow. Against cool daylight that keeps it reading as a warm gray rather than a blue one.",
+      "North light is cool and indirect, and Sherwin-Williams advises a higher LRV and fewer cool undertones for north-facing rooms. Agreeable Gray answers both. Sherwin-Williams says it has \"a beige undertone,\" and our measurements agree: its a* of 0.3 is the only one on the red side among the light picks here, and its b* of 5.7 adds yellow. That warmth is what you want against cool daylight; confirm it with a sample on the north wall.",
       "At LRV 60.1 it is the darkest of the pale picks, so in a small north bath with one window, a lighter color such as Silver Drop is the safer choice.",
     ],
     matches: [
@@ -560,7 +560,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     undertoneShort: "Cool (green-blue)",
     body: [
       "Sherwin-Williams says south-facing rooms \"tend to experience consistent warm light throughout the day,\" so a south bathroom can take a cool color without it going cold. Benjamin Moore calls Palladian Blue a soft, airy blue-green, and our measurements read it as cool with a green lean: its a* of -6.9 is the greenest of all seven picks.",
-      "Warm afternoon sun softens that green toward a pale aqua-gray. The same color in a north-facing or windowless room can read noticeably cooler, which is why we keep it for rooms with good daylight.",
+      "Warm sun adds yellow to any wall, which offsets some of that green. In a north-facing or windowless room nothing offsets it, which is why we keep it for rooms with good daylight. Look at a sample at midday and in the evening.",
     ],
     matches: [
       { brand: "Behr", name: "Blue Tequila", href: "/colors/behr/blue-tequila-pph-52", hex: "#c0cfc7", deltaE: 0.77 },
@@ -579,7 +579,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 63.3, a: -3.2, b: 3.4,
     undertoneShort: "Cool (green)",
     body: [
-      "A white vanity, white tub and chrome fixtures make a bright, cool room, and a color with a little green keeps it from looking clinical. Sherwin-Williams describes Sea Salt as a cool, muted green with blue undertones, and our measurements agree (a* of -3.2). At LRV 63.3 it is light enough for a small room.",
+      "A white vanity, white tub and chrome fixtures make a bright, cool room, and a color with a little green keeps it from looking clinical. Sherwin-Williams describes Sea Salt as a cool, muted green with blue undertones. Our measurements confirm the cool green side (a* of -3.2) but not the blue: its b* is +3.4, slightly yellow. At LRV 63.3 it is light enough for a small room.",
       <>Pair it with a soft white trim rather than a stark one. Next to a very bright white, a green-gray this pale can look dull. Our <Link href="/blog/sea-salt-sw-6204" className="text-brand-blue hover:underline">Sea Salt guide</Link> covers how it shifts between green, gray and blue by room.</>,
     ],
     matches: [
@@ -599,7 +599,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 45.5, a: -5.9, b: 10,
     undertoneShort: "Green with yellow",
     body: [
-      "Saybrook Sage is a mid-tone at LRV 45.5, so it reads as a real color on the wall rather than a tint. It measures both green (a* of -5.9) and yellow (b* of 10.0, the most yellow of the seven), and which side shows depends on the light. Next to warm wood and brass under warm bulbs, the yellow comes forward and it reads as an olive-leaning sage. In cool daylight the green comes forward and it reads grayer.",
+      "Saybrook Sage is a mid-tone at LRV 45.5, so it reads as a real color on the wall rather than a tint. It measures both green (a* of -5.9) and yellow (b* of 10.0, the most yellow of the seven), so expect the balance to change with the light: warm bulbs and warm wood add to the yellow side, cool daylight does not. Hold a sample next to your vanity under both before you commit.",
       "That depth is why we keep it for a bathroom with a window or good lighting. In a small windowless room, use a paler sage or move to Silver Drop.",
     ],
     matches: [
@@ -619,7 +619,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 4.5, a: -1.4, b: -11,
     undertoneShort: "Deep blue",
     body: [
-      "A powder room is small and used for a few minutes at a time, so it can carry a color you would not live with in a full bath. Naval is a navy at LRV 4.5, which means it reflects under 5 percent of the light that reaches it. Its b* of -11.0 makes it the bluest pick here. Under warm bulbs it reads close to blue-black; under cool white LEDs the blue shows more clearly.",
+      "A powder room is small and used for a few minutes at a time, so it can carry a color you would not live with in a full bath. Naval is a navy at LRV 4.5, which means it reflects under 5 percent of the light that reaches it. Its b* of -11.0 makes it the bluest pick here. At that depth the bulbs decide how much of the blue you see, so test a large sample with the room's own lights on.",
       "Plan the light with the color: a fixture on each side of the mirror or one above it, and a white ceiling so the room does not close in.",
     ],
     matches: [
@@ -640,7 +640,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     undertoneShort: "Warm (greige)",
     body: [
       "A larger bathroom with a window can carry more color across more wall. Benjamin Moore calls Edgecomb Gray a go-to neutral that gives a warm, welcoming feeling, and our measurements agree: its b* of 8.2 puts more yellow in it than any other light pick here. At LRV 63.1 it stays bright, and the warmth balances large areas of white tile.",
-      "In strong south or west sun the yellow builds, so if your primary bath gets afternoon light, compare it on the wall against Agreeable Gray before you buy.",
+      "Strong south or west sun adds more yellow, so if your primary bath gets afternoon light, compare it on the wall against Agreeable Gray before you buy.",
     ],
     matches: [
       { brand: "PPG", name: "White Sage", href: "/colors/ppg/white-sage-60yy-65-082", hex: "#dad5c6", deltaE: 0.53 },
@@ -12088,7 +12088,7 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 11: Bathroom paint colors (refreshed 2026-12-22) ──────────────── */
   {
     slug: "best-bathroom-paint-colors",
-    title: "Bathroom Paint Colors: 7 Picks by Light, Vanity and Size",
+    title: "Bathroom paint colors: 7 picks by light, vanity and size",
     date: "2026-03-05",
     modifiedDate: "2026-12-22",
     author: "Philip Cameron",
@@ -12160,7 +12160,7 @@ const blogPosts: BlogPost[] = [
           <li>Pick your situation above. That sets the LRV range and the undertone to look for.</li>
           <li>Preview two or three candidates on a bathroom wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.</li>
           <li>Paint a sample board and hold it next to the vanity and tile with the bulbs you plan to use switched on.</li>
-          <li>Look at it in the morning and at night. A windowless room looks the same at both times; a windowed one does not.</li>
+          <li>Look at it in the morning and at night, with and without the lights on.</li>
           <li>If you are buying a match at another brand, sample the match itself, not the original.</li>
           <li>Estimate quantities with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>.</li>
         </ol>
