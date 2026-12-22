@@ -9277,12 +9277,12 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-sherwin-williams-paint-colors",
-    title: "The Best Sherwin-Williams Paint Colors for Every Room (2027)",
+    title: "Most Popular Sherwin-Williams Colors, Ranked by Searches",
     date: "2026-06-13",
     modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
-      "The best Sherwin-Williams paint colors (whites, greiges, grays, a navy, and blacks), each with its LRV and its closest match in the brand you can buy.",
+      "The most popular Sherwin-Williams colors, ranked by US searches, not sales: Alabaster leads. Each with its LRV and closest Benjamin Moore and Behr color.",
     coverColor: "#D1CBC1",
     coverImage: "/blog/best-sherwin-williams-paint-colors.webp",
     tags: ["Guide", "Sherwin-Williams", "Brand"],
@@ -9311,7 +9311,7 @@ const blogPosts: BlogPost[] = [
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The best Sherwin-Williams paint color for most homes is{" "}
+          Alabaster tops the search ranking below, but the best Sherwin-Williams paint color for most homes is{" "}
           <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" /> (SW 7029, LRV 60), a warm greige that holds steady across north light, south light, and lamplight without turning purple, green, or pink. This guide does something a paint-chip rack can&apos;t: it pairs each of our 14 picks with its closest match in the brand you actually buy at, whether that&apos;s Behr at Home Depot, Valspar at Lowe&apos;s, or Benjamin Moore at an independent dealer. Every LRV and every cross-brand match below comes straight from our color database.
         </p>
 
