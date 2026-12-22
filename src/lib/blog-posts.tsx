@@ -8500,7 +8500,7 @@ const blogPosts: BlogPost[] = [
         </p>
         <h3 className="mt-6 text-xl font-semibold text-gray-900">Is sage green an outdated color?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
-          We do not measure fashion, but the brands&apos; own picks include greens. Two of the 2027 Colors of the Year are greens: Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2) and Benjamin Moore <Link href="/colors/benjamin-moore/webster-green-hc-130" className="text-brand-blue hover:underline">Webster Green</Link> (LRV 20.2). For 2026, Valspar <Link href="/colors/valspar/warm-eucalyptus-8004-28f" className="text-brand-blue hover:underline">Warm Eucalyptus</Link> (LRV 20.6) and Dunn-Edwards <Link href="/colors/dunn-edwards/midnight-garden-de5657" className="text-brand-blue hover:underline">Midnight Garden</Link> (LRV 14.9) were grayed greens, deeper than every sage in the table except Pewter Green.
+          We do not measure fashion, but the brands&apos; own picks include greens. Two of the 2027 Colors of the Year are greens: Sherwin-Williams <Link href="/colors/sherwin-williams/celery-6421" className="text-brand-blue hover:underline">Celery</Link> (LRV 71.2) and Benjamin Moore <Link href="/colors/benjamin-moore/webster-green-hc-130" className="text-brand-blue hover:underline">Webster Green</Link> (LRV 20.2). For 2026, Valspar <Link href="/colors/valspar/warm-eucalyptus-8004-28f" className="text-brand-blue hover:underline">Warm Eucalyptus</Link> (LRV 20.6) and Dunn-Edwards <Link href="/colors/dunn-edwards/midnight-garden-de5657" className="text-brand-blue hover:underline">Midnight Garden</Link> (LRV 14) were grayed greens, deeper than every sage in the table except Pewter Green.
         </p>
         <h3 className="mt-6 text-xl font-semibold text-gray-900">What colors match well with sage green?</h3>
         <p className="mt-2 text-gray-700 leading-relaxed">
@@ -13470,7 +13470,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Muted greens: four of the eight picks</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Half the 2026 picks are green, and three of them are dark. <Swatch hex="#596d69" name="Hidden Gem" brand="Behr" href="/colors/behr/hidden-gem-n430-6a" /> (Behr N430-6A, LRV 14) is a smoky jade. <Swatch hex="#637057" name="Midnight Garden" brand="Dunn-Edwards" href="/colors/dunn-edwards/midnight-garden-de5657" /> (Dunn-Edwards DE5657, LRV 14.9) is a deep, cool-leaning olive. <Swatch hex="#7c7f70" name="Warm Eucalyptus" brand="Valspar" href="/colors/valspar/warm-eucalyptus-8004-28f" /> (Valspar 8004-28F, LRV 20.6) is a grayed green with a warm undertone, the lightest of the three. At these LRVs all three absorb most of the light that reaches them, so test them on a large sample in the room before committing a whole wall.
+          Half the 2026 picks are green, and three of them are dark. <Swatch hex="#596d69" name="Hidden Gem" brand="Behr" href="/colors/behr/hidden-gem-n430-6a" /> (Behr N430-6A, LRV 14) is a smoky jade. <Swatch hex="#637057" name="Midnight Garden" brand="Dunn-Edwards" href="/colors/dunn-edwards/midnight-garden-de5657" /> (Dunn-Edwards DE5657, LRV 14) is a deep, cool-leaning olive. <Swatch hex="#7c7f70" name="Warm Eucalyptus" brand="Valspar" href="/colors/valspar/warm-eucalyptus-8004-28f" /> (Valspar 8004-28F, LRV 20.6) is a grayed green with a warm undertone, the lightest of the three. At these LRVs all three absorb most of the light that reaches them, so test them on a large sample in the room before committing a whole wall.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           The fourth green is the outlier. PPG&apos;s <Swatch hex="#c6bb68" name="Secret Safari" brand="PPG" href="/colors/ppg/secret-safari-1110-4" /> (PPG1110-4, LRV 48.5) is a mid-tone yellow-green, light enough for a whole room. Browse the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green color family</Link> for more options in every brand.
@@ -13526,7 +13526,7 @@ const blogPosts: BlogPost[] = [
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4"><Swatch hex="#637057" name="Midnight Garden" brand="Dunn-Edwards" href="/colors/dunn-edwards/midnight-garden-de5657" /><span className="block text-xs text-gray-500">Dunn-Edwards</span></td>
-                <td className="py-2 pr-4">14.9</td>
+                <td className="py-2 pr-4">14</td>
                 <td className="py-2 pr-4"><Link href="/colors/sherwin-williams/greenfield-6439" className="text-brand-blue hover:underline">Greenfield</Link> (Very similar)</td>
                 <td className="py-2 pr-4"><Link href="/colors/benjamin-moore/alligator-alley-441" className="text-brand-blue hover:underline">Alligator Alley</Link> (Nearly identical)</td>
                 <td className="py-2 pr-4"><Link href="/colors/behr/scallion-ppu10-01" className="text-brand-blue hover:underline">Scallion</Link> (Very similar)</td>
