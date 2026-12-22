@@ -54,10 +54,11 @@ test("string Lab values from a numeric column are read as numbers", () => {
 
 // ---- D8 band, sourced overrides, and labels before and after the relabel ----
 // Lab values read from the catalog on 2026-12-22. Every row below was stored
-// "Neutral" then; the "after" label is what scripts/lib/undertone.ts gives it.
+// "Neutral" then; `after` is what scripts/lib/undertone.ts gives it, pinned
+// there in undertone.test.ts (the build does not ship scripts/, so it is not
+// imported here).
 
 import { colorUndertone, displayUndertone as du, undertoneKey } from "./undertone-display";
-import { undertoneLabel } from "../../scripts/lib/undertone";
 
 // a* and b* for a given chroma and hue angle.
 const at = (c: number, h: number) => ({
@@ -79,24 +80,29 @@ test("D8 band hue edges: 74.9 out, 75 and 100 in, 100.1 out", () => {
   assert.equal(du({ undertone: "Warm (Golden)", ...at(6, 100.1) }), "Warm (Golden)");
 });
 
+test("in the band a stored Cool label without an override prints Warm too", () => {
+  // The whole band sits in the classifier's golden sector (hue 30 to 112).
+  assert.equal(du({ undertone: "Cool (Green)", ...at(6, 95) }), "Warm");
+});
+
 test("below C* 3 a stored Neutral stays Neutral", () => {
   assert.equal(du({ undertone: "Neutral", ...at(2.99, 85) }), "Neutral");
 });
 
 const rows = {
-  agreeableGray: { key: "sherwin-williams/agreeable-gray-7029", lab_a: 0.33, lab_b_val: 5.72, hex: "#D1CBC1" },
-  alabaster: { key: "sherwin-williams/alabaster-7008", lab_a: -0.72, lab_b_val: 5.21, hex: "#EDEAE0" },
-  reverePewter: { key: "benjamin-moore/revere-pewter-hc-172", lab_a: -0.7, lab_b_val: 7.62, hex: "#CCC7B9" },
-  seaSalt: { key: "sherwin-williams/sea-salt-6204", lab_a: -3.15, lab_b_val: 3.36, hex: "#CDD2CA" },
-  haleNavy: { key: "benjamin-moore/hale-navy-hc-154", lab_a: -0.48, lab_b_val: -7.57, hex: "#434C56" },
-  whiteDove: { key: "benjamin-moore/white-dove-oc-17", lab_a: -1.2278, lab_b_val: 4.4675, hex: "#F0EFE5" },
-  passive: { key: "sherwin-williams/passive-7064", lab_a: -0.89, lab_b_val: 1.37, hex: "#CBCCC9" },
-  dimity: { key: "farrow-ball/dimity-2008", lab_a: 1.08, lab_b_val: 9.15, hex: "#E5D9C3" },
-  schoolHouseWhite: { key: "farrow-ball/school-house-white-291", lab_a: 0, lab_b_val: 7.7, hex: "#E5DDCB" },
+  agreeableGray: { key: "sherwin-williams/agreeable-gray-7029", lab_a: 0.33, lab_b_val: 5.72, after: "Warm (Golden)" },
+  alabaster: { key: "sherwin-williams/alabaster-7008", lab_a: -0.72, lab_b_val: 5.21, after: "Warm (Golden)" },
+  reverePewter: { key: "benjamin-moore/revere-pewter-hc-172", lab_a: -0.7, lab_b_val: 7.62, after: "Warm (Golden)" },
+  seaSalt: { key: "sherwin-williams/sea-salt-6204", lab_a: -3.15, lab_b_val: 3.36, after: "Cool (Green)" },
+  haleNavy: { key: "benjamin-moore/hale-navy-hc-154", lab_a: -0.48, lab_b_val: -7.57, after: "Cool (Blue)" },
+  whiteDove: { key: "benjamin-moore/white-dove-oc-17", lab_a: -1.2278, lab_b_val: 4.4675, after: "Warm (Golden)" },
+  passive: { key: "sherwin-williams/passive-7064", lab_a: -0.89, lab_b_val: 1.37, after: "Cool (Blue)" },
+  dimity: { key: "farrow-ball/dimity-2008", lab_a: 1.08, lab_b_val: 9.15, after: "Warm (Pink)" },
+  schoolHouseWhite: { key: "farrow-ball/school-house-white-291", lab_a: 0, lab_b_val: 7.7, after: "Neutral" },
 };
 type Row = (typeof rows)[keyof typeof rows];
 const before = (r: Row) => du({ undertone: "Neutral", lab_a: r.lab_a, lab_b_val: r.lab_b_val }, r.key);
-const relabel = (r: Row) => undertoneLabel(r.hex, r.lab_a, r.lab_b_val, r.key);
+const relabel = (r: Row) => r.after;
 const after = (r: Row) => du({ undertone: relabel(r), lab_a: r.lab_a, lab_b_val: r.lab_b_val }, r.key);
 
 test("Agreeable Gray, Alabaster and Revere Pewter print Warm before and after the relabel", () => {
