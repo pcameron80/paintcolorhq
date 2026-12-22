@@ -7015,7 +7015,7 @@ const blogPosts: BlogPost[] = [
     slug: "famous-white-paints-compared",
     title: "White Dove vs Alabaster and 15 Other Famous Whites, Measured",
     date: "2026-07-03",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-11-08",
     author: "Philip Cameron",
     excerpt:
       "17 famous white paints measured with CIEDE2000. On published values, Alabaster and White Dove rate nearly identical, as do Behr Swiss Coffee and BM Cloud White.",
@@ -10888,7 +10888,7 @@ const blogPosts: BlogPost[] = [
     slug: "behr-vs-sherwin-williams-vs-benjamin-moore",
     title: "Behr vs Sherwin-Williams vs Benjamin Moore: Which Paint Brand Is Best?",
     date: "2025-12-04",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-11-08",
     author: "Philip Cameron",
     excerpt:
       "An honest comparison of the three biggest paint brands in America, covering quality, price, color selection, availability, and who each brand is best for.",
