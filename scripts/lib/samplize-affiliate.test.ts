@@ -54,7 +54,13 @@ test("unchecked color (undefined): no Samplize CTA (fail safe)", () => {
 });
 
 test("non-stocked brand even if marked available: no Samplize CTA", () => {
-  assert.equal(sampleLink({ ...base, brandSlug: "behr", samplizeAvailable: true }), undefined);
+  assert.equal(sampleLink({ ...base, brandSlug: "valspar", samplizeAvailable: true }), undefined);
+});
+
+test("Behr is stocked (2026-12-22) and uses its exact handle, never <slug>-12x12", () => {
+  const link = sampleLink({ ...base, brandSlug: "behr", colorSlug: "swiss-coffee-12", samplizeAvailable: true, samplizeHandle: "swiss-coffee-12" });
+  assert.ok(link);
+  assert.ok(decodeURIComponent(link!.url).includes("samplize.com/products/swiss-coffee-12&"));
 });
 
 test("Amazon supplies link is always present regardless of Samplize", () => {

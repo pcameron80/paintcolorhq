@@ -15,7 +15,8 @@ import { SaveToProject } from "@/components/save-to-project";
 import { ShareButton } from "@/components/share-button";
 import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { permanentRedirect } from "next/navigation";
-import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getNearbyColorsFromSameBrand, getMoreFromFamily } from "@/lib/queries";
+import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getNearbyColorsFromSameBrand, getMoreFromFamily, getSamplizeFlags } from "@/lib/queries";
+import { altSamplizeCandidates, altSamplizeLinks, wantsAltSamplize } from "@/lib/alt-samplize";
 import { closestPaints } from "@/lib/paint-catalog";
 import { generateColorLede, nearestMatchesPerBrand } from "@/lib/color-description";
 import { buildColorFaq, buildPinDescription, codeForCopy, colorMetadataText, pageUndertone } from "@/lib/color-page-copy";
@@ -304,7 +305,16 @@ export default async function ColorPage({ params }: PageProps) {
   // Whether any shopping link besides Amazon is affiliate-wrapped right now
   // (Samplize or a store prefix set in Vercel). The disclosure says so only
   // when it is true, so it never claims those links are plain once one isn't.
+  // Brands Samplize does not sell: offer a sample of the closest Samplize-brand
+  // match (under 5, live product, at most two), labeled as a different paint.
+  const altCandidates = wantsAltSamplize(color.brand.slug)
+    ? altSamplizeCandidates(matches.map((m) => ({ deltaE: Number(m.delta_e_score), color: m.match_color })))
+    : [];
+  const altSamples = altCandidates.length
+    ? altSamplizeLinks(altCandidates, await getSamplizeFlags(altCandidates.map((c) => c.color.id)), color.slug)
+    : [];
   const otherAffiliateLinks =
+    altSamples.some((l) => l.affiliate) ||
     sampleLinks.some((l) => l.primary && l.affiliate) ||
     buyRetailerLinks.some((l) => affiliatizeRetailer(l.url).affiliate);
   // Phone sample action under the brand strip: the same first CTA that leads
@@ -580,6 +590,32 @@ export default async function ColorPage({ params }: PageProps) {
               {(sampleLinks.length > 0 || retailerLinks.length > 0) && (
                 <div className="pt-5 border-t border-outline-variant/15">
                   <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">Get this color</p>
+                  {altSamples.length > 0 && (
+                    <div className="mb-4 rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-4">
+                      <p className="text-sm text-on-surface">
+                        Samplize doesn&apos;t sell {color.brand.name} samples.{" "}
+                        {altSamples.length === 1
+                          ? <>Its closest {altSamples[0].brandName} match, {altSamples[0].name}, is {altSamples[0].closeness.toLowerCase()}:</>
+                          : <>Its closest matches in brands it sells:</>}
+                      </p>
+                      <ul className="mt-3 space-y-2">
+                        {altSamples.map((l) => (
+                          <li key={l.id} className="flex flex-wrap items-center gap-3">
+                            <span className="h-10 w-10 shrink-0 rounded-md border border-outline-variant/30" style={{ backgroundColor: l.hex }} aria-hidden="true" />
+                            <span className="min-w-[8rem] flex-1">
+                              <span className="block font-headline text-sm font-bold text-on-surface">{l.name}</span>
+                              <span className="block text-xs text-on-surface-variant">{l.brandName} &middot; {l.closeness}</span>
+                            </span>
+                            <a href={l.url} target="_blank" rel={`${l.affiliate ? "sponsored " : ""}nofollow noopener noreferrer`} data-color-name={l.name}
+                              className="w-full rounded-xl bg-secondary px-4 py-2 text-center font-headline text-sm font-bold text-on-secondary shadow-lg shadow-secondary/20 transition-shadow hover:shadow-xl sm:w-auto">
+                              Order a peel-and-stick sample
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-xs text-on-surface-variant">Digital match, confirm with a physical sample before you paint.</p>
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-3">
                     {/* First CTA = filled darker-teal "buy" hero; rest teal-outlined.
                         rel="sponsored nofollow" per FTC/SEO. */}

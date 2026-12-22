@@ -119,6 +119,22 @@ export async function getColorBySlug(
   return overlayAvailability({ ...(data as unknown as Color), brand });
 }
 
+/** Samplize flags for a few colors (the alternate-sample candidates on a color
+ *  page). Fails soft: an error returns an empty map, so no links render. */
+export async function getSamplizeFlags(ids: string[]): Promise<Map<string, { available: boolean | null; handle: string | null }>> {
+  const out = new Map<string, { available: boolean | null; handle: string | null }>();
+  if (ids.length === 0) return out;
+  const { data, error } = await supabase
+    .from("colors")
+    .select("id, samplize_available, samplize_handle")
+    .in("id", ids);
+  if (error) return out;
+  for (const r of (data ?? []) as Array<{ id: string; samplize_available: boolean | null; samplize_handle: string | null }>) {
+    out.set(r.id, { available: r.samplize_available, handle: r.samplize_handle });
+  }
+  return out;
+}
+
 // Batch fetch — same return shape as N parallel getColorBySlug calls but
 // uses one `.in("slug", ...)` round-trip. Used by the brand-page popular
 // mini-index where N goes up to 11 (BM) per render. The order of the
