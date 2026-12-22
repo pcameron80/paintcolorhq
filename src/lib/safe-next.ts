@@ -25,5 +25,8 @@ export function safeNext(
     return fallback;
   }
   if (parsed.origin !== base.origin) return fallback;
+  // Dot segments resolve away: "/.//evil.example" stays on this origin here but
+  // comes back as "//evil.example", which the next redirect sends off-site.
+  if (parsed.pathname.startsWith("//")) return fallback;
   return `${parsed.pathname}${parsed.search}${parsed.hash}`;
 }

@@ -42,6 +42,15 @@ test("most viewed keeps rank order, drops missing and noindex colors, and needs 
   assert.deepEqual(pickMostViewed(slugs.slice(0, MOST_VIEWED_MIN - 1), resolved), []);
 });
 
+test("most viewed skips retired and discontinued colors and fills the gap with the next one", () => {
+  const slugs = Array.from({ length: 30 }, (_, i) => `c${i}`);
+  const status: Record<string, string> = { c1: "retired", c4: "discontinued", c5: "current" };
+  const picked = pickMostViewed(slugs, slugs.map((s) => row(s, status[s] ? { availability: status[s] } : {})));
+  assert.deepEqual(picked.slice(0, 4).map((c) => c.slug), ["c0", "c2", "c3", "c5"]);
+  assert.equal(picked.length, 24);
+  assert.equal(picked.at(-1)?.slug, "c25");
+});
+
 test("generated file: no redirect slugs, brands with thin traffic have no list", () => {
   assert.ok(mostViewedCandidates("benjamin-moore").length >= MOST_VIEWED_MIN);
   assert.deepEqual(mostViewedCandidates("ral"), []);

@@ -11,6 +11,8 @@
  * never reuses the last one's cached response.
  */
 
+import { deployVersion } from "./deploy-version";
+
 type Env = Record<string, string | undefined>;
 
 export function isProductionBuild(env: Env = process.env): boolean {
@@ -34,6 +36,6 @@ export function readBuiltMatchFile(colorId: string, dir = `${process.cwd()}/publ
 export function matchDataUrl(colorId: string, env: Env = process.env): string | null {
   const host = env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL;
   if (!host) return null;
-  const version = env.VERCEL_DEPLOYMENT_ID || env.VERCEL_GIT_COMMIT_SHA;
+  const version = deployVersion(env);
   return `https://${host}/match-data/${colorId}.json${version ? `?v=${encodeURIComponent(version)}` : ""}`;
 }
