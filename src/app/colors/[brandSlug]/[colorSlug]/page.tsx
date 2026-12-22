@@ -327,7 +327,7 @@ export default async function ColorPage({ params }: PageProps) {
 
   // FAQ items and the Pinterest description (src/lib/color-page-copy.ts), which
   // also feed the FAQPage JSON-LD. The undertone label goes through
-  // displayUndertone() on every surface; head colors print the stored label.
+  // displayUndertone() on every surface, head colors included.
   const lrv = color.lrv != null ? Number(color.lrv) : null;
   const undertone = pageUndertone(color, isHeadColor);
   const codeText = codeForCopy(color, isHeadColor);
@@ -823,10 +823,10 @@ export default async function ColorPage({ params }: PageProps) {
             <p className="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">How to Match Paint Colors Across Brands</p>
             <p className={descClass + " leading-relaxed"}>The science behind Delta E and CIEDE2000: find a Behr equivalent of any Sherwin-Williams shade, or a Benjamin Moore alternative when your store is out of stock.</p>
           </Link>
-          {color.undertone ? (
+          {undertone ? (
             <Link href="/blog/understanding-paint-color-undertones" className={readCardClass}>
               <p className="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Understanding Paint Color Undertones</p>
-              <p className={descClass + " leading-relaxed"}>{isHeadColor ? <>Why {color.name}&apos;s {color.undertone.toLowerCase()} undertone matters more than its surface color, and how to read undertones in any paint chip.</> : "How to read undertones in any paint chip, and why they matter more than the surface color."}</p>
+              <p className={descClass + " leading-relaxed"}>{isHeadColor ? <>Why {color.name}&apos;s {undertone.toLowerCase()} undertone matters more than its surface color, and how to read undertones in any paint chip.</> : "How to read undertones in any paint chip, and why they matter more than the surface color."}</p>
             </Link>
           ) : (
             <Link href="/blog/paint-sheen-guide" className={readCardClass}>

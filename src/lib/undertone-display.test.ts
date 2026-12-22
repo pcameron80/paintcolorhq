@@ -23,10 +23,11 @@ test("chroma of 20 or more returns null for any label", () => {
   assert.equal(displayUndertone({ undertone: "Warm (Golden)", lab_a: 12, lab_b_val: 15.9 }), "Warm (Golden)"); // C* 19.9
 });
 
+// Points chosen outside the D8 band (hue 75 to 100), which prints "Warm".
 test("Neutral needs C* under 10 and b* under 5", () => {
-  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: 0, lab_b_val: 10 }), null);
-  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: 0, lab_b_val: 5 }), null);
-  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: 0, lab_b_val: 4.9 }), "Neutral");
+  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -4, lab_b_val: 10 }), null);
+  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -3, lab_b_val: 5 }), null);
+  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -3, lab_b_val: 4.9 }), "Neutral");
   assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -9.9, lab_b_val: 0 }), "Neutral");
   assert.equal(displayUndertone({ undertone: "Neutral", lab_a: 10, lab_b_val: 0 }), null);
 });
@@ -37,7 +38,7 @@ test("Warm with a negative b* is contradicted", () => {
 });
 
 test("Cool with b* over 5 and a* of 0 or more is contradicted", () => {
-  assert.equal(displayUndertone({ undertone: "Cool (Green)", lab_a: 0, lab_b_val: 5.1 }), null);
+  assert.equal(displayUndertone({ undertone: "Cool (Green)", lab_a: 2, lab_b_val: 5.1 }), null);
   assert.equal(displayUndertone({ undertone: "Cool (Green)", lab_a: -1, lab_b_val: 5.1 }), "Cool (Green)");
   assert.equal(displayUndertone({ undertone: "Cool (Blue)", lab_a: 2, lab_b_val: 5 }), "Cool (Blue)");
 });
@@ -49,4 +50,111 @@ test("Lab values that are missing cannot contradict the label", () => {
 
 test("string Lab values from a numeric column are read as numbers", () => {
   assert.equal(displayUndertone({ undertone: "Neutral", lab_a: "-0.25", lab_b_val: "24.7" }), null);
+});
+
+// ---- D8 band, sourced overrides, and labels before and after the relabel ----
+// Lab values read from the catalog on 2026-12-22. Every row below was stored
+// "Neutral" then; the "after" label is what scripts/lib/undertone.ts gives it.
+
+import { colorUndertone, displayUndertone as du, undertoneKey } from "./undertone-display";
+import { undertoneLabel } from "../../scripts/lib/undertone";
+
+// a* and b* for a given chroma and hue angle.
+const at = (c: number, h: number) => ({
+  lab_a: c * Math.cos((h * Math.PI) / 180),
+  lab_b_val: c * Math.sin((h * Math.PI) / 180),
+});
+
+test("D8 band chroma edges: 2.99 out, 3 and 10 in, 10.01 out", () => {
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(2.99, 85) }), "Warm (Golden)");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(3, 85) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(10, 85) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(10.01, 85) }), "Warm (Golden)");
+});
+
+test("D8 band hue edges: 74.9 out, 75 and 100 in, 100.1 out", () => {
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(6, 74.9) }), "Warm (Golden)");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(6, 75) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(6, 100) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(6, 100.1) }), "Warm (Golden)");
+});
+
+test("below C* 3 a stored Neutral stays Neutral", () => {
+  assert.equal(du({ undertone: "Neutral", ...at(2.99, 85) }), "Neutral");
+});
+
+const rows = {
+  agreeableGray: { key: "sherwin-williams/agreeable-gray-7029", lab_a: 0.33, lab_b_val: 5.72, hex: "#D1CBC1" },
+  alabaster: { key: "sherwin-williams/alabaster-7008", lab_a: -0.72, lab_b_val: 5.21, hex: "#EDEAE0" },
+  reverePewter: { key: "benjamin-moore/revere-pewter-hc-172", lab_a: -0.7, lab_b_val: 7.62, hex: "#CCC7B9" },
+  seaSalt: { key: "sherwin-williams/sea-salt-6204", lab_a: -3.15, lab_b_val: 3.36, hex: "#CDD2CA" },
+  haleNavy: { key: "benjamin-moore/hale-navy-hc-154", lab_a: -0.48, lab_b_val: -7.57, hex: "#434C56" },
+  whiteDove: { key: "benjamin-moore/white-dove-oc-17", lab_a: -1.2278, lab_b_val: 4.4675, hex: "#F0EFE5" },
+  passive: { key: "sherwin-williams/passive-7064", lab_a: -0.89, lab_b_val: 1.37, hex: "#CBCCC9" },
+  dimity: { key: "farrow-ball/dimity-2008", lab_a: 1.08, lab_b_val: 9.15, hex: "#E5D9C3" },
+  schoolHouseWhite: { key: "farrow-ball/school-house-white-291", lab_a: 0, lab_b_val: 7.7, hex: "#E5DDCB" },
+};
+type Row = (typeof rows)[keyof typeof rows];
+const before = (r: Row) => du({ undertone: "Neutral", lab_a: r.lab_a, lab_b_val: r.lab_b_val }, r.key);
+const relabel = (r: Row) => undertoneLabel(r.hex, r.lab_a, r.lab_b_val, r.key);
+const after = (r: Row) => du({ undertone: relabel(r), lab_a: r.lab_a, lab_b_val: r.lab_b_val }, r.key);
+
+test("Agreeable Gray, Alabaster and Revere Pewter print Warm before and after the relabel", () => {
+  for (const r of [rows.agreeableGray, rows.alabaster, rows.reverePewter]) {
+    assert.equal(relabel(r), "Warm (Golden)", r.key);
+    assert.equal(before(r), "Warm", r.key);
+    assert.equal(after(r), "Warm", r.key);
+  }
+});
+
+test("Sea Salt prints Neutral before the relabel and Cool (Green) after", () => {
+  assert.equal(before(rows.seaSalt), "Neutral");
+  assert.equal(relabel(rows.seaSalt), "Cool (Green)");
+  assert.equal(after(rows.seaSalt), "Cool (Green)");
+});
+
+test("Hale Navy prints Neutral before the relabel and Cool (Blue) after", () => {
+  assert.equal(before(rows.haleNavy), "Neutral");
+  assert.equal(relabel(rows.haleNavy), "Cool (Blue)");
+  assert.equal(after(rows.haleNavy), "Cool (Blue)");
+});
+
+test("White Dove, just outside the band at hue 105, keeps its full label", () => {
+  assert.equal(before(rows.whiteDove), "Neutral");
+  assert.equal(after(rows.whiteDove), "Warm (Golden)");
+});
+
+test("SW Passive: the sourced Cool (Blue) override beats C* 1.6", () => {
+  assert.equal(before(rows.passive), "Cool (Blue)");
+  assert.equal(after(rows.passive), "Cool (Blue)");
+  // Without its key the generic rules apply.
+  assert.equal(du({ undertone: "Neutral", lab_a: rows.passive.lab_a, lab_b_val: rows.passive.lab_b_val }), "Neutral");
+});
+
+test("F&B Dimity: the sourced Warm (Pink) override beats the D8 band", () => {
+  assert.equal(before(rows.dimity), "Warm (Pink)");
+  assert.equal(after(rows.dimity), "Warm (Pink)");
+  assert.equal(du({ undertone: "Neutral", lab_a: rows.dimity.lab_a, lab_b_val: rows.dimity.lab_b_val }), "Warm");
+});
+
+test("F&B School House White: the sourced Neutral override beats the b* >= 5 rule", () => {
+  assert.equal(before(rows.schoolHouseWhite), "Neutral");
+  assert.equal(after(rows.schoolHouseWhite), "Neutral");
+});
+
+test("every stored label, before and after the relabel, prints one of the allowed strings or null", () => {
+  const allowed = new Set(["Warm", "Warm (Golden)", "Warm (Pink)", "Cool (Blue)", "Cool (Green)", "Cool (Violet)", "Neutral", null]);
+  const stored = ["Warm (Golden)", "Warm (Pink)", "Cool (Blue)", "Cool (Green)", "Cool (Violet)", "Neutral"];
+  for (const r of Object.values(rows)) {
+    for (const label of [...stored, relabel(r)]) {
+      assert.ok(allowed.has(du({ undertone: label, lab_a: r.lab_a, lab_b_val: r.lab_b_val }, r.key)), `${r.key} ${label}`);
+    }
+  }
+});
+
+test("colorUndertone builds the key from the row's slugs", () => {
+  const passive = { undertone: "Neutral", lab_a: -0.89, lab_b_val: 1.37, slug: "passive-7064", brand: { slug: "sherwin-williams" } };
+  assert.equal(colorUndertone(passive), "Cool (Blue)");
+  assert.equal(undertoneKey("sherwin-williams", "passive-7064"), "sherwin-williams/passive-7064");
+  assert.equal(undertoneKey(null, "passive-7064"), null);
 });

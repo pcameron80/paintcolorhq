@@ -21,8 +21,10 @@ import { dropSnapshotNonCurrent, overlayAll, overlayAvailability, overlayMatches
 const COLOR_CARD_FIELDS =
   "id, name, slug, hex, color_number";
 // Brand-page chart mode also shows LRV and undertone for the 60 colors on the page.
+// lab_a and lab_b_val feed displayUndertone(); without them the guard would
+// pass the stored label through unchecked.
 const COLOR_CHART_FIELDS =
-  "id, name, slug, hex, color_number, lrv, undertone";
+  "id, name, slug, hex, color_number, lrv, undertone, lab_a, lab_b_val";
 const COLOR_CARD_FIELDS_WITH_BRAND =
   "id, name, slug, hex, color_number, brand:brand_id (id, name, slug)";
 

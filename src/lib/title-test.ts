@@ -21,7 +21,7 @@
 import { closenessLabel } from "@/lib/closeness";
 import { UNVERIFIED_BUY_BRANDS } from "@/lib/popular-colors";
 import { capMeta, codeSuffix, displayColorNumber } from "@/lib/text";
-import { displayUndertone } from "@/lib/undertone-display";
+import { colorUndertone } from "@/lib/undertone-display";
 import type { CrossBrandMatchWithColor } from "@/lib/types";
 
 export const TITLE_TEST_START = "2026-10-06";
@@ -113,7 +113,7 @@ export function colorTitle(opts: {
  *  brands have a match, LRV and undertone, and the digital-match caveat when
  *  there is room. Returns null when there is nothing to name. */
 export function colorMatchesDescription(
-  color: { name: string; lrv: number | string | null; undertone?: string | null; lab_a?: number | string | null; lab_b_val?: number | string | null },
+  color: { name: string; lrv: number | string | null; undertone?: string | null; lab_a?: number | string | null; lab_b_val?: number | string | null; slug?: string | null; brand?: { slug?: string | null } | null },
   nearestPerBrand: CrossBrandMatchWithColor[],
 ): string | null {
   const best = nearestPerBrand.find((m) => !UNVERIFIED_BUY_BRANDS.has(m.match_color.brand.slug));
@@ -123,7 +123,7 @@ export function colorMatchesDescription(
   const n = nearestPerBrand.length;
   const brands = `${n} other brand${n === 1 ? "" : "s"}`;
   const lrv = color.lrv != null ? Math.round(Number(color.lrv)) : null;
-  const undertone = displayUndertone(color);
+  const undertone = colorUndertone(color);
   const detail = lrv != null ? `, plus LRV ${lrv}${undertone ? ` and ${undertone.toLowerCase()} undertone` : ""}` : undertone ? `, plus ${undertone.toLowerCase()} undertone` : "";
   const caveat = "Digital match, confirm with a physical sample.";
   // The tested copy was lead + nearest + LRV/undertone, so that stays first;

@@ -173,6 +173,12 @@ export default function ApiDocsPage() {
             color-science fields (LAB, RGB, undertone, LRV, and color family) for design tools and palette engines.
             Authentication, rate limits, and billing are handled by RapidAPI.
           </p>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            <code className="font-mono">undertone</code> is the stored classification.{" "}
+            <code className="font-mono">undertoneDisplay</code> is what PaintColorHQ color pages print: the same label checked
+            against the color&apos;s LAB values, temperature only (&ldquo;Warm&rdquo;) for muted greiges, and{" "}
+            <code className="font-mono">null</code> for saturated colors or a label the LAB values contradict.
+          </p>
           <Code>{`{
   "matches": [
     {
@@ -181,7 +187,8 @@ export default function ApiDocsPage() {
       "colorNumber": "6205", "deltaE": 1.84,
       "lab": { "L": 63.2, "a": -2.1, "b": 4.8 },
       "rgb": { "r": 156, "g": 155, "b": 142 },
-      "undertone": "Green", "lrv": 31.4, "colorFamily": "green"
+      "undertone": "Cool (Green)", "undertoneDisplay": "Cool (Green)",
+      "lrv": 31.4, "colorFamily": "green"
     }
   ]
 }`}</Code>

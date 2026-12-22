@@ -83,9 +83,16 @@ test("lede drops an undertone the Lab values contradict", () => {
 });
 
 test("legacy lede is the pre-MP-40 text, equivalents count and all", () => {
-  const led = generateColorLede(color({ undertone: "Neutral", lab_a: -0.25, lab_b_val: 24.7 }), [match("A", "Behr", 1), match("B", "PPG", 9)], { legacy: true });
+  const led = generateColorLede(color({ undertone: "Neutral", lab_a: -1.54, lab_b_val: 2.17 }), [match("A", "Behr", 1), match("B", "PPG", 9)], { legacy: true });
   assert.match(led, /a neutral undertone/);
   assert.match(led, /with 1 more equivalent across other brands\./);
+});
+
+test("legacy lede goes through the undertone guard too", () => {
+  // Shakespeare Tan's Lab contradicts a stored Neutral; head pages no longer
+  // print the raw label.
+  const led = generateColorLede(color({ undertone: "Neutral", lab_a: -0.25, lab_b_val: 24.7 }), [], { legacy: true });
+  assert.doesNotMatch(led, /undertone/);
 });
 
 // ---- generateMetaDescription ----
