@@ -52,7 +52,7 @@ export interface PaintMatch {
 
 // One row from nearest_colors_by_lab(_v2) (flat brand columns; numeric fields may
 // arrive as strings from PostgREST, so everything numeric is coerced below).
-interface CandidateRow {
+export interface CandidateRow {
   id: string;
   name: string;
   hex: string;
@@ -114,7 +114,8 @@ async function nearestCandidates(
   return (v1.data ?? []) as CandidateRow[];
 }
 
-function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolean): PaintMatch[] {
+// Exported for tests (color-match.test.ts); callers use findColorMatches().
+export function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolean): PaintMatch[] {
   // Sort on the unrounded score: two candidates that round to the same
   // 2-decimal value used to keep RPC order, not true order.
   const rawScore = new Map<PaintMatch, number>();
