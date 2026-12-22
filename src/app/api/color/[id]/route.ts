@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getColorById } from "@/lib/queries";
+import { LRV_NOTE } from "@/lib/lrv-note";
 
 // Full color row by id. The /compare search boxes get card rows from
 // /api/search (no RGB, LAB or LRV), so the tool fetches the full row here
-// after a pick. Colors change rarely, so the CDN can hold answers for a day.
+// after a pick. The top-level lrvNote (additive) says the LRV is an estimate.
+// Colors change rarely, so the CDN can hold answers for a day.
 const FOUND_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
 
 interface RouteContext {
@@ -25,7 +27,7 @@ export async function GET(_request: NextRequest, { params }: RouteContext) {
   }
 
   return NextResponse.json(
-    { color },
+    { color, lrvNote: LRV_NOTE },
     { headers: { "Cache-Control": FOUND_CACHE } },
   );
 }
