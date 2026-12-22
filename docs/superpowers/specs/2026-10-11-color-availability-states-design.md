@@ -122,9 +122,10 @@ unlabeled after one. Now `scripts/build-match-data.ts` also writes
 discontinued color id, from the read it already makes), and
 `src/lib/availability-snapshot.ts` lays it over cached rows: the color page
 notice, similar and lighter/darker colors, brand-page most viewed, match
-badges, brand-to-brand charts, search, the LRV finder and hex-to-paint.
-Reads filtered to current colors in SQL also drop ids the snapshot marks
-retired. A color moved back to current is relabeled at once but only
+badges, brand-to-brand charts, search and hex-to-paint. Reads filtered to
+current colors in SQL also drop ids the snapshot marks retired. The LRV
+finder, which shows an exact count of current colors, instead reads through
+`supabasePerDeploy`, whose fetch cache key changes with each deployment. A color moved back to current is relabeled at once but only
 reappears in those current-only lists when the cached read refreshes. The
 plan is in `docs/superpowers/plans/2026-12-21-availability-snapshot.md`.
 
