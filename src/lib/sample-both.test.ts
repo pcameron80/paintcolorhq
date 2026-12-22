@@ -40,7 +40,7 @@ test("no block unless both colors qualify", () => {
   assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, samplizeAvailable: false }), null);
   assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, samplizeAvailable: null }), null);
   assert.equal(sampleBothLinks({ ...agreeableGray, samplizeAvailable: undefined }, balboaMist), null);
-  assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, brandSlug: "behr", brandName: "Behr" }), null);
+  assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, brandSlug: "valspar", brandName: "Valspar" }), null);
   assert.equal(sampleBothLinks({ ...agreeableGray, brandSlug: "ppg" }, balboaMist), null);
 });
 

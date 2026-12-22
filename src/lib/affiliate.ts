@@ -64,8 +64,10 @@ interface SampleInfo {
   samplizeHandle?: string | null;
 }
 
-/** Brands Samplize actually stocks peel-and-stick samples for. */
-const SAMPLIZE_BRANDS = new Set(["sherwin-williams", "benjamin-moore", "farrow-ball"]);
+/** Brands Samplize actually stocks peel-and-stick samples for. Behr was added
+ *  2026-12-22 (scripts/sync-samplize-behr.ts). Its handles never follow the
+ *  `<slug>-12x12` default, so every Behr row carries samplize_handle. */
+const SAMPLIZE_BRANDS = new Set(["sherwin-williams", "benjamin-moore", "farrow-ball", "behr"]);
 
 const SAMPLIZE_PREFIX = process.env.NEXT_PUBLIC_SAMPLIZE_AFFILIATE_PREFIX;
 // Amazon Associates tag. Defaults to PaintColorHQ's paintcolorhq-20 (the
@@ -137,8 +139,8 @@ export function getSampleLinks(info: SampleInfo): SampleLink[] {
   const links: SampleLink[] = [];
 
   // Samplize — peel-and-stick samples (CJ Affiliate, 12%). Only Sherwin-Williams,
-  // Benjamin Moore, and Farrow & Ball are stocked, and the product slug matches
-  // our colorSlug exactly (verified across all 3 brands), so we deep-link straight
+  // Benjamin Moore, Farrow & Ball and Behr are stocked, and the product slug matches
+  // our colorSlug (SW, BM, F&B; Behr always stores its exact handle), so we deep-link straight
   // to the color's page (e.g. agreeable-gray-7029-12x12) — the highest-intent next
   // step. BUT Samplize's catalog is not a superset of ours, so we render this CTA
   // ONLY when a live product page is confirmed (samplizeAvailable === true);
