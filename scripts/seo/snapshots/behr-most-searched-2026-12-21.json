@@ -1,0 +1,716 @@
+{
+  "pulled": "2026-12-21",
+  "source": "OpenSEO get_keyword_metrics (DataForSEO, Google Ads, United States, English), project d357feca-3867-43f5-9d52-a8d5775590af. search_volume is the average monthly US volume over the 12 months 2025-12 to 2026-11.",
+  "method": "Exact phrase 'behr <color name>' for 145 Behr color names: well-known names plus our top Behr color pages by GSC impressions (90 days to 2026-12-20). Wildcard check: research_keywords seed 'behr *', 300 rows; the 29 color names it surfaced that were not in the first list were pulled the same way (second_pull). Every name is a current Behr color in our database.",
+  "cutoff": 1900,
+  "excluded_generic": {
+    "behr sage green": "Generic color phrase; most searchers want Behr's sage greens in general, not Sage Green ICC-77.",
+    "behr dove": "Generic word; likely mixed with Benjamin Moore White Dove searches, not Dove HDC-MD-21."
+  },
+  "ambiguous_name": {
+    "behr grounded": "Two current Behr colors are named Grounded (T27-01, the 2027 Color of the Year, and 240D-5). Attributed to T27-01."
+  },
+  "exact": [
+    {
+      "keyword": "behr swiss coffee",
+      "search_volume": 14800
+    },
+    {
+      "keyword": "behr creamy mushroom",
+      "search_volume": 5400
+    },
+    {
+      "keyword": "behr blank canvas",
+      "search_volume": 3600
+    },
+    {
+      "keyword": "behr cracked pepper",
+      "search_volume": 3600
+    },
+    {
+      "keyword": "behr sage green",
+      "search_volume": 3600
+    },
+    {
+      "keyword": "behr ultra pure white",
+      "search_volume": 3600
+    },
+    {
+      "keyword": "behr wheat bread",
+      "search_volume": 3600
+    },
+    {
+      "keyword": "behr hidden gem",
+      "search_volume": 2900
+    },
+    {
+      "keyword": "behr silver drop",
+      "search_volume": 2400
+    },
+    {
+      "keyword": "behr antique white",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr grounded",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr polar bear",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr whisper white",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr cotton knit",
+      "search_volume": 1600
+    },
+    {
+      "keyword": "behr dolphin fin",
+      "search_volume": 1600
+    },
+    {
+      "keyword": "behr jojoba",
+      "search_volume": 1600
+    },
+    {
+      "keyword": "behr midnight blue",
+      "search_volume": 1600
+    },
+    {
+      "keyword": "behr sculptor clay",
+      "search_volume": 1600
+    },
+    {
+      "keyword": "behr toasty gray",
+      "search_volume": 1600
+    },
+    {
+      "keyword": "behr campfire ash",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr chic gray",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr even better beige",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr rumors",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr silky white",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr watery",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr cameo white",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr half sea fog",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr starless night",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr bit of sugar",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr blueprint",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr light drizzle",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr light french gray",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr nocturne blue",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr sage gray",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr breezeway",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr crisp linen",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr ocean abyss",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr off white",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr very navy",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr back to nature",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr classic silver",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr ginger sugar",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr graceful gray",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr in the moment",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr natural almond",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr natural gray",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr smoky white",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr canyon dusk",
+      "search_volume": 480
+    },
+    {
+      "keyword": "behr limousine leather",
+      "search_volume": 480
+    },
+    {
+      "keyword": "behr mesa taupe",
+      "search_volume": 480
+    },
+    {
+      "keyword": "behr shiitake",
+      "search_volume": 480
+    },
+    {
+      "keyword": "behr silver bullet",
+      "search_volume": 480
+    },
+    {
+      "keyword": "behr dusty olive",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr sandstone cliff",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr sea salt",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr solemn silence",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr tranquil gray",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr vintage pewter",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr white metal",
+      "search_volume": 390
+    },
+    {
+      "keyword": "behr broadway",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr carbon",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr drizzle",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr elephant skin",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr lunar surface",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr moth gray",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr weathered moss",
+      "search_volume": 320
+    },
+    {
+      "keyword": "behr bleached linen",
+      "search_volume": 260
+    },
+    {
+      "keyword": "behr spun cotton",
+      "search_volume": 260
+    },
+    {
+      "keyword": "behr battleship gray",
+      "search_volume": 210
+    },
+    {
+      "keyword": "behr hush",
+      "search_volume": 210
+    },
+    {
+      "keyword": "behr melting icicles",
+      "search_volume": 210
+    },
+    {
+      "keyword": "behr parisian taupe",
+      "search_volume": 210
+    },
+    {
+      "keyword": "behr seaside villa",
+      "search_volume": 210
+    },
+    {
+      "keyword": "behr artisan tea",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr dusty denim",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr elemental gray",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr foggy london",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr gratifying gray",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr mined coal",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr painted turtle",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr shipyard",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr snowy pine",
+      "search_volume": 170
+    },
+    {
+      "keyword": "behr amazon jungle",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr arcade white",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr arid landscape",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr black suede",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr coliseum marble",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr dark walnut",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr downtown gray",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr evaporation",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr harmonious white",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr ivory lace",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr smoky trout",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr true taupewood",
+      "search_volume": 140
+    },
+    {
+      "keyword": "behr chance of rain",
+      "search_volume": 110
+    },
+    {
+      "keyword": "behr graycloth",
+      "search_volume": 110
+    },
+    {
+      "keyword": "behr legendary gray",
+      "search_volume": 110
+    },
+    {
+      "keyword": "behr nature's reflection",
+      "search_volume": 110
+    },
+    {
+      "keyword": "behr out to sea",
+      "search_volume": 110
+    },
+    {
+      "keyword": "behr polished pearl",
+      "search_volume": 110
+    },
+    {
+      "keyword": "behr gray envelope",
+      "search_volume": 90
+    },
+    {
+      "keyword": "behr great graphite",
+      "search_volume": 90
+    },
+    {
+      "keyword": "behr pebble stone",
+      "search_volume": 90
+    },
+    {
+      "keyword": "behr sierra",
+      "search_volume": 90
+    },
+    {
+      "keyword": "behr spinning silk",
+      "search_volume": 90
+    },
+    {
+      "keyword": "behr atmospheric",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr black bean",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr cardamom spice",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr night club",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr restful",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr smokey slate",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr stonewashed",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr white pepper",
+      "search_volume": 70
+    },
+    {
+      "keyword": "behr avocado whip",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr canvas tan",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr cool ashes",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr gray view",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr hematite",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr ivory mist",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr sliced cucumber",
+      "search_volume": 50
+    },
+    {
+      "keyword": "behr dark granite",
+      "search_volume": 40
+    },
+    {
+      "keyword": "behr ozone",
+      "search_volume": 40
+    },
+    {
+      "keyword": "behr pewter mug",
+      "search_volume": 40
+    },
+    {
+      "keyword": "behr shoreline haze",
+      "search_volume": 40
+    },
+    {
+      "keyword": "behr chalk",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr curly willow",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr dark night",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr gray owl",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr greyhound",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr light mist",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr silver setting",
+      "search_volume": 30
+    },
+    {
+      "keyword": "behr blanca peak",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr clear moon",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr honey moth",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr mortar",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr plush purple",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr sanctuary",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr shaded hammock",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr space black",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr sweet jasmine",
+      "search_volume": 20
+    },
+    {
+      "keyword": "behr daisy field",
+      "search_volume": 10
+    },
+    {
+      "keyword": "behr shark fin",
+      "search_volume": null
+    },
+    {
+      "keyword": "behr clove brown",
+      "search_volume": null,
+      "note": "not returned by the API"
+    },
+    {
+      "keyword": "behr introspective",
+      "search_volume": null,
+      "note": "not returned by the API"
+    },
+    {
+      "keyword": "behr salt crystal",
+      "search_volume": null,
+      "note": "not returned by the API"
+    }
+  ],
+  "second_pull": [
+    {
+      "keyword": "behr dove",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr muted sage",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr perfect taupe",
+      "search_volume": 1900
+    },
+    {
+      "keyword": "behr aged beige",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr almond wisp",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr cottage white",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr jungle camouflage",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr spanish sand",
+      "search_volume": 1300
+    },
+    {
+      "keyword": "behr espresso bean",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr linen white",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr urban nature",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr whipped cream",
+      "search_volume": 1000
+    },
+    {
+      "keyword": "behr alpine trail",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr black evergreen",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr dragonfly",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr mushroom bisque",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr peaceful blue",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr vintage tea rose",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr white mocha",
+      "search_volume": 880
+    },
+    {
+      "keyword": "behr bitter sage",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr english channel",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr norwegian blue",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr platinum",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr provence blue",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr sandstone cove",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr weathered white",
+      "search_volume": 720
+    },
+    {
+      "keyword": "behr brook green",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr smokestack",
+      "search_volume": 590
+    },
+    {
+      "keyword": "behr white dove",
+      "search_volume": 590
+    }
+  ]
+}

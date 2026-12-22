@@ -226,6 +226,11 @@ interface BmMostSearchedColor extends MostSearchedBase {
   behr: MostSearchedMatch;
 }
 
+interface BehrMostSearchedColor extends MostSearchedBase {
+  sherwinWilliams: MostSearchedMatch;
+  benjaminMoore: MostSearchedMatch;
+}
+
 /**
  * Search volume: Google Ads US 12-month average (2025-12 to 2026-11) for
  * "sherwin williams <color name>", via DataForSEO, pulled 2026-12-20 for 150
@@ -270,6 +275,33 @@ export const BM_MOST_SEARCHED: BmMostSearchedColor[] = [
   { name: "Gray Owl", code: "2137-60", slug: "gray-owl-2137-60", hex: "#d4d5cd", lrv: "64.5", searches: 9900, sherwinWilliams: { name: "Silverpointe", code: "SW 7653", slug: "silverpointe-7653", hex: "#d1d2cb", deltaE: 0.83 }, behr: { name: "Mortar", code: "N380-1", slug: "mortar-n380-1", hex: "#d6d7cf", deltaE: 0.47 } },
   { name: "Revere Pewter", code: "HC-172", slug: "revere-pewter-hc-172", hex: "#ccc7b9", lrv: "55.1", searches: 9900, sherwinWilliams: { name: "Simple Stone", code: "SW 9521", slug: "simple-stone-9521", hex: "#cdc7b7", deltaE: 0.82 }, behr: { name: "Coliseum Marble", code: "PPU8-16", slug: "coliseum-marble-ppu8-16", hex: "#cec7b8", deltaE: 0.96 } },
   { name: "Cloud White", code: "OC-130", slug: "cloud-white-oc-130", hex: "#f3f2e7", lrv: "85.1", searches: 8100, sherwinWilliams: { name: "Cheviot", code: "SW 9503", slug: "cheviot-9503", hex: "#f6f2e8", deltaE: 1.64 }, behr: { name: "Daisy Field", code: "ECC-11-2", slug: "daisy-field-ecc-11-2", hex: "#f4f3e8", deltaE: 0.21 } },
+];
+
+/**
+ * Same method as SW_MOST_SEARCHED: Google Ads US 12-month average (2025-12 to
+ * 2026-11) for "behr <color name>", via DataForSEO, pulled 2026-12-21 for 174
+ * current color names (145 plus 29 surfaced by a wildcard check). Raw pull:
+ * scripts/seo/snapshots/behr-most-searched-2026-12-21.json. "behr sage green"
+ * and "behr dove" are left out as generic phrases; "behr grounded" is credited
+ * to T27-01, the 2027 Color of the Year, not the older 240D-5. Search
+ * interest, not sales. LRV from colors.lrv; matches are each color page's
+ * rank-1 current Sherwin-Williams and Benjamin Moore color, same day.
+ */
+export const BEHR_MOST_SEARCHED: BehrMostSearchedColor[] = [
+  { name: "Swiss Coffee", code: "12", slug: "swiss-coffee-12", hex: "#f1ede0", lrv: "84", searches: 14800, sherwinWilliams: { name: "Classic Light Buff", code: "SW 0050", slug: "classic-light-buff-50", hex: "#f0eadc", deltaE: 1.1 }, benjaminMoore: { name: "Vapor", code: "AF-35", slug: "vapor-af-35", hex: "#f0ede0", deltaE: 0.49 } },
+  { name: "Creamy Mushroom", code: "PPU5-13", slug: "creamy-mushroom-ppu5-13", hex: "#cabdaf", lrv: "52", searches: 5400, sherwinWilliams: { name: "Bungalow Beige", code: "SW 7511", slug: "bungalow-beige-7511", hex: "#cdbfb0", deltaE: 0.73 }, benjaminMoore: { name: "Hampshire Taupe", code: "990", slug: "hampshire-taupe-990", hex: "#cbbeb0", deltaE: 0.26 } },
+  { name: "Blank Canvas", code: "DC-003", slug: "blank-canvas-dc-003", hex: "#f1ede1", lrv: "84", searches: 3600, sherwinWilliams: { name: "Westhighland White", code: "SW 7566", slug: "westhighland-white-7566", hex: "#f3eee3", deltaE: 0.81 }, benjaminMoore: { name: "Vapor", code: "AF-35", slug: "vapor-af-35", hex: "#f0ede0", deltaE: 0.74 } },
+  { name: "Cracked Pepper", code: "PPU18-01", slug: "cracked-pepper-ppu18-01", hex: "#4f5152", lrv: "8", searches: 3600, sherwinWilliams: { name: "Peppercorn", code: "SW 7674", slug: "peppercorn-7674", hex: "#585858", deltaE: 2.85 }, benjaminMoore: { name: "Cheating Heart", code: "1617", slug: "cheating-heart-1617", hex: "#4c4e50", deltaE: 1.2 } },
+  { name: "Ultra Pure White", code: "UPW", slug: "ultra-pure-white-upw", hex: "#f8f9f3", lrv: "94", searches: 3600, sherwinWilliams: { name: "High Reflective White", code: "SW 7757", slug: "high-reflective-white-7757", hex: "#f7f7f1", deltaE: 0.61 }, benjaminMoore: { name: "Chantilly Lace", code: "2121-70", slug: "chantilly-lace-2121-70", hex: "#f4f6f1", deltaE: 0.87 } },
+  { name: "Wheat Bread", code: "720C-3", slug: "wheat-bread-720c-3", hex: "#cdc4b7", lrv: "56", searches: 3600, sherwinWilliams: { name: "Soft Suede", code: "SW 9577", slug: "soft-suede-9577", hex: "#d0c6b8", deltaE: 0.74 }, benjaminMoore: { name: "Inukshuk", code: "CC-460", slug: "inukshuk-cc-460", hex: "#cec5b6", deltaE: 0.92 } },
+  { name: "Hidden Gem", code: "N430-6A", slug: "hidden-gem-n430-6a", hex: "#596d69", lrv: "14", searches: 2900, sherwinWilliams: { name: "Rocky River", code: "SW 6215", slug: "rocky-river-6215", hex: "#5e706a", deltaE: 1.7 }, benjaminMoore: { name: "Jack Pine", code: "692", slug: "jack-pine-692", hex: "#5b726a", deltaE: 2.82 } },
+  { name: "Silver Drop", code: "790C-2", slug: "silver-drop-790c-2", hex: "#dddacf", lrv: "70", searches: 2400, sherwinWilliams: { name: "Oat Milk", code: "SW 9501", slug: "oat-milk-9501", hex: "#dedacd", deltaE: 0.85 }, benjaminMoore: { name: "Athena", code: "858", slug: "athena-858", hex: "#dedacf", deltaE: 0.49 } },
+  { name: "Antique White", code: "23", slug: "antique-white-23", hex: "#e8ddca", lrv: "73", searches: 1900, sherwinWilliams: { name: "Aged White", code: "SW 9180", slug: "aged-white-9180", hex: "#e8decd", deltaE: 0.8 }, benjaminMoore: { name: "Lambskin", code: "1051", slug: "lambskin-1051", hex: "#e9ddc9", deltaE: 0.48 } },
+  { name: "Grounded", code: "T27-01", slug: "grounded-t27-01", hex: "#565344", lrv: "9", searches: 1900, sherwinWilliams: { name: "Roycroft Bronze Green", code: "SW 2846", slug: "roycroft-bronze-green-2846", hex: "#575449", deltaE: 1.96 }, benjaminMoore: { name: "Dakota Woods Green", code: "2139-20", slug: "dakota-woods-green-2139-20", hex: "#575445", deltaE: 0.35 } },
+  { name: "Muted Sage", code: "N350-5", slug: "muted-sage-n350-5", hex: "#93907e", lrv: "28", searches: 1900, sherwinWilliams: { name: "Canal Street", code: "SW 9523", slug: "canal-street-9523", hex: "#969281", deltaE: 1.06 }, benjaminMoore: { name: "Sage Mountain", code: "1488", slug: "sage-mountain-1488", hex: "#969280", deltaE: 0.91 } },
+  { name: "Perfect Taupe", code: "PPU18-13", slug: "perfect-taupe-ppu18-13", hex: "#b5aca1", lrv: "42", searches: 1900, sherwinWilliams: { name: "Perfect Greige", code: "SW 6073", slug: "perfect-greige-6073", hex: "#b7ab9f", deltaE: 1.38 }, benjaminMoore: { name: "Evening Gown", code: "CSP-375", slug: "evening-gown-csp-375", hex: "#b6aa9e", deltaE: 1.44 } },
+  { name: "Polar Bear", code: "75", slug: "polar-bear-75", hex: "#f5f4ec", lrv: "90", searches: 1900, sherwinWilliams: { name: "White Snow", code: "SW 9541", slug: "white-snow-9541", hex: "#f5f4ee", deltaE: 0.94 }, benjaminMoore: { name: "Simply White", code: "2143-70", slug: "simply-white-2143-70", hex: "#f7f7ee", deltaE: 0.92 } },
+  { name: "Whisper White", code: "HDC-MD-08", slug: "whisper-white-hdc-md-08", hex: "#f5f3ed", lrv: "89", searches: 1900, sherwinWilliams: { name: "White Snow", code: "SW 9541", slug: "white-snow-9541", hex: "#f5f4ee", deltaE: 0.53 }, benjaminMoore: { name: "Gardenia", code: "AF-10", slug: "gardenia-af-10", hex: "#f4f1ea", deltaE: 0.7 } },
 ];
 
 /** 1-based rank by volume; equal volumes share a rank. */
@@ -351,6 +383,11 @@ const SW_TABLE_COLUMNS: [MostSearchedColumn<MostSearchedColor>, MostSearchedColu
 const BM_TABLE_COLUMNS: [MostSearchedColumn<BmMostSearchedColor>, MostSearchedColumn<BmMostSearchedColor>] = [
   { label: "Closest Sherwin-Williams", brandSlug: "sherwin-williams", match: (c) => c.sherwinWilliams },
   { label: "Closest Behr", brandSlug: "behr", match: (c) => c.behr },
+];
+
+const BEHR_TABLE_COLUMNS: [MostSearchedColumn<BehrMostSearchedColor>, MostSearchedColumn<BehrMostSearchedColor>] = [
+  { label: "Closest Sherwin-Williams", brandSlug: "sherwin-williams", match: (c) => c.sherwinWilliams },
+  { label: "Closest Benjamin Moore", brandSlug: "benjamin-moore", match: (c) => c.benjaminMoore },
 ];
 
 const PAIR_LINK = "text-brand-blue hover:underline";
@@ -9448,16 +9485,21 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 0 (newest) ──────────────── */
   {
     slug: "best-behr-paint-colors",
-    title: "13 Best Behr Paint Colors (2027)",
+    title: "Most Popular Behr Paint Colors, Ranked by Searches",
     date: "2026-06-10",
     modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
-      "13 Behr picks, from Swiss Coffee to Hidden Gem, each with its LRV and closest Sherwin-Williams and Benjamin Moore match.",
+      "The most popular Behr colors, ranked by US searches, not sales: Swiss Coffee leads. Each with its LRV and closest Sherwin-Williams and Benjamin Moore color.",
     coverColor: "#596D69",
     coverImage: "/blog/best-behr-paint-colors.webp",
     tags: ["Guide", "Behr", "Brand"],
     faq: [
+      {
+        question: "What is the most popular Behr paint color?",
+        answer:
+          "By search interest, Swiss Coffee (12), among the Behr colors we checked. It averaged about 14,800 US Google searches a month from December 2025 through November 2026, almost three times Creamy Mushroom (PPU5-13) at 5,400. Blank Canvas, Cracked Pepper, Ultra Pure White and Wheat Bread tie for third at 3,600. That counts searches, not gallons sold. We found no Behr sales figures by color.",
+      },
       {
         question: "What are the best Behr paint colors?",
         answer:
@@ -9483,7 +9525,19 @@ const blogPosts: BlogPost[] = [
       <>
         <p className="text-lg leading-relaxed text-gray-800">
           Behr is sold exclusively at The Home Depot, which makes it an easy brand to standardize a whole house on. The warm white to start with is{" "}
-          <Swatch hex="#F1EDE0" name="Swiss Coffee" brand="Behr" href="/colors/behr/swiss-coffee-12" /> (12, LRV 84), a warm creamy white. Below are 13 of Behr&apos;s best colors by category, each with its exact LRV and its closest Sherwin-Williams and Benjamin Moore match: handy whether you&apos;re buying Behr or matching a Behr chip to another brand.
+          <Swatch hex="#F1EDE0" name="Swiss Coffee" brand="Behr" href="/colors/behr/swiss-coffee-12" /> (12, LRV 84), a warm creamy white, and the most searched of the Behr colors we checked. Below the ranking are 13 Behr favorites by category, with their LRVs and suggested cross-brand matches: handy whether you&apos;re buying Behr or matching a Behr chip to another brand.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The most searched Behr colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Of the Behr colors we checked, Swiss Coffee is the most searched in the US, at about 14,800 Google searches a month. Creamy Mushroom is second at 5,400, and four colors tie for third at 3,600: Blank Canvas, Cracked Pepper, Ultra Pure White and Wheat Bread. The table ranks the 14 colors with at least 1,900 searches a month, each with its LRV and its closest Sherwin-Williams and Benjamin Moore color.
+        </p>
+        <MostSearchedTable colors={BEHR_MOST_SEARCHED} brandSlug="behr" brandName="Behr" columns={BEHR_TABLE_COLUMNS} />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The matches are digital, so confirm any of them with a physical sample before you buy. Two pairs need the most care: Cracked Pepper&apos;s closest Sherwin-Williams color, Peppercorn, and Hidden Gem&apos;s closest Benjamin Moore color, Jack Pine, are very similar rather than nearly identical.
+        </p>
+        <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+          This ranking measures search interest, not sales, and covers the 174 current Behr color names we checked, including 29 found by a wildcard search for other color names. We found no Behr sales figures by color. Each number is the average monthly US volume for &quot;Behr&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 21, 2026. Google groups volumes into bands, which is why some colors tie. We left out Sage Green and Dove, because &quot;Behr sage green&quot; and &quot;Behr dove&quot; read as general color searches rather than searches for those two chips, and we counted &quot;Behr grounded&quot; toward Grounded T27-01, the 2027 Color of the Year, not the older Grounded 240D-5. Cotton Knit, Dolphin Fin, Jojoba, Midnight Blue, Sculptor Clay and Toasty Gray fall just below the cutoff at 1,600 each.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before You Buy: Lines &amp; Where to Find Behr</h2>

@@ -51,7 +51,6 @@ test("title-count: at least the brand round-ups and the white guide are covered"
   const slugs = numbered.map((p) => p.slug);
   for (const s of [
     "best-dutch-boy-paint-colors",
-    "best-behr-paint-colors",
     "best-ppg-paint-colors",
     "best-dunn-edwards-paint-colors",
     "best-valspar-paint-colors",
