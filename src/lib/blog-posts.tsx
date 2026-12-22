@@ -671,37 +671,37 @@ const BEDROOM_SECOND_PAPER = {
   colorway: "Green",
   url: "https://www.wallshoppe.com/products/deer-wallpaper-by-nathan-turner-green",
 };
-// Plain decor in the scene. Each item becomes a tagged Amazon product link once
-// it has an ASIN (title = the product's Amazon title, shortened). Until then it
-// falls back to a "shop similar" search, and the list heading and disclosure
-// say so. When every item has an ASIN, regenerate the scene from those
-// products so the picture shows what the links sell.
+// Decor in the scene. An item with an ASIN is the product shown in the picture
+// (the scene was generated with its Amazon image as a reference) and links to
+// its tagged product page under a short title. An item without one links to a
+// "shop similar" search and says so. ASINs picked 2026-12-22 (in stock, sold
+// by Amazon); prices and ratings stay off the page because they go stale.
 type SceneDecorItem = { item: string; query: string; title?: string; asin?: string };
 const BEDROOM_SCENE_DECOR: SceneDecorItem[] = [
-  { item: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade" },
-  { item: "White linen duvet cover set, queen", query: "white linen duvet cover set queen" },
-  { item: "Light oak nightstand with one drawer", query: "light oak nightstand with drawer" },
-  { item: "Small matte white ceramic vase", query: "small matte white ceramic bud vase" },
-  { item: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket" },
+  { item: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade", title: "Gold table lamp with a white linen shade", asin: "B0GVMGTJ2L" },
+  { item: "White linen duvet cover set, queen", query: "white linen duvet cover set queen", title: "EMME muslin cotton duvet cover set, cream white, queen", asin: "B0F1Y1KXWL" },
+  { item: "Light oak nightstand", query: "light oak nightstand with drawer" },
+  { item: "Small matte white ceramic vase", query: "small matte white ceramic bud vase", title: "6 inch frosted ceramic vase, white", asin: "B08YJK5NKJ" },
+  { item: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket", title: "L'AGRATY chunky knit throw, 50 x 60 inches, ivory", asin: "B0BR728TB6" },
 ];
 const sceneDecorLink = (d: SceneDecorItem) => (d.asin ? getAmazonProductUrl(d.asin) : getAmazonSearchUrl(d.query));
-const SCENE_DECOR_ALL_PRODUCTS = BEDROOM_SCENE_DECOR.every((d) => d.asin);
+const sceneDecorSimilar = BEDROOM_SCENE_DECOR.filter((d) => !d.asin).map((d) => d.item.toLowerCase());
 
 function BedroomShopTheLook() {
   const sponsored = "sponsored nofollow noopener noreferrer";
   return (
     <div className="mt-8 rounded-lg border border-gray-200 p-4">
-      <h3 className="text-lg font-semibold text-gray-900">Shop this look: Willowleaf with a leaf-chain wallpaper</h3>
+      <h3 className="text-lg font-semibold text-gray-900">A Willowleaf bedroom with a leaf-chain wallpaper</h3>
       <figure className="mt-3">
         <img
-          src="/blog/scenes/bedroom-willowleaf-odette.webp"
-          srcSet="/blog/scenes/bedroom-willowleaf-odette-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette.webp 1200w"
+          src="/blog/scenes/bedroom-willowleaf-odette-products.webp"
+          srcSet="/blog/scenes/bedroom-willowleaf-odette-products-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette-products.webp 1200w"
           sizes="(min-width: 768px) 720px, 100vw"
           width={1200}
           height={805}
           loading="lazy"
           decoding="async"
-          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind the bed, white linen bedding, a light oak nightstand and a brass lamp."
+          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind the bed, a cream muslin duvet, an ivory chunky knit throw, a light oak nightstand, a gold table lamp with a white shade and a white ceramic vase."
           className="w-full h-auto rounded-md"
         />
         <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
@@ -712,7 +712,7 @@ function BedroomShopTheLook() {
         </figcaption>
       </figure>
       <p className="mt-3 text-sm text-gray-600">
-        We checked the render against the paint: on the lit wall the paint reads very similar to Willowleaf&apos;s published hex, and the shaded wall reads darker, as a real wall would. A screen still cannot show you paint, so judge the color from a physical sample.
+        We checked the render against the paint: the painted walls read very similar to Willowleaf&apos;s published hex. A screen still cannot show you paint, so judge the color from a physical sample.
       </p>
       <h4 className="mt-4 font-semibold text-gray-900">In the picture</h4>
       <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
@@ -723,11 +723,11 @@ function BedroomShopTheLook() {
           Wallpaper: <a href={getWallshoppeAwinUrl(BEDROOM_SCENE_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SCENE_PAPER.name}&apos; by Wallshoppe in {BEDROOM_SCENE_PAPER.colorway}</a>, drawn from Wallshoppe&apos;s product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family. Wallshoppe sells 8 by 8 inch samples.
         </li>
       </ul>
-      <h4 className="mt-4 font-semibold text-gray-900">{SCENE_DECOR_ALL_PRODUCTS ? "Shop this look" : "Shop similar decor on Amazon"}</h4>
+      <h4 className="mt-4 font-semibold text-gray-900">Shop this look</h4>
       <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
         {BEDROOM_SCENE_DECOR.map((d) => (
           <li key={d.query}>
-            <a href={sceneDecorLink(d)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.title ?? d.item}</a>
+            <a href={sceneDecorLink(d)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.asin ? d.title ?? d.item : `${d.item} (shop similar)`}</a>
           </li>
         ))}
       </ul>
@@ -738,7 +738,7 @@ function BedroomShopTheLook() {
         </li>
       </ul>
       <p className="mt-4 text-sm text-gray-500">
-        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{SCENE_DECOR_ALL_PRODUCTS ? " The image is AI-generated from these products, so details may differ from what arrives." : " The Amazon links are searches for similar items, not the exact items pictured."}
+        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{sceneDecorSimilar.length > 0 && ` The ${sceneDecorSimilar.join(" and ")} ${sceneDecorSimilar.length === 1 ? "link is a search" : "links are searches"} for similar items.`}{" "}{sceneDecorSimilar.length > 0 ? "The other Amazon links go" : "The Amazon links go"} to the products shown, and the image was generated from their product photos, so details may differ from what arrives.
       </p>
     </div>
   );
