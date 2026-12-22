@@ -659,7 +659,7 @@ function BathroomQuickPicks() {
   return (
     <>
     {/* Below md (768px): one card per pick. The five-column table breaks words at 700px. */}
-    <ul className="not-prose mt-6 list-none space-y-3 p-0 md:hidden">
+    <ul className="mt-6 list-none! space-y-3 p-0! md:hidden">
       {BATHROOM_PICKS.map((p) => (
         <li key={p.slug} className="rounded-lg border border-gray-200 p-3 text-sm text-gray-800">
           <a href={`#${p.slug}`} className="font-semibold text-brand-blue hover:underline">{p.situation}</a>
@@ -697,7 +697,11 @@ function BathroomQuickPicks() {
   );
 }
 
-function BathroomPickSection({ pick }: { pick: BathroomPick }) {
+// name, brand, hex and href repeat the pick's own swatch on the element itself: the blog page's
+// articleSwatches() reads element props without rendering components, so this is how the chip
+// row and compare link see the seven picks. The component ignores them.
+type SwatchProps = { name?: string; brand?: string; hex?: string; href?: string };
+function BathroomPickSection({ pick }: { pick: BathroomPick } & SwatchProps) {
   return (
     <section id={pick.slug} className="scroll-mt-24">
       <h2 className="mt-10 text-2xl font-bold text-gray-900">{pick.heading}</h2>
@@ -12157,7 +12161,7 @@ const blogPosts: BlogPost[] = [
         </p>
 
         {BATHROOM_PICKS.map((pick) => (
-          <BathroomPickSection key={pick.slug} pick={pick} />
+          <BathroomPickSection key={pick.slug} pick={pick} name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
         ))}
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Paint for a humid bathroom</h2>
