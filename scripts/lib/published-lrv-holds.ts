@@ -31,8 +31,8 @@ export const LRV_HOLD_CODES: Readonly<Record<string, Readonly<Record<string, str
     '7329': "copies 7330's 62 (hex Y 53.6)",
     '7386': "copies 7385's 53 (hex Y 60.2)",
     // Hand check 2026-12-21 (docs/data-audit-2026-11.md asked for it): the
-    // 7325-7332 strip publishes 1 to 3 points below hex Y everywhere else;
-    // 7328 publishes 46, 6.2 above.
+    // 7325-7332 strip publishes 1 to 3 points below hex Y except 7328 and
+    // 7329 (held above); 7328 publishes 46, 6.2 above.
     '7328': 'off its strip by +6.2 (46 vs hex Y 39.8)',
     AC124: 'AC120-AC128 publish within 0.5 of Y; AC124 says 19 vs Y 12.9',
     H0027: "Hirshfield's publishes 27.9 for the same Farmhouse Ochre; Vista says 36",

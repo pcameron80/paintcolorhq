@@ -183,6 +183,7 @@ async function main() {
     // Revert swaps from/to so the conditional write only touches rows still at the applied value.
     const n = (await writeAll(supabase, backup.map((u) => ({ ...u, from: u.to, to: u.from as number })))).length;
     console.log(`Reverted ${n} of ${backup.length} rows.`);
+    if (n !== backup.length) process.exitCode = 1;
     return;
   }
   if (!scanDir) {
