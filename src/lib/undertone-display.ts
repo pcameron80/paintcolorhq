@@ -14,6 +14,10 @@
 //    75 to 100 the page prints the temperature only, "Warm". The classifier
 //    files the whole band as Warm (Golden), but published sources disagree
 //    on the sub-tone of these greiges too often to print it.
+//    The sage band does the same at hue 104 up to (not including) 112 and C* 10
+//    or more (below the C* 20 cutoff): the classifier's golden sector ends at
+//    112, and "Golden" reads wrong on a yellow-leaning sage (BM Burgess Green,
+//    Guilford Green), which designers describe as warm.
 // 5. Labels the Lab values contradict print nothing. These caught about 5,100
 //    pages that said "neutral undertone" for colors whose a*/b* plainly lean
 //    one way (Benjamin Moore Shakespeare Tan: Neutral, but b* 24.7).
@@ -35,6 +39,10 @@ export const D8_CHROMA_MIN = 3;
 export const D8_CHROMA_MAX = 10;
 export const D8_HUE_MIN = 75;
 export const D8_HUE_MAX = 100;
+/** Sage band: hue [104, 112), C* 10 or more. */
+export const SAGE_CHROMA_MIN = 10;
+export const SAGE_HUE_MIN = 104;
+export const SAGE_HUE_MAX = 112;
 
 // Chroma (C*) from the Lab a* and b* pair, or null when either is missing.
 export function chroma(a: number | null, b: number | null): number | null {
@@ -74,6 +82,9 @@ export function displayUndertone(color: UndertoneInput, key?: string | null): st
 
   const h = hueAngle(a, b);
   if (c != null && h != null && c >= D8_CHROMA_MIN && c <= D8_CHROMA_MAX && h >= D8_HUE_MIN && h <= D8_HUE_MAX) {
+    return "Warm";
+  }
+  if (c != null && h != null && c >= SAGE_CHROMA_MIN && h >= SAGE_HUE_MIN && h < SAGE_HUE_MAX) {
     return "Warm";
   }
 

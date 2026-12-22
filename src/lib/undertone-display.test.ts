@@ -23,9 +23,9 @@ test("chroma of 20 or more returns null for any label", () => {
   assert.equal(displayUndertone({ undertone: "Warm (Golden)", lab_a: 12, lab_b_val: 15.9 }), "Warm (Golden)"); // C* 19.9
 });
 
-// Points chosen outside the D8 band (hue 75 to 100), which prints "Warm".
+// Points chosen outside the D8 and sage bands, which print "Warm".
 test("Neutral needs C* under 10 and b* under 5", () => {
-  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -4, lab_b_val: 10 }), null);
+  assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -5, lab_b_val: 10 }), null);
   assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -3, lab_b_val: 5 }), null);
   assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -3, lab_b_val: 4.9 }), "Neutral");
   assert.equal(displayUndertone({ undertone: "Neutral", lab_a: -9.9, lab_b_val: 0 }), "Neutral");
@@ -163,4 +163,24 @@ test("colorUndertone builds the key from the row's slugs", () => {
   assert.equal(colorUndertone(passive), "Cool (Blue)");
   assert.equal(undertoneKey("sherwin-williams", "passive-7064"), "sherwin-williams/passive-7064");
   assert.equal(undertoneKey(null, "passive-7064"), null);
+});
+
+test("sage band hue edges: 103.9 out, 104 and 111.9 in, 112 out", () => {
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(12, 103.9) }), "Warm (Golden)");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(12, 104) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(12, 111.9) }), "Warm");
+  assert.equal(du({ undertone: "Cool (Green)", ...at(12, 112) }), "Cool (Green)");
+});
+
+test("sage band chroma edges: 9.9 out, 10 in, 20 still prints nothing", () => {
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(9.9, 108) }), "Warm (Golden)");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(10, 108) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(19.9, 108) }), "Warm");
+  assert.equal(du({ undertone: "Warm (Golden)", ...at(20, 108) }), null);
+});
+
+test("sage band prints Warm before the relabel too, and overrides still win", () => {
+  // A stored Neutral with C* 10 or more is otherwise contradicted.
+  assert.equal(du({ undertone: "Neutral", ...at(12, 108) }), "Warm");
+  assert.equal(du({ undertone: "Neutral", ...at(12, 108) }, "farrow-ball/lime-white-1"), "Cool (Green)");
 });
