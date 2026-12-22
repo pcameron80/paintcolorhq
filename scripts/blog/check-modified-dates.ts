@@ -34,6 +34,32 @@ const IGNORE_SHAS: readonly string[] = [
   // after this one. git log -L counts that deletion's context as a change to
   // warm-vs-cool, whose own text was untouched.
   "71aa3fe:warm-vs-cool-paint-colors",
+  // f935edf (2026-11-18) replaced em dashes with colons, commas and
+  // parentheses across the non-test posts; b4e4d71 fixed three of those
+  // colons the same day. Punctuation only.
+  "f935edf",
+  "b4e4d71",
+  // Each of these edited only the comment header of the NEXT post (its title
+  // and publish date). git log -L counts the header as the end of this post.
+  "ce608cb:best-paint-colors-south-facing-rooms",
+  "e389fe6:what-is-lrv-in-paint",
+  "d0e8398:ceiling-paint-color",
+  "c547ad4:best-sherwin-williams-alternatives-to-benjamin-moore",
+  "b292f27:calming-bedroom-paint-colors",
+  "bdd13a2:how-to-test-paint-samples",
+  // fde0d41 (2026-12-16) dropped "2026" from these two excerpts. The excerpt
+  // text sits on the line after "excerpt:", so METADATA_LINE misses it.
+  "fde0d41:best-kitchen-paint-colors-2025",
+  "fde0d41:best-behr-colors-for-bedrooms",
+  // Internal-link additions with no change to the article's claims, the same
+  // kind of edit as 52a3964 [no-date]: 4bf612c (2026-12-20) added a /match
+  // link to these five posts, 9636aa2 (2026-10-24) an LRV finder link.
+  "4bf612c:famous-white-paints-compared",
+  "4bf612c:most-duplicated-paint-color",
+  "4bf612c:best-sherwin-williams-alternatives-to-benjamin-moore",
+  "4bf612c:behr-vs-sherwin-williams-vs-benjamin-moore",
+  "4bf612c:sherwin-williams-vs-benjamin-moore",
+  "9636aa2:how-to-choose-trim-color",
 ];
 
 function git(args: string[]): string {
