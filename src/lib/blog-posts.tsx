@@ -439,6 +439,9 @@ export const CROSS_BRAND_MOST_SEARCHED: CrossBrandMostSearchedColor[] = [
   .filter((c) => c.searches >= CROSS_BRAND_CUTOFF)
   .sort((a, b) => b.searches - a.searches || a.name.localeCompare(b.name));
 
+/** Rows whose closest Sherwin-Williams or Benjamin Moore match is not "Nearly identical" (named in the post). */
+const CROSS_BRAND_EXCEPTIONS = CROSS_BRAND_MOST_SEARCHED.filter((c) => closenessLabel(c.otherBigBrand.deltaE) !== "Nearly identical");
+
 /** Like MostSearchedTable, with a brand line in each cell because rows mix brands. */
 function CrossBrandMostSearchedTable({ colors }: { colors: CrossBrandMostSearchedColor[] }) {
   const th = `py-2 pr-3 font-semibold ${WHOLE_WORDS}`;
@@ -502,24 +505,24 @@ const blogPosts: BlogPost[] = [
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82.2) is the most searched paint color in the US, at about 90,500 Google searches a month. Sherwin-Williams Accessible Beige and Benjamin Moore Pale Oak tie for second at 49,500, and five colors share fourth at 40,500: Agreeable Gray, Greek Villa, Iron Ore, Sea Salt and Benjamin Moore Swiss Coffee. All 17 colors searched at least 18,100 times a month come from those two brands, 13 from Sherwin-Williams and 4 from Benjamin Moore.
+          <Swatch hex="#edeae0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (SW 7008, LRV 82.2) is the most searched of the 578 paint colors we checked across eight brands, at about 90,500 US Google searches a month. Sherwin-Williams Accessible Beige and Benjamin Moore Pale Oak tie for second at 49,500, and five colors share fourth at 40,500: Agreeable Gray, Greek Villa, Iron Ore, Sea Salt and Benjamin Moore Swiss Coffee. All 17 colors searched at least 18,100 times a month come from those two brands, 13 from Sherwin-Williams and 4 from Benjamin Moore.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The 17 most searched paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The table ranks every color with at least 18,100 searches a month among the eight brands we checked. Each row gives the color&apos;s LRV, the share of light it reflects on a 0 to 100 scale, and its closest current match in the other of the two big brands and in Behr, taken from the color&apos;s own page.
+          The table ranks every color we checked with at least 18,100 searches a month. Each row gives the color&apos;s LRV, the share of light it reflects on a 0 to 100 scale, and its closest current match in the other of the two big brands and in Behr, taken from the color&apos;s own page.
         </p>
         <CrossBrandMostSearchedTable colors={CROSS_BRAND_MOST_SEARCHED} />
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The matches are digital, so confirm any of them with a physical sample before you buy. Two pairs are very similar rather than nearly identical: Clary Sage&apos;s closest Benjamin Moore color, Nature Lover, and Pewter Green&apos;s closest Benjamin Moore color, Dark Olive. For both, the Behr match is the closer one.
+          The matches are digital, so confirm any of them with a physical sample before you buy. Two pairs rate {closenessLabel(CROSS_BRAND_EXCEPTIONS[0].otherBigBrand.deltaE).toLowerCase()} rather than {closenessLabel(0).toLowerCase()}: Clary Sage&apos;s closest Benjamin Moore color, Nature Lover, and Pewter Green&apos;s closest Benjamin Moore color, Dark Olive. For both, the Behr match is the closer one.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The most popular white paint color</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Alabaster is also the most searched white, by a wide margin. Its 90,500 searches a month are more than twice the next whites, Sherwin-Williams Greek Villa and Benjamin Moore Swiss Coffee at 40,500 each. Benjamin Moore White Dove follows at 33,100, then Benjamin Moore Chantilly Lace and Sherwin-Williams Shoji White at 27,100, Pure White at 22,200 and Snowbound at 18,100. Those eight whites and off-whites, each with an LRV of 74 or higher, are nearly half the list and account for 299,100 of its 607,000 monthly searches.
+          Alabaster is also the most searched white we checked, by a wide margin. Its 90,500 searches a month are more than twice the next whites, Sherwin-Williams Greek Villa and Benjamin Moore Swiss Coffee at 40,500 each. Benjamin Moore White Dove follows at 33,100, then Benjamin Moore Chantilly Lace and Sherwin-Williams Shoji White at 27,100, Pure White at 22,200 and Snowbound at 18,100. Those eight whites and off-whites, each with an LRV of 74 or higher, are nearly half the list and account for 299,100 of its 607,000 monthly searches.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Alabaster&apos;s closest digital matches are <Link href="/colors/benjamin-moore/glacier-white-oc-37" className="text-brand-blue hover:underline">Benjamin Moore Glacier White</Link> (OC-37) and <Link href="/colors/behr/arcade-white-gr-w08" className="text-brand-blue hover:underline">Behr Arcade White</Link> (GR-W08), both nearly identical. For a brighter white, <Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link> has the highest LRV on the list, at 90.
+          Alabaster&apos;s closest digital matches are <Link href="/colors/benjamin-moore/glacier-white-oc-37" className="text-brand-blue hover:underline">Benjamin Moore Glacier White</Link> (OC-37) and <Link href="/colors/behr/arcade-white-gr-w08" className="text-brand-blue hover:underline">Behr Arcade White</Link> (GR-W08), both rated {closenessLabel(Math.max(CROSS_BRAND_MOST_SEARCHED[0].otherBigBrand.deltaE, CROSS_BRAND_MOST_SEARCHED[0].behr.deltaE)).toLowerCase()}. For a brighter white, <Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link> has the highest LRV on the list, at 90.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Why only two brands make the list</h2>
