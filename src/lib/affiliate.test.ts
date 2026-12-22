@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getEcosAwinUrl, getSampleLinks } from "./affiliate";
+import { getEcosAwinUrl, getSampleLinks, getWallshoppeAwinUrl, getAmazonProductUrl } from "./affiliate";
 import { HEAD_COLOR_PUSH } from "./head-colors";
 
 const info = (
@@ -24,6 +24,13 @@ test("ECOS Awin link carries the program, publisher, encoded destination and sur
   );
 });
 
+test("Wallshoppe Awin link uses advertiser 126215 and our publisher id", () => {
+  assert.equal(
+    getWallshoppeAwinUrl("https://www.wallshoppe.com/products/odette-wallpaper-by-wallshoppe-aged-olive", "bedroom-guide"),
+    "https://www.awin1.com/cread.php?awinmid=126215&awinaffid=3135251&ued=https%3A%2F%2Fwww.wallshoppe.com%2Fproducts%2Fodette-wallpaper-by-wallshoppe-aged-olive&clickref=bedroom-guide",
+  );
+});
+
 test("color pages no longer carry an ECOS link", () => {
   const colors = [
     info("behr", "swiss-coffee-12", "Swiss Coffee", "Behr", "12"),
@@ -35,4 +42,10 @@ test("color pages no longer carry an ECOS link", () => {
     assert.equal(links.some((l) => /awin1\.com|ecospaints/.test(l.url)), false, c.colorSlug);
     assert.match(links[links.length - 1].url, /amazon\.com/);
   }
+});
+
+test("Amazon product link is a tagged /dp/ URL and rejects malformed ASINs", () => {
+  assert.equal(getAmazonProductUrl("B0ABC12345"), "https://www.amazon.com/dp/B0ABC12345?tag=paintcolorhq-20");
+  assert.throws(() => getAmazonProductUrl("b0abc12345"));
+  assert.throws(() => getAmazonProductUrl("B0ABC"));
 });
