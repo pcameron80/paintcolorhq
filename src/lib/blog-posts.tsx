@@ -659,7 +659,7 @@ function BathroomQuickPicks() {
   return (
     <>
     {/* Below md (768px): one card per pick. The five-column table breaks words at 700px. */}
-    <ul className="mt-6 space-y-3 md:hidden">
+    <ul className="not-prose mt-6 list-none space-y-3 p-0 md:hidden">
       {BATHROOM_PICKS.map((p) => (
         <li key={p.slug} className="rounded-lg border border-gray-200 p-3 text-sm text-gray-800">
           <a href={`#${p.slug}`} className="font-semibold text-brand-blue hover:underline">{p.situation}</a>
