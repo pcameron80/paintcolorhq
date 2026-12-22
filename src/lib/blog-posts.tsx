@@ -479,6 +479,246 @@ function CrossBrandMostSearchedTable({ colors }: { colors: CrossBrandMostSearche
 /*  Posts                                                               */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/*  Bathroom guide picks (best-bathroom-paint-colors, 2026-12-22)      */
+/* ------------------------------------------------------------------ */
+
+// Every hex, LRV, a*/b* and Delta E here is from the colors and
+// cross_brand_matches tables (read 2026-12-22). Undertone wording follows the
+// corrected classification (scripts/lib/undertone.ts + undertone-display.ts),
+// stated only where the maker's own description agrees; otherwise the copy
+// describes behavior in light. Re-run audit-colors after any data change.
+interface BathroomSwatch { name: string; brand: string; href: string; hex: string; lrv: number }
+interface BathroomMatch { brand: string; name: string; href: string; hex: string; deltaE: number }
+interface BathroomPick {
+  slug: string;
+  situation: string;
+  heading: string;
+  name: string;
+  brand: string;
+  number: string;
+  href: string;
+  hex: string;
+  lrv: number;
+  a: number;
+  b: number;
+  undertoneShort: string;
+  body: ReactNode[];
+  matches: BathroomMatch[];
+  trim: BathroomSwatch;
+  accent: BathroomSwatch;
+  accentUse: string;
+}
+
+const BATHROOM_PICKS: BathroomPick[] = [
+  {
+    slug: "windowless",
+    situation: "Small or windowless",
+    heading: "Small or windowless bathroom: Behr Silver Drop",
+    name: "Silver Drop", brand: "Behr", number: "790C-2", href: "/colors/behr/silver-drop-790c-2", hex: "#dddacf",
+    lrv: 70, a: -0.9, b: 5.8,
+    undertoneShort: "Leans warm",
+    body: [
+      "Silver Drop is a pale greige at LRV 70, the lightest pick in this guide, so it returns the most of whatever light a small room has. With no window, that light is all from fixtures. Its b* of 5.8 gives it a mild yellow lean, which our measurements read as warm: under warm bulbs it reads closer to a soft cream, and under cool white LEDs it reads as a light gray-beige.",
+      "Sherwin-Williams says that with little natural light you should pick by your lighting: warm bulbs suit colors you would choose for a south-facing room, and white or cool bulbs suit north-facing colors. Silver Drop works with either, which is why it is our default for a room you cannot see by daylight.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Glass Pebble", href: "/colors/valspar/glass-pebble-8004-26a", hex: "#dddace", deltaE: 0.44 },
+      { brand: "Benjamin Moore", name: "Athena", href: "/colors/benjamin-moore/athena-858", hex: "#dedacf", deltaE: 0.49 },
+      { brand: "Sherwin-Williams", name: "Oat Milk", href: "/colors/sherwin-williams/oat-milk-9501", hex: "#dedacd", deltaE: 0.85 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Evergreen Fog", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/evergreen-fog-9130", hex: "#95978a", lrv: 30.4 },
+    accentUse: "vanity or door",
+  },
+  {
+    slug: "north-light",
+    situation: "North light",
+    heading: "North-facing bathroom: Sherwin-Williams Agreeable Gray",
+    name: "Agreeable Gray", brand: "Sherwin-Williams", number: "SW 7029", href: "/colors/sherwin-williams/agreeable-gray-7029", hex: "#d1cbc1",
+    lrv: 60.1, a: 0.3, b: 5.7,
+    undertoneShort: "Warm (beige)",
+    body: [
+      "North light is cool and indirect, and Sherwin-Williams advises a higher LRV and fewer cool undertones for north-facing rooms. Agreeable Gray answers both. Sherwin-Williams says it has \"a beige undertone,\" and our measurements agree: its a* of 0.3 is the only one on the red side among the light picks here, and its b* of 5.7 adds yellow. Against cool daylight that keeps it reading as a warm gray rather than a blue one.",
+      "At LRV 60.1 it is the darkest of the pale picks, so in a small north bath with one window, a lighter color such as Silver Drop is the safer choice.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Heritage Gray", href: "/colors/valspar/heritage-gray-7007-24", hex: "#d1cbc1", deltaE: 0.01 },
+      { brand: "Behr", name: "Tranquil Gray", href: "/colors/behr/tranquil-gray-dc-007", hex: "#d0cbc0", deltaE: 0.8 },
+      { brand: "Benjamin Moore", name: "Wish", href: "/colors/benjamin-moore/wish-af-680", hex: "#d0cbc3", deltaE: 0.91 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Iron Ore", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/iron-ore-7069", hex: "#434341", lrv: 5.6 },
+    accentUse: "vanity or door",
+  },
+  {
+    slug: "south-light",
+    situation: "South light",
+    heading: "South-facing bathroom: Benjamin Moore Palladian Blue",
+    name: "Palladian Blue", brand: "Benjamin Moore", number: "HC-144", href: "/colors/benjamin-moore/palladian-blue-hc-144", hex: "#c2d2ca",
+    lrv: 60.4, a: -6.9, b: 2.1,
+    undertoneShort: "Cool (green-blue)",
+    body: [
+      "Sherwin-Williams says south-facing rooms \"tend to experience consistent warm light throughout the day,\" so a south bathroom can take a cool color without it going cold. Benjamin Moore calls Palladian Blue a soft, airy blue-green, and our measurements read it as cool with a green lean: its a* of -6.9 is the greenest of all seven picks.",
+      "Warm afternoon sun softens that green toward a pale aqua-gray. The same color in a north-facing or windowless room can read noticeably cooler, which is why we keep it for rooms with good daylight.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Blue Tequila", href: "/colors/behr/blue-tequila-pph-52", hex: "#c0cfc7", deltaE: 0.77 },
+      { brand: "Valspar", name: "Frosty Grass", href: "/colors/valspar/frosty-grass-5003-3b", hex: "#c3d1c7", deltaE: 1.11 },
+      { brand: "Sherwin-Williams", name: "Waterscape", href: "/colors/sherwin-williams/waterscape-6470", hex: "#bfd2c9", deltaE: 1.2 },
+    ],
+    trim: { name: "Chantilly Lace", brand: "Benjamin Moore", href: "/colors/benjamin-moore/chantilly-lace-2121-70", hex: "#F4F6F1", lrv: 90 },
+    accent: { name: "Hale Navy", brand: "Benjamin Moore", href: "/colors/benjamin-moore/hale-navy-hc-154", hex: "#444c57", lrv: 8.4 },
+    accentUse: "vanity",
+  },
+  {
+    slug: "white-vanity",
+    situation: "White vanity, chrome",
+    heading: "White vanity and chrome: Sherwin-Williams Sea Salt",
+    name: "Sea Salt", brand: "Sherwin-Williams", number: "SW 6204", href: "/colors/sherwin-williams/sea-salt-6204", hex: "#cdd2ca",
+    lrv: 63.3, a: -3.2, b: 3.4,
+    undertoneShort: "Cool (green)",
+    body: [
+      "A white vanity, white tub and chrome fixtures make a bright, cool room, and a color with a little green keeps it from looking clinical. Sherwin-Williams describes Sea Salt as a cool, muted green with blue undertones, and our measurements agree (a* of -3.2). At LRV 63.3 it is light enough for a small room.",
+      <>Pair it with a soft white trim rather than a stark one. Next to a very bright white, a green-gray this pale can look dull. Our <Link href="/blog/sea-salt-sw-6204" className="text-brand-blue hover:underline">Sea Salt guide</Link> covers how it shifts between green, gray and blue by room.</>,
+    ],
+    matches: [
+      { brand: "PPG", name: "Bay Of Fundy", href: "/colors/ppg/bay-of-fundy-10-07", hex: "#cdd2c9", deltaE: 0.46 },
+      { brand: "Valspar", name: "Three Wishes", href: "/colors/valspar/three-wishes-8004-32b", hex: "#cbd0c9", deltaE: 0.65 },
+      { brand: "Benjamin Moore", name: "Gray Cashmere", href: "/colors/benjamin-moore/gray-cashmere-2138-60", hex: "#d0d6ce", deltaE: 1.0 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Naval", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/naval-6244", hex: "#2f3d4c", lrv: 4.5 },
+    accentUse: "door or a painted mirror frame",
+  },
+  {
+    slug: "wood-vanity",
+    situation: "Wood vanity, brass",
+    heading: "Wood vanity and brass: Benjamin Moore Saybrook Sage",
+    name: "Saybrook Sage", brand: "Benjamin Moore", number: "HC-114", href: "/colors/benjamin-moore/saybrook-sage-hc-114", hex: "#b2b8a3",
+    lrv: 45.5, a: -5.9, b: 10,
+    undertoneShort: "Green with yellow",
+    body: [
+      "Saybrook Sage is a mid-tone at LRV 45.5, so it reads as a real color on the wall rather than a tint. It measures both green (a* of -5.9) and yellow (b* of 10.0, the most yellow of the seven), and which side shows depends on the light. Next to warm wood and brass under warm bulbs, the yellow comes forward and it reads as an olive-leaning sage. In cool daylight the green comes forward and it reads grayer.",
+      "That depth is why we keep it for a bathroom with a window or good lighting. In a small windowless room, use a paler sage or move to Silver Drop.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Mellow Mood", href: "/colors/ppg/mellow-mood-1030-3", hex: "#b1b7a1", deltaE: 0.47 },
+      { brand: "Behr", name: "Environmental", href: "/colors/behr/environmental-ppu11-09", hex: "#b0b5a1", deltaE: 0.94 },
+      { brand: "Sherwin-Williams", name: "Cascade Green", href: "/colors/sherwin-williams/cascade-green-66", hex: "#acb19f", deltaE: 2.18 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Essex Green", brand: "Benjamin Moore", href: "/colors/benjamin-moore/essex-green-hc-188", hex: "#28372f", lrv: 5.6 },
+    accentUse: "door or a built-in cabinet",
+  },
+  {
+    slug: "powder-room",
+    situation: "Powder room",
+    heading: "Powder room: Sherwin-Williams Naval",
+    name: "Naval", brand: "Sherwin-Williams", number: "SW 6244", href: "/colors/sherwin-williams/naval-6244", hex: "#2f3d4c",
+    lrv: 4.5, a: -1.4, b: -11,
+    undertoneShort: "Deep blue",
+    body: [
+      "A powder room is small and used for a few minutes at a time, so it can carry a color you would not live with in a full bath. Naval is a navy at LRV 4.5, which means it reflects under 5 percent of the light that reaches it. Its b* of -11.0 makes it the bluest pick here. Under warm bulbs it reads close to blue-black; under cool white LEDs the blue shows more clearly.",
+      "Plan the light with the color: a fixture on each side of the mirror or one above it, and a white ceiling so the room does not close in.",
+    ],
+    matches: [
+      { brand: "Benjamin Moore", name: "North Sea", href: "/colors/benjamin-moore/north-sea-cc-932", hex: "#2c3c4d", deltaE: 1.01 },
+      { brand: "Valspar", name: "Gotham Gray", href: "/colors/valspar/gotham-gray-4009-3", hex: "#343e49", deltaE: 2.08 },
+      { brand: "Behr", name: "Midnight Dream", href: "/colors/behr/midnight-dream-570f-7", hex: "#394857", deltaE: 3.61 },
+    ],
+    trim: { name: "Extra White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/extra-white-7006", hex: "#eeefea", lrv: 85.9 },
+    accent: { name: "Pure White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/pure-white-7005", hex: "#edece6", lrv: 83.7 },
+    accentUse: "ceiling",
+  },
+  {
+    slug: "primary-bath",
+    situation: "Primary bath, windowed",
+    heading: "Large primary bath with a window: Benjamin Moore Edgecomb Gray",
+    name: "Edgecomb Gray", brand: "Benjamin Moore", number: "HC-173", href: "/colors/benjamin-moore/edgecomb-gray-hc-173", hex: "#dad4c5",
+    lrv: 63.1, a: -0.5, b: 8.2,
+    undertoneShort: "Warm (greige)",
+    body: [
+      "A larger bathroom with a window can carry more color across more wall. Benjamin Moore calls Edgecomb Gray a go-to neutral that gives a warm, welcoming feeling, and our measurements agree: its b* of 8.2 puts more yellow in it than any other light pick here. At LRV 63.1 it stays bright, and the warmth balances large areas of white tile.",
+      "In strong south or west sun the yellow builds, so if your primary bath gets afternoon light, compare it on the wall against Agreeable Gray before you buy.",
+    ],
+    matches: [
+      { brand: "PPG", name: "White Sage", href: "/colors/ppg/white-sage-60yy-65-082", hex: "#dad5c6", deltaE: 0.53 },
+      { brand: "Behr", name: "Arid Landscape", href: "/colors/behr/arid-landscape-n310-2", hex: "#dcd6c6", deltaE: 0.61 },
+      { brand: "Valspar", name: "Warm Putty", href: "/colors/valspar/warm-putty-6006-1a", hex: "#dad4c8", deltaE: 1.3 },
+    ],
+    trim: { name: "Chantilly Lace", brand: "Benjamin Moore", href: "/colors/benjamin-moore/chantilly-lace-2121-70", hex: "#F4F6F1", lrv: 90 },
+    accent: { name: "Aegean Teal", brand: "Benjamin Moore", href: "/colors/benjamin-moore/aegean-teal-2136-40", hex: "#708a8c", lrv: 25.1 },
+    accentUse: "vanity or linen cabinet",
+  },
+];
+
+const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
+function BathroomQuickPicks() {
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full text-sm border-collapse">
+        <thead>
+          <tr className="text-left text-gray-500 border-b border-gray-200">
+            <th className="py-2 pr-4 font-semibold">Situation</th>
+            <th className="py-2 pr-4 font-semibold">Pick</th>
+            <th className="py-2 pr-4 font-semibold">LRV (est.)</th>
+            <th className="py-2 pr-4 font-semibold">Reads as</th>
+            <th className="py-2 font-semibold">Closest match elsewhere</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-800">
+          {BATHROOM_PICKS.map((p) => (
+            <tr key={p.slug} className="border-b border-gray-100 align-top">
+              <td className="py-2 pr-4"><a href={`#${p.slug}`} className="text-brand-blue hover:underline">{p.situation}</a></td>
+              <td className="py-2 pr-4"><Swatch hex={p.hex} name={p.name} brand={p.brand} href={p.href} /></td>
+              <td className="py-2 pr-4">{fmtLrv(p.lrv)}</td>
+              <td className="py-2 pr-4">{p.undertoneShort}</td>
+              <td className="py-2">{p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function BathroomPickSection({ pick }: { pick: BathroomPick }) {
+  return (
+    <section id={pick.slug} className="scroll-mt-24">
+      <h2 className="mt-10 text-2xl font-bold text-gray-900">{pick.heading}</h2>
+      <p className="mt-4 text-gray-700 leading-relaxed">
+        <Swatch hex={pick.hex} name={pick.name} brand={`${pick.brand} ${pick.number}`} href={pick.href} />{" "}
+        LRV {fmtLrv(pick.lrv)} (estimate), a* {pick.a.toFixed(1)}, b* {pick.b.toFixed(1)}.
+      </p>
+      {pick.body.map((para, i) => (
+        <p key={i} className="mt-4 text-gray-700 leading-relaxed">{para}</p>
+      ))}
+      <h3 className="mt-6 text-lg font-semibold text-gray-900">Closest matches at other brands</h3>
+      <ul className="mt-2 space-y-1 text-gray-700">
+        {pick.matches.map((m) => (
+          <li key={m.href}>
+            <Swatch hex={m.hex} name={m.name} brand={m.brand} href={m.href} />: {closenessLabel(m.deltaE).toLowerCase()}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-gray-500">Digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
+      <h3 className="mt-6 text-lg font-semibold text-gray-900">Wall, trim and accent</h3>
+      <ul className="mt-2 space-y-1 text-gray-700">
+        <li>Walls: <Swatch hex={pick.hex} name={pick.name} brand={pick.brand} href={pick.href} /> (LRV {fmtLrv(pick.lrv)})</li>
+        <li>Trim: <Swatch hex={pick.trim.hex} name={pick.trim.name} brand={pick.trim.brand} href={pick.trim.href} /> (LRV {fmtLrv(pick.trim.lrv)}, {(pick.trim.lrv - pick.lrv).toFixed(1)} points lighter than the walls)</li>
+        <li>Accent, {pick.accentUse}: <Swatch hex={pick.accent.hex} name={pick.accent.name} brand={pick.accent.brand} href={pick.accent.href} /> (LRV {fmtLrv(pick.accent.lrv)})</li>
+      </ul>
+      <p className="mt-2 text-sm text-gray-500">
+        Our pairing, not the manufacturer&apos;s. Try the set on a bathroom wall in the{" "}
+        <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
+      </p>
+    </section>
+  );
+}
+
+
 const blogPosts: BlogPost[] = [
   /* ──────────────── Most popular paint colors, all brands (2026-12-22) ──────────────── */
   {
@@ -11845,160 +12085,89 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Post 11 ──────────────── */
+  /* ──────────────── Post 11: Bathroom paint colors (refreshed 2026-12-22) ──────────────── */
   {
     slug: "best-bathroom-paint-colors",
-    title: "12 Best Bathroom Paint Colors That Handle Humidity (2027)",
+    title: "Bathroom Paint Colors: 7 Picks by Light, Vanity and Size",
     date: "2026-03-05",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-22",
     author: "Philip Cameron",
     excerpt:
-      "The best bathroom paint colors: spa blues, warm earth tones, and dramatic jewel shades, with finish advice for humid rooms.",
+      "Seven bathroom paint colors picked by situation: no window, north or south light, white or wood vanity, powder room. With LRV, undertone and matches.",
     coverColor: "#7BAFB4",
     coverImage: "/blog/best-bathroom-paint-colors.webp",
-    tags: ["Bathroom", "Design", "Tips", "2026"],
+    tags: ["Bathroom", "Guide", "Tips"],
+    faq: [
+      {
+        question: "What is the best paint color for a bathroom?",
+        answer:
+          "For most bathrooms, a light color at an LRV of about 60 or higher, chosen for the light the room gets. Our picks: Behr Silver Drop (LRV 70) for a small or windowless room, Sherwin-Williams Agreeable Gray (60.1) for north light, Benjamin Moore Palladian Blue (60.4) for south light, and Sherwin-Williams Sea Salt (63.3) with a white vanity. LRVs are estimates from published color data.",
+      },
+      {
+        question: "What color should I paint a bathroom with no window?",
+        answer:
+          "A pale color with an LRV of 60 or higher, picked under the bulbs you will use. Behr Silver Drop (LRV 70) is our pick. Sherwin-Williams says that with little natural light you should choose by your lighting: warm bulbs suit colors you would pick for a south-facing room, and white or cool bulbs suit north-facing colors. Our small bathroom guide covers windowless rooms in more depth.",
+      },
+      {
+        question: "Can I paint a small bathroom or powder room a dark color?",
+        answer:
+          "Yes, if you light it well. Sherwin-Williams Naval has an LRV of 4.5, so it reflects under 5 percent of the light that reaches it. That suits a powder room used for a few minutes at a time, with a vanity light on each side of the mirror and a white ceiling, more than a full bath where you shave or put on makeup.",
+      },
+      {
+        question: "What paint finish should I use in a bathroom?",
+        answer:
+          "The moisture formula matters more than the sheen. Benjamin Moore's Aura Bath & Spa is sold in a matte finish and, per its data sheet, is formulated for high humidity with additives that inhibit mold and mildew on the paint film. Sherwin-Williams says Duration Home repels stains, blocks moisture and resists mildew. These are the manufacturers' claims; we do not test paint products.",
+      },
+      {
+        question: "Can I use a match from another brand instead?",
+        answer:
+          "Yes, as a starting point. Every pick in this guide lists its closest color at three other brands from our CIEDE2000 match data, most of them nearly identical. They are digital matches, so paint a physical sample of the substitute next to your tile and vanity before you buy.",
+      },
+    ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          Choosing the best bathroom paint colors means balancing two things: a shade you love and a formulation that survives daily steam, splashes, and humidity swings. Get it wrong and you end up with peeling, mildew, or a color that looked great on the swatch but washes out under vanity lighting.
+          The best bathroom paint color for most homes is a light one, at an LRV of about 60 or higher, chosen for the light the room actually gets. For a small or windowless bathroom we pick <Link href="/colors/behr/silver-drop-790c-2" className="text-brand-blue hover:underline">Behr Silver Drop</Link> (LRV 70). For north light, <Link href="/colors/sherwin-williams/agreeable-gray-7029" className="text-brand-blue hover:underline">Sherwin-Williams Agreeable Gray</Link> (60.1). For south light, <Link href="/colors/benjamin-moore/palladian-blue-hc-144" className="text-brand-blue hover:underline">Benjamin Moore Palladian Blue</Link> (60.4). With a white vanity and chrome, <Link href="/colors/sherwin-williams/sea-salt-6204" className="text-brand-blue hover:underline">Sherwin-Williams Sea Salt</Link> (63.3). With a wood vanity, <Link href="/colors/benjamin-moore/saybrook-sage-hc-114" className="text-brand-blue hover:underline">Benjamin Moore Saybrook Sage</Link> (45.5). For a powder room, <Link href="/colors/sherwin-williams/naval-6244" className="text-brand-blue hover:underline">Sherwin-Williams Naval</Link> (4.5). For a large primary bath with a window, <Link href="/colors/benjamin-moore/edgecomb-gray-hc-173" className="text-brand-blue hover:underline">Benjamin Moore Edgecomb Gray</Link> (63.1).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Below you&apos;ll find 12 designer-approved bathroom paint colors, organized by mood, plus the finish, formulation, and lighting advice that keeps them looking fresh for years. Every color links to its full profile so you can preview it in our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> before buying a sample.
+          Each pick below comes with its closest color at three other brands and a wall, trim and accent set. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Why Bathroom Paint Is Different</h2>
+        <BathroomQuickPicks />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these bathroom paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Before choosing a color, understand what makes bathroom paint unique. Bathrooms generate more humidity per square foot than any other room. That moisture saturates drywall, breeds mildew, and causes cheaper paints to blister within months.
+          Light decides most of it. Sherwin-Williams says north-facing rooms call for a higher LRV and fewer cool undertones, and that south-facing rooms &quot;tend to experience consistent warm light throughout the day.&quot; A bathroom adds two things most rooms do not have: often no window at all, and large white or wood surfaces (tub, tile, vanity) that the wall color sits next to. So we sorted by those situations rather than by mood.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Finish matters as much as color.</strong> Use a <strong>satin or semi-gloss finish</strong>: both repel moisture and wipe clean easily. Flat and eggshell finishes absorb water and trap mildew spores. Semi-gloss is the best choice for shower surrounds and ceilings directly above tubs.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Choose a mildew-resistant formula.</strong> Benjamin Moore says Aura Bath &amp; Spa is made for bathrooms. For any other line, the data sheet says whether the paint is mildew-resistant, and that resistance covers the paint film, not the wall behind it.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Primer is non-negotiable.</strong> If your walls have any existing mildew stains, apply a mold-killing primer before topcoating. Painting over mildew traps spores under the surface and they will push through within weeks. Read our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> for a deep dive on finishes.
+          For each color we give two CIELAB measurements computed from its published hex value: a* (negative is greener, positive is redder) and b* (positive is yellower, negative is bluer). Where the maker describes the undertone and our measurements agree, we state it. Where the maker says nothing we could cite, we describe what the color does in specific light instead. The trim and accent colors are our pairings, not the manufacturer&apos;s.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Spa-Inspired Blues</h2>
+        {BATHROOM_PICKS.map((pick) => (
+          <BathroomPickSection key={pick.slug} pick={pick} />
+        ))}
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Paint for a humid bathroom</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Blue is the most natural bathroom color: it evokes water, sky, and calm. The key is choosing muted, slightly grayed-out blues that feel sophisticated rather than childish. These work in any bathroom size and pair well with white tile, marble, and chrome fixtures.
+          Choose the formula first and the sheen second, because they are separate decisions. Benjamin Moore&apos;s data sheet describes Aura Bath &amp; Spa as &quot;specially formulated for optimal performance in high humidity environments,&quot; with additives &quot;that inhibit the growth of mold and mildew on the surface of the paint film,&quot; and it is sold in a matte finish. Sherwin-Williams says its Duration Home interior acrylic latex &quot;repels stains, blocks moisture and resists mildew.&quot; These are the manufacturers&apos; claims; we do not test paint products.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#708A8C" name="Aegean Teal" brand="Benjamin Moore" href="/colors/benjamin-moore/aegean-teal-2136-40" />: a blue-green-gray that feels coastal and serene without being literal. One of the most versatile bathroom blues ever created. Pair with white subway tile and brushed nickel hardware.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#C8D0C9" name="Quiet Moments" brand="Benjamin Moore" href="/colors/benjamin-moore/quiet-moments-1563" />: a softer, silvery blue-green that reads as barely-there color. Perfect for smaller bathrooms where you want color without visual weight.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#9EC6C6" name="Raindrop" brand="Sherwin-Williams" href="/colors/sherwin-williams/raindrop-6485" />: a cool, airy blue that pairs beautifully with white marble and chrome fixtures. Browse more in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue color family</Link>.
+          The same Benjamin Moore data sheet says surfaces must be free of mildew before painting, and that &quot;surfactant leaching is a common problem in areas where moisture concentrates on walls like bathrooms &amp; showers,&quot; so remove those stains first. Our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> covers which finish suits which surface.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Whites &amp; Creams</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          White bathrooms never go out of style, but the <em>right</em> white matters enormously. A bright white against white tile and white fixtures feels sterile. A warm white adds softness and prevents the clinical look that plagues many bathrooms.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" />: the most forgiving white for bathrooms. Its slight warm lean prevents the &ldquo;hospital&rdquo; look while still feeling clean and bright. Works with every fixture finish.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />: slightly warmer than a true white, it works beautifully with both chrome and brass fixtures. See our <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">white paint guide</Link> for more options.
-        </p>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a bathroom color before you paint</h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
+          <li>Pick your situation above. That sets the LRV range and the undertone to look for.</li>
+          <li>Preview two or three candidates on a bathroom wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.</li>
+          <li>Paint a sample board and hold it next to the vanity and tile with the bulbs you plan to use switched on.</li>
+          <li>Look at it in the morning and at night. A windowless room looks the same at both times; a windowed one does not.</li>
+          <li>If you are buying a match at another brand, sample the match itself, not the original.</li>
+          <li>Estimate quantities with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>.</li>
+        </ol>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Sage &amp; Muted Greens</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More bathroom guides</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Soft sage greens give a bathroom an organic, nature-inspired feel. They pair exceptionally well with wood vanities, stone countertops, and brass hardware, bringing the outside in without overwhelming a small space.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#B2B8A3" name="Saybrook Sage" brand="Benjamin Moore" href="/colors/benjamin-moore/saybrook-sage-hc-114" />: a dusty, warm sage that reads as neutral in bathroom lighting. Sophisticated without trying too hard, and it complements both warm and cool-toned tile.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#BBBCA7" name="Softened Green" brand="Sherwin-Williams" href="/colors/sherwin-williams/softened-green-6177" />: barely-there green that adds a whisper of color. Perfect if you want to move beyond white without committing to bold color. Explore the <Link href="/colors/family/green" className="text-brand-blue hover:underline">green family</Link> for more.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Earth Tones &amp; Terracotta</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Warm, earthy shades are the alternative to cool gray. Terracotta, clay, and warm browns make a bathroom feel grounded and cozy, especially under warm bulbs.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#8A7576" name="Cinnamon Slate" brand="Benjamin Moore" href="/colors/benjamin-moore/cinnamon-slate-2113-40" />: Benjamin Moore&apos;s 2025 Color of the Year is a muted warm brown that creates incredible depth in a bathroom. Pair with cream tile and matte black fixtures for a modern earthy look.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#BAA185" name="Latte" brand="Sherwin-Williams" href="/colors/sherwin-williams/latte-6108" />: a warm, creamy beige-brown that adds warmth without going dark. Ideal for bathrooms that lack natural light, where cooler tones can feel flat and lifeless.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft Grays</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Gray remains one of the most popular bathroom colors because it offers more visual interest than white while staying neutral enough to work with any fixture or tile. The trick is choosing a gray with the right undertone for your lighting: cool grays with blue undertones suit modern bathrooms, while warm grays with greige undertones soften traditional spaces.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#CCC9C0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" />: a true neutral gray with barely-there warm undertones. Its warm undertone keeps it from reading purple or blue under artificial light, which makes it a safe bathroom gray. Explore more in the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray color family</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Moody &amp; Dramatic (Powder Rooms)</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Powder rooms and half baths are the perfect canvas for dark, dramatic colors. Since these rooms are small and often windowless, lean into the moodiness rather than fighting it. Jewel tones (deep emerald, sapphire, and plum) make a small powder room feel like a jewel box.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2F3D4C" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" />: a rich, saturated navy that transforms a powder room into something guests remember. Pair with a gold-framed mirror and brass sconces for maximum impact.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#28372F" name="Essex Green" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" />: a deep forest green for a bathroom that feels lush and enveloping. See how it compares to similar shades with our <Link href="/compare" className="text-brand-blue hover:underline">color compare tool</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Colors for Small Bathrooms</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Small bathrooms need colors that open up the space rather than shrink it. Light, cool-toned colors reflect more light and create the illusion of depth. Avoid dark colors on all four walls in small, low-ceilinged bathrooms: save those for an accent wall or a powder room with high ceilings.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          The best picks for tight spaces: <Swatch hex="#C8D0C9" name="Quiet Moments" brand="Benjamin Moore" href="/colors/benjamin-moore/quiet-moments-1563" />, <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />, and <Swatch hex="#CCC9C0" name="Repose Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/repose-gray-7015" />. All three keep the room feeling airy without being stark. Use our <Link href="/search" className="text-brand-blue hover:underline">color search</Link> to find similar light-toned options across all brands.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Windowless Bathroom Color Strategy</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Bathrooms without natural light rely entirely on artificial lighting, which changes how every color looks. Cool LED vanity lights push warm colors toward muddy territory, while warm incandescent bulbs make cool blues look grayish-green.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          For windowless bathrooms, stick with colors that have balanced undertones, not too warm, not too cool. Aegean Teal, Repose Gray, and White Dove all perform well under mixed artificial lighting. Read our <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">undertones guide</Link> to understand why this matters.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to Choose the Right Bathroom Paint</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Match your finish to moisture level.</strong> Use semi-gloss on ceilings above tubs and in shower surrounds. Satin works for general bathroom walls. Never use flat or matte in any bathroom: it absorbs moisture and traps mildew.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Run the exhaust fan for 20+ minutes.</strong> Proper ventilation is the single best thing you can do to preserve your paint job. Run the fan during and for at least 20 minutes after every shower or bath.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Sample in your actual bathroom lighting.</strong> Paint at least a 12x12 inch swatch on the wall and observe it in morning, afternoon, and evening lighting before committing. Colors shift dramatically between natural and artificial light. Read our <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">paint sampling guide</Link> for the full process.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Consider your fixture finishes.</strong> Chrome and polished nickel lean cool: pair them with blues, cool grays, and crisp whites. Brass, gold, and matte black lean warm: pair them with greens, warm whites, and earth tones. Use our <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> to build a complete bathroom color scheme.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Use our <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to estimate exactly how much paint you need: bathrooms are small rooms where buying the right quantity saves money and avoids batch-matching headaches.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Frequently Asked Questions</h2>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What is the best paint finish for bathrooms?</h3>
-        <p className="mt-3 text-gray-700 leading-relaxed">
-          Satin or semi-gloss. Both resist moisture, clean easily, and inhibit mildew growth. Semi-gloss is best for high-moisture zones like ceilings above showers. Avoid flat and eggshell finishes in any bathroom.
-        </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">Can you use dark colors in a small bathroom?</h3>
-        <p className="mt-3 text-gray-700 leading-relaxed">
-          Yes, with caveats. Dark colors work best in powder rooms and half baths where you want drama over spaciousness. In a small full bath, limit dark color to one accent wall and keep the remaining walls light. Good lighting is essential.
-        </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">How do I prevent bathroom paint from peeling?</h3>
-        <p className="mt-3 text-gray-700 leading-relaxed">
-          Three things: use mildew-resistant paint in satin or semi-gloss, run your exhaust fan for 20 minutes after every shower, and apply a quality primer before painting, especially over previously damaged or mildew-stained surfaces.
-        </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">What bathroom paint colors increase home value?</h3>
-        <p className="mt-3 text-gray-700 leading-relaxed">
-          Light, neutral tones consistently test well with homebuyers. Soft blues, warm whites, and light grays photograph well in listings and appeal to the widest audience. Avoid highly personal or trendy colors if you plan to sell within a few years.
-        </p>
-        <h3 className="mt-6 text-xl font-semibold text-gray-900">Should bathroom walls and ceiling be the same color?</h3>
-        <p className="mt-3 text-gray-700 leading-relaxed">
-          In small bathrooms, painting the ceiling the same color as the walls creates a cocoon effect that can actually make the room feel larger. In larger bathrooms with higher ceilings, a lighter ceiling color keeps the space feeling open. Either way, use semi-gloss on the ceiling for maximum moisture resistance.
+          For a small bathroom, our <Link href="/blog/small-bathroom-paint-colors" className="text-brand-blue hover:underline">small bathroom paint colors guide</Link> sorts six colors by how much daylight the room gets, with a deeper look at windowless rooms. If you shop at Sherwin-Williams, see the <Link href="/blog/best-sherwin-williams-bathroom-colors" className="text-brand-blue hover:underline">best Sherwin-Williams bathroom colors</Link>. To build your own wall, trim and accent set, use the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>, and to check two candidates side by side, the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>.
         </p>
       </>
     ),
