@@ -519,7 +519,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 70, a: -0.9, b: 5.8,
     undertoneShort: "Leans warm",
     body: [
-      "Silver Drop is a pale greige at LRV 70, the lightest pick in this guide, so it returns the most of whatever light a small room has. With no window, that light is all from fixtures. Its b* of 5.8 gives it a mild yellow lean, which our measurements read as warm. Warm bulbs add to that lean and cool white LEDs reduce it, so check a sample under the bulbs you will actually use.",
+      "Silver Drop is a pale greige at LRV 70, the lightest pick in this guide, so it returns the most of whatever light a small room has. With no window, that light is all from fixtures. Its b* of 5.8 gives it a mild yellow lean, which our measurements read as warm. Bulb color may make that lean more or less noticeable, so check a sample under the bulbs you will actually use.",
       "Sherwin-Williams says that with little natural light you should pick by your lighting: warm bulbs suit colors you would choose for a south-facing room, and white or cool bulbs suit north-facing colors. Silver Drop works with either, which is why it is our default for a room you cannot see by daylight.",
     ],
     matches: [
@@ -560,7 +560,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     undertoneShort: "Cool (green-blue)",
     body: [
       "Sherwin-Williams says south-facing rooms \"tend to experience consistent warm light throughout the day,\" so a south bathroom can take a cool color without it going cold. Benjamin Moore calls Palladian Blue a soft, airy blue-green, and our measurements read it as cool with a green lean: its a* of -6.9 is the greenest of all seven picks.",
-      "Warm sun adds yellow to any wall, which offsets some of that green. In a north-facing or windowless room nothing offsets it, which is why we keep it for rooms with good daylight. Look at a sample at midday and in the evening.",
+      "We keep it for rooms with good daylight, where the green is less likely to read cold. Check a sample at midday and again in the evening to see how much green you notice under daylight and your bathroom fixtures.",
     ],
     matches: [
       { brand: "Behr", name: "Blue Tequila", href: "/colors/behr/blue-tequila-pph-52", hex: "#c0cfc7", deltaE: 0.77 },
@@ -599,7 +599,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     lrv: 45.5, a: -5.9, b: 10,
     undertoneShort: "Green with yellow",
     body: [
-      "Saybrook Sage is a mid-tone at LRV 45.5, so it reads as a real color on the wall rather than a tint. It measures both green (a* of -5.9) and yellow (b* of 10.0, the most yellow of the seven), so expect the balance to change with the light: warm bulbs and warm wood add to the yellow side, cool daylight does not. Hold a sample next to your vanity under both before you commit.",
+      "Saybrook Sage is a mid-tone at LRV 45.5, so it reads as a real color on the wall rather than a tint. It measures both green (a* of -5.9) and yellow (b* of 10.0, the most yellow of the seven), so the balance you notice may change with the light and with the wood beside it. Hold a sample next to your vanity in daylight and under your fixtures before you commit.",
       "That depth is why we keep it for a bathroom with a window or good lighting. In a small windowless room, use a paler sage or move to Silver Drop.",
     ],
     matches: [
@@ -640,7 +640,7 @@ const BATHROOM_PICKS: BathroomPick[] = [
     undertoneShort: "Warm (greige)",
     body: [
       "A larger bathroom with a window can carry more color across more wall. Benjamin Moore calls Edgecomb Gray a go-to neutral that gives a warm, welcoming feeling, and our measurements agree: its b* of 8.2 puts more yellow in it than any other light pick here. At LRV 63.1 it stays bright, and the warmth balances large areas of white tile.",
-      "Strong south or west sun adds more yellow, so if your primary bath gets afternoon light, compare it on the wall against Agreeable Gray before you buy.",
+      "Strong afternoon sun may make that yellow more noticeable, so if your primary bath gets south or west light, compare it on the wall against Agreeable Gray before you buy.",
     ],
     matches: [
       { brand: "PPG", name: "White Sage", href: "/colors/ppg/white-sage-60yy-65-082", hex: "#dad5c6", deltaE: 0.53 },
