@@ -707,14 +707,14 @@ function BedroomShopTheLook() {
       <h3 className="text-lg font-semibold text-gray-900">A Willowleaf bedroom with a leaf-chain wallpaper</h3>
       <figure className="mt-3">
         <img
-          src="/blog/scenes/bedroom-willowleaf-odette.webp"
-          srcSet="/blog/scenes/bedroom-willowleaf-odette-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette.webp 1200w"
+          src="/blog/scenes/bedroom-willowleaf-odette-products.webp"
+          srcSet="/blog/scenes/bedroom-willowleaf-odette-products-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette-products.webp 1200w"
           sizes="(min-width: 768px) 720px, 100vw"
           width={1200}
           height={800}
           loading="lazy"
           decoding="async"
-          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind a light oak bed, a cream white duvet, an ivory chunky knit throw, a light oak nightstand with one drawer and a shelf, a brass lamp with a white linen shade and a small matte white vase with eucalyptus."
+          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind a light oak bed with a headboard, a cream white duvet, an ivory chunky knit throw, a light oak nightstand with one drawer and a shelf, a brass lamp with a white linen shade and a small matte white vase with eucalyptus."
           className="w-full h-auto rounded-md"
         />
         <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
