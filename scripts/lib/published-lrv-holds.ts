@@ -16,6 +16,13 @@
  * move this list there.
  */
 export const LRV_HOLD_CODES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  hirshfields: {
+    // 2026-12-22 dry run: published 5 (Hirshfield's rounds 91% of its LRVs to
+    // whole numbers) against ours 2.4 for a near-black, #2A2B2C. check-lrv-pairs
+    // put it at "Visible difference" against nearly identical swatch matches
+    // (Valspar Dark Kettle Black 2.3, RAL Graphite Black 2).
+    '0515': 'Silent Sea publishes 5; its nearly identical swatch matches sit at 2 to 2.3 (ours 2.4)',
+  },
   ppg: {
     // 52 is 1031-2 Misty Meadow's value. ppgpaints.com published 60 for the
     // same RGB 204/204/186 in 2020 and 2022 (Wayback); hex Y is 59.6.
