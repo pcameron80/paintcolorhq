@@ -9103,7 +9103,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the Behr equivalent of Revere Pewter?",
         answer:
-          "The closest Behr equivalent to Benjamin Moore Revere Pewter (HC-172) is Coliseum Marble (PPU8-16): nearly identical in our digital data. The closest Sherwin-Williams equivalent is Simple Stone. Benjamin Moore is sold at independent dealers, so if you'd rather buy at Home Depot, Coliseum Marble gets you a nearly identical greige.",
+          "The closest Behr equivalent to Benjamin Moore Revere Pewter (HC-172) is Coliseum Marble (PPU8-16): nearly identical in our digital data. The closest Sherwin-Williams equivalent is Simple Stone. Benjamin Moore is sold at independent dealers, so if you'd rather buy at Home Depot, Coliseum Marble gets you a nearly identical greige. These are digital matches, so confirm with a physical sample before you buy.",
       },
       {
         question: "Where do you buy Benjamin Moore paint?",
@@ -9125,8 +9125,8 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The most searched Benjamin Moore colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Pale Oak is the most searched Benjamin Moore color in the US, at about 49,500 Google searches a month. Swiss Coffee is second at 40,500 and White Dove third at 33,100. The table ranks the 13 colors with at least 8,100 searches a month, each with its LRV and its closest Sherwin-Williams and Behr color. Four of them are whites; our{" "}
-          <Link href="/blog/benjamin-moore-most-popular-whites" className="text-brand-blue hover:underline">most popular Benjamin Moore whites</Link> post ranks the whites on their own.
+          Of the Benjamin Moore colors we checked, Pale Oak is the most searched in the US, at about 49,500 Google searches a month. Swiss Coffee is second at 40,500 and White Dove third at 33,100. The table ranks the 13 colors with at least 8,100 searches a month, each with its LRV and its closest Sherwin-Williams and Behr color. For help choosing a white, see our{" "}
+          <Link href="/blog/benjamin-moore-most-popular-whites" className="text-brand-blue hover:underline">most popular Benjamin Moore whites</Link> guide.
         </p>
         <MostSearchedTable colors={BM_MOST_SEARCHED} brandSlug="benjamin-moore" brandName="Benjamin Moore" columns={BM_TABLE_COLUMNS} />
         <p className="mt-4 text-gray-700 leading-relaxed">
@@ -9143,7 +9143,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          White Dove (OC-17, LRV 83) leads the whole category: see its closest matches across 13 brands on its <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">color page</Link>. For a crisp, bright white instead of a warm one, <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the modern standard: its closest Behr match, Blanca Peak, is nearly identical. <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" /> (2143-70, LRV 90) is the warmer bright white (a former Color of the Year); Behr Polar Bear is its closest Behr match, nearly identical in our digital data. And <Swatch hex="#F3F2E7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85) is the soft creamy white for trim and millwork: nearly identical to Behr Swiss Coffee. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
+          White Dove (OC-17, LRV 83) is our pick among the whites: see its closest matches across 13 brands on its <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">color page</Link>. For a crisp, bright white instead of a warm one, <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the modern standard: its closest Behr match, Blanca Peak, is nearly identical. <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" /> (2143-70, LRV 90) is the warmer bright white (a former Color of the Year); Behr Polar Bear is its closest Behr match, nearly identical in our digital data. And <Swatch hex="#F3F2E7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85) is the soft creamy white for trim and millwork: nearly identical to Behr Swiss Coffee. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Greiges</h2>
