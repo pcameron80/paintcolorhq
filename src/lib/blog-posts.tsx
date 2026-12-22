@@ -725,7 +725,7 @@ function BedroomShopTheLook() {
         </figcaption>
       </figure>
       <p className="mt-3 text-sm text-gray-600">
-        We checked the render against the paint: on the lit wall the paint reads nearly identical to Willowleaf&apos;s published hex, and the shaded wall reads darker, as a real wall would. A screen still cannot show you paint, so judge the color from a physical sample.
+        Screens can&apos;t show paint color accurately, so check Willowleaf with a physical sample before you buy.
       </p>
       <h4 className="mt-4 font-semibold text-gray-900">In the picture</h4>
       <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
