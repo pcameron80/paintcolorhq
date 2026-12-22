@@ -1,0 +1,678 @@
+{
+ "pulled": "2026-12-21",
+ "source": "OpenSEO get_keyword_metrics (DataForSEO, Google Ads, United States, English), project d357feca-3867-43f5-9d52-a8d5775590af. search_volume is the average monthly US volume over the 12 months 2025-12 to 2026-11.",
+ "method": "Exact phrase 'benjamin moore <color name>' for 149 current Benjamin Moore color names: well-known names plus our top Benjamin Moore color pages by GSC impressions (90 days to 2026-12-20). Wildcard check: research_keywords seed 'benjamin moore *', 300 rows. wildcard_color_hits lists the exact-form color queries it surfaced that were not among the 149; none reaches the 8,100 cutoff.",
+ "top13_cutoff": 8100,
+ "exact": [
+  {
+   "keyword": "benjamin moore pale oak",
+   "search_volume": 49500
+  },
+  {
+   "keyword": "benjamin moore swiss coffee",
+   "search_volume": 40500
+  },
+  {
+   "keyword": "benjamin moore white dove",
+   "search_volume": 33100
+  },
+  {
+   "keyword": "benjamin moore chantilly lace",
+   "search_volume": 27100
+  },
+  {
+   "keyword": "benjamin moore classic gray",
+   "search_volume": 14800
+  },
+  {
+   "keyword": "benjamin moore october mist",
+   "search_volume": 14800
+  },
+  {
+   "keyword": "benjamin moore balboa mist",
+   "search_volume": 12100
+  },
+  {
+   "keyword": "benjamin moore pashmina",
+   "search_volume": 12100
+  },
+  {
+   "keyword": "benjamin moore saybrook sage",
+   "search_volume": 12100
+  },
+  {
+   "keyword": "benjamin moore edgecomb gray",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "benjamin moore gray owl",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "benjamin moore revere pewter",
+   "search_volume": 9900
+  },
+  {
+   "keyword": "benjamin moore cloud white",
+   "search_volume": 8100
+  },
+  {
+   "keyword": "benjamin moore ballet white",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore boothbay gray",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore essex green",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore hale navy",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore simply white",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore smoke",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore cinnamon slate",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "benjamin moore linen white",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "benjamin moore quiet moments",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "benjamin moore palladian blue",
+   "search_volume": 4400
+  },
+  {
+   "keyword": "benjamin moore seapearl",
+   "search_volume": 4400
+  },
+  {
+   "keyword": "benjamin moore first light",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore healing aloe",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore kendall charcoal",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore manchester tan",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore soft chamois",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore decorator's white",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore aegean teal",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore iron mountain",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore ivory white",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore muslin",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore salamander",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore woodlawn blue",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore wrought iron",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore wythe blue",
+   "search_volume": 2900
+  },
+  {
+   "keyword": "benjamin moore chelsea gray",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore dove wing",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore gentleman's gray",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore grant beige",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore shaker beige",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore stonington gray",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore calm",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore collingwood",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore feather down",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore mount saint anne",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore navajo white",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore super white",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore white heron",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore wickham gray",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore wind's breath",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore baja dunes",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore abalone",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore light pewter",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore pale smoke",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore paper white",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore silver satin",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore steam",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore van deusen blue",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore webster green",
+   "search_volume": 1600
+  },
+  {
+   "keyword": "benjamin moore cheating heart",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore coastal fog",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore hollingsworth green",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore horizon",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore november rain",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore sea haze",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore gloucester sage",
+   "search_volume": 1300
+  },
+  {
+   "keyword": "benjamin moore amherst gray",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore atrium white",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore black beauty",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore bleeker beige",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore coventry gray",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore dune white",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore guilford green",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore moonshine",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore newburyport blue",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore rockport gray",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore tarrytown green",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore tranquility",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore cromwell gray",
+   "search_volume": 1000
+  },
+  {
+   "keyword": "benjamin moore antique white",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore caliente",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore cotton balls",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore distant gray",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore mayonnaise",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore onyx",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore snowfall white",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore thunder",
+   "search_volume": 880
+  },
+  {
+   "keyword": "benjamin moore iceberg",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore metropolitan",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore oxford white",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore silver chain",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore white wisp",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore nimbus",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore alexandria beige",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore glacier white",
+   "search_volume": 720
+  },
+  {
+   "keyword": "benjamin moore annapolis gray",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore halo",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore kingsport gray",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore lenox tan",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore templeton gray",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore wish",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore alaskan skies",
+   "search_volume": 590
+  },
+  {
+   "keyword": "benjamin moore blue nova",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore lily white",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore mascarpone",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore rosemary sprig",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore smokestack gray",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore vintage wine",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore bittersweet chocolate",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore desert twilight",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore duxbury gray",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore cliffside gray",
+   "search_volume": 480
+  },
+  {
+   "keyword": "benjamin moore deep royal",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore graytint",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore hush",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore lancaster whitewash",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore midnight oil",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore spanish white",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore barely beige",
+   "search_volume": 390
+  },
+  {
+   "keyword": "benjamin moore bavarian cream",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore kittery point green",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore raspberry blush",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore stormy monday",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore winter white",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore texas sage",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore himalayan trek",
+   "search_volume": 320
+  },
+  {
+   "keyword": "benjamin moore montgomery white",
+   "search_volume": 260
+  },
+  {
+   "keyword": "benjamin moore navy masterpiece",
+   "search_volume": 260
+  },
+  {
+   "keyword": "benjamin moore litchfield gray",
+   "search_volume": 260
+  },
+  {
+   "keyword": "benjamin moore elephant gray",
+   "search_volume": 210
+  },
+  {
+   "keyword": "benjamin moore fatigue green",
+   "search_volume": 210
+  },
+  {
+   "keyword": "benjamin moore inukshuk",
+   "search_volume": 210
+  },
+  {
+   "keyword": "benjamin moore shiitake mushroom",
+   "search_volume": 210
+  },
+  {
+   "keyword": "benjamin moore starry night blue",
+   "search_volume": 170
+  },
+  {
+   "keyword": "benjamin moore hancock gray",
+   "search_volume": 170
+  },
+  {
+   "keyword": "benjamin moore cinder",
+   "search_volume": 140
+  },
+  {
+   "keyword": "benjamin moore roosevelt taupe",
+   "search_volume": 140
+  },
+  {
+   "keyword": "benjamin moore slate",
+   "search_volume": 140
+  },
+  {
+   "keyword": "benjamin moore shakespeare tan",
+   "search_volume": 110
+  },
+  {
+   "keyword": "benjamin moore antique copper",
+   "search_volume": 110
+  },
+  {
+   "keyword": "benjamin moore cedar green",
+   "search_volume": 70
+  },
+  {
+   "keyword": "benjamin moore cayman islands",
+   "search_volume": 70
+  },
+  {
+   "keyword": "benjamin moore fiji",
+   "search_volume": 70
+  },
+  {
+   "keyword": "benjamin moore jamesboro gold",
+   "search_volume": 50
+  },
+  {
+   "keyword": "benjamin moore baby fawn",
+   "search_volume": null
+  },
+  {
+   "keyword": "benjamin moore china white",
+   "search_volume": null
+  }
+ ],
+ "wildcard_color_hits": [
+  {
+   "keyword": "benjamin moore silhouette",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore natural cream",
+   "search_volume": 6600
+  },
+  {
+   "keyword": "benjamin moore beach glass",
+   "search_volume": 5400
+  },
+  {
+   "keyword": "benjamin moore alabaster",
+   "search_volume": 4400
+  },
+  {
+   "keyword": "benjamin moore dark olive",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore santorini blue",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore ocean air",
+   "search_volume": 3600
+  },
+  {
+   "keyword": "benjamin moore natural linen",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore sea salt",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore breath of fresh air",
+   "search_volume": 2400
+  },
+  {
+   "keyword": "benjamin moore paris rain",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore narragansett green",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore newburg green",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore cedar key",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore carolina gull",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore blue note",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore cloud cover",
+   "search_volume": 1900
+  },
+  {
+   "keyword": "benjamin moore dragon's breath",
+   "search_volume": 1900
+  }
+ ]
+}

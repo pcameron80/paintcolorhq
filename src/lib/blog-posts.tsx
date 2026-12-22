@@ -207,14 +207,22 @@ interface MostSearchedMatch {
   deltaE: number;
 }
 
-interface MostSearchedColor {
+interface MostSearchedBase {
   name: string;
   code: string;
   slug: string;
   hex: string;
   lrv: string;
   searches: number;
+}
+
+interface MostSearchedColor extends MostSearchedBase {
   benjaminMoore: MostSearchedMatch;
+  behr: MostSearchedMatch;
+}
+
+interface BmMostSearchedColor extends MostSearchedBase {
+  sherwinWilliams: MostSearchedMatch;
   behr: MostSearchedMatch;
 }
 
@@ -238,6 +246,30 @@ export const SW_MOST_SEARCHED: MostSearchedColor[] = [
   { name: "Pewter Green", code: "SW 6208", slug: "pewter-green-6208", hex: "#5e6259", lrv: "11.8", searches: 18100, benjaminMoore: { name: "Dark Olive", code: "2140-30", slug: "dark-olive-2140-30", hex: "#626354", deltaE: 3.06 }, behr: { name: "Painted Turtle", code: "710F-6", slug: "painted-turtle-710f-6", hex: "#63675e", deltaE: 1.86 } },
   { name: "Snowbound", code: "SW 7004", slug: "snowbound-7004", hex: "#edeae5", lrv: "82.5", searches: 18100, benjaminMoore: { name: "Lacey Pearl", code: "2108-70", slug: "lacey-pearl-2108-70", hex: "#e9e6e0", deltaE: 1.01 }, behr: { name: "Chalk", code: "750A-1", slug: "chalk-750a-1", hex: "#edeae5", deltaE: 0 } },
   { name: "Urbane Bronze", code: "SW 7048", slug: "urbane-bronze-7048", hex: "#54504a", lrv: "8.1", searches: 18100, benjaminMoore: { name: "Dragon's Breath", code: "1547", slug: "dragons-breath-1547", hex: "#56524b", deltaE: 0.88 }, behr: { name: "Black Bean", code: "790D-7", slug: "black-bean-790d-7", hex: "#57544c", deltaE: 1.91 } },
+];
+
+/**
+ * Same method as SW_MOST_SEARCHED: Google Ads US 12-month average (2025-12 to
+ * 2026-11) for "benjamin moore <color name>", via DataForSEO, pulled
+ * 2026-12-21 for 149 color names plus a wildcard check. Raw pull:
+ * scripts/seo/snapshots/bm-most-searched-2026-12-21.json. Search interest,
+ * not sales. LRV from colors.lrv; matches are each color page's rank-1
+ * current Sherwin-Williams and Behr color in cross_brand_matches, same day.
+ */
+export const BM_MOST_SEARCHED: BmMostSearchedColor[] = [
+  { name: "Pale Oak", code: "OC-20", slug: "pale-oak-oc-20", hex: "#ddd9ce", lrv: "68.6", searches: 49500, sherwinWilliams: { name: "Oat Milk", code: "SW 9501", slug: "oat-milk-9501", hex: "#dedacd", deltaE: 0.88 }, behr: { name: "Campfire Ash", code: "N320-1", slug: "campfire-ash-n320-1", hex: "#ddd9ce", deltaE: 0 } },
+  { name: "Swiss Coffee", code: "OC-45", slug: "swiss-coffee-oc-45", hex: "#eeece1", lrv: "81.9", searches: 40500, sherwinWilliams: { name: "Cotton", code: "SW 9581", slug: "cotton-9581", hex: "#eeebe1", deltaE: 0.76 }, behr: { name: "Ivory Mist", code: "750C-1", slug: "ivory-mist-750c-1", hex: "#f1eee2", deltaE: 0.72 } },
+  { name: "White Dove", code: "OC-17", slug: "white-dove-oc-17", hex: "#efeee5", lrv: "83.2", searches: 33100, sherwinWilliams: { name: "Cold Foam", code: "SW 9504", slug: "cold-foam-9504", hex: "#efece3", deltaE: 1.04 }, behr: { name: "Harmonious White", code: "DC-013", slug: "harmonious-white-dc-013", hex: "#eeede4", deltaE: 0.21 } },
+  { name: "Chantilly Lace", code: "2121-70", slug: "chantilly-lace-2121-70", hex: "#f4f6f1", lrv: "90", searches: 27100, sherwinWilliams: { name: "UltraWhite", code: "SW 9500", slug: "ultrawhite-9500", hex: "#f6f7f2", deltaE: 0.53 }, behr: { name: "Blanca Peak", code: "HDC-NT-04G", slug: "blanca-peak-hdc-nt-04g", hex: "#f8f9f4", deltaE: 0.81 } },
+  { name: "Classic Gray", code: "1548", slug: "classic-gray-1548", hex: "#e4e1d8", lrv: "73.7", searches: 14800, sherwinWilliams: { name: "Heron Plume", code: "SW 6070", slug: "heron-plume-6070", hex: "#e5e1d8", deltaE: 0.5 }, behr: { name: "White Pepper", code: "PPU24-13", slug: "white-pepper-ppu24-13", hex: "#e6e4db", deltaE: 0.8 } },
+  { name: "October Mist", code: "1495", slug: "october-mist-1495", hex: "#b7b9a6", lrv: "46.5", searches: 14800, sherwinWilliams: { name: "Softened Green", code: "SW 6177", slug: "softened-green-6177", hex: "#bbbca7", deltaE: 1.15 }, behr: { name: "Restful", code: "400F-4", slug: "restful-400f-4", hex: "#bbbba4", deltaE: 1.7 } },
+  { name: "Balboa Mist", code: "OC-27", slug: "balboa-mist-oc-27", hex: "#dbd7cd", lrv: "65.5", searches: 12100, sherwinWilliams: { name: "Winter Walk", code: "SW 9628", slug: "winter-walk-9628", hex: "#d8d5cc", deltaE: 0.76 }, behr: { name: "Ginger Sugar", code: "MQ3-18", slug: "ginger-sugar-mq3-18", hex: "#dbd7cd", deltaE: 0 } },
+  { name: "Pashmina", code: "AF-100", slug: "pashmina-af-100", hex: "#bcb3a2", lrv: "44.2", searches: 12100, sherwinWilliams: { name: "Outrigger", code: "SW 9517", slug: "outrigger-9517", hex: "#bbb2a0", deltaE: 0.51 }, behr: { name: "Pebble Stone", code: "750D-4", slug: "pebble-stone-750d-4", hex: "#bcb29e", deltaE: 1.18 } },
+  { name: "Saybrook Sage", code: "HC-114", slug: "saybrook-sage-hc-114", hex: "#b2b8a3", lrv: "45.5", searches: 12100, sherwinWilliams: { name: "Cascade Green", code: "SW 0066", slug: "cascade-green-66", hex: "#acb19f", deltaE: 2.18 }, behr: { name: "Environmental", code: "PPU11-09", slug: "environmental-ppu11-09", hex: "#b0b5a1", deltaE: 0.94 } },
+  { name: "Edgecomb Gray", code: "HC-173", slug: "edgecomb-gray-hc-173", hex: "#dad4c5", lrv: "63.1", searches: 9900, sherwinWilliams: { name: "Dumpling", code: "SW 9616", slug: "dumpling-9616", hex: "#d8d0c1", deltaE: 1.31 }, behr: { name: "Arid Landscape", code: "N310-2", slug: "arid-landscape-n310-2", hex: "#dcd6c6", deltaE: 0.61 } },
+  { name: "Gray Owl", code: "2137-60", slug: "gray-owl-2137-60", hex: "#d4d5cd", lrv: "64.5", searches: 9900, sherwinWilliams: { name: "Silverpointe", code: "SW 7653", slug: "silverpointe-7653", hex: "#d1d2cb", deltaE: 0.83 }, behr: { name: "Mortar", code: "N380-1", slug: "mortar-n380-1", hex: "#d6d7cf", deltaE: 0.47 } },
+  { name: "Revere Pewter", code: "HC-172", slug: "revere-pewter-hc-172", hex: "#ccc7b9", lrv: "55.1", searches: 9900, sherwinWilliams: { name: "Simple Stone", code: "SW 9521", slug: "simple-stone-9521", hex: "#cdc7b7", deltaE: 0.82 }, behr: { name: "Coliseum Marble", code: "PPU8-16", slug: "coliseum-marble-ppu8-16", hex: "#cec7b8", deltaE: 0.96 } },
+  { name: "Cloud White", code: "OC-130", slug: "cloud-white-oc-130", hex: "#f3f2e7", lrv: "85.1", searches: 8100, sherwinWilliams: { name: "Cheviot", code: "SW 9503", slug: "cheviot-9503", hex: "#f6f2e8", deltaE: 1.64 }, behr: { name: "Daisy Field", code: "ECC-11-2", slug: "daisy-field-ecc-11-2", hex: "#f4f3e8", deltaE: 0.21 } },
 ];
 
 /** 1-based rank by volume; equal volumes share a rank. */
@@ -267,7 +299,18 @@ function MostSearchedCell({ brandSlug, color, closeness }: {
   );
 }
 
-function MostSearchedTable({ colors }: { colors: MostSearchedColor[] }) {
+interface MostSearchedColumn<C> {
+  label: string;
+  brandSlug: string;
+  match: (c: C) => MostSearchedMatch;
+}
+
+function MostSearchedTable<C extends MostSearchedBase>({ colors, brandSlug, brandName, columns }: {
+  colors: C[];
+  brandSlug: string;
+  brandName: string;
+  columns: [MostSearchedColumn<C>, MostSearchedColumn<C>];
+}) {
   const th = `py-2 pr-3 font-semibold ${WHOLE_WORDS}`;
   return (
     <div className="mt-6 overflow-x-auto">
@@ -275,22 +318,23 @@ function MostSearchedTable({ colors }: { colors: MostSearchedColor[] }) {
         <thead>
           <tr className="text-left text-gray-500 border-b border-gray-200">
             <th className={th}>Rank</th>
-            <th className={th}>Sherwin-Williams</th>
+            <th className={th}>{brandName}</th>
             <th className={th}>Searches a month</th>
             <th className={th}>LRV</th>
-            <th className={th}>Closest Benjamin Moore</th>
-            <th className={th}>Closest Behr</th>
+            {columns.map((col) => <th key={col.brandSlug} className={th}>{col.label}</th>)}
           </tr>
         </thead>
         <tbody className="text-gray-800">
           {colors.map((c) => (
             <tr key={c.slug} className="border-b border-gray-100 align-top">
               <td className="py-2 pr-3">{searchRank(colors, c.searches)}</td>
-              <td className="py-2 pr-3"><MostSearchedCell brandSlug="sherwin-williams" color={c} /></td>
+              <td className="py-2 pr-3"><MostSearchedCell brandSlug={brandSlug} color={c} /></td>
               <td className="py-2 pr-3 whitespace-nowrap">{c.searches.toLocaleString("en-US")}</td>
               <td className="py-2 pr-3 whitespace-nowrap">{c.lrv}</td>
-              <td className="py-2 pr-3"><MostSearchedCell brandSlug="benjamin-moore" color={c.benjaminMoore} closeness={closenessLabel(c.benjaminMoore.deltaE)} /></td>
-              <td className="py-2 pr-3"><MostSearchedCell brandSlug="behr" color={c.behr} closeness={closenessLabel(c.behr.deltaE)} /></td>
+              {columns.map((col) => {
+                const m = col.match(c);
+                return <td key={col.brandSlug} className="py-2 pr-3"><MostSearchedCell brandSlug={col.brandSlug} color={m} closeness={closenessLabel(m.deltaE)} /></td>;
+              })}
             </tr>
           ))}
         </tbody>
@@ -298,6 +342,16 @@ function MostSearchedTable({ colors }: { colors: MostSearchedColor[] }) {
     </div>
   );
 }
+
+const SW_TABLE_COLUMNS: [MostSearchedColumn<MostSearchedColor>, MostSearchedColumn<MostSearchedColor>] = [
+  { label: "Closest Benjamin Moore", brandSlug: "benjamin-moore", match: (c) => c.benjaminMoore },
+  { label: "Closest Behr", brandSlug: "behr", match: (c) => c.behr },
+];
+
+const BM_TABLE_COLUMNS: [MostSearchedColumn<BmMostSearchedColor>, MostSearchedColumn<BmMostSearchedColor>] = [
+  { label: "Closest Sherwin-Williams", brandSlug: "sherwin-williams", match: (c) => c.sherwinWilliams },
+  { label: "Closest Behr", brandSlug: "behr", match: (c) => c.behr },
+];
 
 const PAIR_LINK = "text-brand-blue hover:underline";
 
@@ -9031,12 +9085,12 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-benjamin-moore-paint-colors",
-    title: "The Best Benjamin Moore Paint Colors for Every Room (2027)",
+    title: "Most Popular Benjamin Moore Colors, Ranked by Searches",
     date: "2026-06-17",
     modifiedDate: "2026-12-21",
     author: "Philip Cameron",
     excerpt:
-      "The best Benjamin Moore paint colors (whites, greiges, grays, a blue-green, and a navy), each with its LRV and its closest match at Home Depot or Sherwin-Williams.",
+      "The most popular Benjamin Moore colors, ranked by US searches, not sales: Pale Oak leads. Each with its LRV and closest Sherwin-Williams and Behr color.",
     coverColor: "#CCC7B9",
     coverImage: "/blog/best-benjamin-moore-paint-colors.webp",
     tags: ["Guide", "Benjamin Moore", "Brand"],
@@ -9044,12 +9098,12 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the most popular Benjamin Moore paint color?",
         answer:
-          "Our pick overall is White Dove (OC-17), a soft, slightly warm white at LRV 83 that works on walls, trim, and cabinets. For a greige, start with Revere Pewter (HC-172); for a dark color, Hale Navy (HC-154); for a bright white, Chantilly Lace (2121-70).",
+          "By search interest, Pale Oak (OC-20). It averaged about 49,500 US Google searches a month from December 2025 through November 2026, ahead of Swiss Coffee (OC-45) at 40,500 and White Dove (OC-17) at 33,100. That counts searches, not gallons sold. We found no Benjamin Moore sales figures by color. Our pick for most homes is still White Dove, a soft, slightly warm white at LRV 83 that works on walls, trim, and cabinets.",
       },
       {
         question: "What is the Behr equivalent of Revere Pewter?",
         answer:
-          "The closest Behr equivalent to Benjamin Moore Revere Pewter (HC-172) is Coliseum Marble (PPU8-16): nearly identical in our digital data. The closest Sherwin-Williams equivalent is Simple Stone. Benjamin Moore is sold at independent dealers, so if you'd rather buy at Home Depot, Coliseum Marble gets you a nearly identical greige.",
+          "The closest Behr equivalent to Benjamin Moore Revere Pewter (HC-172) is Coliseum Marble (PPU8-16): nearly identical in our digital data. The closest Sherwin-Williams equivalent is Simple Stone. Benjamin Moore is sold at independent dealers, so if you'd rather buy at Home Depot, Coliseum Marble gets you a nearly identical greige. These are digital matches, so confirm with a physical sample before you buy.",
       },
       {
         question: "Where do you buy Benjamin Moore paint?",
@@ -9065,8 +9119,21 @@ const blogPosts: BlogPost[] = [
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The best Benjamin Moore paint color for most homes is{" "}
+          Pale Oak tops the search ranking below, but the best Benjamin Moore paint color for most homes is{" "}
           <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" /> (OC-17, LRV 83), the soft, slightly warm white designers reach for on walls, trim, and cabinets alike because it&apos;s bright without going stark. Benjamin Moore is the premium default in the design world, sold through independent dealers rather than the big-box aisles. So this guide does what a fan deck can&apos;t: it pairs each of these 14 colors with its closest match at Home Depot (Behr) or Sherwin-Williams, in case you&apos;d rather buy the look somewhere more convenient. Every LRV and cross-brand match below comes straight from our database.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">The most searched Benjamin Moore colors</h2>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Of the Benjamin Moore colors we checked, Pale Oak is the most searched in the US, at about 49,500 Google searches a month. Swiss Coffee is second at 40,500 and White Dove third at 33,100. The table ranks the 13 colors with at least 8,100 searches a month, each with its LRV and its closest Sherwin-Williams and Behr color. For help choosing a white, see our{" "}
+          <Link href="/blog/benjamin-moore-most-popular-whites" className="text-brand-blue hover:underline">most popular Benjamin Moore whites</Link> guide.
+        </p>
+        <MostSearchedTable colors={BM_MOST_SEARCHED} brandSlug="benjamin-moore" brandName="Benjamin Moore" columns={BM_TABLE_COLUMNS} />
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          The matches are digital, so confirm any of them with a physical sample before you buy. Test Saybrook Sage most carefully if you are switching to Sherwin-Williams: it is the only color in the table whose closest Sherwin-Williams color, Cascade Green, is very similar rather than nearly identical.
+        </p>
+        <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+          This ranking measures search interest, not sales, and covers the 149 Benjamin Moore color names we checked, plus a wildcard search for other color names. We found no Benjamin Moore sales figures by color. Each number is the average monthly US volume for &quot;Benjamin Moore&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 21, 2026. Google groups volumes into bands, which is why some colors tie. Ballet White, Boothbay Gray, Essex Green, Hale Navy, Natural Cream, Silhouette, Simply White and Smoke fall just below the cutoff at 6,600 each.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before You Buy: Lines &amp; Where to Find Benjamin Moore</h2>
@@ -9076,7 +9143,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Whites</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          White Dove (OC-17, LRV 83) leads the whole category: see its closest matches across 13 brands on its <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">color page</Link>. For a crisp, bright white instead of a warm one, <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the modern standard: its closest Behr match, Blanca Peak, is nearly identical. <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" /> (2143-70, LRV 90) is the warmer bright white (a former Color of the Year); Behr Polar Bear is its closest Behr match, nearly identical in our digital data. And <Swatch hex="#F3F2E7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85) is the soft creamy white for trim and millwork: nearly identical to Behr Swiss Coffee. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
+          White Dove (OC-17, LRV 83) is our pick among the whites: see its closest matches across 13 brands on its <Link href="/colors/benjamin-moore/white-dove-oc-17" className="text-brand-blue hover:underline">color page</Link>. For a crisp, bright white instead of a warm one, <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" /> (2121-70, LRV 90) is the modern standard: its closest Behr match, Blanca Peak, is nearly identical. <Swatch hex="#F7F7EE" name="Simply White" brand="Benjamin Moore" href="/colors/benjamin-moore/simply-white-2143-70" /> (2143-70, LRV 90) is the warmer bright white (a former Color of the Year); Behr Polar Bear is its closest Behr match, nearly identical in our digital data. And <Swatch hex="#F3F2E7" name="Cloud White" brand="Benjamin Moore" href="/colors/benjamin-moore/cloud-white-oc-130" /> (OC-130, LRV 85) is the soft creamy white for trim and millwork: nearly identical to Behr Swiss Coffee. More options in <Link href="/colors/family/white" className="text-brand-blue hover:underline">white paint colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The Best Benjamin Moore Greiges</h2>
@@ -9319,7 +9386,7 @@ const blogPosts: BlogPost[] = [
         <p className="mt-4 text-gray-700 leading-relaxed">
           Alabaster is the most searched Sherwin-Williams color in the US, at about 90,500 Google searches a month. Accessible Beige is second at 49,500, and four colors tie for third at 40,500: Agreeable Gray, Greek Villa, Iron Ore and Sea Salt. The table ranks the 13 colors with more than 18,000 searches a month, each with its LRV and its closest Benjamin Moore and Behr color.
         </p>
-        <MostSearchedTable colors={SW_MOST_SEARCHED} />
+        <MostSearchedTable colors={SW_MOST_SEARCHED} brandSlug="sherwin-williams" brandName="Sherwin-Williams" columns={SW_TABLE_COLUMNS} />
         <p className="mt-4 text-gray-700 leading-relaxed">
           The matches are digital, so confirm any of them with a physical sample before you buy. Test Clary Sage and Pewter Green most carefully if you are switching to Benjamin Moore: they are the only two in the table whose closest color there is very similar rather than nearly identical.
         </p>
