@@ -700,7 +700,7 @@ function BedroomShopTheLook() {
         <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
           <span className="font-semibold text-gray-800">AI-generated image. Actual products may differ.</span>
           <span>
-            Exact paint color: <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams SW 9649" href="/colors/sherwin-williams/willowleaf-9649" />
+            Paint color: <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams SW 9649" href="/colors/sherwin-williams/willowleaf-9649" />
           </span>
         </figcaption>
       </figure>
@@ -713,7 +713,7 @@ function BedroomShopTheLook() {
           Walls: <Link href="/colors/sherwin-williams/willowleaf-9649" className="text-brand-blue hover:underline">Sherwin-Williams Willowleaf SW 9649</Link>, sold in Sherwin-Williams&apos; Designer Color Collection paints.
         </li>
         <li>
-          Wallpaper: <a href={getWallshoppeAwinUrl(BEDROOM_SCENE_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SCENE_PAPER.name}&apos; by Wallshoppe in {BEDROOM_SCENE_PAPER.colorway}</a>, drawn from Wallshoppe&apos;s product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family rather than an exact match. Wallshoppe sells 8 by 8 inch samples.
+          Wallpaper: <a href={getWallshoppeAwinUrl(BEDROOM_SCENE_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SCENE_PAPER.name}&apos; by Wallshoppe in {BEDROOM_SCENE_PAPER.colorway}</a>, drawn from Wallshoppe&apos;s product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family. Wallshoppe sells 8 by 8 inch samples.
         </li>
       </ul>
       <h4 className="mt-4 font-semibold text-gray-900">Shop similar decor on Amazon</h4>
@@ -921,6 +921,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
         </tbody>
       </table>
     </div>
+    <p className="mt-2 text-sm text-gray-500">Closest-elsewhere colors are digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
     </>
   );
 }
