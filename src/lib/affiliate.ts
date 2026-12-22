@@ -115,6 +115,16 @@ export function getEcosAwinUrl(destination: string, clickref: string): string {
 }
 
 /**
+ * Tagged Amazon product link from an ASIN (10 uppercase letters or digits).
+ * Throws on a malformed ASIN so a typo fails the build instead of shipping a
+ * dead affiliate link.
+ */
+export function getAmazonProductUrl(asin: string): string {
+  if (!/^[A-Z0-9]{10}$/.test(asin)) throw new Error(`Invalid ASIN: ${asin}`);
+  return `https://www.amazon.com/dp/${asin}?tag=${AMAZON_TAG}`;
+}
+
+/**
  * Awin deep link to a page on wallshoppe.com, same shape as getEcosAwinUrl.
  * Every page that carries one needs a visible disclosure naming Wallshoppe
  * and Awin next to the link.

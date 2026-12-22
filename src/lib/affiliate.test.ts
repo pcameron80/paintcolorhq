@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getEcosAwinUrl, getSampleLinks, getWallshoppeAwinUrl } from "./affiliate";
+import { getEcosAwinUrl, getSampleLinks, getWallshoppeAwinUrl, getAmazonProductUrl } from "./affiliate";
 import { HEAD_COLOR_PUSH } from "./head-colors";
 
 const info = (
@@ -42,4 +42,10 @@ test("color pages no longer carry an ECOS link", () => {
     assert.equal(links.some((l) => /awin1\.com|ecospaints/.test(l.url)), false, c.colorSlug);
     assert.match(links[links.length - 1].url, /amazon\.com/);
   }
+});
+
+test("Amazon product link is a tagged /dp/ URL and rejects malformed ASINs", () => {
+  assert.equal(getAmazonProductUrl("B0ABC12345"), "https://www.amazon.com/dp/B0ABC12345?tag=paintcolorhq-20");
+  assert.throws(() => getAmazonProductUrl("b0abc12345"));
+  assert.throws(() => getAmazonProductUrl("B0ABC"));
 });

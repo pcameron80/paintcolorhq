@@ -2,7 +2,7 @@ import { seaSaltFacts } from "./color-facts";
 import { type ReactNode } from "react";
 import Link from "next/link";
 import { isLive, canRender } from "./blog-publish";
-import { getAmazonSearchUrl, getEcosAwinUrl, getWallshoppeAwinUrl } from "./affiliate";
+import { getAmazonProductUrl, getAmazonSearchUrl, getEcosAwinUrl, getWallshoppeAwinUrl } from "./affiliate";
 import { closenessLabel } from "./closeness";
 import { hexToRgb, rgbToLab, deltaE2000 } from "./color-utils";
 
@@ -670,15 +670,21 @@ const BEDROOM_SECOND_PAPER = {
   colorway: "Green",
   url: "https://www.wallshoppe.com/products/deer-wallpaper-by-nathan-turner-green",
 };
-// Plain decor in the scene. Amazon search links, not product pages: the image
-// was drawn from text, so these are "shop similar", never "the pictured item".
-const BEDROOM_SCENE_DECOR: { label: string; query: string }[] = [
-  { label: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade" },
-  { label: "White linen duvet cover set", query: "white linen duvet cover set" },
-  { label: "Light oak nightstand with one drawer", query: "light oak nightstand with drawer" },
-  { label: "Small matte white ceramic vase", query: "small matte white ceramic bud vase" },
-  { label: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket" },
+// Plain decor in the scene. Each item becomes a tagged Amazon product link once
+// it has an ASIN (title = the product's Amazon title, shortened). Until then it
+// falls back to a "shop similar" search, and the list heading and disclosure
+// say so. When every item has an ASIN, regenerate the scene from those
+// products so the picture shows what the links sell.
+type SceneDecorItem = { item: string; query: string; title?: string; asin?: string };
+const BEDROOM_SCENE_DECOR: SceneDecorItem[] = [
+  { item: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade" },
+  { item: "White linen duvet cover set, queen", query: "white linen duvet cover set queen" },
+  { item: "Light oak nightstand with one drawer", query: "light oak nightstand with drawer" },
+  { item: "Small matte white ceramic vase", query: "small matte white ceramic bud vase" },
+  { item: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket" },
 ];
+const sceneDecorLink = (d: SceneDecorItem) => (d.asin ? getAmazonProductUrl(d.asin) : getAmazonSearchUrl(d.query));
+const SCENE_DECOR_ALL_PRODUCTS = BEDROOM_SCENE_DECOR.every((d) => d.asin);
 
 function BedroomShopTheLook() {
   const sponsored = "sponsored nofollow noopener noreferrer";
@@ -716,11 +722,11 @@ function BedroomShopTheLook() {
           Wallpaper: <a href={getWallshoppeAwinUrl(BEDROOM_SCENE_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SCENE_PAPER.name}&apos; by Wallshoppe in {BEDROOM_SCENE_PAPER.colorway}</a>, drawn from Wallshoppe&apos;s product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family. Wallshoppe sells 8 by 8 inch samples.
         </li>
       </ul>
-      <h4 className="mt-4 font-semibold text-gray-900">Shop similar decor on Amazon</h4>
+      <h4 className="mt-4 font-semibold text-gray-900">{SCENE_DECOR_ALL_PRODUCTS ? "Shop this look" : "Shop similar decor on Amazon"}</h4>
       <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
         {BEDROOM_SCENE_DECOR.map((d) => (
           <li key={d.query}>
-            <a href={getAmazonSearchUrl(d.query)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.label}</a>
+            <a href={sceneDecorLink(d)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.title ?? d.item}</a>
           </li>
         ))}
       </ul>
@@ -731,7 +737,7 @@ function BedroomShopTheLook() {
         </li>
       </ul>
       <p className="mt-4 text-sm text-gray-500">
-        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you. The Amazon links are searches for similar items, not the exact items pictured.
+        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{SCENE_DECOR_ALL_PRODUCTS ? " The image is AI-generated from these products, so details may differ from what arrives." : " The Amazon links are searches for similar items, not the exact items pictured."}
       </p>
     </div>
   );
