@@ -657,7 +657,19 @@ const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 function BathroomQuickPicks() {
   return (
-    <div className="mt-6 overflow-x-auto">
+    <>
+    {/* Below md (768px): one card per pick. The five-column table breaks words at 700px. */}
+    <ul className="mt-6 space-y-3 md:hidden">
+      {BATHROOM_PICKS.map((p) => (
+        <li key={p.slug} className="rounded-lg border border-gray-200 p-3 text-sm text-gray-800">
+          <a href={`#${p.slug}`} className="font-semibold text-brand-blue hover:underline">{p.situation}</a>
+          <div className="mt-1"><Swatch hex={p.hex} name={p.name} brand={p.brand} href={p.href} /></div>
+          <div className="mt-1 text-gray-600">LRV {fmtLrv(p.lrv)} (est.) · {p.undertoneShort}</div>
+          <div className="mt-1 text-gray-600">Closest elsewhere: {p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</div>
+        </li>
+      ))}
+    </ul>
+    <div className="mt-6 hidden overflow-x-auto md:block">
       <table className="w-full text-sm border-collapse">
         <thead>
           <tr className="text-left text-gray-500 border-b border-gray-200">
@@ -672,7 +684,7 @@ function BathroomQuickPicks() {
           {BATHROOM_PICKS.map((p) => (
             <tr key={p.slug} className="border-b border-gray-100 align-top">
               <td className="py-2 pr-4"><a href={`#${p.slug}`} className="text-brand-blue hover:underline">{p.situation}</a></td>
-              <td className="py-2 pr-4"><Swatch hex={p.hex} name={p.name} brand={p.brand} href={p.href} /></td>
+              <td className="py-2 pr-4 whitespace-nowrap"><Swatch hex={p.hex} name={p.name} href={p.href} /><div className="text-xs text-gray-500">{p.brand}</div></td>
               <td className="py-2 pr-4">{fmtLrv(p.lrv)}</td>
               <td className="py-2 pr-4">{p.undertoneShort}</td>
               <td className="py-2">{p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</td>
@@ -681,6 +693,7 @@ function BathroomQuickPicks() {
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
