@@ -16,7 +16,7 @@ import { extractVariantSuffix } from "./indexing";
 import { MAJOR_MATCH_BRANDS, UNVERIFIED_BUY_BRANDS } from "./popular-colors";
 import { capMeta, codeSuffix, displayColorNumber } from "./text";
 import { colorMatchesDescription, colorTitle, legacyMatchesArmDescription, legacyMatchesArmTitle, titleArm } from "./title-test";
-import { displayUndertone } from "./undertone-display";
+import { colorUndertone } from "./undertone-display";
 import type { ColorWithBrand, CrossBrandMatchWithColor } from "./types";
 
 /** The color's code as page copy prints it (" 7029"), "" when absent or when
@@ -26,10 +26,12 @@ export function codeForCopy(color: ColorWithBrand, isHead: boolean): string {
   return codeSuffix(color.name, color.color_number ? displayColorNumber(color.brand.slug, color.color_number) : null);
 }
 
-/** The undertone label to print for this page, or null. Head colors print the
- *  stored label as before. */
-export function pageUndertone(color: ColorWithBrand, isHead: boolean): string | null {
-  return isHead ? color.undertone : displayUndertone(color);
+/** The undertone label to print for this page, or null. Head colors go
+ *  through the same guard as every other page; `isHead` is kept so callers
+ *  read the same as the other builders. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function pageUndertone(color: ColorWithBrand, _isHead: boolean): string | null {
+  return colorUndertone(color);
 }
 
 export function colorMetadataText(opts: {

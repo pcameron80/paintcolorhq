@@ -2,7 +2,7 @@ import type { ColorWithBrand, CrossBrandMatchWithColor } from "./types";
 import { hexToHsl } from "./palettes";
 import { closenessLabelLower, closenessTier } from "@/lib/closeness";
 import { codeSuffix, displayColorNumber, withArticle } from "./text";
-import { displayUndertone } from "./undertone-display";
+import { colorUndertone } from "./undertone-display";
 import { UNVERIFIED_BUY_BRANDS } from "./popular-colors";
 
 // Data-derived color-page text only. The templated prose generators that used
@@ -58,7 +58,7 @@ export function generateColorLede(
 
   const specs: string[] = [`a hex value of ${color.hex.toUpperCase()}`];
   if (color.lrv != null) specs.push(`estimated LRV ${Math.round(Number(color.lrv))}`);
-  const undertone = displayUndertone(color);
+  const undertone = colorUndertone(color);
   if (undertone) specs.push(`a ${undertone.toLowerCase()} undertone`);
   lede += ` It has ${joinList(specs)}.`;
 
@@ -96,7 +96,8 @@ function generateLegacyLede(color: ColorWithBrand, matches: CrossBrandMatchWithC
 
   const specs: string[] = [`a hex value of ${color.hex.toUpperCase()}`];
   if (color.lrv != null) specs.push(`estimated LRV ${Math.round(Number(color.lrv))}`);
-  if (color.undertone) specs.push(`a ${color.undertone.toLowerCase()} undertone`);
+  const undertone = colorUndertone(color);
+  if (undertone) specs.push(`a ${undertone.toLowerCase()} undertone`);
   lede += ` It has ${joinList(specs)}.`;
 
   if (matches.length > 0) {
@@ -140,7 +141,8 @@ function generateLegacyMetaDescription(color: ColorWithBrand): string {
   const lrv = color.lrv != null ? Math.round(Number(color.lrv)) : null;
   const colorNum = color.color_number ? ` (${color.color_number})` : "";
   const lrvPart = lrv != null ? `, LRV ${lrv}` : "";
-  const undertonePart = color.undertone ? `, ${color.undertone.toLowerCase()} undertone` : "";
+  const undertone = colorUndertone(color);
+  const undertonePart = undertone ? `, ${undertone.toLowerCase()} undertone` : "";
   const compareTo = TOP_BRANDS_FOR_COMPARE.filter((b) => b.name !== color.brand.name).slice(0, 3).map((b) => b.name);
   const compareList = `${compareTo.join(", ")}, and 10 more`;
 
@@ -167,7 +169,7 @@ export function generateMetaDescription(
   const code = color.color_number ? displayColorNumber(color.brand.slug, color.color_number) : "";
   const colorNum = codeSuffix(color.name, code) ? ` (${code})` : "";
   const lrvPart = lrv != null ? `, LRV ${lrv}` : "";
-  const undertone = displayUndertone(color);
+  const undertone = colorUndertone(color);
   const undertonePart = undertone ? `, ${undertone.toLowerCase()} undertone` : "";
 
   // Name up to 3 well-known brands this color has a match in, then count the

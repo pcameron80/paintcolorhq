@@ -18,6 +18,7 @@
  */
 
 import { NextResponse } from "next/server";
+import { colorUndertone } from "@/lib/undertone-display";
 import {
   createPin,
   PINTEREST_BOARDS,
@@ -123,7 +124,8 @@ async function buildColorSpec(brandSlug: string, colorSlug: string): Promise<Pin
   const codeBit = color.color_number ? ` (${color.color_number})` : "";
   const familyBit = color.color_family ? ` ${color.color_family}` : "";
   const lrvBit = color.lrv != null ? `, LRV ${Math.round(Number(color.lrv))}` : "";
-  const undertoneBit = color.undertone ? `, ${color.undertone.toLowerCase()} undertone` : "";
+  const undertone = colorUndertone(color);
+  const undertoneBit = undertone ? `, ${undertone.toLowerCase()} undertone` : "";
   const brandHashtag = `#${color.brand.name.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
   const familyHashtag = color.color_family
     ? ` #${color.color_family.toLowerCase().replace(/[^a-z0-9]/g, "")}paint`

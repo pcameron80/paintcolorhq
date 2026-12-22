@@ -19,6 +19,9 @@ export function getUndertoneDotClass(undertone: string): string {
   if (undertone.includes("Blue")) return "bg-blue-400";
   if (undertone.includes("Green")) return "bg-emerald-400";
   if (undertone.includes("Violet")) return "bg-violet-400";
+  // Bare "Warm" is printed, never stored: displayUndertone() gives it to the
+  // D8 greige band (src/lib/undertone-display.ts).
+  if (undertone === "Warm") return "bg-amber-400";
   return "bg-gray-400";
 }
 

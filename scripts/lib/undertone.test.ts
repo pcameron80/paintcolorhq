@@ -156,3 +156,20 @@ test('falls back to Lab derived from hex when Lab is missing', () => {
   assert.equal(undertoneLabel('#808080', null, null), 'Neutral');
   assert.equal(undertoneLabel('not-a-hex', null, null), 'Neutral');
 });
+
+// The "after the relabel" labels that src/lib/undertone-display.test.ts pins
+// (that test cannot import this file: the Vercel build does not ship scripts/).
+test('labels the page-guard tests expect after the relabel', () => {
+  const cases: [string, number, number, string][] = [
+    ['sherwin-williams/agreeable-gray-7029', 0.33, 5.72, 'Warm (Golden)'],
+    ['sherwin-williams/alabaster-7008', -0.72, 5.21, 'Warm (Golden)'],
+    ['benjamin-moore/revere-pewter-hc-172', -0.7, 7.62, 'Warm (Golden)'],
+    ['sherwin-williams/sea-salt-6204', -3.15, 3.36, 'Cool (Green)'],
+    ['benjamin-moore/hale-navy-hc-154', -0.48, -7.57, 'Cool (Blue)'],
+    ['benjamin-moore/white-dove-oc-17', -1.2278, 4.4675, 'Warm (Golden)'],
+    ['sherwin-williams/passive-7064', -0.89, 1.37, 'Cool (Blue)'],
+    ['farrow-ball/dimity-2008', 1.08, 9.15, 'Warm (Pink)'],
+    ['farrow-ball/school-house-white-291', 0, 7.7, 'Neutral'],
+  ];
+  for (const [key, a, b, want] of cases) assert.equal(undertoneLabel('#808080', a, b, key), want, key);
+});

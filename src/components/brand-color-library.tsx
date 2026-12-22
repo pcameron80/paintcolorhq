@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandColorView, type ChartRow } from "./brand-color-view";
+import { displayUndertone, undertoneKey } from "@/lib/undertone-display";
 
 interface BrandColor {
   id: string;
@@ -9,6 +10,8 @@ interface BrandColor {
   color_number?: string | null;
   lrv?: number | string | null;
   undertone?: string | null;
+  lab_a?: number | string | null;
+  lab_b_val?: number | string | null;
 }
 
 interface FamilyOption {
@@ -53,7 +56,7 @@ export function BrandColorLibrary({
     id: c.id, name: c.name, slug: c.slug, hex: c.hex,
     code: c.color_number ?? null,
     lrv: c.lrv === null || c.lrv === undefined ? null : Number(c.lrv),
-    undertone: c.undertone ?? null,
+    undertone: displayUndertone(c, undertoneKey(brandSlug, c.slug)),
   }));
 
   function makeHref(opts: {

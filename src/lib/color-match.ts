@@ -5,6 +5,7 @@ import type { Lab } from "@/lib/color-utils";
 import type { ColorAvailability } from "@/lib/types";
 import { pickBestPerBrand, missingBigThree } from "@/lib/best-per-brand";
 import { overlayAll } from "@/lib/availability-snapshot";
+import { displayUndertone, undertoneKey } from "@/lib/undertone-display";
 
 // Core cross-brand color matcher. Extracted so BOTH the public REST route
 // (src/app/api/color-match/route.ts) and the MCP agent tool (src/app/api/mcp)
@@ -41,13 +42,17 @@ export interface PaintMatch {
   lab?: { L: number; a: number; b: number };
   rgb?: { r: number; g: number; b: number };
   undertone?: string | null;
+  // The label PaintColorHQ pages print for this color: undertone checked
+  // against its Lab values and sourced overrides (src/lib/undertone-display.ts).
+  // null when the page would print no undertone.
+  undertoneDisplay?: string | null;
   lrv?: number | null;
   colorFamily?: string | null;
 }
 
 // One row from nearest_colors_by_lab(_v2) (flat brand columns; numeric fields may
 // arrive as strings from PostgREST, so everything numeric is coerced below).
-interface CandidateRow {
+export interface CandidateRow {
   id: string;
   name: string;
   hex: string;
@@ -109,7 +114,8 @@ async function nearestCandidates(
   return (v1.data ?? []) as CandidateRow[];
 }
 
-function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolean): PaintMatch[] {
+// Exported for tests (color-match.test.ts); callers use findColorMatches().
+export function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolean): PaintMatch[] {
   // Sort on the unrounded score: two candidates that round to the same
   // 2-decimal value used to keep RPC order, not true order.
   const rawScore = new Map<PaintMatch, number>();
@@ -155,6 +161,7 @@ function scoreCandidates(inputLab: Lab, candidates: CandidateRow[], paid: boolea
       },
       rgb: { r: c.rgb_r, g: c.rgb_g, b: c.rgb_b },
       undertone: c.undertone ?? null,
+      undertoneDisplay: displayUndertone(c, undertoneKey(c.brand_slug, c.slug)),
       lrv: num(c.lrv),
       colorFamily: c.color_family ?? null,
     }, raw);
