@@ -707,14 +707,14 @@ function BedroomShopTheLook() {
       <h3 className="text-lg font-semibold text-gray-900">A Willowleaf bedroom with a leaf-chain wallpaper</h3>
       <figure className="mt-3">
         <img
-          src="/blog/scenes/bedroom-willowleaf-odette-products.webp"
-          srcSet="/blog/scenes/bedroom-willowleaf-odette-products-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette-products.webp 1200w"
+          src="/blog/scenes/bedroom-willowleaf-odette.webp"
+          srcSet="/blog/scenes/bedroom-willowleaf-odette-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette.webp 1200w"
           sizes="(min-width: 768px) 720px, 100vw"
           width={1200}
-          height={805}
+          height={800}
           loading="lazy"
           decoding="async"
-          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind the bed, a cream muslin duvet, an ivory chunky knit throw, a light oak nightstand, a gold table lamp with a white shade and a white ceramic vase."
+          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind a light oak bed, a cream white duvet, an ivory chunky knit throw, a light oak nightstand with one drawer and a shelf, a brass lamp with a white linen shade and a small matte white vase with eucalyptus."
           className="w-full h-auto rounded-md"
         />
         <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
@@ -725,7 +725,7 @@ function BedroomShopTheLook() {
         </figcaption>
       </figure>
       <p className="mt-3 text-sm text-gray-600">
-        We checked the render against the paint: the painted walls read very similar to Willowleaf&apos;s published hex. A screen still cannot show you paint, so judge the color from a physical sample.
+        We checked the render against the paint: on the lit wall the paint reads nearly identical to Willowleaf&apos;s published hex, and the shaded wall reads darker, as a real wall would. A screen still cannot show you paint, so judge the color from a physical sample.
       </p>
       <h4 className="mt-4 font-semibold text-gray-900">In the picture</h4>
       <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
