@@ -9498,7 +9498,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What is the most popular Behr paint color?",
         answer:
-          "By search interest, Swiss Coffee (12). It averaged about 14,800 US Google searches a month from December 2025 through November 2026, almost three times Creamy Mushroom (PPU5-13) at 5,400. Blank Canvas, Cracked Pepper, Ultra Pure White and Wheat Bread tie for third at 3,600. That counts searches, not gallons sold. We found no Behr sales figures by color.",
+          "By search interest, Swiss Coffee (12), among the Behr colors we checked. It averaged about 14,800 US Google searches a month from December 2025 through November 2026, almost three times Creamy Mushroom (PPU5-13) at 5,400. Blank Canvas, Cracked Pepper, Ultra Pure White and Wheat Bread tie for third at 3,600. That counts searches, not gallons sold. We found no Behr sales figures by color.",
       },
       {
         question: "What are the best Behr paint colors?",
@@ -9525,7 +9525,7 @@ const blogPosts: BlogPost[] = [
       <>
         <p className="text-lg leading-relaxed text-gray-800">
           Behr is sold exclusively at The Home Depot, which makes it an easy brand to standardize a whole house on. The warm white to start with is{" "}
-          <Swatch hex="#F1EDE0" name="Swiss Coffee" brand="Behr" href="/colors/behr/swiss-coffee-12" /> (12, LRV 84), a warm creamy white, and also the most searched Behr color. Below the search ranking are 13 of Behr&apos;s best colors by category, each with its exact LRV and its closest Sherwin-Williams and Benjamin Moore match: handy whether you&apos;re buying Behr or matching a Behr chip to another brand.
+          <Swatch hex="#F1EDE0" name="Swiss Coffee" brand="Behr" href="/colors/behr/swiss-coffee-12" /> (12, LRV 84), a warm creamy white, and the most searched of the Behr colors we checked. Below the ranking are 13 Behr favorites by category, with their LRVs and suggested cross-brand matches: handy whether you&apos;re buying Behr or matching a Behr chip to another brand.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">The most searched Behr colors</h2>
@@ -9537,7 +9537,7 @@ const blogPosts: BlogPost[] = [
           The matches are digital, so confirm any of them with a physical sample before you buy. Two pairs need the most care: Cracked Pepper&apos;s closest Sherwin-Williams color, Peppercorn, and Hidden Gem&apos;s closest Benjamin Moore color, Jack Pine, are very similar rather than nearly identical.
         </p>
         <p className="mt-4 text-sm text-gray-500 leading-relaxed">
-          This ranking measures search interest, not sales, and covers the 174 current Behr color names we checked, including 29 found by a wildcard search for other color names. We found no Behr sales figures by color. Each number is the average monthly US volume for &quot;Behr&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 21, 2026. Google groups volumes into bands, which is why some colors tie. We left out Sage Green and Dove, because &quot;Behr sage green&quot; and &quot;Behr dove&quot; read as general color searches rather than searches for those two chips, and we counted &quot;Behr grounded&quot; toward Grounded T27-01, the 2027 Color of the Year, not the older Grounded 240D-5. Cotton Knit, Dolphin Fin, Jojoba, Sculptor Clay and Toasty Gray fall just below the cutoff at 1,600 each.
+          This ranking measures search interest, not sales, and covers the 174 current Behr color names we checked, including 29 found by a wildcard search for other color names. We found no Behr sales figures by color. Each number is the average monthly US volume for &quot;Behr&quot; plus the color name, December 2025 through November 2026, from Google Ads data supplied by DataForSEO and checked December 21, 2026. Google groups volumes into bands, which is why some colors tie. We left out Sage Green and Dove, because &quot;Behr sage green&quot; and &quot;Behr dove&quot; read as general color searches rather than searches for those two chips, and we counted &quot;Behr grounded&quot; toward Grounded T27-01, the 2027 Color of the Year, not the older Grounded 240D-5. Cotton Knit, Dolphin Fin, Jojoba, Midnight Blue, Sculptor Clay and Toasty Gray fall just below the cutoff at 1,600 each.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Before You Buy: Lines &amp; Where to Find Behr</h2>
