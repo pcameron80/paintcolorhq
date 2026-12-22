@@ -1,0 +1,41 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sampleBothLinks, sampleBothSid } from "./sample-both";
+
+const agreeableGray = {
+  name: "Agreeable Gray", slug: "agreeable-gray-7029", hex: "#D1CBC1",
+  brandName: "Sherwin-Williams", brandSlug: "sherwin-williams", samplizeAvailable: true, samplizeHandle: null,
+};
+const balboaMist = {
+  name: "Balboa Mist", slug: "balboa-mist-oc-27", hex: "#DAD3C7",
+  brandName: "Benjamin Moore", brandSlug: "benjamin-moore", samplizeAvailable: true, samplizeHandle: "balboa-mist-oc-27-9x1475",
+};
+
+test("both Samplize colors: two links, source first, one sid for the match page", () => {
+  const links = sampleBothLinks(agreeableGray, balboaMist);
+  assert.ok(links);
+  assert.deepEqual(links.map((l) => l.name), ["Agreeable Gray", "Balboa Mist"]);
+  for (const l of links) assert.match(l.url, /&sid=match-agreeable-gray-7029$/);
+  assert.ok(links[0].url.includes(encodeURIComponent("https://samplize.com/products/agreeable-gray-7029-12x12")));
+  // A samplize_handle override is used verbatim.
+  assert.ok(links[1].url.includes(encodeURIComponent("https://samplize.com/products/balboa-mist-oc-27-9x1475")));
+});
+
+test("CJ prefix set: links are affiliate-wrapped", () => {
+  const links = sampleBothLinks(agreeableGray, balboaMist)!;
+  const prefix = process.env.NEXT_PUBLIC_SAMPLIZE_AFFILIATE_PREFIX;
+  if (prefix) for (const l of links) { assert.ok(l.url.startsWith(prefix)); assert.equal(l.affiliate, true); }
+});
+
+test("no block unless both colors qualify", () => {
+  assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, samplizeAvailable: false }), null);
+  assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, samplizeAvailable: null }), null);
+  assert.equal(sampleBothLinks({ ...agreeableGray, samplizeAvailable: undefined }, balboaMist), null);
+  assert.equal(sampleBothLinks(agreeableGray, { ...balboaMist, brandSlug: "behr", brandName: "Behr" }), null);
+  assert.equal(sampleBothLinks({ ...agreeableGray, brandSlug: "ppg" }, balboaMist), null);
+});
+
+test("sid is capped at CJ's 64 characters", () => {
+  assert.equal(sampleBothSid("agreeable-gray-7029"), "match-agreeable-gray-7029");
+  assert.equal(sampleBothSid("x".repeat(80)).length, 64);
+});

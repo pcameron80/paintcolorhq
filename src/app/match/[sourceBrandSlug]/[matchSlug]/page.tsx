@@ -12,6 +12,7 @@ import sitemapSnapshot from "@/generated/sitemap.json";
 import colorRedirects from "@/data/color-redirects.json";
 import { closenessLabel } from "@/lib/closeness";
 import { affiliatizeRetailer, getSampleLinks, getSamplizeProductLink } from "@/lib/affiliate";
+import { sampleBothLinks } from "@/lib/sample-both";
 import { getRetailerLinks, isAffiliateRetailer } from "@/lib/retailer-links";
 import { formatLrv, lrvGapSentence, lrvLightnessGap, usableLrv } from "@/lib/lrv-gap";
 import { isMatchTitleTestPair, matchTestDescription, matchTestTitle } from "@/lib/match-title-test";
@@ -176,6 +177,16 @@ export default async function MatchPage({ params }: PageProps) {
   const samplizeStocked = sampleLinks.some((l) => l.primary);
   const sampleAction = samplizeStocked ? getSamplizeProductLink(matched.slug, bestMatchColor?.samplize_handle, "match-action") : null;
   const sampleInline = samplizeStocked ? getSamplizeProductLink(matched.slug, bestMatchColor?.samplize_handle, "match-text") : null;
+  // When Samplize stocks BOTH colors, the action area links to a sample of each
+  // (sid "match-<sourceSlug>"), in place of the single matched-color button.
+  const sampleBoth = samplizeStocked
+    ? sampleBothLinks(
+        { name: sourceColor.name, slug: sourceColor.slug, hex: sourceColor.hex, brandName: sourceColor.brand.name, brandSlug: sourceColor.brand.slug,
+          samplizeAvailable: sourceColor.samplize_available, samplizeHandle: sourceColor.samplize_handle },
+        { name: matched.name, slug: matched.slug, hex: matched.hex, brandName: targetBrand.name, brandSlug: matched.brand.slug,
+          samplizeAvailable: bestMatchColor?.samplize_available, samplizeHandle: bestMatchColor?.samplize_handle },
+      )
+    : null;
   const retailerLinks = getRetailerLinks(matched.brand.slug, targetBrand.name, matched.name, bestMatchColor?.color_number ?? undefined, bestMatchColor?.color_family ?? undefined);
   const buyRetailer = retailerLinks.find((l) => isAffiliateRetailer(l.retailerName));
   const storeRetailer = buyRetailer ?? retailerLinks[0];
@@ -191,9 +202,11 @@ export default async function MatchPage({ params }: PageProps) {
     : null;
   // The disclosure names only the affiliate programs whose links are on screen.
   const affiliateNames = [
-    sampleAction?.affiliate ? "Samplize" : null,
+    (sampleBoth ? sampleBoth.some((l) => l.affiliate) : sampleAction?.affiliate) ? "Samplize" : null,
     storeLink?.sponsored ? storeLink.name : null,
   ].filter((n): n is string => Boolean(n));
+  // Two Samplize links on screen read as "links", even with no store link.
+  const pluralDisclosure = affiliateNames.length > 1 || Boolean(sampleBoth?.some((l) => l.affiliate));
   const relFor = (sponsored: boolean) => `${sponsored ? "sponsored " : ""}nofollow noopener noreferrer`;
 
   // allMatches is already ordered best-first, so the first row per brand is that
@@ -272,8 +285,26 @@ export default async function MatchPage({ params }: PageProps) {
 
             {(sampleAction || storeLink) && (
               <div className="mb-12 text-center">
+                {sampleBoth && (
+                  <div className="mx-auto mb-4 max-w-2xl rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-4 md:p-5">
+                    <p className="font-headline font-bold text-on-surface">Order peel-and-stick samples of both</p>
+                    <p className="mt-1 text-sm text-on-surface-variant">Put the two side by side on your wall to compare them in your own light.</p>
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {sampleBoth.map((l) => (
+                        <a key={l.url} href={l.url} target="_blank" rel={relFor(l.affiliate)} data-color-name={l.name}
+                          className="flex min-h-14 items-center gap-3 rounded-xl bg-secondary px-4 py-3 text-left text-on-secondary shadow-lg shadow-secondary/20 transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                          <span className="h-9 w-9 shrink-0 rounded-md border border-white/40" style={{ backgroundColor: l.hex }} aria-hidden="true" />
+                          <span className="min-w-0">
+                            <span className="block font-headline text-sm font-bold">Sample {l.name}</span>
+                            <span className="block text-xs opacity-80">{l.brandName}</span>
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
-                  {sampleAction ? (
+                  {sampleBoth ? null : sampleAction ? (
                     <a href={sampleAction.url} target="_blank" rel={relFor(sampleAction.affiliate)}
                       className="inline-flex min-h-12 items-center justify-center rounded-xl bg-secondary px-6 py-3 font-headline text-sm font-bold text-on-secondary shadow-lg shadow-secondary/20 transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
                       Order a peel-and-stick sample of {matched.name}
@@ -296,7 +327,7 @@ export default async function MatchPage({ params }: PageProps) {
                 </p>
                 {affiliateNames.length > 0 && (
                   <p className="mx-auto mt-1 max-w-xl text-xs text-on-surface-variant">
-                    {affiliateNames.join(" and ")} {affiliateNames.length > 1 ? "links are" : "link is an"} affiliate {affiliateNames.length > 1 ? "links" : "link"}. Paint Color HQ may earn a commission on a purchase, at no extra cost to you.
+                    {affiliateNames.join(" and ")} {pluralDisclosure ? "links are" : "link is an"} affiliate {pluralDisclosure ? "links" : "link"}. Paint Color HQ may earn a commission on a purchase, at no extra cost to you.
                   </p>
                 )}
               </div>
