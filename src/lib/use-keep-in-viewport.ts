@@ -25,6 +25,14 @@ export function useKeepInViewport(ref: RefObject<HTMLElement | null>, open: bool
     }
     place();
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    // The trigger can change width while the panel is open ("Save to Project"
+    // becomes "Saved"), which moves the anchor, so watch the positioned parent.
+    const anchor = el.parentElement;
+    const observer = anchor && "ResizeObserver" in window ? new ResizeObserver(place) : null;
+    if (anchor) observer?.observe(anchor);
+    return () => {
+      window.removeEventListener("resize", place);
+      observer?.disconnect();
+    };
   }, [ref, open]);
 }
