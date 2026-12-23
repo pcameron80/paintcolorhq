@@ -1148,6 +1148,154 @@ const EXTERIOR_PICKS: RoomPick[] = [
   },
 ];
 
+// Living room (refreshed 2026-12-23). Hex, LRV, a*/b* and Delta E from the
+// colors and cross_brand_matches tables (read 2026-12-23); undertone wording
+// from the corrected classifier.
+const LIVING_ROOM_PICKS: RoomPick[] = [
+  {
+    slug: "small-or-dim",
+    situation: "Small or dim",
+    heading: "Small or dim living room: Behr Swiss Coffee",
+    name: "Swiss Coffee", brand: "Behr", number: "12", href: "/colors/behr/swiss-coffee-12", hex: "#f1ede0",
+    lrv: 84, a: -0.9, b: 6.8,
+    undertoneShort: "Leans warm",
+    body: [
+      "Swiss Coffee is an off-white at LRV 84, the lightest pick in this guide, so it returns the most of whatever light a room with one window, a deep porch or heavy tree shade gets. Its b* of 6.8 gives it a yellow lean that our measurements read as warm. In a dim room that lean helps it look like a soft white rather than a pale gray.",
+      "Name the brand when you buy it. Our data has six colors called Swiss Coffee at six brands, each a different hex. Benjamin Moore's Swiss Coffee (OC-45) is #eeece1 at LRV 81.9, a little darker and less yellow than Behr's #f1ede0 at LRV 84.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Candlelit Beige", href: "/colors/ppg/candlelit-beige-1207-1", hex: "#f1ede0", deltaE: 0 },
+      { brand: "Valspar", name: "Chef White", href: "/colors/valspar/chef-white-7002-15", hex: "#efebde", deltaE: 0.43 },
+      { brand: "Benjamin Moore", name: "Vapor", href: "/colors/benjamin-moore/vapor-af-35", hex: "#f0ede0", deltaE: 0.49 },
+    ],
+    trim: { name: "Chantilly Lace", brand: "Benjamin Moore", href: "/colors/benjamin-moore/chantilly-lace-2121-70", hex: "#F4F6F1", lrv: 90 },
+    accent: { name: "Evergreen Fog", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/evergreen-fog-9130", hex: "#95978a", lrv: 30.4 },
+    accentUse: "built-ins or a door",
+  },
+  {
+    slug: "north-light",
+    situation: "North light",
+    heading: "North-facing living room: Sherwin-Williams Accessible Beige",
+    name: "Accessible Beige", brand: "Sherwin-Williams", number: "SW 7036", href: "/colors/sherwin-williams/accessible-beige-7036", hex: "#d1c7b8",
+    lrv: 57.9, a: 0.9, b: 8.8,
+    undertoneShort: "Warm (beige)",
+    body: [
+      "North light is cool and indirect, and Sherwin-Williams advises a higher LRV and fewer cool undertones for north-facing rooms. Accessible Beige carries the most warmth of the light picks here: an a* of 0.9 on the red side and a b* of 8.8 toward yellow. Against flat north daylight, that keeps a large wall from going gray.",
+      <>At LRV 57.9 it is a mid-light color, so in a north room that is also small, Swiss Coffee is the safer pick. Accessible Beige is one of the most searched paint colors in the US, at about 49,500 Google searches a month (see our <Link href="/blog/most-popular-paint-colors" className="text-brand-blue hover:underline">most popular paint colors</Link>), so there are plenty of photos of it in real rooms to compare against.</>,
+    ],
+    matches: [
+      { brand: "Behr", name: "Shoreline Haze", href: "/colors/behr/shoreline-haze-mq6-31", hex: "#d0c7b8", deltaE: 0.51 },
+      { brand: "Benjamin Moore", name: "Inukshuk", href: "/colors/benjamin-moore/inukshuk-cc-460", hex: "#cec5b6", deltaE: 0.74 },
+      { brand: "Valspar", name: "Oatbran", href: "/colors/valspar/oatbran-6006-1b", hex: "#cec4b3", deltaE: 1.17 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Urbane Bronze", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a", lrv: 8.1 },
+    accentUse: "fireplace or built-ins",
+  },
+  {
+    slug: "south-light",
+    situation: "South light",
+    heading: "South-facing living room: Sherwin-Williams Upward",
+    name: "Upward", brand: "Sherwin-Williams", number: "SW 6239", href: "/colors/sherwin-williams/upward-6239", hex: "#bfc9d0",
+    lrv: 57.4, a: -2.1, b: -4.7,
+    undertoneShort: "Cool (blue)",
+    body: [
+      "Sherwin-Williams says south-facing rooms \"tend to experience consistent warm light throughout the day,\" so a south living room can carry a cool color without it turning cold. Upward is a pale blue-gray and Sherwin-Williams' 2024 Color of the Year. It is the only pick here with a negative b* (-4.7), which is what makes it read blue rather than gray.",
+      "Check a sample after dark under your lamps as well as at midday. The warm daylight that balances Upward is gone by evening, and cool white bulbs push it further toward blue.",
+    ],
+    matches: [
+      { brand: "Benjamin Moore", name: "Iced Slate", href: "/colors/benjamin-moore/iced-slate-2130-60", hex: "#c2cbd2", deltaE: 0.69 },
+      { brand: "Behr", name: "Alice White", href: "/colors/behr/alice-white-mq3-58", hex: "#bfcbd1", deltaE: 1.19 },
+      { brand: "Valspar", name: "Lighthouse Shadows", href: "/colors/valspar/lighthouse-shadows-4008-3b", hex: "#bbc8d0", deltaE: 1.22 },
+    ],
+    trim: { name: "Chantilly Lace", brand: "Benjamin Moore", href: "/colors/benjamin-moore/chantilly-lace-2121-70", hex: "#F4F6F1", lrv: 90 },
+    accent: { name: "Hale Navy", brand: "Benjamin Moore", href: "/colors/benjamin-moore/hale-navy-hc-154", hex: "#444c57", lrv: 8.4 },
+    accentUse: "built-ins or a door",
+  },
+  {
+    slug: "open-plan",
+    situation: "Open to the kitchen",
+    heading: "Open plan with the kitchen: Benjamin Moore Pale Oak",
+    name: "Pale Oak", brand: "Benjamin Moore", number: "OC-20", href: "/colors/benjamin-moore/pale-oak-oc-20", hex: "#ddd9ce",
+    lrv: 68.6, a: -0.6, b: 5.9,
+    undertoneShort: "Leans warm",
+    body: [
+      "When the living room runs into the kitchen and dining area, one wall color through the whole space reads calmer than three. That color has to sit next to cabinets and counters at one end and the sofa and floor at the other, so a light, quiet color is the easier choice. Pale Oak is a light greige at LRV 68.6 with a mild warm lean (b* 5.9) and almost no red or green (a* -0.6).",
+      <>It is the most searched Benjamin Moore color in our count, at about 49,500 US searches a month. For the cabinet side of the room, our <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">kitchen paint colors guide</Link> covers finishes that hold up to cooking.</>,
+    ],
+    matches: [
+      { brand: "Behr", name: "Campfire Ash", href: "/colors/behr/campfire-ash-n320-1", hex: "#ddd9ce", deltaE: 0 },
+      { brand: "Valspar", name: "Glass Pebble", href: "/colors/valspar/glass-pebble-8004-26a", hex: "#dddace", deltaE: 0.78 },
+      { brand: "Sherwin-Williams", name: "Oat Milk", href: "/colors/sherwin-williams/oat-milk-9501", hex: "#dedacd", deltaE: 0.88 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Cracked Pepper", brand: "Behr", href: "/colors/behr/cracked-pepper-ppu18-01", hex: "#4f5152", lrv: 8 },
+    accentUse: "kitchen island or interior doors",
+  },
+  {
+    slug: "oak-floors",
+    situation: "Orange or honey oak floors",
+    heading: "Orange or honey oak floors: Benjamin Moore October Mist",
+    name: "October Mist", brand: "Benjamin Moore", number: "1495", href: "/colors/benjamin-moore/october-mist-1495", hex: "#b7b9a6",
+    lrv: 46.5, a: -4.1, b: 9.4,
+    undertoneShort: "Cool (green)",
+    body: [
+      "Red oak and older honey-toned floors carry a lot of orange. Put a yellow-beige wall above them and the whole room turns one warm tone. October Mist leans green instead: its a* of -4.1 is the greenest of the picks here, so the wall and the floor read as two colors. That is our reasoning, not a maker claim, so hold a sample board against the floor itself before you decide.",
+      "Benjamin Moore named October Mist its 2022 Color of the Year. At LRV 46.5 it is the darkest wall pick in this guide apart from the fireplace color, so in a room with little daylight it reads as a muted sage rather than a pale one.",
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Softened Green", href: "/colors/sherwin-williams/softened-green-6177", hex: "#bbbca7", deltaE: 1.15 },
+      { brand: "Valspar", name: "Light Patina", href: "/colors/valspar/light-patina-8004-28c", hex: "#b8bbac", deltaE: 1.69 },
+      { brand: "Behr", name: "Restful", href: "/colors/behr/restful-400f-4", hex: "#bbbba4", deltaE: 1.7 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Iron Ore", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/iron-ore-7069", hex: "#434341", lrv: 5.6 },
+    accentUse: "interior doors",
+  },
+  {
+    slug: "gray-floors",
+    situation: "Gray floors or sofa",
+    heading: "Gray floors or a gray sofa: Benjamin Moore Revere Pewter",
+    name: "Revere Pewter", brand: "Benjamin Moore", number: "HC-172", href: "/colors/benjamin-moore/revere-pewter-hc-172", hex: "#ccc7b9",
+    lrv: 55.1, a: -0.7, b: 7.6,
+    undertoneShort: "Warm (greige)",
+    body: [
+      "Gray tile, gray vinyl plank and a gray sofa make a cool room, and a cool gray wall above them can look cold. Revere Pewter is a greige, a gray with a yellow lean (b* 7.6) that our measurements read as warm. It takes the chill off a gray room without pulling it toward beige.",
+      "At LRV 55.1 it is a mid-tone. In a gray room with little daylight, Pale Oak is a lighter greige with a smaller warm lean.",
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Simple Stone", href: "/colors/sherwin-williams/simple-stone-9521", hex: "#cdc7b7", deltaE: 0.82 },
+      { brand: "Behr", name: "Coliseum Marble", href: "/colors/behr/coliseum-marble-ppu8-16", hex: "#cec7b8", deltaE: 0.96 },
+      { brand: "Valspar", name: "Villa Grey", href: "/colors/valspar/villa-grey-6005-1b", hex: "#d1ccbf", deltaE: 1.33 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Hale Navy", brand: "Benjamin Moore", href: "/colors/benjamin-moore/hale-navy-hc-154", hex: "#444c57", lrv: 8.4 },
+    accentUse: "built-ins or a door",
+  },
+  {
+    slug: "fireplace",
+    situation: "Fireplace or built-ins",
+    heading: "Fireplace wall or built-ins: Sherwin-Williams Urbane Bronze",
+    name: "Urbane Bronze", brand: "Sherwin-Williams", number: "SW 7048", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a",
+    lrv: 8.1, a: 0.4, b: 4.1,
+    undertoneShort: "Leans warm",
+    body: [
+      "In a living room, a dark color works best on one feature rather than all four walls: a fireplace surround, a wall of built-ins or the wall behind the TV, where a dark wall also makes a black screen less noticeable. Urbane Bronze was Sherwin-Williams' 2021 Color of the Year, a near-black brown at LRV 8.1. Its b* of 4.1 gives it a slightly warm, brown cast rather than a blue-black one.",
+      "Paint the rest of the room a lighter color. We pair it with Accessible Beige, the north-light pick above, and both are Sherwin-Williams colors, so one store can mix the set.",
+    ],
+    matches: [
+      { brand: "Benjamin Moore", name: "Dragon's Breath", href: "/colors/benjamin-moore/dragons-breath-1547", hex: "#56524b", deltaE: 0.88 },
+      { brand: "Valspar", name: "Semi-Sweet", href: "/colors/valspar/semi-sweet-4003-2c", hex: "#57524e", deltaE: 1.73 },
+      { brand: "Behr", name: "Black Bean", href: "/colors/behr/black-bean-790d-7", hex: "#57544c", deltaE: 1.91 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Accessible Beige", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/accessible-beige-7036", hex: "#d1c7b8", lrv: 57.9 },
+    accentUse: "the other walls",
+    paletteHeading: "Feature, trim and walls",
+    bodyLabel: "Feature wall",
+  },
+];
+
 const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
@@ -12487,103 +12635,89 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Post 12 ──────────────── */
+  /* ──────────────── Post 12: Living room paint colors (refreshed 2026-12-23) ──────────────── */
   {
     slug: "best-living-room-paint-colors",
-    title: "The Best Living Room Paint Colors for Every Style",
+    title: "Living room paint colors: 7 picks by light and floor",
     date: "2026-01-02",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-23",
     author: "Philip Cameron",
     excerpt:
-      "Whether your style is modern, traditional, or farmhouse: these living room paint colors create the perfect backdrop for your most-used room.",
+      "Seven living room paint colors picked by situation: dim room, north or south light, open plan, oak or gray floors, fireplace wall. With LRV and matches.",
     coverColor: "#C2B59B",
     coverImage: "/blog/best-living-room-paint-colors.webp",
-    tags: ["Living Room", "Design", "2025"],
+    tags: ["Living Room", "Guide", "Design"],
+    chipLimit: LIVING_ROOM_PICKS.length,
+    faq: [
+      {
+        question: "What is the best paint color for a living room?",
+        answer:
+          "It depends on the light and the floor. Our picks: Behr Swiss Coffee (LRV 84) for a small or dim room, Sherwin-Williams Accessible Beige (57.9) for north light, Sherwin-Williams Upward (57.4) for south light, Benjamin Moore Pale Oak (68.6) for a living room open to the kitchen, Benjamin Moore October Mist (46.5) over orange oak floors and Benjamin Moore Revere Pewter (55.1) with gray floors. LRVs are estimates from published color data.",
+      },
+      {
+        question: "What color should I paint a north-facing living room?",
+        answer:
+          "A warm color at a mid to high LRV. Sherwin-Williams advises a higher LRV and fewer cool undertones for north-facing rooms. Accessible Beige (LRV 57.9) is our pick; in a small north room, a lighter color such as Behr Swiss Coffee (LRV 84) is safer.",
+      },
+      {
+        question: "What wall color goes with orange oak floors?",
+        answer:
+          "A color that leans green rather than yellow, so the wall and floor read as two colors instead of one warm tone. Benjamin Moore October Mist (LRV 46.5) is our pick. That is our reasoning, not a maker claim, so test a sample board against the floor.",
+      },
+      {
+        question: "Should a living room open to the kitchen be one color?",
+        answer:
+          "Usually, yes. One light, quiet color through the living, dining and kitchen area reads calmer than three. Benjamin Moore Pale Oak (LRV 68.6) suits both ends of the room. Use a darker accent such as Behr Cracked Pepper on the island or interior doors if you want contrast.",
+      },
+      {
+        question: "Can I use a match from another brand instead?",
+        answer:
+          "Yes, as a starting point. Every pick in this guide lists its closest color at three other brands from our CIEDE2000 match data. They are digital matches, so paint a physical sample of the substitute next to your floor and furniture before you buy.",
+      },
+    ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The living room is where your color choice matters most. It&apos;s the room guests see first, where your family spends the most time, and often the largest continuous wall space in the house. The right color sets the tone for your entire home. Here are the best options for every design style.
+          The best living room paint color depends on the light the room gets and the floor under it. For a small or dim room we pick <Link href="/colors/behr/swiss-coffee-12" className="text-brand-blue hover:underline">Behr Swiss Coffee</Link> (LRV 84). For north light, <Link href="/colors/sherwin-williams/accessible-beige-7036" className="text-brand-blue hover:underline">Sherwin-Williams Accessible Beige</Link> (57.9). For south light, <Link href="/colors/sherwin-williams/upward-6239" className="text-brand-blue hover:underline">Sherwin-Williams Upward</Link> (57.4). For a living room open to the kitchen, <Link href="/colors/benjamin-moore/pale-oak-oc-20" className="text-brand-blue hover:underline">Benjamin Moore Pale Oak</Link> (68.6). Over orange or honey oak floors, <Link href="/colors/benjamin-moore/october-mist-1495" className="text-brand-blue hover:underline">Benjamin Moore October Mist</Link> (46.5). With gray floors or a gray sofa, <Link href="/colors/benjamin-moore/revere-pewter-hc-172" className="text-brand-blue hover:underline">Benjamin Moore Revere Pewter</Link> (55.1). For a fireplace wall or built-ins, <Link href="/colors/sherwin-williams/urbane-bronze-7048" className="text-brand-blue hover:underline">Sherwin-Williams Urbane Bronze</Link> (8.1).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Each pick below comes with its closest color at three other brands and a wall, trim and accent set. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Modern & Minimalist</h2>
+        <RoomQuickPicks picks={LIVING_ROOM_PICKS} />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these living room paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          A modern living room calls for clean lines and restrained color. The walls should recede, letting furniture and art take center stage.
+          Light comes first. Sherwin-Williams says north-facing rooms call for a higher LRV and fewer cool undertones, and that south-facing rooms &quot;tend to experience consistent warm light throughout the day.&quot; A living room adds two things that change the answer: usually the largest floor in the house, which the walls sit on top of, and often an open side into the kitchen or dining room. So we sorted by light, floor and layout rather than by decorating style.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" />: a clean, bright white that&apos;s the standard for modern interiors. It measures close to neutral and photographs cleanly.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ECEEEB" name="Decorator's White" brand="Benjamin Moore" href="/colors/benjamin-moore/decorators-white-oc-149" />: a white with a subtle blue-gray undertone that gives modern rooms a crisp, Scandinavian feel.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDEAE5" name="Snowbound" brand="Sherwin-Williams" href="/colors/sherwin-williams/snowbound-7004" />: a cool white with a barely-there gray cast that prevents walls from looking flat. Explore more in our <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link>.
+          For each color we give two CIELAB measurements computed from its published hex value: a* (negative is greener, positive is redder) and b* (positive is yellower, negative is bluer). Undertones follow those measurements. The trim and accent colors are our pairings, not the manufacturer&apos;s. For how warm and cool colors work across a whole house, see our <Link href="/blog/warm-vs-cool-paint-colors" className="text-brand-blue hover:underline">warm vs cool paint colors guide</Link>.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Traditional & Transitional</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Traditional living rooms call for warm, enveloping tones: colors that make a room feel like a warm embrace rather than a gallery.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#DAD4C5" name="Edgecomb Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" />: the quintessential transitional neutral. This warm greige works with virtually any furnishing style and feels equally at home in a 1920s colonial and a 2024 new build.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" />: a warm gray-beige that adapts to every lighting condition and pairs with everything from traditional hardwood floors to modern tile.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#DBD7CD" name="Balboa Mist" brand="Benjamin Moore" href="/colors/benjamin-moore/balboa-mist-oc-27" />: a slightly lighter greige option that opens up smaller living rooms while maintaining warmth. Check our <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige color family</Link> for more warm neutrals.
-        </p>
+        {LIVING_ROOM_PICKS.map((pick) => (
+          <RoomPickSection key={pick.slug} pick={pick} room="living room" name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
+        ))}
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Farmhouse & Cottage</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          A farmhouse living room doesn&apos;t need stark white shiplap. Creamy whites and soft earth tones feel collected and lived-in.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" />: the soft white that launched a thousand farmhouse kitchens. It leans slightly warm without reading yellow and works with natural wood beams and vintage textiles.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#E6DFD3" name="Shoji White" brand="Sherwin-Williams" href="/colors/sherwin-williams/shoji-white-7042" />: a warm, slightly sandy off-white that gives walls a hand-plastered, old-world quality. It glows beautifully in candlelight.
-        </p>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a living room color before you paint</h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
+          <li>Pick your situation above. That sets the LRV range and the undertone to look for.</li>
+          <li>Preview two or three candidates on a living room wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.</li>
+          <li>Paint a sample board and stand it on the floor against the wall, so you see the color next to the flooring, not floating at eye level.</li>
+          <li>Move it to a wall that faces the window and one that does not. Look in the morning, at midday and at night with the lamps on.</li>
+          <li>If you are buying a match at another brand, sample the match itself, not the original.</li>
+          <li>Estimate quantities with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>. Our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> covers which finish suits walls, trim and built-ins.</li>
+        </ol>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Moody & Cozy</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Build your own living room palette</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Rich, enveloping colors suit living rooms too, especially in homes with open floor plans where the living room can be defined by a bold color change.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#28372F" name="Essex Green" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" />: a deep forest green that creates a dramatic, library-like atmosphere. Pair with cognac leather and brass accents.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#444C57" name="Hale Navy" brand="Benjamin Moore" href="/colors/benjamin-moore/hale-navy-hc-154" />: a rich navy that adds sophistication without feeling dark. Works especially well in rooms with large windows.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#8A7576" name="Cinnamon Slate" brand="Benjamin Moore" href="/colors/benjamin-moore/cinnamon-slate-2113-40" />: Benjamin Moore&apos;s 2025 Color of the Year, a heathered plum-brown that makes a living room feel cozy.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Coastal & Airy</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Coastal living rooms use soft blues, greens, and sandy neutrals to bring the outdoors in, but the best coastal rooms avoid being too literal or themed.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ABB3B1" name="Boothbay Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" />: a blue-gray that feels like sea mist. It reads as a sophisticated neutral rather than a &ldquo;beach house&rdquo; blue.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#857666" name="Safari Beige" brand="Valspar" href="/colors/valspar/safari-beige-6006-2b" />: a warm sandy beige that brings the warmth of driftwood into your space. See more options in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue</Link> and <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige</Link> families.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Choosing Your Living Room Color</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Start with your floor.</strong> Your flooring is the largest fixed element in the room. Cool gray tile calls for a different palette than warm oak hardwood. Match your wall color temperature to your floor temperature.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Consider adjacent rooms.</strong> If your living room flows into the kitchen or dining room, the colors need to complement each other. Read our <Link href="/blog/warm-vs-cool-paint-colors" className="text-brand-blue hover:underline">warm vs cool guide</Link> for tips on building a cohesive whole-home palette.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Test at scale.</strong> A 2-inch paint chip will deceive you. Paint at least a 2×2 foot sample on two different walls and observe it in morning light, afternoon light, and under your evening lighting. Colors shift dramatically. Use our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> for a digital preview before buying samples, and our <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to estimate how much paint your living room will need.
+          To build a wall, trim and accent set around a color you already like, use the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>. To check two candidates side by side, use the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>. For whites, our <Link href="/blog/best-white-paint-colors-guide" className="text-brand-blue hover:underline">white paint colors guide</Link> compares the most used trim and wall whites.
         </p>
       </>
     ),
   },
 
-  /* ──────────────── Post 13 ──────────────── */
+  
+/* ──────────────── Post 13 ──────────────── */
   {
     slug: "best-home-office-paint-colors",
     title: "Best Home Office Paint Colors for Productivity in 2027",
