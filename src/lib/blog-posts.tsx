@@ -38,22 +38,25 @@ export interface BlogPost {
 function Swatch({ hex, name, brand, href }: { hex: string; name: string; brand?: string; href?: string }) {
   const linked = Boolean(href);
   const inner = (
-    <span className="my-1 inline-flex items-center gap-2">
+    <span className="pch-swatch my-1 inline-flex items-center gap-2">
       <span
-        className={`inline-block rounded border border-gray-200 ${linked ? "h-6 w-6" : "h-5 w-5"}`}
+        className={`inline-block shrink-0 rounded border border-gray-200 ${linked ? "h-6 w-6" : "h-5 w-5"}`}
         style={{ backgroundColor: hex }}
         aria-hidden="true"
       />
-      <span
-        className={
-          linked
-            ? "text-sm font-medium text-brand-blue underline decoration-brand-blue/40 decoration-1 underline-offset-2 group-hover:decoration-brand-blue"
-            : "text-sm font-medium text-gray-800"
-        }
-      >
-        {name}
+      {/* In a phone-width table cell, redesign.css stacks the code under the name. */}
+      <span className="pch-swatch__text inline-flex items-center gap-2">
+        <span
+          className={
+            linked
+              ? "pch-swatch__name text-sm font-medium text-brand-blue underline decoration-brand-blue/40 decoration-1 underline-offset-2 group-hover:decoration-brand-blue"
+              : "pch-swatch__name text-sm font-medium text-gray-800"
+          }
+        >
+          {name}
+        </span>
+        {brand && <span className="pch-swatch__code whitespace-nowrap text-sm text-gray-500">({brand})</span>}
       </span>
-      {brand && <span className="text-sm text-gray-500">({brand})</span>}
     </span>
   );
   if (href) {

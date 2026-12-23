@@ -403,6 +403,11 @@ a.pch-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -14px rg
 @media (max-width: 639px) {
   .pch-article #blog-content table { font-size: 15px; }
   .pch-article #blog-content :is(th, td) { padding: var(--s-2) 6px; overflow-wrap: anywhere; }
+  /* A color swatch in a table cell: keep the chip square, wrap the name only between words, code on its own line */
+  .pch-article #blog-content td .pch-swatch { align-items: flex-start; }
+  .pch-article #blog-content td .pch-swatch__text { flex-direction: column; align-items: flex-start; gap: 0; }
+  .pch-article #blog-content td :is(.pch-swatch__name, .pch-swatch__code) { overflow-wrap: normal; line-height: 1.3; }
+  .pch-article #blog-content td .pch-swatch__code { font-size: 13px; }
 }
 
 /* paragraph rhythm in the post body: about one line between blocks, more above headings than below */
