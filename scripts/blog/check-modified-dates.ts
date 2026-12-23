@@ -51,6 +51,13 @@ const IGNORE_SHAS: readonly string[] = [
   // text sits on the line after "excerpt:", so METADATA_LINE misses it.
   "fde0d41:best-kitchen-paint-colors",
   "fde0d41:best-behr-colors-for-bedrooms",
+  // 2f2037d (2026-12-23) moved the kitchen guide to a new slug and pointed
+  // internal links at it; no article's claims changed.
+  "2f2037d:kitchen-cabinet-paint-colors",
+  "2f2037d:best-kitchen-paint-colors",
+  "2f2037d:best-white-paint-colors-guide",
+  "2f2037d:best-sherwin-williams-kitchen-colors",
+  "2f2037d:paint-sheen-guide",
   // Internal-link additions with no change to the article's claims, the same
   // kind of edit as 52a3964 [no-date]: 4bf612c (2026-12-20) added a /match
   // link to these five posts, 9636aa2 (2026-10-24) an LRV finder link.
