@@ -1296,6 +1296,155 @@ const LIVING_ROOM_PICKS: RoomPick[] = [
   },
 ];
 
+// Kitchen (refreshed 2026-12-23). Hex, LRV, a*/b* and Delta E from the colors
+// and cross_brand_matches tables (read 2026-12-23). Six wall picks sorted by the
+// cabinets and light they have to work with, plus one island color; cabinet
+// whites live in kitchen-cabinet-paint-colors.
+const KITCHEN_PICKS: RoomPick[] = [
+  {
+    slug: "white-cabinets",
+    situation: "White cabinets",
+    heading: "Walls with white cabinets: Sherwin-Williams Agreeable Gray",
+    name: "Agreeable Gray", brand: "Sherwin-Williams", number: "SW 7029", href: "/colors/sherwin-williams/agreeable-gray-7029", hex: "#d1cbc1",
+    lrv: 60.1, a: 0.3, b: 5.7,
+    undertoneShort: "Mild warm (greige)",
+    body: [
+      "White cabinets need a wall that is clearly a different color, or the two look like a white that almost matched. Agreeable Gray is a greige at LRV 60.1, which is 23.6 points below Pure White, a common cabinet and trim white. That gap is wide enough to see and small enough to keep the room light.",
+      <>Its b* of 5.7 is a mild warm lean, so it sits between a gray counter and a wood floor without siding with either. If your cabinets are not painted yet, start with our <Link href="/blog/kitchen-cabinet-paint-colors" className="text-brand-blue hover:underline">kitchen cabinet paint colors guide</Link>, which ranks cabinet whites by measured yellowness.</>,
+    ],
+    matches: [
+      { brand: "Valspar", name: "Heritage Gray", href: "/colors/valspar/heritage-gray-7007-24", hex: "#d1cbc1", deltaE: 0.01 },
+      { brand: "Behr", name: "Tranquil Gray", href: "/colors/behr/tranquil-gray-dc-007", hex: "#d0cbc0", deltaE: 0.8 },
+      { brand: "Benjamin Moore", name: "Wish", href: "/colors/benjamin-moore/wish-af-680", hex: "#d0cbc3", deltaE: 0.91 },
+    ],
+    trim: { name: "Pure White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/pure-white-7005", hex: "#edece6", lrv: 83.7 },
+    accent: { name: "Retreat", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/retreat-6207", hex: "#7a8076", lrv: 20.9 },
+    accentUse: "island",
+  },
+  {
+    slug: "cream-cabinets",
+    situation: "Cream or off-white cabinets",
+    heading: "Walls with cream cabinets: Benjamin Moore Edgecomb Gray",
+    name: "Edgecomb Gray", brand: "Benjamin Moore", number: "HC-173", href: "/colors/benjamin-moore/edgecomb-gray-hc-173", hex: "#dad4c5",
+    lrv: 63.1, a: -0.5, b: 8.2,
+    undertoneShort: "Warm (greige)",
+    body: [
+      "Cream cabinets look yellow next to a cool gray or a bright white wall. The fix is a wall that is at least as warm as the cabinet. Edgecomb Gray has a b* of 8.2, more yellow than White Dove (4.5) or Benjamin Moore Swiss Coffee (5.6), so beside it those cabinet whites look like the cleaner color.",
+      "At LRV 63.1 it is 20.1 points darker than White Dove. If your cream cabinets are more yellow than that, hold a sample against a door first: the wall has to be the warmer of the two for this to work.",
+    ],
+    matches: [
+      { brand: "PPG", name: "White Sage", href: "/colors/ppg/white-sage-60yy-65-082", hex: "#dad5c6", deltaE: 0.53 },
+      { brand: "Behr", name: "Stonewashed", href: "/colors/behr/stonewashed-ppu8-15", hex: "#dcd6c6", deltaE: 0.61 },
+      { brand: "Sherwin-Williams", name: "Dumpling", href: "/colors/sherwin-williams/dumpling-9616", hex: "#d8d0c1", deltaE: 1.31 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Hale Navy", brand: "Benjamin Moore", href: "/colors/benjamin-moore/hale-navy-hc-154", hex: "#444c57", lrv: 8.4 },
+    accentUse: "island",
+  },
+  {
+    slug: "oak-cabinets",
+    situation: "Honey or golden oak cabinets",
+    heading: "Walls with honey oak cabinets: Sherwin-Williams Softened Green",
+    name: "Softened Green", brand: "Sherwin-Williams", number: "SW 6177", href: "/colors/sherwin-williams/softened-green-6177", hex: "#bbbca7",
+    lrv: 49.3, a: -4.1, b: 10.5,
+    undertoneShort: "Muted sage",
+    body: [
+      "Honey and golden oak carry a lot of orange, and in a kitchen the doors put it at eye level. A beige wall repeats that orange. Softened Green has an a* of -4.1, on the green side, so the oak reads as wood against a color rather than more of the same tone. This is our reasoning, not a maker claim, so test it against a cabinet door.",
+      "At LRV 49.3 it is the darkest of our six wall picks. In an oak kitchen with one small window, use it on the wall you see first and keep the other walls in the trim white.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Restful", href: "/colors/behr/restful-400f-4", hex: "#bbbba4", deltaE: 0.83 },
+      { brand: "Valspar", name: "Sweet Clover", href: "/colors/valspar/sweet-clover-8003-30c", hex: "#bbbca4", deltaE: 1.06 },
+      { brand: "Benjamin Moore", name: "Killarney", href: "/colors/benjamin-moore/killarney-cc-698", hex: "#b9b9a2", deltaE: 1.12 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Urbane Bronze", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a", lrv: 8.1 },
+    accentUse: "island or pantry door",
+  },
+  {
+    slug: "gray-cabinets",
+    situation: "Gray cabinets or counters",
+    heading: "Walls with gray cabinets or counters: Sherwin-Williams Shoji White",
+    name: "Shoji White", brand: "Sherwin-Williams", number: "SW 7042", href: "/colors/sherwin-williams/shoji-white-7042", hex: "#e6dfd3",
+    lrv: 74.3, a: 0.3, b: 6.7,
+    undertoneShort: "Warm off-white",
+    body: [
+      "Gray cabinets, gray quartz and stainless steel already make a cool room. A warm off-white wall takes the chill off without adding another gray that has to match. Shoji White has a b* of 6.7, and Sherwin-Williams describes it as a muted white that can make a space feel \"warm, sophisticated and peaceful.\"",
+      "At LRV 74.3 it is light, but it is not a white. Next to a stark white backsplash it can look creamy, so choose a soft white for the trim and check it against the tile.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Crisp Linen", href: "/colors/behr/crisp-linen-mq3-13", hex: "#e6dfd2", deltaE: 0.44 },
+      { brand: "PPG", name: "Water Chestnut", href: "/colors/ppg/water-chestnut-1078-2", hex: "#e8e1d5", deltaE: 0.44 },
+      { brand: "Benjamin Moore", name: "Etiquette", href: "/colors/benjamin-moore/etiquette-af-50", hex: "#e6e1d6", deltaE: 1.01 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Black Fox", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/black-fox-7020", hex: "#4f4842", lrv: 6.7 },
+    accentUse: "pantry door or open shelving",
+  },
+  {
+    slug: "dark-cabinets",
+    situation: "Navy, green or black cabinets",
+    heading: "Walls with dark cabinets: Sherwin-Williams Drift of Mist",
+    name: "Drift of Mist", brand: "Sherwin-Williams", number: "SW 9166", href: "/colors/sherwin-williams/drift-of-mist-9166", hex: "#dcd8d0",
+    lrv: 68.9, a: 0, b: 4.4,
+    undertoneShort: "Light greige",
+    body: [
+      "Dark cabinets are the color in the room, so the wall should be light and quiet. Drift of Mist has the lowest b* of the six wall picks (4.4) and an a* of 0.0, which leaves little undertone to argue with navy, green or black.",
+      "It is also a softer jump than pure white. Our dark cabinet example, Still Water, is LRV 10.1, so the step up to this wall is 58.8 points. Against Pure White it would be 73.6. In a kitchen with little daylight, take the bigger step and use the white.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Silent Smoke", href: "/colors/ppg/silent-smoke-1025-2", hex: "#dbd7ce", deltaE: 0.54 },
+      { brand: "Behr", name: "Empire Porcelain", href: "/colors/behr/empire-porcelain-t13-2", hex: "#e0dbd3", deltaE: 0.89 },
+      { brand: "Benjamin Moore", name: "Balboa Mist", href: "/colors/benjamin-moore/balboa-mist-oc-27", hex: "#dbd7cd", deltaE: 0.98 },
+    ],
+    trim: { name: "Pure White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/pure-white-7005", hex: "#edece6", lrv: 83.7 },
+    accent: { name: "Still Water", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/still-water-6223", hex: "#4a5d5f", lrv: 10.1 },
+    accentUse: "the cabinets",
+  },
+  {
+    slug: "small-or-dim",
+    situation: "Small or dim",
+    heading: "Small or dim kitchen: Behr Blank Canvas",
+    name: "Blank Canvas", brand: "Behr", number: "DC-003", href: "/colors/behr/blank-canvas-dc-003", hex: "#f1ede1",
+    lrv: 84, a: -0.7, b: 6.3,
+    undertoneShort: "Warm white",
+    body: [
+      "In a galley kitchen, or one that borrows its light from the next room, the wall has one job: send light back. Blank Canvas is the lightest pick here at LRV 84. Its b* of 6.3 keeps it a soft white, not a stark one, once the under-cabinet lights are on.",
+      "Those lights decide more than the window does in a dim kitchen. Look at the sample at night with every kitchen light on, then again with only the under-cabinet strip.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Candlelit Beige", href: "/colors/ppg/candlelit-beige-1207-1", hex: "#f1ede0", deltaE: 0.43 },
+      { brand: "Benjamin Moore", name: "Vapor", href: "/colors/benjamin-moore/vapor-af-35", hex: "#f0ede0", deltaE: 0.74 },
+      { brand: "Sherwin-Williams", name: "Westhighland White", href: "/colors/sherwin-williams/westhighland-white-7566", hex: "#f3eee3", deltaE: 0.81 },
+    ],
+    trim: { name: "Polar Bear", brand: "Behr", href: "/colors/behr/polar-bear-75", hex: "#f5f4ec", lrv: 90 },
+    accent: { name: "Restful", brand: "Behr", href: "/colors/behr/restful-400f-4", hex: "#bbbba4", lrv: 49 },
+    accentUse: "lower cabinets or a door",
+  },
+  {
+    slug: "island",
+    situation: "Island or lower cabinets",
+    heading: "An island or lower cabinets: Sherwin-Williams Pewter Green",
+    name: "Pewter Green", brand: "Sherwin-Williams", number: "SW 6208", href: "/colors/sherwin-williams/pewter-green-6208", hex: "#5e6259",
+    lrv: 11.8, a: -3.4, b: 4.6,
+    undertoneShort: "Gray-green",
+    body: [
+      "If you want one strong color, put it on the island or the lower cabinets and leave the walls light. Pewter Green is a gray-green at LRV 11.8. It looks greener in good light and close to charcoal in shadow, so it suits a kitchen with a window near the island.",
+      "Creamy whites, brass and warm wood all sit well with it. Shoji White, the gray-kitchen pick above, works as the wall. The Behr match is closer than the Benjamin Moore one, so sample both if you are switching brands.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Quaking Bog", href: "/colors/valspar/quaking-bog-5005-2c", hex: "#5c5f56", deltaE: 1.14 },
+      { brand: "Behr", name: "Painted Turtle", href: "/colors/behr/painted-turtle-710f-6", hex: "#63675e", deltaE: 1.86 },
+      { brand: "Benjamin Moore", name: "Dark Olive", href: "/colors/benjamin-moore/dark-olive-2140-30", hex: "#626354", deltaE: 3.06 },
+    ],
+    trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
+    accent: { name: "Shoji White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/shoji-white-7042", hex: "#e6dfd3", lrv: 74.3 },
+    accentUse: "the walls",
+    paletteHeading: "Island, trim and walls",
+    bodyLabel: "Island",
+  },
+];
+
 const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
@@ -1308,7 +1457,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
           <a href={`#${p.slug}`} className="font-semibold text-brand-blue hover:underline">{p.situation}</a>
           <div className="mt-1"><Swatch hex={p.hex} name={p.name} brand={p.brand} href={p.href} /></div>
           <div className="mt-1 text-gray-600">LRV {fmtLrv(p.lrv)} (est.) · {p.undertoneShort}</div>
-          <div className="mt-1 text-gray-600">Closest elsewhere: {p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</div>
+          <div className="mt-1 text-gray-600">At another brand: {p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</div>
         </li>
       ))}
     </ul>
@@ -1320,7 +1469,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
             <th className="py-2 pr-4 font-semibold">Pick</th>
             <th className="py-2 pr-4 font-semibold">LRV (est.)</th>
             <th className="py-2 pr-4 font-semibold">Reads as</th>
-            <th className="py-2 font-semibold">Closest match elsewhere</th>
+            <th className="py-2 font-semibold">Match at another brand</th>
           </tr>
         </thead>
         <tbody className="text-gray-800">
@@ -1336,7 +1485,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
         </tbody>
       </table>
     </div>
-    <p className="mt-2 text-sm text-gray-500">Closest-elsewhere colors are digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
+    <p className="mt-2 text-sm text-gray-500">These are digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
     </>
   );
 }
@@ -11447,109 +11596,136 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post 4 ──────────────── */
   {
     slug: "best-kitchen-paint-colors",
-    title: "The 14 Best Kitchen Paint Colors for 2027",
+    title: "Kitchen paint colors: 7 picks by cabinet, counter and light",
     date: "2026-02-19",
-    modifiedDate: "2026-12-15",
+    modifiedDate: "2026-12-23",
     author: "Philip Cameron",
     excerpt:
-      "From crisp whites to moody greens, the kitchen paint colors that hold up in real kitchens, with LRV values and finish tips.",
+      "Seven kitchen paint colors picked by what you already have: white, cream, oak, gray or dark cabinets, a dim room, or an island. With LRV and brand matches.",
     coverColor: "#4A5D4F",
     coverImage: "/blog/best-kitchen-paint-colors-2025-v2.webp",
-    tags: ["Kitchen", "2026", "Design", "Cabinets"],
+    tags: ["Kitchen", "Guide", "Design", "Cabinets"],
+    chipLimit: KITCHEN_PICKS.length,
+    faq: [
+      {
+        question: "What is the best paint color for a kitchen?",
+        answer:
+          "It depends on the cabinets, because they usually cover more of the room than the walls do. Our wall picks: Sherwin-Williams Agreeable Gray (LRV 60.1) with white cabinets, Benjamin Moore Edgecomb Gray (63.1) with cream, Sherwin-Williams Softened Green (49.3) with honey oak, Sherwin-Williams Shoji White (74.3) with gray, Sherwin-Williams Drift of Mist (68.9) with dark cabinets and Behr Blank Canvas (84) in a small or dim kitchen. LRVs are estimates from published color data.",
+      },
+      {
+        question: "Should kitchen walls be lighter or darker than the cabinets?",
+        answer:
+          "Either works if the difference is easy to see. With white cabinets, go darker: Agreeable Gray is 23.6 LRV points below Pure White. With dark cabinets, go lighter: Drift of Mist is 58.8 points above Still Water. The combination to avoid is a wall within a few points of the cabinets in a slightly different white, which looks like a failed match.",
+      },
+      {
+        question: "What wall color goes with honey oak cabinets?",
+        answer:
+          "A muted green, because it contrasts with the orange in the wood instead of repeating it. Sherwin-Williams Softened Green (SW 6177, LRV 49.3) is our pick. That is our reasoning, not a maker claim, so test a sample board against a cabinet door.",
+      },
+      {
+        question: "What paint finish is best for a kitchen?",
+        answer:
+          "Benjamin Moore lists eggshell for high-traffic walls and calls semi-gloss one of the best finishes for kitchen cabinets. Behind the stove and sink, where walls get wiped most, a satin or semi-gloss is our suggestion. Sheen names are not standardized between brands, so compare the data sheets.",
+      },
+      {
+        question: "Can I use a match from another brand instead?",
+        answer:
+          "Yes, as a starting point. Every pick in this guide lists its closest color at three other brands from our CIEDE2000 match data. They are digital matches, so paint a physical sample of the substitute next to your cabinets and counter before you buy.",
+      },
+    ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          The best kitchen paint color depends on three things most guides skip: your lighting direction, your countertop undertone, and whether you are painting cabinets, walls, or both. A color that looks perfect on a chip in a south-facing showroom will look completely different on your north-facing kitchen cabinets at 7 PM under LED task lighting. This guide covers 14 specific colors across five categories, with LRV values and finish recommendations for each.
+          The best kitchen paint color depends on the cabinets, because they usually cover more of the room than the walls do. With white cabinets we pick <Link href="/colors/sherwin-williams/agreeable-gray-7029" className="text-brand-blue hover:underline">Sherwin-Williams Agreeable Gray</Link> (LRV 60.1). With cream cabinets, <Link href="/colors/benjamin-moore/edgecomb-gray-hc-173" className="text-brand-blue hover:underline">Benjamin Moore Edgecomb Gray</Link> (63.1). With honey oak, <Link href="/colors/sherwin-williams/softened-green-6177" className="text-brand-blue hover:underline">Sherwin-Williams Softened Green</Link> (49.3). With gray cabinets or counters, <Link href="/colors/sherwin-williams/shoji-white-7042" className="text-brand-blue hover:underline">Sherwin-Williams Shoji White</Link> (74.3). With navy, green or black cabinets, <Link href="/colors/sherwin-williams/drift-of-mist-9166" className="text-brand-blue hover:underline">Sherwin-Williams Drift of Mist</Link> (68.9). For a small or dim kitchen, <Link href="/colors/behr/blank-canvas-dc-003" className="text-brand-blue hover:underline">Behr Blank Canvas</Link> (84). For an island or lower cabinets, <Link href="/colors/sherwin-williams/pewter-green-6208" className="text-brand-blue hover:underline">Sherwin-Williams Pewter Green</Link> (11.8).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Each pick below comes with its closest color at three other brands and a full set to go with it. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Why Kitchen Paint Is Different</h2>
+        <RoomQuickPicks picks={KITCHEN_PICKS} />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these kitchen paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Kitchens put more demands on paint than any other room. Daily cooking generates grease, steam, and splatter that require a finish tough enough to wipe clean repeatedly without dulling or peeling. The rule: <strong>satin or semi-gloss finish only</strong> for kitchen cabinets and walls. Flat and eggshell absorb grease and cannot be scrubbed clean without removing the paint film.
+          Most kitchens get painted around cabinets, counters and a floor that are staying. So we sorted by those first and by light second. <a href="https://www.benjaminmoore.com/en-us/paint-colors/kitchen" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">Benjamin Moore&apos;s kitchen page</a> suggests &quot;classic neutrals such as creamy off-whites and grays&quot; for walls with a timeless look, and puts stronger color on cabinets, islands and backsplashes. Our picks follow the same split: light, quiet walls and one stronger piece.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          For cabinets, Benjamin Moore sells Advance and Sherwin-Williams sells Emerald Urethane Trim Enamel. Both brands describe them as enamels that level out brush marks and cure to a hard finish; check each data sheet for cure and recoat times.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          LRV (Light Reflectance Value, on a 0–100 scale) matters more in kitchens than almost any other room because task lighting creates harsh contrast. Colors below LRV 20 on full-height cabinets can make a kitchen feel closed-in unless the room has substantial natural light or high ceilings.
+          For each color we give two CIELAB measurements computed from its published hex value: a* (negative is greener, positive is redder) and b* (positive is yellower, negative is bluer). The pairings are ours, not the manufacturer&apos;s. If those terms are new, our <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">guide to paint color undertones</Link> explains them with examples.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Crisp Whites (LRV 83–90)</h2>
+        {KITCHEN_PICKS.map((pick) => (
+          <RoomPickSection key={pick.slug} pick={pick} room="kitchen" name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
+        ))}
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More kitchen colors, darker and bluer</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          White works in kitchens for one practical reason: it reflects task lighting back into the work area instead of absorbing it. The critical variable is undertone. Blue-white kitchens look clinical under warm incandescent or LED bulbs; yellow-white kitchens look dingy under cool daylight bulbs. The three whites below are chosen specifically because their undertones stay stable across bulb types.
+          Seven more colors to consider when the picks above are too quiet. The four darkest have LRVs under 10, so use them on an island or lower cabinets unless the kitchen has strong daylight.
         </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="pch-table-compact w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV (est.)</th>
+                <th className="py-2 font-semibold">Where it fits</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#28372f" name="Essex Green" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" /></td>
+                <td className="py-2 pr-4">5.6</td>
+                <td className="py-2">Dark forest green. Lower cabinets under light uppers.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#425853" name="Tarrytown Green" brand="Benjamin Moore" href="/colors/benjamin-moore/tarrytown-green-hc-134" /></td>
+                <td className="py-2 pr-4">9.7</td>
+                <td className="py-2">Dark blue-green. Island or full lowers.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#2f3d4c" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" /></td>
+                <td className="py-2 pr-4">4.5</td>
+                <td className="py-2">Deep navy, the darkest here. Island with white perimeter cabinets.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#4a4b4c" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" /></td>
+                <td className="py-2 pr-4">8.2</td>
+                <td className="py-2">Near-neutral charcoal. A softer choice than black.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#abb3b1" name="Boothbay Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" /></td>
+                <td className="py-2 pr-4">43.3</td>
+                <td className="py-2">Blue-gray with a green lean. Walls or cabinets.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#bccbce" name="Sleepy Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/sleepy-blue-6225" /></td>
+                <td className="py-2 pr-4">57.9</td>
+                <td className="py-2">Pale blue with green in it. Walls beside white cabinets.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#c8bcab" name="Shiitake" brand="Sherwin-Williams" href="/colors/sherwin-williams/shiitake-9173" /></td>
+                <td className="py-2 pr-4">51.2</td>
+                <td className="py-2">Mushroom beige. Cabinets or walls with creamy stone.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F4F6F1" name="Chantilly Lace OC-65" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" />: LRV 90. A clean, bright white that measures close to neutral, which is why it has become the go-to for modern kitchens with stainless appliances and quartz countertops. At LRV 90, it reflects most of the light that reaches it. Finish: semi-gloss for cabinets, satin for walls.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDECE6" name="Pure White SW 7005" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />: LRV 84. A warm white with subtle cream undertones that pairs naturally with butcher block, brass hardware, and warm oak flooring. Where Chantilly Lace is crisp, Pure White is inviting. It holds up under both warm and cool lighting without shifting to yellow.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EFEEE5" name="White Dove OC-17" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" />: LRV 83. A soft white that leans slightly warm. Best for kitchens with warm-toned countertops (marble with warm veining, soapstone, butcher block) where you want the cabinetry to feel like part of a warm, cohesive palette rather than a stark contrast. Browse the <Link href="/colors/family/white" className="text-brand-blue hover:underline">full white color family</Link>.
+          Browse the full <Link href="/colors/family/green" className="text-brand-blue hover:underline">green</Link>, <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue</Link> and <Link href="/colors/family/white" className="text-brand-blue hover:underline">white</Link> families for more, or see our <Link href="/blog/best-sherwin-williams-kitchen-colors" className="text-brand-blue hover:underline">Sherwin-Williams kitchen colors</Link> if you are buying from one store.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Moody Greens (LRV 6–12)</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Which finish to use in a kitchen</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Green cabinetry runs from bright sage to deeper, more complex greens with blue or gray undertones; the colors below are the deep end. These are not colors for timid renovations. At LRV 6–12, they absorb most of the light in the room and demand specific countertop pairings to avoid looking muddy. Done right, they are the most striking kitchen choice available.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#28372F" name="Essex Green HC-188" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" />: LRV 5.6. Dark forest green that reads almost black in low light. Best used on lower cabinets paired with white or cream uppers, where the contrast creates a furniture-like look. Requires white or very light quartz countertops to keep the kitchen from reading too dark. Finish: semi-gloss in Benjamin Moore Advance to show off the depth.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#5E6259" name="Pewter Green SW 6208" brand="Benjamin Moore" href="/colors/sherwin-williams/pewter-green-6208" />: LRV 11.8. The most versatile green on this list. Its gray undertone keeps it from reading as primary green, which makes it work on full-height cabinetry where Essex Green would be too intense. It holds its color under both warm and cool lighting. Pairs with quartz, marble, and even warm laminate countertops without looking jarring.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#425853" name="Tarrytown Green HC-134" brand="Benjamin Moore" href="/colors/benjamin-moore/tarrytown-green-hc-134" />: LRV 9.7. A mid-tone blue-green that sits between Essex Green and Pewter Green in both depth and mood. Its blue undertone gives it a cooler, more modern feel than purely warm greens. Works best in kitchens with cool-toned countertops (white quartz, gray marble, concrete). Browse the full <Link href="/colors/family/green" className="text-brand-blue hover:underline">green color family</Link>.
+          Kitchen walls get grease, steam and wiping, so skip flat. <a href="https://www.benjaminmoore.com/en-us/interior-exterior-paints-stains/how-to-advice/painting-101/choosing-paint-finish" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">Benjamin Moore&apos;s finish guide</a> lists eggshell for high-traffic walls and calls semi-gloss &quot;one of the best paint finishes for kitchen cabinets.&quot; Behind the stove and sink we would go one step shinier than the other walls. Our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> compares the finishes, and the <Link href="/blog/kitchen-cabinet-paint-colors" className="text-brand-blue hover:underline">cabinet guide</Link> covers dry and cure times for cabinet enamels.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Neutrals (LRV 51–63)</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Warm neutrals, greiges, and mushroom tones suit a kitchen that should feel timeless without going all-white or all-bold. At LRV 51–63, these colors reflect enough light to stay bright while adding warmth that cool grays lack.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#DAD4C5" name="Edgecomb Gray HC-173" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" />: LRV 63. A warm greige for transitional kitchens. It reads as neither beige nor gray, which makes it flexible with a wide range of countertop materials. Works with both warm and cool hardware finishes. Its LRV is high enough to stay bright in north-facing kitchens without looking washed out in south-facing ones.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#D1C7B8" name="Accessible Beige SW 7036" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" />: LRV 58. Leans warmer than Edgecomb Gray, with more yellow-tan in its undertone. This makes it a natural match for kitchens with oak or honey-toned wood flooring, where a cooler neutral would clash with the wood&apos;s warmth. On countertops with strong warm veining (travertine, warm quartzite), it integrates seamlessly.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#C8BCAB" name="Shiitake SW 9173" brand="Sherwin-Williams" href="/colors/sherwin-williams/shiitake-9173" />: LRV 51.2. A mushroom-taupe and the deepest of the three warm neutrals listed here. At LRV 51, it is dark enough to feel intentional while still maintaining readability in natural light. Best paired with natural stone countertops and unlacquered brass hardware for a fully organic look.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Bold Darks (LRV 4–41)</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Dark cabinetry works on an island or across a full kitchen. At LRV 4–8, these colors need strong light sources to prevent the kitchen from feeling like a cave. They work best in kitchens with large windows, skylights, or generous overhead lighting, and they require light-colored countertops and backsplashes as counterbalance.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2F3D4C" name="Naval SW 6244" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" />: LRV 4.5. A deep, complex navy with blue-black depth. At LRV 4.5, it is very dark. The classic application is a navy island with white perimeter cabinets and white quartz countertops, creating a high-contrast look that photographs extremely well. Aged brass or unlacquered brass hardware at the same warmth level.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#4A4B4C" name="Wrought Iron 2124-10" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" />: LRV 8. Not pure black. Wrought Iron has warm charcoal undertones that read as very deep gray in natural light, which is what separates it from flat-black competitors. In full kitchens, it requires white or very light countertops and a light backsplash to stay functional. On islands, it pairs with nearly any countertop material.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#b8a992" name="Universal Khaki SW 6150" brand="Sherwin-Williams" href="/colors/sherwin-williams/universal-khaki-6150" />: LRV 40.6. The Sherwin-Williams 2026 Color of the Year, and the best mid-tone alternative for kitchens that want warmth without going dark. At LRV 40.6, it sits in the moderate range, not bright enough to read as a neutral, not deep enough to need the light requirements of Navy or Wrought Iron. Its warm sandy-brown tone pairs with butcher block, warm marble, and black or aged brass hardware. See the full <Link href="/blog/2026-colors-of-the-year-every-brand-compared" className="text-brand-blue hover:underline">2026 Colors of the Year comparison</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft Blues (LRV 43–58)</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Blue kitchen walls offer a fresh alternative to all-white kitchens at a moderate LRV that maintains brightness while adding clear color identity. These blues are all desaturated enough to read as sophisticated rather than playful, and their gray undertones prevent them from looking juvenile in adult spaces.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ABB3B1" name="Boothbay Gray HC-165" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" />: LRV 43.3. A blue-gray that sits exactly at the intersection of blue and gray. It reads as blue in warm afternoon light and as gray in cool morning light. This shifting quality works well in kitchens open to living areas where you want a color that feels different at different times of day without being dramatic. White trim makes it pop; warm wood tones ground it.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#BCCBCE" name="Sleepy Blue SW 6225" brand="Sherwin-Williams" href="/colors/sherwin-williams/sleepy-blue-6225" />: LRV 57.9. A powder blue with enough gray to stay calm rather than chipper. On walls in an open-plan kitchen, it creates a palette that works with stainless, white, and natural wood without requiring any of them specifically. See more options in the <Link href="/colors/family/blue" className="text-brand-blue hover:underline">blue color family</Link>.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to Test Before Committing</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Kitchen lighting is the hardest lighting condition to predict from a chip. Most kitchens have overhead task lighting that creates bright spots and shadows simultaneously. Before buying a full gallon, test with large peel-and-stick samples from Benjamin Moore or Sherwin-Williams (about 8 x 8 inches). Place samples next to your countertops and hardware, and observe them at three specific times: morning natural light, midday overhead light, and evening with your kitchen lights on at full intensity.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          For cabinet colors specifically: paint a sample board the same size as one cabinet door and lean it against the actual cabinet for 48 hours before making a final decision. The color on a flat surface at eye level reads differently than on a recessed panel at varying heights and angles.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Use our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> to preview any of these colors in a kitchen setting, and our <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to estimate how much paint your project will need. For help understanding warm versus cool undertones, read our <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">guide to paint color undertones</Link>, or see how lighting direction affects color in our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link>.
-        </p>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a kitchen color before you paint</h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
+          <li>Find your cabinet color in the quick picks above. That sets the LRV gap and the undertone to look for.</li>
+          <li>Preview two or three candidates on a kitchen wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.</li>
+          <li>Paint a sample board and stand it on the counter against the backsplash, touching a cabinet door. Those are the edges you will see every day.</li>
+          <li>Look at it in the morning, at midday and at night with the under-cabinet lights on. If the kitchen faces north, our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link> covers what that light does.</li>
+          <li>If you are buying a match at another brand, sample the match itself, not the original.</li>
+          <li>Estimate quantities with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>. Take off the area the cabinets cover, or you will buy too much.</li>
+        </ol>
       </>
     ),
   },
