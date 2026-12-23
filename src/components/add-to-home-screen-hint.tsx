@@ -37,12 +37,14 @@ function getServerPlatform(): Platform | null {
 export function AddToHomeScreenHint() {
   const platform = useSyncExternalStore(subscribe, getPlatform, getServerPlatform);
   const ref = useRef<HTMLParagraphElement>(null);
+  const seen = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!platform || !el || !("IntersectionObserver" in window)) return;
+    if (!platform || !el || seen.current || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) {
+        seen.current = true;
         trackEvent("web_app_hint_view", { hint_platform: platform });
         observer.disconnect();
       }
