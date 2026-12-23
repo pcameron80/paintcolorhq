@@ -48,7 +48,7 @@ function generatePairings(hex: string): Pairing[] {
   const isDark = l < 40;
   // A true gray has no hue of its own (0 would read as red), so it goes to slate.
   const isNeutral = s < 4;
-  // A darkened yellow turns olive, so strong yellows get slate as well.
+  // A darkened yellow turns olive, so yellows and yellow creams get slate as well.
   const isYellow = !isDark && s > 35 && h >= 38 && h <= 75;
   const useSlate = isNeutral || isYellow;
 
@@ -79,7 +79,7 @@ function generatePairings(hex: string): Pairing[] {
         hex: useSlate ? hslToHex(210, 12, isDark ? 84 : 21) : hslToHex(h, Math.min(s, 32), isDark ? 84 : 21),
         label: useSlate ? (isDark ? "Pale Blue-Gray" : "Dark Slate") : isDark ? "Pale Accent" : "Deep Accent",
         desc: isYellow
-          ? "A cool dark that steadies a strong yellow."
+          ? "A cool dark beside a wall that leans yellow."
           : isNeutral
           ? "The wall is close to a plain gray, so this adds a little blue."
           : isDark ? "The wall color's own hue, taken much lighter." : "The wall color's own hue, taken much darker.",
