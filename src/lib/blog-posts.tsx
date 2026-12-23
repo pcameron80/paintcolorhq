@@ -6011,7 +6011,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What LRV is too dark for a door behind a storm door?",
         answer:
-          "There is no industry-wide number. Door makers that set one differ: RealCraft does not cover doors finished below LRV 25, Simpson treats any paint below LRV 55 as a dark paint, and ProVia requires LRV 57 or higher on painted frames and brickmold. Every classic front door color is far below all three.",
+          "There is no industry-wide number. Door makers that set one differ: RealCraft does not cover doors finished below LRV 25, and Simpson treats any paint below LRV 55 as a dark paint. ProVia does not cover its PermaTech composite frames and brickmold at all when a storm door shares the opening, at any LRV; without a storm door, it requires LRV 57 or higher on them if painted. Every classic front door color is far below these limits.",
       },
       {
         question: "What color front door goes with red brick?",
@@ -6218,7 +6218,7 @@ const blogPosts: BlogPost[] = [
         <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-700 leading-relaxed">
           <li><strong>Masonite</strong> excludes damage from a product installed behind a non-vented storm door, or from excessive heat because it was finished a dark color.</li>
           <li><strong>JELD-WEN</strong> warns that a storm door in front of a dark exterior door accelerates heat buildup, and says storm doors in that situation should be vented.</li>
-          <li><strong>ProVia</strong> covers its composite frame and brickmold only if no storm door is installed in the same opening, and if painted, only with paint of LRV 57 or higher.</li>
+          <li><strong>ProVia</strong> covers its PermaTech composite frame and brickmold only if no storm door is installed in the same opening, and if painted, only with paint of LRV 57 or higher.</li>
           <li><strong>RealCraft</strong> does not cover doors finished in colors below LRV 25, including black, because of surface heat from the sun.</li>
           <li><strong>Simpson</strong> treats any exterior paint below LRV 55 as dark. Its dark doors keep the 10-year warranty without overhang requirements only when ordered to a specific spec.</li>
           <li><strong>Pacific Entries</strong> says a storm door installed in front of its doors voids the warranty.</li>
