@@ -101,7 +101,7 @@ export function PairingSelector({ colorHex, colorName, brandName, pairings, comp
         <p className="mb-6 text-sm text-on-surface-variant">
           {showNamed
             ? "These are real paints, shown as a digital preview. Confirm them with physical samples before you buy."
-            : `Real paints that suit these walls. We stay in ${brandName} and go to another brand when it has a nearly identical paint and ${brandName} doesn't. Digital matches: confirm with physical samples.`}
+            : `These are real paints. We look in ${brandName} first and go to another brand when ${brandName} has nothing close enough. Digital preview: confirm with physical samples before you buy.`}
         </p>
         {/* Pairing tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
