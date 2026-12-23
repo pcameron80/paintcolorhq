@@ -38,22 +38,25 @@ export interface BlogPost {
 function Swatch({ hex, name, brand, href }: { hex: string; name: string; brand?: string; href?: string }) {
   const linked = Boolean(href);
   const inner = (
-    <span className="my-1 inline-flex items-center gap-2">
+    <span className="pch-swatch my-1 inline-flex items-center gap-2">
       <span
-        className={`inline-block rounded border border-gray-200 ${linked ? "h-6 w-6" : "h-5 w-5"}`}
+        className={`inline-block shrink-0 rounded border border-gray-200 ${linked ? "h-6 w-6" : "h-5 w-5"}`}
         style={{ backgroundColor: hex }}
         aria-hidden="true"
       />
-      <span
-        className={
-          linked
-            ? "text-sm font-medium text-brand-blue underline decoration-brand-blue/40 decoration-1 underline-offset-2 group-hover:decoration-brand-blue"
-            : "text-sm font-medium text-gray-800"
-        }
-      >
-        {name}
+      {/* In a phone-width table cell, redesign.css stacks the code under the name. */}
+      <span className="pch-swatch__text inline-flex items-center gap-2">
+        <span
+          className={
+            linked
+              ? "pch-swatch__name text-sm font-medium text-brand-blue underline decoration-brand-blue/40 decoration-1 underline-offset-2 group-hover:decoration-brand-blue"
+              : "pch-swatch__name text-sm font-medium text-gray-800"
+          }
+        >
+          {name}
+        </span>
+        {brand && <span className="pch-swatch__code text-sm text-gray-500">({brand})</span>}
       </span>
-      {brand && <span className="text-sm text-gray-500">({brand})</span>}
     </span>
   );
   if (href) {
@@ -6035,7 +6038,7 @@ const blogPosts: BlogPost[] = [
           Each color below links to its color page. The matches are limited to colors we found in each brand&apos;s latest palette, rated in plain language, so a color page may list a nearer one that is retired or unconfirmed. A digital match is a starting point, so paint a sample of the substitute before buying a quart.
         </p>
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
+          <table className="pch-table-compact w-full text-sm border-collapse">
             <thead>
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Door color</th>
