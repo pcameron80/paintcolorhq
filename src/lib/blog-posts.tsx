@@ -511,6 +511,11 @@ interface RoomPick {
   accentUse: string;
   /** Optional block after the palette, e.g. the shop-this-look scene. */
   extra?: ReactNode;
+  /** Palette heading and first-row label. Default "Wall, trim and accent" and "Walls". */
+  paletteHeading?: string;
+  bodyLabel?: string;
+  /** Replaces the default "Our pairing" footnote, e.g. when the set is the maker's own. */
+  pairingNote?: ReactNode;
 }
 
 // "Shop this look" scenes on the room guides (bedroom 2026-12-22, bathroom
@@ -959,6 +964,187 @@ const BEDROOM_PICKS: RoomPick[] = [
   },
 ];
 
+// Exterior guide picks (best-exterior-paint-colors, 2026-12-23). Hex, LRV,
+// CIELAB a* and b*, and Delta E from Supabase (read 2026-12-23). Six of the
+// seven sets are Benjamin Moore's own body, trim and accent palettes from its
+// exterior ideas page (read 2026-12-23); the white house is Sherwin-Williams'
+// "Fresh Take On a Modern Farmhouse" project. Undertone named only where the
+// corrected classifier and the maker's own description agree.
+const bmPaletteNote = (body: string, extra?: ReactNode) => (
+  <>
+    Benjamin Moore&apos;s own palette for {body}, from its exterior ideas page.{extra ? <> {extra}</> : null} Build the set in the{" "}
+    <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
+  </>
+);
+
+const EXTERIOR_PICKS: RoomPick[] = [
+  {
+    slug: "white-house",
+    situation: "White house, black shutters",
+    heading: "White house with black shutters: Sherwin-Williams Pure White",
+    name: "Pure White", brand: "Sherwin-Williams", number: "SW 7005", href: "/colors/sherwin-williams/pure-white-7005", hex: "#edece6",
+    lrv: 83.7, a: -0.7, b: 3,
+    undertoneShort: "Soft white",
+    body: [
+      "Sherwin-Williams' \"Fresh Take On a Modern Farmhouse\" project paints the fiber-cement siding Pure White and the working wood shutters Iron Ore. That puts 78.1 LRV points between the body and the shutters, the widest body-to-accent gap of any scheme in this guide.",
+      "Sherwin-Williams' color page gives no undertone for Pure White, so we don't name one. Our measurements put it close to neutral: a b* of 3.0 is a small yellow lean, enough that it is not a stark blue-white. At LRV 83.7 it is the lightest body here, so check it in full sun for glare before you commit.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Commercial White", href: "/colors/ppg/commercial-white-1025-1", hex: "#edece6", deltaE: 0 },
+      { brand: "Valspar", name: "Snowed In", href: "/colors/valspar/snowed-in-6004-1a", hex: "#ebeae4", deltaE: 0.43 },
+      { brand: "Behr", name: "Melting Icicles", href: "/colors/behr/melting-icicles-bwc-20", hex: "#ecebe4", deltaE: 0.53 },
+    ],
+    trim: { name: "Extra White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/extra-white-7006", hex: "#eeefea", lrv: 85.9 },
+    accent: { name: "Iron Ore", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/iron-ore-7069", hex: "#434341", lrv: 5.6 },
+    accentUse: "shutters and front door",
+    paletteHeading: "Body, trim and accent",
+    bodyLabel: "Body",
+    pairingNote: (
+      <>
+        Siding and shutters are from Sherwin-Williams&apos; project, which names no exterior trim or door color. Extra White trim and an Iron Ore door are our suggestion. Our <Link href="/blog/farmhouse-paint-colors" className="text-brand-blue hover:underline">farmhouse paint colors</Link> guide has more white and black schemes.
+      </>
+    ),
+  },
+  {
+    slug: "full-sun",
+    situation: "Full sun, south or west face",
+    heading: "A house in full sun: Benjamin Moore Revere Pewter",
+    name: "Revere Pewter", brand: "Benjamin Moore", number: "HC-172", href: "/colors/benjamin-moore/revere-pewter-hc-172", hex: "#ccc7b9",
+    lrv: 55.1, a: -0.7, b: 7.6,
+    undertoneShort: "Greige",
+    body: [
+      "Benjamin Moore says a paint color under a shaded tree \"will appear a bit darker than an exterior hue in direct sunlight,\" and that the direction your home faces changes how a color appears. So the same color reads lighter on a sunny wall than on a shaded one. For a south or west face we pick a mid-tone such as Revere Pewter, at LRV 55.1, so the wall still reads as a color in strong sun rather than as off-white.",
+      "Benjamin Moore calls it a neutral that bridges warm and cool tones. Our classifier reads it as warm (b* of 7.6), so the two sources do not agree and we call it a greige. Look at the sample at noon and again in late afternoon on the sunniest side of the house.",
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Simple Stone", href: "/colors/sherwin-williams/simple-stone-9521", hex: "#cdc7b7", deltaE: 0.82 },
+      { brand: "Behr", name: "Coliseum Marble", href: "/colors/behr/coliseum-marble-ppu8-16", hex: "#cec7b8", deltaE: 0.96 },
+      { brand: "PPG", name: "Ostrich Feather", href: "/colors/ppg/ostrich-feather-14-32", hex: "#cec7b8", deltaE: 0.96 },
+    ],
+    trim: { name: "Swiss Coffee", brand: "Benjamin Moore", href: "/colors/benjamin-moore/swiss-coffee-oc-45", hex: "#eeece1", lrv: 81.9 },
+    accent: { name: "Copley Gray", brand: "Benjamin Moore", href: "/colors/benjamin-moore/copley-gray-hc-104", hex: "#928b79", lrv: 25.7 },
+    accentUse: "door or shutters",
+    paletteHeading: "Body, trim and accent",
+    bodyLabel: "Body",
+    pairingNote: bmPaletteNote("Revere Pewter"),
+  },
+  {
+    slug: "warm-roof",
+    situation: "Brown roof or tan brick",
+    heading: "Brown roof or tan brick: Benjamin Moore Carrington Beige",
+    name: "Carrington Beige", brand: "Benjamin Moore", number: "HC-93", href: "/colors/benjamin-moore/carrington-beige-hc-93", hex: "#dbd2b8",
+    lrv: 61.9, a: -1.2, b: 14,
+    undertoneShort: "Warm (beige)",
+    body: [
+      "Benjamin Moore's advice is to build the palette from \"unchanging exterior elements like roofing, stone, brick and landscaping.\" A brown roof or tan brick already carries yellow, so a body color with some yellow of its own sits with it. Carrington Beige has the highest b* of the seven, 14.0. Benjamin Moore calls it a light neutral with a warm feel, and our classifier agrees that it is warm.",
+      "In Benjamin Moore's palette the cool note is the accent: Lucerne, a deep blue with a b* of -18.5. Hold the sample against the shingles or the brick itself, not against a photo of them.",
+    ],
+    matches: [
+      { brand: "Valspar", name: "Dance With the Wind", href: "/colors/valspar/dance-with-the-wind-8004-22b", hex: "#ded4ba", deltaE: 0.69 },
+      { brand: "Behr", name: "Caraway Seeds", href: "/colors/behr/caraway-seeds-s330-2", hex: "#dfd5bb", deltaE: 0.89 },
+      { brand: "PPG", name: "Shy Gold", href: "/colors/ppg/shy-gold-50yy-61-152", hex: "#dacfb3", deltaE: 1.16 },
+    ],
+    trim: { name: "China White", brand: "Benjamin Moore", href: "/colors/benjamin-moore/china-white-oc-141", hex: "#e7e4d9", lrv: 76.4 },
+    accent: { name: "Lucerne", brand: "Benjamin Moore", href: "/colors/benjamin-moore/lucerne-af-530", hex: "#3b657e", lrv: 13.5 },
+    accentUse: "door or shutters",
+    paletteHeading: "Body, trim and accent",
+    bodyLabel: "Body",
+    pairingNote: bmPaletteNote("Carrington Beige"),
+  },
+  {
+    slug: "cool-roof",
+    situation: "Black or charcoal roof",
+    heading: "Black or charcoal roof: Benjamin Moore Silver Gray",
+    name: "Silver Gray", brand: "Benjamin Moore", number: "2131-60", href: "/colors/benjamin-moore/silver-gray-2131-60", hex: "#c5d0d3",
+    lrv: 60.3, a: -3.2, b: -2.8,
+    undertoneShort: "Cool (blue-gray)",
+    body: [
+      "A black or charcoal roof carries little yellow, so a body color without much yellow is the easier match. Silver Gray is the only light body here with a negative b* (-2.8), which puts it on the blue side. Benjamin Moore calls it a pale blue-gray with silvery undertones, and our classifier also reads it as cool blue.",
+      "Benjamin Moore pairs it with Sea Mist Green as the accent, an aqua at LRV 58.2. That is almost as light as the body, so the accent stands out by color rather than by contrast. If you want a door that reads from the street, a dark accent from another scheme here will do more.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Light Drizzle", href: "/colors/behr/light-drizzle-n480-1", hex: "#c9d3d7", deltaE: 1.1 },
+      { brand: "PPG", name: "Simply Blue", href: "/colors/ppg/simply-blue-30bg-64-054", hex: "#c9d5d9", deltaE: 1.28 },
+      { brand: "Valspar", name: "Milky Way", href: "/colors/valspar/milky-way-8004-37b", hex: "#bfcbcd", deltaE: 1.5 },
+    ],
+    trim: { name: "Brilliant White", brand: "Benjamin Moore", href: "/colors/benjamin-moore/brilliant-white-oc-150", hex: "#ebeee9", lrv: 83.8 },
+    accent: { name: "Sea Mist Green", brand: "Benjamin Moore", href: "/colors/benjamin-moore/sea-mist-green-2041-50", hex: "#9bd6cc", lrv: 58.2 },
+    accentUse: "door",
+    paletteHeading: "Body, trim and accent",
+    bodyLabel: "Body",
+    pairingNote: bmPaletteNote("Silver Gray"),
+  },
+  {
+    slug: "wooded-lot",
+    situation: "Wooded lot, craftsman",
+    heading: "A wooded lot or craftsman house: Benjamin Moore Louisburg Green",
+    name: "Louisburg Green", brand: "Benjamin Moore", number: "HC-113", href: "/colors/benjamin-moore/louisburg-green-hc-113", hex: "#9d9f88",
+    lrv: 33.8, a: -4.9, b: 11.8,
+    undertoneShort: "Cool (green)",
+    body: [
+      "Benjamin Moore lists landscaping with the roof and brick as the fixed elements to plan around, and a house set among trees has a lot of it. Louisburg Green is a medium green that Benjamin Moore says has gray undertones that give it \"a cool, muted quality.\" Our classifier reads it as cool green too, though its hue sits just past the line where we start calling colors warm, so the yellow (b* of 11.8) may show in low sun.",
+      "At LRV 33.8 it reflects about a third of the light that reaches it, and Benjamin Moore's point about shade applies: under trees it will read darker than the sample in your hand. Look at it on the shadiest wall as well as the sunniest.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Potting Moss", href: "/colors/behr/potting-moss-bxc-82", hex: "#a0a089", deltaE: 1.02 },
+      { brand: "Sherwin-Williams", name: "Green Onyx", href: "/colors/sherwin-williams/green-onyx-9128", hex: "#989a82", deltaE: 1.65 },
+      { brand: "Valspar", name: "Grandma's Linen", href: "/colors/valspar/grandmas-linen-6001-1c", hex: "#9b9b88", deltaE: 2.11 },
+    ],
+    trim: { name: "Halo", brand: "Benjamin Moore", href: "/colors/benjamin-moore/halo-oc-46", hex: "#e0ded1", lrv: 71.7 },
+    accent: { name: "Castle Peak Gray", brand: "Benjamin Moore", href: "/colors/benjamin-moore/castle-peak-gray-1561", hex: "#6a6858", lrv: 14.6 },
+    accentUse: "front door",
+    paletteHeading: "Body, trim and door",
+    bodyLabel: "Body",
+    pairingNote: bmPaletteNote("Louisburg Green", "Benjamin Moore names Castle Peak Gray for the door and Halo as the accent; putting Halo on the trim is our reading."),
+  },
+  {
+    slug: "modern-gray",
+    situation: "Modern, dark gray",
+    heading: "A modern house in dark gray: Benjamin Moore Charcoal Slate",
+    name: "Charcoal Slate", brand: "Benjamin Moore", number: "HC-178", href: "/colors/benjamin-moore/charcoal-slate-hc-178", hex: "#65686a",
+    lrv: 14.5, a: -0.7, b: -1.5,
+    undertoneShort: "Dark gray",
+    body: [
+      "Benjamin Moore describes Charcoal Slate as a dark gray with indigo undertones. Our measurements put it closer to neutral than that: its chroma is 1.7, and a b* of -1.5 is only a slight blue lean, so our classifier calls it neutral. Because the two sources disagree, we call it a dark gray and leave the undertone to your own sample.",
+      "At LRV 14.5 it is dark enough that trim does most of the work of outlining the house. Benjamin Moore's palette puts Pure White OC-64 on the trim, 64.4 LRV points lighter, and Red Point Sand, a terracotta, on the accents.",
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Web Gray", href: "/colors/sherwin-williams/web-gray-7075", hex: "#616669", deltaE: 1.37 },
+      { brand: "Behr", name: "Imperial Gray", href: "/colors/behr/imperial-gray-ppu26-02", hex: "#676a6a", deltaE: 1.43 },
+      { brand: "Valspar", name: "High-Speed Steel", href: "/colors/valspar/high-speed-steel-4005-2b", hex: "#616467", deltaE: 1.59 },
+    ],
+    trim: { name: "Pure White", brand: "Benjamin Moore", href: "/colors/benjamin-moore/pure-white-oc-64", hex: "#e5e7e4", lrv: 78.9 },
+    accent: { name: "Red Point Sand", brand: "Benjamin Moore", href: "/colors/benjamin-moore/red-cc-128", hex: "#b46a58", lrv: 20.9 },
+    accentUse: "door or shutters",
+    paletteHeading: "Body, trim and accent",
+    bodyLabel: "Body",
+    pairingNote: bmPaletteNote("Charcoal Slate"),
+  },
+  {
+    slug: "black-house",
+    situation: "Black house",
+    heading: "A black house: Benjamin Moore Black",
+    name: "Black", brand: "Benjamin Moore", number: "HC-190", href: "/colors/benjamin-moore/black-hc-190", hex: "#313132",
+    lrv: 4.6, a: 0.2, b: -0.6,
+    undertoneShort: "Near-neutral black",
+    body: [
+      "Benjamin Moore calls Black \"a dark, anchoring neutral\" and shows it on both siding and trim. Our measurements agree that it is close to neutral: its a* and b* are both within 1 of zero. At LRV 4.6 it reflects under 5 percent of the light that reaches it.",
+      <>Benjamin Moore&apos;s palette for it is White OC-151 trim and a Caliente door, a red it also names among its popular front door colors. A dark color absorbs more heat in sun, so check the siding or door maker&apos;s guidance on dark colors first. Our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door colors guide</Link> lists the door makers that limit dark paint behind a storm door.</>,
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Tricorn Black", href: "/colors/sherwin-williams/tricorn-black-6258", hex: "#2f2f30", deltaE: 0.64 },
+      { brand: "Valspar", name: "Tomcat", href: "/colors/valspar/tomcat-8006-12g", hex: "#2f2f2f", deltaE: 0.98 },
+      { brand: "PPG", name: "Onyx Black", href: "/colors/ppg/onyx-black-00nn-05-000", hex: "#3c3b3c", deltaE: 3.36 },
+    ],
+    trim: { name: "White", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-oc-151", hex: "#edeeeb", lrv: 83.6 },
+    accent: { name: "Caliente", brand: "Benjamin Moore", href: "/colors/benjamin-moore/caliente-af-290", hex: "#8b2829", lrv: 8.8 },
+    accentUse: "front door",
+    paletteHeading: "Body, trim and door",
+    bodyLabel: "Body",
+    pairingNote: bmPaletteNote("Black"),
+  },
+];
+
 const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
@@ -1028,16 +1214,20 @@ function RoomPickSection({ pick, room }: { pick: RoomPick; room: string } & Swat
         ))}
       </ul>
       <p className="mt-2 text-sm text-gray-500">Digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
-      <h3 className="mt-6 text-lg font-semibold text-gray-900">Wall, trim and accent</h3>
+      <h3 className="mt-6 text-lg font-semibold text-gray-900">{pick.paletteHeading ?? "Wall, trim and accent"}</h3>
       <ul className="mt-2 space-y-1 text-gray-700">
-        <li>Walls: <Swatch hex={pick.hex} name={pick.name} brand={pick.brand} href={pick.href} /> (LRV {fmtLrv(pick.lrv)})</li>
-        <li>Trim: <Swatch hex={pick.trim.hex} name={pick.trim.name} brand={pick.trim.brand} href={pick.trim.href} /> (LRV {fmtLrv(pick.trim.lrv)}, {(pick.trim.lrv - pick.lrv).toFixed(1)} points lighter than the walls)</li>
+        <li>{pick.bodyLabel ?? "Walls"}: <Swatch hex={pick.hex} name={pick.name} brand={pick.brand} href={pick.href} /> (LRV {fmtLrv(pick.lrv)})</li>
+        <li>Trim: <Swatch hex={pick.trim.hex} name={pick.trim.name} brand={pick.trim.brand} href={pick.trim.href} /> (LRV {fmtLrv(pick.trim.lrv)}, {(pick.trim.lrv - pick.lrv).toFixed(1)} points lighter than the {(pick.bodyLabel ?? "Walls").toLowerCase()})</li>
         <li>Accent, {pick.accentUse}: <Swatch hex={pick.accent.hex} name={pick.accent.name} brand={pick.accent.brand} href={pick.accent.href} /> (LRV {fmtLrv(pick.accent.lrv)})</li>
       </ul>
-      <p className="mt-2 text-sm text-gray-500">
-        Our pairing, not the manufacturer&apos;s. Try the set on a {room} wall in the{" "}
-        <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
-      </p>
+      {pick.pairingNote ? (
+        <p className="mt-2 text-sm text-gray-500">{pick.pairingNote}</p>
+      ) : (
+        <p className="mt-2 text-sm text-gray-500">
+          Our pairing, not the manufacturer&apos;s. Try the set on a {room} wall in the{" "}
+          <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.
+        </p>
+      )}
       {pick.extra}
     </section>
   );
@@ -12529,103 +12719,124 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  /* ──────────────── Post 14 ──────────────── */
+  /* ──────────────── Exterior paint colors (refreshed 2026-12-23) ──────────────── */
   {
     slug: "best-exterior-paint-colors",
-    title: "The Best Exterior Paint Colors to Boost Curb Appeal",
+    title: "Exterior paint colors: 7 house color schemes, trim and doors",
     date: "2026-03-09",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-23",
     author: "Philip Cameron",
     excerpt:
-      "Exterior paint must work with your roof, trim, and full sun. These are the colors that hold up outdoors, with pairing advice for every style.",
+      "Seven exterior house color schemes picked by roof, sun and setting, most from Benjamin Moore's own palettes, each with trim, door, LRV and matches.",
     coverColor: "#4B5E52",
     coverImage: "/blog/best-exterior-paint-colors.webp",
-    tags: ["Exterior", "Curb Appeal", "Design", "2026"],
+    tags: ["Exterior", "Curb Appeal", "Guide"],
+    chipLimit: EXTERIOR_PICKS.length,
+    faq: [
+      {
+        question: "What are the best exterior paint colors?",
+        answer:
+          "It depends on the roof, any brick or stone, the trees and how much sun each wall gets. Our picks: Sherwin-Williams Pure White (LRV 83.7) for a white house with black shutters, Benjamin Moore Revere Pewter (55.1) for full sun, Carrington Beige (61.9) for a brown roof or tan brick, Silver Gray (60.3) for a black or charcoal roof, Louisburg Green (33.8) for a wooded lot, Charcoal Slate (14.5) for a modern dark gray and Black (4.6) for a black house. LRVs are estimates from published color data.",
+      },
+      {
+        question: "Do exterior paint colors look lighter outside?",
+        answer:
+          "In sun, yes. Benjamin Moore says a color under a shaded tree will appear a bit darker than the same color in direct sunlight, and that the direction your home faces changes how a color appears. Test samples on a sunny wall and a shaded wall at more than one time of day.",
+      },
+      {
+        question: "How do I pick an exterior color that goes with my roof?",
+        answer:
+          "Start from the roof. Benjamin Moore says to build an exterior palette from unchanging elements like roofing, stone, brick and landscaping. A brown roof or tan brick carries yellow, so a warm body such as Carrington Beige suits it. A black or charcoal roof carries little yellow, so a cool body such as Silver Gray is the easier match.",
+      },
+      {
+        question: "What trim color goes with a greige or beige house?",
+        answer:
+          "An off-white with some warmth. Benjamin Moore's own palettes pair Revere Pewter with Swiss Coffee trim and Carrington Beige with China White trim. In its palettes the warm bodies get trims with a b* of 5.6 to 6.6, while cool, gray and black bodies get trims with a b* of 1.2 to 2.1.",
+      },
+      {
+        question: "What is the best LRV for exterior paint?",
+        answer:
+          "There is no single right number. The seven body colors in this guide run from LRV 83.7 down to 4.6. Darker colors absorb more heat, and some door makers set limits: RealCraft does not cover doors finished below LRV 25, and Simpson treats any paint below LRV 55 as a dark paint. Check your siding and door makers' rules before going dark.",
+      },
+      {
+        question: "How many colors should a house exterior have?",
+        answer:
+          "Three or four. Benjamin Moore says homeowners typically use three to four colors in an exterior scheme, counting elements like trim, windows, garage doors and shutters. Every scheme in this guide is a body, a trim and an accent.",
+      },
+      {
+        question: "Can I buy these colors from another brand?",
+        answer:
+          "Yes, as a starting point. Every pick lists its closest color at three other brands from our CIEDE2000 match data, and most are nearly identical. They are digital matches, so paint a physical sample of the substitute before you buy.",
+      },
+    ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          Exterior paint selection is harder than interior because you cannot control the conditions. Your roof, stone or brick accents, landscaping, and neighboring houses are fixed. Full sun washes out colors by 2 to 3 shades compared to how they look on a chip indoors. Wind, rain, UV exposure, and temperature swings mean formulation matters as much as color, so check the exterior line&apos;s data sheet and warranty before you buy.
+          The best exterior paint color depends on what you cannot change: the roof, any brick or stone, the trees and how much sun each wall gets. For a white house with black shutters we pick <Link href="/colors/sherwin-williams/pure-white-7005" className="text-brand-blue hover:underline">Sherwin-Williams Pure White</Link> (LRV 83.7). For a wall in full sun, <Link href="/colors/benjamin-moore/revere-pewter-hc-172" className="text-brand-blue hover:underline">Benjamin Moore Revere Pewter</Link> (55.1). For a brown roof or tan brick, <Link href="/colors/benjamin-moore/carrington-beige-hc-93" className="text-brand-blue hover:underline">Carrington Beige</Link> (61.9). For a black or charcoal roof, <Link href="/colors/benjamin-moore/silver-gray-2131-60" className="text-brand-blue hover:underline">Silver Gray</Link> (60.3). For a wooded lot, <Link href="/colors/benjamin-moore/louisburg-green-hc-113" className="text-brand-blue hover:underline">Louisburg Green</Link> (33.8). For a modern dark gray, <Link href="/colors/benjamin-moore/charcoal-slate-hc-178" className="text-brand-blue hover:underline">Charcoal Slate</Link> (14.5). For a black house, <Link href="/colors/benjamin-moore/black-hc-190" className="text-brand-blue hover:underline">Benjamin Moore Black</Link> (4.6).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Six of the seven come with Benjamin Moore&apos;s own trim and accent colors, taken from the palettes on its exterior ideas page. The seventh is a Sherwin-Williams project house. Each pick also lists its closest color at three other brands. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Classic White Exteriors</h2>
+        <RoomQuickPicks picks={EXTERIOR_PICKS} />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How we picked these exterior paint colors</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          A white house is timeless for a reason: it works with every architectural style, every roof color, and every landscape. But exterior whites behave differently from interior whites: bright sun washes them out, so you often need a white with more body than you&apos;d choose indoors.
+          Benjamin Moore says to start an exterior palette from &quot;unchanging exterior elements like roofing, stone, brick and landscaping,&quot; and that colors cast differently under different light. So the seven situations below are the fixed things a house already has: its roof color, its setting and the sun on its walls, plus three common looks: a white house, a dark gray one and a black one.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" />: a soft exterior white. Its slight warm lean keeps it from looking stark or cold in full sun.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F4F6F1" name="Chantilly Lace" brand="Benjamin Moore" href="/colors/benjamin-moore/chantilly-lace-2121-70" />: for homeowners who want a crisp white that measures close to neutral. Best on modern and contemporary homes.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />: a warm white that glows golden at sunset. Browse our full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white color family</Link>.
+          Instead of building our own combinations, we used paint makers&apos; published ones where they exist, because the maker has already shown that body, trim and accent together. For each body color we give two CIELAB measurements computed from its published hex value: a* (negative is greener, positive is redder) and b* (positive is yellower, negative is bluer). Where the maker describes the undertone and our measurements agree, we state it. Where they differ, as with Revere Pewter and Charcoal Slate, we say so.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Dark & Dramatic Siding</h2>
+        {EXTERIOR_PICKS.map((pick) => (
+          <RoomPickSection key={pick.slug} pick={pick} room="house" name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
+        ))}
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to choose an exterior trim color</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Charcoal, navy, and deep green siding reads as modern and intentional rather than simply dark. The critical pairing requirement: light trim is non-negotiable. Without white or cream trim to create contrast, dark siding absorbs all the light and the house loses its architectural definition.
+          Benjamin Moore&apos;s palettes follow a pattern you can copy. The warm bodies get warm whites: Revere Pewter (b* 7.6) gets Swiss Coffee (5.6), Carrington Beige (14.0) gets China White (5.7) and Louisburg Green (11.8) gets Halo (6.6). The cool, gray and black bodies get cleaner whites: Silver Gray (-2.8) gets Brilliant White (2.1), Charcoal Slate (-1.5) gets Pure White OC-64 (1.2) and Black (-0.6) gets White OC-151 (1.3). Every trim is lighter than its body, by 14.5 LRV points for Carrington Beige and China White and by 79.0 for Black and White.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#4A4B4C" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" />: a soft black that reads as deep charcoal in sunlight. It&apos;s sophisticated without being as stark as true black.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#28372F" name="Essex Green HC-188" brand="Benjamin Moore" href="/colors/benjamin-moore/essex-green-hc-188" />: at LRV 5.6, this is a very dark forest green that reads differently from charcoal: where dark grays feel urban and modern, Essex Green on a craftsman or colonial feels grounded and organic. It blends with mature tree lines while clearly distinguishing the house from the neighborhood.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2F3D4C" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" />: a rich navy for front doors, shutters, or full siding. It pairs beautifully with both warm and cool-toned roofs.
+          So match the trim white&apos;s yellowness to the body, then choose how much contrast you want. Our guide to <Link href="/blog/how-to-choose-trim-color" className="text-brand-blue hover:underline">how to choose a trim color</Link> covers the whites in more detail, and <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors</Link> lists 15 door colors with the colors Sherwin-Williams and Benjamin Moore pair with each.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Gray & Greige</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Exterior colors in sun and shade</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Warm grays lean into greige and taupe territory. These colors work with both traditional and modern architecture.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#D1CBC1" name="Agreeable Gray" brand="Sherwin-Williams" href="/colors/sherwin-williams/agreeable-gray-7029" />: it works outside as well as in. It&apos;s a warm greige that complements brown, gray, and black roofing.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#ADA295" name="Mega Greige" brand="Sherwin-Williams" href="/colors/sherwin-williams/mega-greige-7031" />: a deeper greige for a more substantial exterior color. It reads as a warm, sophisticated gray that avoids looking cold.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#744347" name="Rumors MQ1-15" brand="Behr" href="/colors/behr/rumors-mq1-15" />: a muted mushroom brown that works well on craftsman and cottage-style exteriors. Its warm brown-gray undertone complements wood accents, stone foundations, and both dark and medium-toned roofing. Browse the <Link href="/colors/family/gray" className="text-brand-blue hover:underline">gray family</Link> for more options.
+          Benjamin Moore says &quot;a paint color under a shaded tree will appear a bit darker than an exterior hue in direct sunlight,&quot; and that the direction of your home also changes how a color appears. A house has at least two lighting conditions at once: the sunny face and the shaded one. That is why we put a mid-tone, Revere Pewter, on the full-sun pick, and why a medium color such as Louisburg Green needs checking on its shadiest wall too. Pick the color on the wall people see most from the street, then confirm it on the others.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">The Three-Color Rule</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Working with the roof, brick and stone</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Every great exterior color scheme has three elements: <strong>body color</strong> (siding), <strong>trim color</strong> (windows, fascia, corners), and <strong>accent color</strong> (front door, shutters). The body color covers the most area, the trim frames everything, and the accent provides personality.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Classic combinations that always work: white body + black trim + colored door. Dark body + white trim + brass hardware. Greige body + cream trim + navy door. Use our <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> to build a coordinated three-color scheme.
+          Benjamin Moore says &quot;hues found from existing brick, stone, and roof colors also add to your exterior palette.&quot; In practice that means holding samples against the roof and the masonry, not against each other. For an unpainted red brick house, the painted colors are the trim and the door: Sherwin-Williams says Tricorn Black complements warm red brick, and that dark blues such as Naval make a striking contrast against brick or stone. If you are thinking of painting the brick itself, read <Link href="/blog/painted-brick-house-colors" className="text-brand-blue hover:underline">painting a brick house</Link> first.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Best Front Door Colors</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">What LRV is best for exterior paint?</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The front door is where you can take a risk. It&apos;s a small surface area with an outsized impact on curb appeal.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#2F3D4C" name="Naval" brand="Sherwin-Williams" href="/colors/sherwin-williams/naval-6244" />: a classic navy for a front door. It conveys trust, stability, and sophistication.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#4A4B4C" name="Wrought Iron" brand="Benjamin Moore" href="/colors/benjamin-moore/wrought-iron-2124-10" />: a soft black door works on every house style and makes hardware stand out.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#B8A992" name="Universal Khaki SW 6150" brand="Sherwin-Williams" href="/colors/sherwin-williams/universal-khaki-6150" />: the Sherwin-Williams 2026 Color of the Year translates well to front doors. Its warm sandy-brown tone reads as welcoming rather than bold, making it a good middle ground between a neutral door and a statement door. Pairs with both warm stone and cool concrete surrounds. See our <Link href="/blog/2026-colors-of-the-year-every-brand-compared" className="text-brand-blue hover:underline">2026 Colors of the Year comparison</Link>.
+          No single number suits every house. The seven bodies here run from LRV 83.7 (Pure White) down to 4.6 (Black). The practical limit at the dark end is heat: a dark color absorbs more of the sun that reaches it, and some door makers set LRV limits for that reason. RealCraft does not cover doors finished below LRV 25, Simpson treats any paint below LRV 55 as a dark paint, and ProVia requires LRV 57 or higher on painted frames and brickmold. If you are going dark, check your siding and door makers&apos; rules first. Our guide to <Link href="/blog/what-is-lrv-in-paint" className="text-brand-blue hover:underline">what LRV means in paint</Link> explains the scale.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Exterior Painting Tips</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How many colors should a house have?</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Always sample in direct sunlight.</strong> Exterior colors look 2–3 shades lighter in full sun than they do on an indoor paint chip. If you want a medium gray, you may need to choose what looks dark on the swatch.
+          Benjamin Moore says &quot;homeowners typically use three to four colors when creating an exterior color scheme,&quot; counting elements like trim, windows, garage doors and shutters. Every scheme above is three: a body, a trim and an accent. A fourth color usually goes on the garage door or window sashes. Our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> covers which finish goes on which surface.
         </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test exterior paint samples</h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
+          <li>Note the fixed colors first: the roof, any brick or stone, and the main trees. Pick the matching section above.</li>
+          <li>Build the body, trim and accent in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>, and check two candidates side by side in the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>.</li>
+          <li>Buy samples of two or three body colors. If you are buying a match at another brand, sample the match itself, not the original.</li>
+          <li>Paint each on a large board so you can move it, and hold it against the siding next to the roof line and any brick or stone.</li>
+          <li>Look at the boards on a sunny wall and a shaded wall, in the morning, at midday and in late afternoon.</li>
+          <li>Step back to the street before you decide, since that is the distance most people see the house from.</li>
+          <li>Estimate quantities with the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link>.</li>
+        </ol>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Consider your roof color.</strong> Your roof is the largest fixed element. Brown and warm-toned roofs call for warm body colors. Gray and black roofs give you more flexibility. Avoid clashing undertones between roof and siding.
+          Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method in more depth.
         </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More exterior guides</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Check HOA rules first.</strong> Many homeowner associations restrict exterior colors. Get approval before buying 10 gallons of paint.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Use flat or matte for siding.</strong> Unlike interiors, flat finish is the standard for exterior siding: it hides surface imperfections. Use satin or semi-gloss only for trim and doors. Use our <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to get an accurate gallon estimate for your exterior: it&apos;s typically 8–15 gallons for a full house.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Need to match a specific color from another brand? Search for it in our <Link href="/search" className="text-brand-blue hover:underline">color search</Link> to find the closest equivalent across all 13 brands in our database. Preview any of these exterior colors with our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, and for more on choosing the right finish, see our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link>.
+          For white and black farmhouse schemes, read our <Link href="/blog/farmhouse-paint-colors" className="text-brand-blue hover:underline">farmhouse paint colors</Link>. For the door, see <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors for siding and brick</Link>. For a brick house, start with <Link href="/blog/painted-brick-house-colors" className="text-brand-blue hover:underline">painting a brick house</Link>. To find any color in the brand you plan to buy, use the <Link href="/match" className="text-brand-blue hover:underline">cross-brand match tool</Link>.
         </p>
       </>
     ),
