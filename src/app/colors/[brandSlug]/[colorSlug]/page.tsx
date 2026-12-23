@@ -22,7 +22,7 @@ import { closestPaints } from "@/lib/paint-catalog";
 import { generateColorLede, nearestMatchesPerBrand } from "@/lib/color-description";
 import { buildColorFaq, buildPinDescription, codeForCopy, colorMetadataText, pageUndertone } from "@/lib/color-page-copy";
 import { withManufacturerFamily } from "@/lib/manufacturer-family";
-import { latestDate, COLOR_TEMPLATE_DATE } from "@/lib/content-dates";
+import { colorLastmod } from "@/lib/content-dates";
 import { codeSuffix, displayColorNumber } from "@/lib/text";
 import { getColorEditorial } from "@/lib/color-editorial";
 import { SamplizeOffer } from "@/components/samplize-offer";
@@ -32,6 +32,9 @@ import { getSampleLinks, getSamplizeProductLink, getSamplizeShopLink, SAMPLIZE_O
 import { TrackPage } from "@/components/track-page";
 import { TrackedLink } from "@/components/tracked-link";
 import { PairingSelector } from "@/components/pairing-selector";
+import { CoordinatingColors } from "@/components/coordinating-colors";
+import { coordinatingFaq, getCoordinatingSet } from "@/lib/coordinating-colors";
+import { prefersDarkText } from "@/lib/readable-text";
 import { POPULAR_COLOR_SLUGS, MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { matchPairsForColor } from "@/lib/match-pairs";
 import { COTY_BY_COLOR } from "@/lib/color-of-the-year";
@@ -100,24 +103,6 @@ function hslToHex(h: number, s: number, l: number): string {
     return Math.round(255 * color).toString(16).padStart(2, "0");
   };
   return `#${f(0)}${f(8)}${f(4)}`;
-}
-
-function relLuminance(hex: string): number {
-  const ch = (i: number) => {
-    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-  };
-  return 0.2126 * ch(1) + 0.7152 * ch(3) + 0.0722 * ch(5);
-}
-
-// Hero text on ordinary pages: whichever of the page's dark text (#161935,
-// on-surface) or white (on-primary) has the higher WCAG contrast against the
-// swatch. One of the two always reaches 4.5:1. Head colors keep isLightColor.
-function prefersDarkText(hex: string): boolean {
-  const l = relLuminance(hex);
-  const dark = (l + 0.05) / (relLuminance("#161935") + 0.05);
-  const white = 1.05 / (l + 0.05);
-  return dark >= white;
 }
 
 function isLightColor(hex: string): boolean {
@@ -342,7 +327,21 @@ export default async function ColorPage({ params }: PageProps) {
   const lrv = color.lrv != null ? Number(color.lrv) : null;
   const undertone = pageUndertone(color, isHeadColor);
   const codeText = codeForCopy(color, isHeadColor);
-  const faqItems = buildColorFaq(color, matches, isHeadColor);
+  // Pilot pages (src/lib/coordinating-colors.ts) show our own named set in place
+  // of the generated Room Palettes. If a partner color ever stops resolving, or
+  // is retired, the page goes back to the generated palettes.
+  const coordinatingSet = getCoordinatingSet(brandSlug, colorSlug);
+  const partnerRows = coordinatingSet
+    ? await Promise.all(coordinatingSet.partners.map((p) => getColorBySlug(...(p.key.split("/") as [string, string]))))
+    : [];
+  const partners = partnerRows.filter((p): p is NonNullable<typeof p> => p !== null && p.availability !== "retired");
+  const coordinating = coordinatingSet && partners.length === coordinatingSet.partners.length
+    ? { set: coordinatingSet, partners, partnerMatches: await Promise.all(partners.map((p) => getCrossBrandMatches(p.id))) }
+    : null;
+  const faqItems = [
+    ...(coordinating ? [coordinatingFaq(color.name, coordinating.set, coordinating.partners)] : []),
+    ...buildColorFaq(color, matches, isHeadColor),
+  ];
 
   // Pinterest pin metadata — the browser extension and Save button look for
   // data-pin-media + data-pin-description on a hidden element to find a
@@ -759,20 +758,28 @@ export default async function ColorPage({ params }: PageProps) {
 
       <AdUnit slot="colorAfterMatches" />
 
+      {coordinating && (
+        <div className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
+          <CoordinatingColors color={color} matches={matches} set={coordinating.set} partners={coordinating.partners} partnerMatches={coordinating.partnerMatches} currentPath={`/colors/${brandSlug}/${colorSlug}`} />
+        </div>
+      )}
+
       {/* Recommended Pairings — Room Preview */}
-      <PairingSelector colorHex={color.hex} colorName={color.name} compact={compactMobile} />
+      <PairingSelector colorHex={color.hex} colorName={color.name} compact={compactMobile} heading={coordinating ? `Try ${color.name} in a Room` : undefined} />
 
       {/* Complementary Colors */}
       <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
         <ComplementaryColors hex={color.hex} harmonies={harmonies} colorName={color.name} />
       </section>
 
-      {/* Curated Palettes */}
-      <section className={`bg-tertiary-fixed ${secPad} px-6 md:px-12`}>
-        <div className="max-w-7xl mx-auto">
-          <CuratedPalettes hex={color.hex} brandId={color.brand_id} currentPath={`/colors/${brandSlug}/${colorSlug}`} colorName={color.name} viewedColor={color} compact={compactMobile} />
-        </div>
-      </section>
+      {/* Curated Palettes: replaced by the named set on pilot pages */}
+      {!coordinating && (
+        <section className={`bg-tertiary-fixed ${secPad} px-6 md:px-12`}>
+          <div className="max-w-7xl mx-auto">
+            <CuratedPalettes hex={color.hex} brandId={color.brand_id} currentPath={`/colors/${brandSlug}/${colorSlug}`} colorName={color.name} viewedColor={color} compact={compactMobile} />
+          </div>
+        </section>
+      )}
 
       {/* One step lighter or darker, same brand */}
       {(lighter || darker) && (
@@ -889,7 +896,7 @@ export default async function ColorPage({ params }: PageProps) {
         name: `${color.name}${codeText} Paint Color by ${color.brand.name}`,
         url: `https://www.paintcolorhq.com/colors/${brandSlug}/${colorSlug}`,
         // Skipped on head colors until their read (their schema is frozen).
-        ...(isHeadColor ? {} : { dateModified: latestDate(color.created_at, color.content_updated_at, COLOR_TEMPLATE_DATE) }),
+        ...(isHeadColor ? {} : { dateModified: colorLastmod({ brandSlug, colorSlug, createdAt: color.created_at, contentUpdatedAt: color.content_updated_at }) }),
         description: colorLede,
         primaryImageOfPage: {
           "@type": "ImageObject",

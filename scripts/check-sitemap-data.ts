@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import { readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { isColorIndexable } from "../src/lib/indexing";
+import { coordinatingColorKeys } from "../src/lib/coordinating-colors";
 import { MATCH_SHARD_SOURCE_COLORS } from "../src/lib/popular-colors";
 dotenv.config({ path: ".env.local", quiet: true });
 async function main() {
@@ -50,6 +51,10 @@ async function main() {
   if (redirected.length) throw new Error(`Sitemap lists ${redirected.length} redirected color URL(s), e.g. ${redirected.slice(0, 5).join(", ")}`);
   console.log(JSON.stringify({ catalogRows: total, eligible: expected.size, sitemap: actual.size, excluded: total - expected.size, duplicates, missing: missing.length, extra: extra.length, popular: MATCH_SHARD_SOURCE_COLORS.length, deadPopular }));
   if (deadPopular.length) throw new Error(`MATCH_SHARD_SOURCE_COLORS has ${deadPopular.length} slug(s) that are missing, not indexable or not current: ${deadPopular.join(", ")}`);
+  // Same rule for the named coordinating sets: a dead partner silently drops
+  // the whole section from its page.
+  const deadCoordinating = coordinatingColorKeys().filter((key) => !live.has(key) || (live.get(key) ?? "current") !== "current");
+  if (deadCoordinating.length) throw new Error(`COORDINATING_SETS names ${deadCoordinating.length} color(s) that are missing, not indexable or not current: ${deadCoordinating.join(", ")}`);
   if (duplicates || missing.length || extra.length) throw new Error("Sitemap/catalog mismatch");
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
