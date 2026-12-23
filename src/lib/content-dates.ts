@@ -1,3 +1,5 @@
+import { COORDINATING_COLORS_DATE, getCoordinatingSet } from "./coordinating-colors";
+
 // Content dates shared by the sitemap index and its shards, so a shard's
 // index lastmod is always computed from the same dates as the URLs inside it.
 
@@ -27,7 +29,8 @@ export interface SitemapColor {
 
 /** lastmod of one color page. */
 export function colorLastmod(c: SitemapColor): string {
-  return latestDate(c.createdAt, c.contentUpdatedAt, COLOR_TEMPLATE_DATE);
+  const pairing = getCoordinatingSet(c.brandSlug, c.colorSlug) ? COORDINATING_COLORS_DATE : null;
+  return latestDate(c.createdAt, c.contentUpdatedAt, COLOR_TEMPLATE_DATE, pairing);
 }
 
 /** lastmod of one individual match page, given the snapshot's per-URL data dates. */

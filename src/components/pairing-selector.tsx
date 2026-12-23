@@ -124,9 +124,11 @@ interface PairingSelectorProps {
   colorName: string;
   /** Phones: tighter section and the three swatch cards as one scroll-snap rail. md and up unchanged. */
   compact?: boolean;
+  /** Replaces "Colors That Work With X" where a named set above already answers that. */
+  heading?: string;
 }
 
-export function PairingSelector({ colorHex, colorName, compact = false }: PairingSelectorProps) {
+export function PairingSelector({ colorHex, colorName, compact = false, heading }: PairingSelectorProps) {
   // Ordinary pages: 12px minimum for content text. Head colors keep 10px.
   const tiny = compact ? "text-xs" : "text-[10px]";
   const pairings = useMemo(() => generatePairings(colorHex), [colorHex]);
@@ -148,7 +150,7 @@ export function PairingSelector({ colorHex, colorName, compact = false }: Pairin
             Generated palette previews
           </span>
           <h2 className="font-headline text-4xl font-extrabold text-on-surface tracking-tight leading-tight">
-            Colors That Work With {colorName}
+            {heading ?? <>Colors That Work With {colorName}</>}
           </h2>
         </div>
 
