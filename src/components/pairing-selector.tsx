@@ -152,14 +152,15 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
   const active = useMemo(() => {
     if (!named || activeIndex > 0) {
       const p = generated[named ? activeIndex - 1 : activeIndex];
-      return { ...p, walls: { hex: colorHex, label: colorName, desc: "", code: null }, trim: { ...p.trim, code: null }, accent: { ...p.accent, code: null } };
+      return { ...p, walls: { hex: colorHex, label: colorName, code: null }, trim: { ...p.trim, code: null }, accent: { ...p.accent, code: null } };
     }
-    const card = (c: CoordinatingPreview["trim"]) => ({ hex: c.hex, label: c.name, code: c.code, desc: `We suggest it for: ${c.use.toLowerCase()}.` });
+    const card = (c: CoordinatingPreview["trim"]) => ({ hex: c.hex, label: c.name, code: c.code, desc: "" });
+    const accent = named.accents[accentIndex];
     return {
       description: `${named.walls.name} on the walls with ${named.trim.name} trim. Pick an accent to see it on the wall.`,
       walls: card(named.walls),
       trim: card(named.trim),
-      accent: card(named.accents[accentIndex]),
+      accent: { ...card(accent), desc: `We suggest it for: ${accent.use.toLowerCase()}.` },
     };
   }, [named, generated, activeIndex, accentIndex, colorHex, colorName]);
   const hexLine = (c: { hex: string; code: string | null }) => [c.code, c.hex.toUpperCase()].filter(Boolean).join(", ");
@@ -213,7 +214,25 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
           ))}
         </div>
 
-        <p className="text-sm text-on-surface-variant mb-8">{active.description}</p>
+        <p className={`text-sm text-on-surface-variant ${showNamed ? "mb-4" : "mb-8"}`}>{active.description}</p>
+        {showNamed && named.accents.length > 1 && (
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Accent color">
+            {named.accents.map((a, i) => (
+              <button
+                key={a.hex}
+                type="button"
+                onClick={() => setAccentIndex(i)}
+                aria-pressed={i === accentIndex}
+                className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-xs font-semibold text-on-surface transition-colors ${
+                  i === accentIndex ? "border-primary bg-primary-fixed" : "border-outline-variant/40 hover:border-outline"
+                }`}
+              >
+                <span className="h-6 w-6 rounded-full border border-outline-variant/40" style={{ backgroundColor: a.hex }} />
+                {a.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 items-start">
           {/* Room visualization (landscape, so it stays in view beside the taller cards) */}
@@ -257,7 +276,6 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
                   <h4 className="font-headline font-bold text-on-surface">{active.walls.label}</h4>
                 </div>
               </div>
-              {active.walls.desc && <p className="text-sm text-on-surface-variant">{active.walls.desc}</p>}
               <p className={`${tiny} text-outline`}>{hexLine(active.walls)}</p>
             </div>
 
@@ -271,24 +289,6 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
               </div>
               <p className="text-sm text-on-surface-variant">{active.accent.desc}</p>
               <p className={`${tiny} text-outline mt-1`}>{hexLine(active.accent)}</p>
-              {showNamed && named.accents.length > 1 && (
-                <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Accent color">
-                  {named.accents.map((a, i) => (
-                    <button
-                      key={a.hex}
-                      type="button"
-                      onClick={() => setAccentIndex(i)}
-                      aria-pressed={i === accentIndex}
-                      className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-xs font-semibold text-on-surface transition-colors ${
-                        i === accentIndex ? "border-primary bg-primary-fixed" : "border-outline-variant/40 hover:border-outline"
-                      }`}
-                    >
-                      <span className="h-6 w-6 rounded-full border border-outline-variant/40" style={{ backgroundColor: a.hex }} />
-                      {a.name}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
 
             <div className={`bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 ${compact ? "w-[78%] shrink-0 snap-start md:w-auto md:shrink" : ""}`}>
@@ -299,7 +299,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
                   <h4 className="font-headline font-bold text-on-surface">{active.trim.label}</h4>
                 </div>
               </div>
-              <p className="text-sm text-on-surface-variant">{active.trim.desc}</p>
+              {active.trim.desc && <p className="text-sm text-on-surface-variant">{active.trim.desc}</p>}
               <p className={`${tiny} text-outline mt-1`}>{hexLine(active.trim)}</p>
             </div>
 
