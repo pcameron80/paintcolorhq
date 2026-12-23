@@ -10,7 +10,8 @@ export function getDisplayMode(): DisplayMode | undefined {
   const nav = window.navigator as Navigator & { standalone?: boolean };
   if (nav.standalone === true) return "standalone";
   const mq = window.matchMedia?.bind(window);
-  if (mq && (mq("(display-mode: standalone)").matches || mq("(display-mode: fullscreen)").matches || mq("(display-mode: minimal-ui)").matches)) {
+  // standalone only: a fullscreen browser tab is not the installed app.
+  if (mq && mq("(display-mode: standalone)").matches) {
     return "standalone";
   }
   return "browser";

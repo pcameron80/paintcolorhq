@@ -312,8 +312,9 @@ export function ColorIdentifier() {
       setBrandRows(rows);
       setLoading(false);
       setStage("results");
-      // "complete" fires before the lookup; this one means matches were shown.
-      if (!retry) trackEvent("identifier_result", { device: deviceType() });
+      // "complete" fires before the lookup; this one means matches were shown,
+      // including after a retry.
+      if (rows.length > 0 || found.length > 0) trackEvent("identifier_result", { device: deviceType() });
 
       // Best-effort: check which matches have a live Samplize sample page so
       // the results can offer the "order a sample" next step. Never blocks or

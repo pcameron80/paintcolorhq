@@ -6,14 +6,18 @@ import { getDisplayMode } from "@/lib/display-mode";
 
 type Platform = "ios" | "android";
 
-// Platform never changes during a visit, so there is nothing to subscribe to.
-function subscribe() {
-  return () => {};
+const PHONE_QUERY = "(pointer: coarse) and (max-width: 767px)";
+
+// Re-check when the viewport crosses the phone breakpoint (rotation, resize).
+function subscribe(onChange: () => void) {
+  const mq = window.matchMedia(PHONE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 }
 
 function getPlatform(): Platform | null {
   if (getDisplayMode() !== "browser") return null;
-  if (!window.matchMedia("(pointer: coarse) and (max-width: 767px)").matches) return null;
+  if (!window.matchMedia(PHONE_QUERY).matches) return null;
   const ua = window.navigator.userAgent;
   if (/iPhone|iPod/.test(ua)) return "ios";
   if (/Android/.test(ua)) return "android";
@@ -38,7 +42,7 @@ export function AddToHomeScreenHint() {
     const el = ref.current;
     if (!platform || !el || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
+      if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) {
         trackEvent("web_app_hint_view", { hint_platform: platform });
         observer.disconnect();
       }
