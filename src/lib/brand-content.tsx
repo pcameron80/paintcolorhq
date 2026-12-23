@@ -49,7 +49,7 @@ const content: Record<string, BrandContent> = {
           <Link href="/colors/family/white" className="text-brand-blue hover:underline">whites</Link>, and{" "}
           <Link href="/colors/family/neutral" className="text-brand-blue hover:underline">neutrals</Link>.
           For kitchen-specific picks, see our{" "}
-          <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">
+          <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">
             kitchen colors guide
           </Link>. Looking for a specific Benjamin Moore shade in SW? Our cross-brand matching shows
           the closest{" "}
