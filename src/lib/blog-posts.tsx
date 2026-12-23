@@ -1445,6 +1445,152 @@ const KITCHEN_PICKS: RoomPick[] = [
   },
 ];
 
+// North-facing room picks (best-paint-colors-north-facing-rooms, 2026-12-23). Same sources
+// and rules as the room guides: hex, LRV, CIELAB a* and b*, and Delta E from Supabase
+// (read 2026-12-23). "On its list" means the maker's own north-facing page names the color.
+const NORTH_PICKS: RoomPick[] = [
+  {
+    slug: "white",
+    situation: "White walls",
+    heading: "White walls: Sherwin-Williams Greek Villa",
+    name: "Greek Villa", brand: "Sherwin-Williams", number: "SW 7551", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2",
+    lrv: 84, a: -0.4, b: 5.3,
+    undertoneShort: "Warm white",
+    body: [
+      "Greek Villa is on Sherwin-Williams' own list for north-facing rooms, and at LRV 84 it is the lightest pick here. Its b* of 5.3 is a small yellow lean. That is enough to stop it reading blue-white, and not enough to look like cream.",
+      "For comparison, Benjamin Moore Chantilly Lace has a b* of 2.2 and Sherwin-Williams Extra White has 2.3. With that little yellow in them, both are more likely to look stark in cool light. We use Extra White here only as trim, where a crisper edge helps.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Salt Crystal", href: "/colors/behr/salt-crystal-qe-25", hex: "#efebe0", deltaE: 0.5 },
+      { brand: "Valspar", name: "Dove White", href: "/colors/valspar/dove-white-7002-7", hex: "#f1eee4", deltaE: 0.63 },
+      { brand: "Benjamin Moore", name: "Dune White", href: "/colors/benjamin-moore/dune-white-968", hex: "#edebe1", deltaE: 1.03 },
+    ],
+    trim: { name: "Extra White", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/extra-white-7006", hex: "#eeefea", lrv: 85.9 },
+    accent: { name: "Urbane Bronze", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a", lrv: 8.1 },
+    accentUse: "door or fireplace wall",
+  },
+  {
+    slug: "cream",
+    situation: "Creamy off-white",
+    heading: "Creamy off-white: Sherwin-Williams Antique White",
+    name: "Antique White", brand: "Sherwin-Williams", number: "SW 6119", href: "/colors/sherwin-williams/antique-white-6119", hex: "#e8dcc6",
+    lrv: 72.4, a: 0.5, b: 12.3,
+    undertoneShort: "Cream",
+    body: [
+      "Antique White is also on Sherwin-Williams' north-facing list. It has more than twice the yellow of Greek Villa (b* 12.3 against 5.3) and sits 11.6 LRV points lower, so it reads as a color on the wall and not as white.",
+      "Pick it when you want the room to feel warm even on an overcast day. Test it with your bulbs on, because warm bulbs push a cream further toward yellow at night.",
+    ],
+    matches: [
+      { brand: "Behr", name: "Authentic Tan", href: "/colors/behr/authentic-tan-n290-2", hex: "#eaddc6", deltaE: 0.53 },
+      { brand: "Benjamin Moore", name: "Frappé", href: "/colors/benjamin-moore/frappe-af-85", hex: "#e8dcc4", deltaE: 0.76 },
+      { brand: "Valspar", name: "Malted Milk", href: "/colors/valspar/malted-milk-7003-9", hex: "#ebe0ca", deltaE: 0.97 },
+    ],
+    trim: { name: "Greek Villa", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2", lrv: 84 },
+    accent: { name: "Softened Green", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/softened-green-6177", hex: "#bbbca7", lrv: 49.3 },
+    accentUse: "built-ins or a dresser",
+  },
+  {
+    slug: "gray",
+    situation: "Gray that stays warm",
+    heading: "A gray that stays warm: Sherwin-Williams Worldly Gray",
+    name: "Worldly Gray", brand: "Sherwin-Williams", number: "SW 7043", href: "/colors/sherwin-williams/worldly-gray-7043", hex: "#cec6bb",
+    lrv: 57.1, a: 0.9, b: 6.5,
+    undertoneShort: "Warm greige",
+    body: [
+      "If you want gray, start with the one Sherwin-Williams puts on its north-facing list. Worldly Gray is a greige with a b* of 6.5, more than twice the yellow of Benjamin Moore Stonington Gray (2.9), which leans cool.",
+      <>Gray is the riskiest choice in this light, so sample it first. Two color experts interviewed by <a href="https://www.sherwin-williams.com/architects-specifiers-designers/inspiration/color-conversation/living-style/sw-art-stir-low-light-colors" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">Sherwin-Williams&apos; designer magazine</a> are wary of it: one would not use gray in a north-facing room at all, and the other would choose a gray with a cool undertone, the opposite of the brand&apos;s homeowner advice.</>,
+    ],
+    matches: [
+      { brand: "Behr", name: "Cappuccino Froth", href: "/colors/behr/cappuccino-froth-n210-2", hex: "#d1c7bb", deltaE: 0.97 },
+      { brand: "Benjamin Moore", name: "Desert Light", href: "/colors/benjamin-moore/desert-light-1004", hex: "#d3c9be", deltaE: 1.31 },
+      { brand: "Valspar", name: "Wet Concrete", href: "/colors/valspar/wet-concrete-8006-2c", hex: "#d0cabf", deltaE: 1.36 },
+    ],
+    trim: { name: "Greek Villa", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2", lrv: 84 },
+    accent: { name: "Black Fox", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/black-fox-7020", hex: "#4f4842", lrv: 6.7 },
+    accentUse: "door or built-in shelves",
+  },
+  {
+    slug: "beige",
+    situation: "Beige",
+    heading: "Beige: Sherwin-Williams Accessible Beige",
+    name: "Accessible Beige", brand: "Sherwin-Williams", number: "SW 7036", href: "/colors/sherwin-williams/accessible-beige-7036", hex: "#d1c7b8",
+    lrv: 57.9, a: 0.9, b: 8.8,
+    undertoneShort: "Warm beige",
+    body: [
+      "Accessible Beige is close to Worldly Gray in lightness but carries more yellow (b* 8.8 against 6.5). Choose it over Worldly Gray when the room already has gray flooring or stone that needs warming up.",
+      <>It is also our north-light pick in the <Link href="/blog/best-living-room-paint-colors" className="text-brand-blue hover:underline">living room paint colors guide</Link>. At LRV 57.9 it is near the darkest we would go before treating the room as a deliberate dark one.</>,
+    ],
+    matches: [
+      { brand: "Behr", name: "Shoreline Haze", href: "/colors/behr/shoreline-haze-mq6-31", hex: "#d0c7b8", deltaE: 0.51 },
+      { brand: "Benjamin Moore", name: "Inukshuk", href: "/colors/benjamin-moore/inukshuk-cc-460", hex: "#cec5b6", deltaE: 0.74 },
+      { brand: "Valspar", name: "Oatbran", href: "/colors/valspar/oatbran-6006-1b", hex: "#cec4b3", deltaE: 1.17 },
+    ],
+    trim: { name: "Greek Villa", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2", lrv: 84 },
+    accent: { name: "Urbane Bronze", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a", lrv: 8.1 },
+    accentUse: "door or media wall",
+  },
+  {
+    slug: "yellow",
+    situation: "Soft yellow",
+    heading: "Soft yellow: Benjamin Moore Hawthorne Yellow",
+    name: "Hawthorne Yellow", brand: "Benjamin Moore", number: "BM HC-4", href: "/colors/benjamin-moore/hawthorne-yellow-hc-4", hex: "#f6e2a5",
+    lrv: 71.3, a: -1.9, b: 32.4,
+    undertoneShort: "Golden yellow",
+    body: [
+      "Yellow is the most direct answer to blue-tinted light. Benjamin Moore names Hawthorne Yellow for accent walls in darker spaces on its north-facing page, and its b* of 32.4 is by far the highest of these seven.",
+      "That much yellow is a commitment on four walls. Start with one wall, or use it in a hallway or dining room where you spend less time looking at it.",
+    ],
+    matches: [
+      { brand: "Sherwin-Williams", name: "Optimistic Yellow", href: "/colors/sherwin-williams/optimistic-yellow-6900", hex: "#f5e1a6", deltaE: 0.47 },
+      { brand: "Valspar", name: "Kelsey's Curls", href: "/colors/valspar/kelseys-curls-8002-25c", hex: "#f2e0a8", deltaE: 1.23 },
+      { brand: "Behr", name: "Lily Bulb", href: "/colors/behr/lily-bulb-p320-3", hex: "#f3e4a7", deltaE: 1.56 },
+    ],
+    trim: { name: "White Dove", brand: "Benjamin Moore", href: "/colors/benjamin-moore/white-dove-oc-17", hex: "#EFEEE5", lrv: 83.2 },
+    accent: { name: "Kendall Charcoal", brand: "Benjamin Moore", href: "/colors/benjamin-moore/kendall-charcoal-hc-166", hex: "#686763", lrv: 14.6 },
+    accentUse: "door or furniture",
+  },
+  {
+    slug: "blush",
+    situation: "Pale pink",
+    heading: "Pale pink: Sherwin-Williams Intimate White",
+    name: "Intimate White", brand: "Sherwin-Williams", number: "SW 6322", href: "/colors/sherwin-williams/intimate-white-6322", hex: "#f0e1d8",
+    lrv: 77.3, a: 3.6, b: 6.2,
+    undertoneShort: "Blush off-white",
+    body: [
+      "A pale pink warms a room without turning it yellow. Intimate White has an a* of 3.6, the reddest of the six light picks, and at LRV 77.3 it is still bright enough for a room with one window.",
+      "Expect it to look more like a soft off-white than a pink by day, and pinker under warm bulbs. That is our reading of the numbers, so paint a sample board before you commit a whole room.",
+    ],
+    matches: [
+      { brand: "PPG", name: "Ginger Cream", href: "/colors/ppg/ginger-cream-1052-1", hex: "#efe0d7", deltaE: 0.23 },
+      { brand: "Valspar", name: "Honeysuckle Delight", href: "/colors/valspar/honeysuckle-delight-1007-10c", hex: "#edded6", deltaE: 0.82 },
+      { brand: "Benjamin Moore", name: "Wheatberry", href: "/colors/benjamin-moore/wheatberry-2099-70", hex: "#eee2db", deltaE: 1.31 },
+    ],
+    trim: { name: "Greek Villa", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2", lrv: 84 },
+    accent: { name: "Redend Point", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/redend-point-9081", hex: "#ae8e7e", lrv: 29.9 },
+    accentUse: "headboard wall or a chair",
+  },
+  {
+    slug: "dark",
+    situation: "Low light, going dark",
+    heading: "Low light, going dark: Sherwin-Williams Urbane Bronze",
+    name: "Urbane Bronze", brand: "Sherwin-Williams", number: "SW 7048", href: "/colors/sherwin-williams/urbane-bronze-7048", hex: "#54504a",
+    lrv: 8.1, a: 0.4, b: 4.1,
+    undertoneShort: "Warm brown-gray",
+    body: [
+      "When a room is dim whatever you do, you can stop fighting it. Farrow & Ball suggests darker walls for north-facing rooms, for what it calls a \"cosy, cocooning feel,\" and Sherwin-Williams says a bold, dark color can work if it still has warm undertones.",
+      "Urbane Bronze fits that: LRV 8.1 with a b* of 4.1, so it leans brown and not blue. It suits a den, a dining room or a bedroom used mostly at night. Plan on lamps, because walls this dark return very little light.",
+    ],
+    matches: [
+      { brand: "Benjamin Moore", name: "Dragon's Breath", href: "/colors/benjamin-moore/dragons-breath-1547", hex: "#56524b", deltaE: 0.88 },
+      { brand: "Valspar", name: "Semi-Sweet", href: "/colors/valspar/semi-sweet-4003-2c", hex: "#57524e", deltaE: 1.73 },
+      { brand: "Behr", name: "Black Bean", href: "/colors/behr/black-bean-790d-7", hex: "#57544c", deltaE: 1.91 },
+    ],
+    trim: { name: "Greek Villa", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/greek-villa-7551", hex: "#f0ece2", lrv: 84 },
+    accent: { name: "Natural Linen", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/natural-linen-9109", hex: "#dfd3c3", lrv: 66.2 },
+    accentUse: "curtains or the ceiling",
+  },
+];
+
 const fmtLrv = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
@@ -15120,91 +15266,158 @@ const blogPosts: BlogPost[] = [
   /* ──────────────── Post: North-Facing Rooms ──────────────── */
   {
     slug: "best-paint-colors-north-facing-rooms",
-    title: "The Best Paint Colors for North-Facing Rooms",
+    title: "Best paint colors for north-facing rooms with low light",
     date: "2025-12-18",
-    modifiedDate: "2026-10-29",
+    modifiedDate: "2026-12-23",
     author: "Philip Cameron",
     excerpt:
-      "North-facing rooms get cool, indirect light. These warm-toned, high-LRV colors counteract the gray cast and make the space feel bright.",
+      "Seven paint colors for north-facing rooms with low light: a white, a cream, a warm gray, beige, yellow, pale pink and one dark. With LRV and brand matches.",
     coverColor: "#D5C8B5",
     coverImage: "/blog/best-paint-colors-north-facing-rooms.webp",
     tags: ["North-Facing", "Lighting", "Design"],
+    chipLimit: NORTH_PICKS.length,
+    faq: [
+      {
+        question: "What is the best paint color for a north-facing room with low light?",
+        answer:
+          "Sherwin-Williams Greek Villa (SW 7551, LRV 84) if you want the room as bright as possible. It is a warm white that Sherwin-Williams lists for north-facing rooms. If the room stays dim anyway, a dark color with a warm undertone, such as Sherwin-Williams Urbane Bronze (LRV 8.1), is the other good route.",
+      },
+      {
+        question: "What LRV should I use in a north-facing room?",
+        answer:
+          "Sherwin-Williams advises a higher LRV for north-facing rooms but gives no number on that page. Our six light picks run from 57.1 to 84. The lower the LRV, the more lamps you will need by day. LRVs here are estimates from published color data.",
+      },
+      {
+        question: "Can I paint a north-facing room gray?",
+        answer:
+          "Yes, with a warm gray and a sample first. Sherwin-Williams lists Worldly Gray (SW 7043) for north-facing rooms. Grays with little yellow in them, such as Benjamin Moore Stonington Gray, are more likely to look blue in this light.",
+      },
+      {
+        question: "Can I use blue or green in a north-facing room?",
+        answer:
+          "Yes, but expect it to look cooler than the chip. Sherwin-Williams says to avoid cool undertones in north-facing rooms, while Benjamin Moore suggests Palladian Blue for an accent wall in darker spaces. A green with yellow in it, such as Sherwin-Williams Softened Green, is the safer choice.",
+      },
+      {
+        question: "Does this advice apply in the Southern Hemisphere?",
+        answer:
+          "No. South of the equator, north-facing rooms get the direct sun. This guide assumes a home in the United States, Canada or elsewhere in the Northern Hemisphere.",
+      },
+    ],
     content: () => (
       <>
         <p className="text-lg leading-relaxed text-gray-800">
-          North-facing rooms receive no direct sunlight: only cool, diffused light that gives everything a slightly blue-gray cast. Colors that look warm and inviting in a south-facing showroom can read flat, cold, or muddy on a north wall. The fix is simple: choose colors with warm undertones and a high LRV (Light Reflectance Value) so they bounce back as much light as possible. Both <Link href="/brands/benjamin-moore" className="text-brand-blue hover:underline">Benjamin Moore</Link> and Sherwin-Williams have excellent options for these challenging spaces.
+          The best paint colors for a north-facing room with low light are warm and light, or warm and very dark. For the brightest result we pick <Link href="/colors/sherwin-williams/greek-villa-7551" className="text-brand-blue hover:underline">Sherwin-Williams Greek Villa</Link> (LRV 84). For cream, <Link href="/colors/sherwin-williams/antique-white-6119" className="text-brand-blue hover:underline">Sherwin-Williams Antique White</Link> (72.4). For gray, <Link href="/colors/sherwin-williams/worldly-gray-7043" className="text-brand-blue hover:underline">Sherwin-Williams Worldly Gray</Link> (57.1). For beige, <Link href="/colors/sherwin-williams/accessible-beige-7036" className="text-brand-blue hover:underline">Sherwin-Williams Accessible Beige</Link> (57.9). For yellow, <Link href="/colors/benjamin-moore/hawthorne-yellow-hc-4" className="text-brand-blue hover:underline">Benjamin Moore Hawthorne Yellow</Link> (71.3). For pale pink, <Link href="/colors/sherwin-williams/intimate-white-6322" className="text-brand-blue hover:underline">Sherwin-Williams Intimate White</Link> (77.3). For a room that stays dim anyway, <Link href="/colors/sherwin-williams/urbane-bronze-7048" className="text-brand-blue hover:underline">Sherwin-Williams Urbane Bronze</Link> (8.1).
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          Each pick comes with its closest color at three other brands and a trim and accent to go with it. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Why LRV Matters in North-Facing Rooms</h2>
+        <RoomQuickPicks picks={NORTH_PICKS} />
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">What north light does to paint</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          LRV measures how much light a color reflects on a scale of 0 (pure black) to 100 (pure white). In north-facing rooms, the incoming light is already low, so a color at LRV 40 that looks fine in a south-facing showroom can turn a north room noticeably dim. Aim for LRV 55 or higher for walls; for ceilings, push to 80+. The difference between an LRV 50 and an LRV 65 color in the same room is visible to the naked eye. You can check the LRV of any color on its <Link href="/search" className="text-brand-blue hover:underline">color page</Link>.
+          <a href="https://www.sherwin-williams.com/en-us/project-center/paint/color-by-room-orientation" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">Sherwin-Williams&apos; room direction guide</a> says north-facing rooms get the least light through the day, that the light is cool, and that it is &quot;best to avoid colors with cool undertones.&quot; It recommends a warm neutral with a higher LRV instead. <a href="https://www.farrow-ball.com/how-light-affects-colour" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">Farrow &amp; Ball</a> adds that northern light brings out the cooler tones in a color, so lighter shades should not have a blue or gray base.
+        </p>
+        <p className="mt-4 text-gray-700 leading-relaxed">
+          We measured that advice. For each color we give a* (negative is greener, positive is redder) and b* (positive is yellower, negative is bluer), computed from the published hex value. All seven picks have a positive b*, which means some yellow in them. The pairings are ours, not the manufacturer&apos;s. Our <Link href="/blog/understanding-paint-color-undertones" className="text-brand-blue hover:underline">guide to paint color undertones</Link> explains the terms with examples.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Whites & Creams</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Low light: go light or go dark?</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          The safest and most effective choice for north-facing rooms. Cool whites will look icy and sterile: you need whites with yellow, pink, or peach undertones.
+          The experts do not agree. Sherwin-Williams&apos; homeowner guide says to go lighter. But in <a href="https://www.sherwin-williams.com/architects-specifiers-designers/inspiration/color-conversation/living-style/sw-art-stir-low-light-colors" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">an interview on the same company&apos;s site</a>, one color expert warns that in dark rooms &quot;light colors can end up looking sad and gray&quot; and suggests a more saturated color. The article&apos;s main advice is to add more light first.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" />: a go-to white for north-facing rooms. Its slight warm lean offsets cool north light. LRV 83.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDECE6" name="Pure White" brand="Sherwin-Williams" href="/colors/sherwin-williams/pure-white-7005" />: slightly warmer than a true white, with just enough cream to prevent the cold, clinical look. LRV 84.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EDEAE0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /> (LRV 82): a soft, buttery white with yellow undertones that counteract the blue cast in north-facing rooms. More noticeably warm than Pure White or <Link href="/colors/sherwin-williams/shoji-white-7042" className="text-brand-blue hover:underline">Shoji White</Link>. Explore the <Link href="/colors/family/white" className="text-brand-blue hover:underline">white family</Link> for more.
+          Our suggestion: use the room to decide. If you spend daytime hours there, take a light pick and add lamps. If it is mostly an evening room, a dark or stronger color costs you little, because you will be lighting it with lamps either way.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Beiges & Greiges</h2>
+        {NORTH_PICKS.map((pick) => (
+          <RoomPickSection key={pick.slug} pick={pick} room="living room" name={pick.name} brand={pick.brand} hex={pick.hex} href={pick.href} />
+        ))}
+
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">More colors for north-facing rooms</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          If you want more color than white but still need to keep the room bright, warm beiges and greiges are ideal. Avoid cool grays: they&apos;ll amplify the blue cast.
+          Nine more that suit this light, lightest first. White Dove comes from <a href="https://www.benjaminmoore.com/en-us/color-overview/color-palettes/color-by-direction/north-facing-room-paint-colors" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-blue hover:underline">Benjamin Moore&apos;s north-facing page</a>, along with Palladian Blue and Potters Clay for accent walls.
         </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="pch-table-compact w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 border-b border-gray-200">
+                <th className="py-2 pr-4 font-semibold">Color</th>
+                <th className="py-2 pr-4 font-semibold">LRV (est.)</th>
+                <th className="py-2 font-semibold">Where it fits</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-800">
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#EFEEE5" name="White Dove" brand="Benjamin Moore" href="/colors/benjamin-moore/white-dove-oc-17" /></td>
+                <td className="py-2 pr-4">83.2</td>
+                <td className="py-2">White with a slight warm lean. Benjamin Moore&apos;s pick for trim and ceilings in north rooms.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#EDEAE0" name="Alabaster" brand="Sherwin-Williams" href="/colors/sherwin-williams/alabaster-7008" /></td>
+                <td className="py-2 pr-4">82.2</td>
+                <td className="py-2">Nearly the same as Greek Villa, a touch darker.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#eee3d3" name="Dimity" brand="Farrow &amp; Ball" href="/colors/farrow-ball/dimity-2008" /></td>
+                <td className="py-2 pr-4">77.8</td>
+                <td className="py-2">Off-white between cream and pale pink.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#e6dfd3" name="Shoji White" brand="Sherwin-Williams" href="/colors/sherwin-williams/shoji-white-7042" /></td>
+                <td className="py-2 pr-4">74.3</td>
+                <td className="py-2">Warm off-white, grayer than Antique White.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#ddd9ce" name="Pale Oak" brand="Benjamin Moore" href="/colors/benjamin-moore/pale-oak-oc-20" /></td>
+                <td className="py-2 pr-4">68.6</td>
+                <td className="py-2">Light greige, brighter than Worldly Gray.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#e4ceac" name="Ivoire" brand="Sherwin-Williams" href="/colors/sherwin-williams/ivoire-6127" /></td>
+                <td className="py-2 pr-4">63.6</td>
+                <td className="py-2">Golden tan, for more color than Antique White.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#dad4c5" name="Edgecomb Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" /></td>
+                <td className="py-2 pr-4">63.1</td>
+                <td className="py-2">Greige with some yellow (b* 8.2). Halls and open plans.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#c2d2ca" name="Palladian Blue" brand="Benjamin Moore" href="/colors/benjamin-moore/palladian-blue-hc-144" /></td>
+                <td className="py-2 pr-4">60.4</td>
+                <td className="py-2">Blue-green. Benjamin Moore suggests it for an accent wall.</td>
+              </tr>
+              <tr className="border-b border-gray-100 align-top">
+                <td className="py-2 pr-4"><Swatch hex="#ba8867" name="Potters Clay" brand="Benjamin Moore" href="/colors/benjamin-moore/potters-clay-1221" /></td>
+                <td className="py-2 pr-4">28.3</td>
+                <td className="py-2">Terra-cotta, also on Benjamin Moore&apos;s accent wall list.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#DAD4C5" name="Edgecomb Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/edgecomb-gray-hc-173" />: a warm greige with sandy undertones. It reads as a sophisticated neutral in north light rather than turning cold. LRV 63.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#D1C7B8" name="Accessible Beige" brand="Sherwin-Williams" href="/colors/sherwin-williams/accessible-beige-7036" />: a true warm beige that holds its warmth even in the coolest light. LRV 58.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#E6DFD3" name="Shoji White" brand="Sherwin-Williams" href="/colors/sherwin-williams/shoji-white-7042" />: a creamy, sandy neutral that splits the difference between white and beige. Browse the <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige family</Link> for similar options.
+          Browse the full <Link href="/colors/family/white" className="text-brand-blue hover:underline">white</Link>, <Link href="/colors/family/beige" className="text-brand-blue hover:underline">beige</Link> and <Link href="/colors/family/yellow" className="text-brand-blue hover:underline">yellow</Link> families for more, or filter by lightness with the <Link href="/tools/lrv-finder" className="text-brand-blue hover:underline">LRV finder</Link>.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Soft Yellows & Golds</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Yellow is the most effective color for fighting the gray cast in north-facing rooms. Soft, muted yellows add warmth without looking dated.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#F6E2A5" name="Hawthorne Yellow" brand="Benjamin Moore" href="/colors/benjamin-moore/hawthorne-yellow-hc-4" />: a muted, historical gold that adds warmth without screaming yellow. It looks especially beautiful in north-facing living rooms and dining rooms. LRV 71.3.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#E4CEAC" name="Ivoire" brand="Sherwin-Williams" href="/colors/sherwin-williams/ivoire-6127" /> (LRV 63.6): a soft golden cream positioned between white and yellow. In north-facing rooms it reads as a warm, clean white rather than a yellow; in south-facing rooms it would read distinctly creamy. Pairs best with white or off-white trim. Explore the <Link href="/colors/family/yellow" className="text-brand-blue hover:underline">yellow family</Link>.
-        </p>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">Colors to be careful with</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-700 leading-relaxed">
+          <li><strong>Cool grays.</strong> <Link href="/colors/benjamin-moore/stonington-gray-hc-170" className="text-brand-blue hover:underline">Stonington Gray</Link> (b* 2.9) has little yellow to offset the light and can look blue. <Link href="/colors/sherwin-williams/repose-gray-7015" className="text-brand-blue hover:underline">Repose Gray</Link> (b* 4.9) is less risky, but sample it.</li>
+          <li><strong>Very clean whites on the walls.</strong> <Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link> (b* 2.2) and <Link href="/colors/sherwin-williams/extra-white-7006" className="text-brand-blue hover:underline">Extra White</Link> (2.3) can feel stark. Both are fine as trim.</li>
+          <li><strong>Pale blues.</strong> They look cooler here than on the chip. Save them for a <Link href="/blog/best-paint-colors-south-facing-rooms" className="text-brand-blue hover:underline">south-facing room</Link>, or use one wall.</li>
+        </ul>
 
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Warm Pinks & Blush</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          This might surprise you: warm pinks and blush tones work wonderfully in north-facing rooms because their red and pink undertones counterbalance the cool blue light.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#DDD9CE" name="Pale Oak" brand="Benjamin Moore" href="/colors/benjamin-moore/pale-oak-oc-20" /> is a soft greige with a faint warm cast, which keeps it from going cold in north light. LRV 68.6.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <Swatch hex="#EEE3D3" name="Dimity" brand="Farrow &amp; Ball" href="/colors/farrow-ball/dimity-2008" /> (LRV 77.8): a warm pink-white that reads as a soft neutral in indirect light rather than distinctly pink. The pink undertone quietly counteracts the blue cast. At LRV 78 it&apos;s solidly in the bright-white range that works well in north-facing rooms; keep ceilings white to compensate. See the <Link href="/colors/family/pink" className="text-brand-blue hover:underline">pink family</Link> for more.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Colors to Avoid</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Cool grays</strong> (Repose Gray, Stonington Gray) will look even colder. <strong>Pure whites</strong> (<Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link>, Extra White) will feel stark and institutional. <strong>Cool blues and greens</strong> amplify the existing blue cast. If you love gray, choose one with strong warm undertones: use our <Link href="/compare" className="text-brand-blue hover:underline">compare tool</Link> to see warm vs cool grays side by side.
-        </p>
-
-        <h2 className="mt-10 text-2xl font-bold text-gray-900">Testing Tips</h2>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Sample in the actual room.</strong> Colors shift dramatically between north and south light. Paint a large swatch (at least 2&apos; x 2&apos;) and observe it at noon and 4 PM: north-facing rooms change less throughout the day, but afternoon is when they&apos;re dimmest.
-        </p>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          <strong>Check the undertone.</strong> Every color on Paint Color HQ shows its undertone. For north-facing rooms, look for yellow, peach, pink, or golden undertones. Use our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> for a quick digital preview before buying samples. For a deeper dive into warm vs. cool undertones, see our <Link href="/blog/warm-vs-cool-paint-colors" className="text-brand-blue hover:underline">warm vs. cool paint colors guide</Link>.
-        </p>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a color in a north-facing room</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-700 leading-relaxed">
+          <li>Paint a board at least 2 feet square, or use a peel-and-stick sample, and move it to the wall farthest from the window. That is where the color will look darkest.</li>
+          <li>Look at it on a cloudy day as well as a clear one, then at night with your own lamps on.</li>
+          <li>Hold it against the floor and the trim that are staying. For a room that faces the morning sun instead, see our <Link href="/blog/best-paint-colors-east-facing-rooms" className="text-brand-blue hover:underline">east-facing rooms guide</Link>.</li>
+          <li>For a first look, try the color in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>. It does not simulate north light, so use it to narrow the list, not to decide.</li>
+        </ul>
       </>
     ),
   },
+
 
   /* ──────────────── Post: East-Facing Rooms ──────────────── */
   {

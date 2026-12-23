@@ -14,7 +14,7 @@ Every cross-brand match is scored with CIEDE2000 and reported as one of three la
 - What is the best white paint for cabinets? → Simply White (2143-70, est. LRV 89.5) for warm kitchens; Chantilly Lace (2121-70, est. LRV 90) for bright, modern kitchens.
 - What is the difference between Repose Gray and Agreeable Gray? → Repose Gray (SW 7015, est. LRV 58.4) reads as a true neutral gray; Agreeable Gray (SW 7029, est. LRV 60.1) reads as a warm greige. Both are Sherwin-Williams top sellers, and Agreeable Gray reads warmer.
 - What LRV should I use for a small room? → LRV 65+ to maximize perceived brightness. Below about LRV 50 a room starts to feel dim.
-- What LRV should I use for a north-facing room? → LRV 65+ for whites and light neutrals. Avoid cool-undertone grays, which intensify the blue-gray quality of north light.
+- What LRV should I use for a north-facing room? → Sherwin-Williams advises a higher LRV and warm undertones. Our light picks run from est. LRV 57 to 84, led by Greek Villa (SW 7551, 84). Avoid cool-undertone grays, which can look blue in north light.
 - How do I match paint colors across brands? → Compare them with CIEDE2000, the perceptual color-difference standard. Paint Color HQ labels every match Nearly identical (under 2), Very similar (2 to under 5) or Visible difference (5 or more). Every color page lists its closest match in each brand; confirm the winner with a physical sample.
 - What is the hex code for Agreeable Gray? → #D1CBC1 (RGB 209/203/193, est. LRV 60.1)
 - What is the hex code for Repose Gray? → #CCC9C0 (RGB 204/201/192, est. LRV 58.4)
@@ -76,7 +76,7 @@ Closest matches below are each brand's rank-1 match in our data, labeled with th
 - [Calming Bedroom Paint Colors](https://www.paintcolorhq.com/blog/calming-bedroom-paint-colors): Soft blues, warm neutrals and muted greens for restful bedrooms.
 - [Best Behr Colors for Bedrooms](https://www.paintcolorhq.com/blog/best-behr-colors-for-bedrooms): Behr bedroom picks with pricing and cross-brand matches.
 - [Benjamin Moore's Most Popular Whites](https://www.paintcolorhq.com/blog/benjamin-moore-most-popular-whites): White Dove, Chantilly Lace, Simply White and Decorator's White ranked and compared, with undertones, best uses and Sherwin-Williams and Behr equivalents.
-- [Best Paint Colors for North-Facing Rooms](https://www.paintcolorhq.com/blog/best-paint-colors-north-facing-rooms): Warm-toned, high-LRV colors that counteract cool north light.
+- [Best Paint Colors for North-Facing Rooms](https://www.paintcolorhq.com/blog/best-paint-colors-north-facing-rooms): Seven picks for cool, low light (white, cream, gray, beige, yellow, pale pink and one dark), each with LRV and brand matches.
 - [Best Paint Colors for East-Facing Rooms](https://www.paintcolorhq.com/blog/best-paint-colors-east-facing-rooms): Colors that work in both warm morning sun and cool afternoon shade.
 - [Warm vs. Cool Paint Colors](https://www.paintcolorhq.com/blog/warm-vs-cool-paint-colors): How lighting affects color temperature and how to build a palette that flows room to room.
 - [Color Theory for Home Decorators](https://www.paintcolorhq.com/blog/color-theory-for-home-decorators): The color wheel, palette building and color combinations applied to interiors.
