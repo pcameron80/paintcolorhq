@@ -155,7 +155,9 @@ test("trackEvent never hands GA4 a traffic-source parameter", () => {
   const warn = mock.method(console, "warn", () => {});
   try {
     trackEvent("color_search", { search_term: "pale oak", result_count: "3", source: "match_listing", campaign_name: "x" });
-    assert.deepEqual(calls, [["event", "color_search", { search_term: "pale oak", result_count: "3" }]]);
+    // display_mode is added to every GA4 event (installable-site test); a stub
+    // window with no matchMedia reads as a browser tab.
+    assert.deepEqual(calls, [["event", "color_search", { search_term: "pale oak", result_count: "3", display_mode: "browser" }]]);
     assert.equal(warn.mock.callCount(), 2);
   } finally {
     warn.mock.restore();

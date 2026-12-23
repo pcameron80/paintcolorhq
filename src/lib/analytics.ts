@@ -1,3 +1,5 @@
+import { getDisplayMode } from "./display-mode";
+
 type GtagEvent = {
   [key: string]: string | number | boolean | undefined;
 };
@@ -15,6 +17,8 @@ declare global {
 // who decline cookies). Plausible goal names must match these exactly.
 const PLAUSIBLE_GOALS: Record<string, string> = {
   retailer_click: "Retailer Click",
+  // Installable-site test (2026-12). Needs a "Web App Install" goal in Plausible.
+  web_app_install: "Web App Install",
   color_search: "Color Search",
   color_compare: "Compare",
   // web_vitals is GA4 only. Plausible CE 3.2.1 ignores the non-interactive
@@ -87,14 +91,17 @@ export function trackEvent(eventName: string, rawParams?: GtagEvent) {
   if (typeof window === "undefined") return;
   const params = withoutTrafficSourceParams(rawParams);
   sendToPlausible(eventName, params);
+  // GA4 only: every event says whether it came from the installed web app
+  // window, so tool use and retention can be read for installed users.
+  const ga4Params: GtagEvent = { ...params, display_mode: getDisplayMode() };
   if (window.gtag) {
-    window.gtag("event", eventName, params);
+    window.gtag("event", eventName, ga4Params);
   } else {
     // gtag not ready yet — queue and retry when it loads
     const check = setInterval(() => {
       if (window.gtag) {
         clearInterval(check);
-        window.gtag("event", eventName, params);
+        window.gtag("event", eventName, ga4Params);
       }
     }, 200);
     // Give up after 5s

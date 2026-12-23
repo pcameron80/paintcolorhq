@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { AnalyticsProvider } from "@/components/analytics-provider";
 import { CookieConsent } from "@/components/cookie-consent";
@@ -20,6 +20,11 @@ const manrope = Manrope({
 });
 
 const DEFAULT_TITLE = `Match Any Paint Color Across ${BRAND_COUNT} Brands | Paint Color HQ`;
+
+// Browser chrome color, and the installed web app's title bar (manifest.ts).
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   title: {
