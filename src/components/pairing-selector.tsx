@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { RoomCanvas } from "@/components/room-canvas";
 import { ROOMS } from "@/lib/rooms";
 import { TrackedLink } from "@/components/tracked-link";
+import type { CoordinatingPreview } from "@/lib/coordinating-colors";
 
 function hexToHsl(hex: string): [number, number, number] {
   const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -44,6 +45,12 @@ interface Pairing {
 
 function generatePairings(hex: string): Pairing[] {
   const [h, s, l] = hexToHsl(hex);
+  const isDark = l < 40;
+  // A true gray has no hue of its own (0 would read as red), so it goes to slate.
+  const isNeutral = s < 4;
+  // A darkened yellow turns olive, so yellows and yellow creams get slate as well.
+  const isYellow = !isDark && s > 35 && h >= 38 && h <= 75;
+  const useSlate = isNeutral || isYellow;
 
   return [
     {
@@ -62,16 +69,20 @@ function generatePairings(hex: string): Pairing[] {
     },
     {
       name: "Bold Contrast",
-      description: "High-impact pairing with dark trim and a complementary accent",
+      description: `Light trim with one ${isDark ? "pale" : "deep"} accent${useSlate ? "" : " from the same color family"}`,
       trim: {
-        hex: hslToHex(h, Math.min(s * 0.3, 15), 20),
-        label: "Dark Trim",
-        desc: "Rich dark trim for a modern, dramatic frame.",
+        hex: "#F6F5F1",
+        label: "Soft White",
+        desc: "A light frame, so the accent does the work.",
       },
       accent: {
-        hex: hslToHex(h + 180, Math.max(s * 0.5, 25), Math.min(Math.max(l, 40), 55)),
-        label: "Complementary",
-        desc: "Opposite on the color wheel for maximum visual energy.",
+        hex: useSlate ? hslToHex(210, 12, isDark ? 84 : 21) : hslToHex(h, Math.min(s, 32), isDark ? 84 : 21),
+        label: useSlate ? (isDark ? "Pale Blue-Gray" : "Dark Slate") : isDark ? "Pale Accent" : "Deep Accent",
+        desc: isYellow
+          ? "A cool dark beside a wall that leans yellow."
+          : isNeutral
+          ? "The wall is close to a plain gray, so this adds a little blue."
+          : isDark ? "The wall color's own hue, taken much lighter." : "The wall color's own hue, taken much darker.",
       },
     },
     {
@@ -126,40 +137,75 @@ interface PairingSelectorProps {
   compact?: boolean;
   /** Replaces "Colors That Work With X" where a named set above already answers that. */
   heading?: string;
+  /** Our own set of real paints for this color. Shown first when the page has one. */
+  named?: CoordinatingPreview;
 }
 
-export function PairingSelector({ colorHex, colorName, compact = false, heading }: PairingSelectorProps) {
+const NAMED_TAB = "Our pairing";
+
+export function PairingSelector({ colorHex, colorName, compact = false, heading, named }: PairingSelectorProps) {
   // Ordinary pages: 12px minimum for content text. Head colors keep 10px.
   const tiny = compact ? "text-xs" : "text-[10px]";
-  const pairings = useMemo(() => generatePairings(colorHex), [colorHex]);
+  const generated = useMemo(() => generatePairings(colorHex), [colorHex]);
+  const tabs = named ? [NAMED_TAB, ...generated.map((p) => p.name)] : generated.map((p) => p.name);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [accentIndex, setAccentIndex] = useState(0);
   const [roomIndex, setRoomIndex] = useState(0);
   const preview = PREVIEW_ROOMS[roomIndex];
-  const active = pairings[activeIndex];
+  const showNamed = named !== undefined && activeIndex === 0;
+  const active = useMemo(() => {
+    if (!named || activeIndex > 0) {
+      const p = generated[named ? activeIndex - 1 : activeIndex];
+      return { ...p, walls: { hex: colorHex, label: colorName, code: null }, trim: { ...p.trim, code: null }, accent: { ...p.accent, code: null } };
+    }
+    const card = (c: CoordinatingPreview["trim"]) => ({ hex: c.hex, label: c.name, code: c.code, desc: "" });
+    const accent = named.accents[accentIndex];
+    return {
+      description: `${named.walls.name} on the walls with ${named.trim.name} trim. Pick an accent to see it on the wall.`,
+      walls: card(named.walls),
+      trim: card(named.trim),
+      accent: { ...card(accent), desc: `We suggest it for: ${accent.use.toLowerCase()}.` },
+    };
+  }, [named, generated, activeIndex, accentIndex, colorHex, colorName]);
+  const hexLine = (c: { hex: string; code: string | null }) => [c.code, c.hex.toUpperCase()].filter(Boolean).join(", ");
   const roomColors = useMemo(
-    () => ({ main: colorHex, accent: active.accent.hex, trim: active.trim.hex, window: "#F4F3EF" }),
-    [colorHex, active],
+    () => ({ main: active.walls.hex, accent: active.accent.hex, trim: active.trim.hex, window: "#F4F3EF" }),
+    [active],
   );
-  const vizUrl = `/tools/room-visualizer?walls=${colorHex.slice(1)}&trim=${active.trim.hex.slice(1)}&accent=${active.accent.hex.slice(1)}&room=${preview.room.id}`;
+  const namedUrl = () => {
+    const params = new URLSearchParams(named!.path.split("?")[1]);
+    // The accent on the wall now comes first, so the visualizer opens on it.
+    const hexes = named!.accents.map((a) => a.hex.slice(1));
+    params.set("accent", [hexes[accentIndex], ...hexes.filter((_, i) => i !== accentIndex)].join(","));
+    params.set("room", preview.room.id);
+    return `/tools/room-visualizer?${params}`;
+  };
+  const vizUrl = showNamed ? namedUrl() : `/tools/room-visualizer?walls=${colorHex.slice(1)}&trim=${active.trim.hex.slice(1)}&accent=${active.accent.hex.slice(1)}&room=${preview.room.id}`;
 
   return (
     <section className={`bg-tertiary-fixed ${compact ? "py-10 md:py-24" : "py-24"} px-6 md:px-12`}>
       <div className="max-w-7xl mx-auto">
         <div className={compact ? "mb-6 md:mb-12" : "mb-12"}>
           <span className={`inline-block px-4 py-1 bg-on-secondary-container/10 text-on-surface ${tiny} font-bold uppercase tracking-widest rounded-full mb-6`}>
-            Generated palette previews
+            {showNamed ? "Room preview" : "Generated palette previews"}
           </span>
           <h2 className="font-headline text-4xl font-extrabold text-on-surface tracking-tight leading-tight">
             {heading ?? <>Colors That Work With {colorName}</>}
           </h2>
         </div>
 
-        <p className="mb-6 text-sm text-on-surface-variant">These are generated digital colors, not named manufacturer paints. Use the palette tools to find paint candidates, then compare physical samples.</p>
+        <p className="mb-6 text-sm text-on-surface-variant">
+          {showNamed
+            ? "These are real paints, shown as a digital preview. Confirm them with physical samples before you buy."
+            : "These are generated digital colors, not named manufacturer paints. Use the palette tools to find paint candidates, then compare physical samples."}
+        </p>
         {/* Pairing tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {pairings.map((p, i) => (
+          {tabs.map((name, i) => (
             <button
-              key={p.name}
+              key={name}
+              type="button"
+              aria-pressed={i === activeIndex}
               onClick={() => setActiveIndex(i)}
               className={`px-4 py-2 rounded-full text-sm font-headline font-bold transition-all ${
                 i === activeIndex
@@ -167,12 +213,30 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading 
                   : "bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20 hover:bg-surface-container-low"
               }`}
             >
-              {p.name}
+              {name}
             </button>
           ))}
         </div>
 
-        <p className="text-sm text-on-surface-variant mb-8">{active.description}</p>
+        <p className={`text-sm text-on-surface-variant ${showNamed ? "mb-4" : "mb-8"}`}>{active.description}</p>
+        {showNamed && named.accents.length > 1 && (
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Accent color">
+            {named.accents.map((a, i) => (
+              <button
+                key={a.hex}
+                type="button"
+                onClick={() => setAccentIndex(i)}
+                aria-pressed={i === accentIndex}
+                className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-xs font-semibold text-on-surface transition-colors ${
+                  i === accentIndex ? "border-primary bg-primary-fixed" : "border-outline-variant/40 hover:border-outline"
+                }`}
+              >
+                <span className="h-6 w-6 rounded-full border border-outline-variant/40" style={{ backgroundColor: a.hex }} />
+                {a.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 items-start">
           {/* Room visualization (landscape, so it stays in view beside the taller cards) */}
@@ -198,7 +262,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading 
               <RoomCanvas
                 room={preview.room}
                 colors={roomColors}
-                alt={`${preview.label} with ${colorName} walls, a ${active.accent.label.toLowerCase()} accent wall and ${active.trim.label.toLowerCase()} trim`}
+                alt={`${preview.label} with ${active.walls.label} walls, ${showNamed ? `${active.accent.label} on the accent wall and ${active.trim.label}` : `a ${active.accent.label.toLowerCase()} accent wall and ${active.trim.label.toLowerCase()}`} trim`}
                 maxWidth={800}
                 deferUntilVisible
                 sizes="(max-width: 1024px) 100vw, 760px"
@@ -210,13 +274,13 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading 
           <div className={compact ? "flex snap-x snap-mandatory gap-3 overflow-x-auto -mx-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:block md:space-y-6 md:overflow-visible md:px-0 md:pb-0" : "space-y-6"}>
             <div className={`bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 ${compact ? "w-[78%] shrink-0 snap-start md:w-auto md:shrink" : ""}`}>
               <div className="flex items-center gap-4 mb-3">
-                <div className="w-14 h-14 rounded-lg shrink-0 border border-outline-variant/10" style={{ backgroundColor: colorHex }} />
+                <div className="w-14 h-14 rounded-lg shrink-0 border border-outline-variant/10" style={{ backgroundColor: active.walls.hex }} />
                 <div>
                   <p className={`${tiny} uppercase text-outline font-bold tracking-widest`}>Main Walls</p>
-                  <h4 className="font-headline font-bold text-on-surface">{colorName}</h4>
+                  <h4 className="font-headline font-bold text-on-surface">{active.walls.label}</h4>
                 </div>
               </div>
-              <p className={`${tiny} text-outline`}>{colorHex.toUpperCase()}</p>
+              <p className={`${tiny} text-outline`}>{hexLine(active.walls)}</p>
             </div>
 
             <div className={`bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 ${compact ? "w-[78%] shrink-0 snap-start md:w-auto md:shrink" : ""}`}>
@@ -228,7 +292,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading 
                 </div>
               </div>
               <p className="text-sm text-on-surface-variant">{active.accent.desc}</p>
-              <p className={`${tiny} text-outline mt-1`}>{active.accent.hex.toUpperCase()}</p>
+              <p className={`${tiny} text-outline mt-1`}>{hexLine(active.accent)}</p>
             </div>
 
             <div className={`bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 ${compact ? "w-[78%] shrink-0 snap-start md:w-auto md:shrink" : ""}`}>
@@ -239,8 +303,8 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading 
                   <h4 className="font-headline font-bold text-on-surface">{active.trim.label}</h4>
                 </div>
               </div>
-              <p className="text-sm text-on-surface-variant">{active.trim.desc}</p>
-              <p className={`${tiny} text-outline mt-1`}>{active.trim.hex.toUpperCase()}</p>
+              {active.trim.desc && <p className="text-sm text-on-surface-variant">{active.trim.desc}</p>}
+              <p className={`${tiny} text-outline mt-1`}>{hexLine(active.trim)}</p>
             </div>
 
             <div className={`flex flex-col gap-3 pt-2 ${compact ? "w-[78%] shrink-0 snap-start md:w-auto md:shrink" : ""}`}>

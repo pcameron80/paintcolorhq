@@ -197,6 +197,28 @@ export function coordinatingRoomPath(set: CoordinatingSet, own: { hex: string },
   return `/tools/room-visualizer?${params.join("&")}`;
 }
 
+export interface PreviewPaint {
+  name: string;
+  hex: string;
+  /** The brand's own number, e.g. "SW 6207". */
+  code: string | null;
+}
+
+/** A coordinating set as the color page's room preview needs it. */
+export interface CoordinatingPreview {
+  walls: PreviewPaint & { use: string };
+  trim: PreviewPaint & { use: string };
+  accents: Array<PreviewPaint & { use: string }>;
+  /** The room visualizer link for the same set. */
+  path: string;
+}
+
+export function coordinatingPreview(set: CoordinatingSet, own: PreviewPaint, partners: readonly PreviewPaint[]): CoordinatingPreview {
+  const withUse = partners.map((p, i) => ({ ...p, use: set.partners[i].use }));
+  const { walls, trim, accents } = coordinatingRoom(set, { ...own, use: set.own.use }, withUse);
+  return { walls, trim, accents, path: coordinatingRoomPath(set, own, partners) };
+}
+
 /** The FAQ entry, built from the same rows the section shows. */
 export function coordinatingFaq(name: string, set: CoordinatingSet, partners: ReadonlyArray<{ name: string }>): { question: string; answer: string } {
   const list = partners.map((p, i) => `${p.name} (${set.partners[i].use.toLowerCase()})`);

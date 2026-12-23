@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COORDINATING_COLORS_DATE, COORDINATING_SETS, coordinatingFaq, coordinatingRoom, coordinatingRoomPath, getCoordinatingSet } from "./coordinating-colors";
+import { COORDINATING_COLORS_DATE, COORDINATING_SETS, coordinatingFaq, coordinatingPreview, coordinatingRoom, coordinatingRoomPath, getCoordinatingSet } from "./coordinating-colors";
 import { contrast, swatchTextColor } from "./readable-text";
 import { COLOR_TEMPLATE_DATE, colorLastmod } from "./content-dates";
 
@@ -50,6 +50,18 @@ test("the room link offers every color in the set", () => {
     coordinatingRoomPath(agreeable, { hex: "#D1CBC1" }, [{ hex: "#EDECE6" }, { hex: "#7A8076" }, { hex: "#44484D" }]),
     "/tools/room-visualizer?walls=D1CBC1&trim=EDECE6&accent=44484D,7A8076&cabinets=F2F0EB,7A8076",
   );
+});
+
+test("the page preview names every paint in the set, with its use", () => {
+  const paint = (name: string, n: number) => ({ name, hex: `#00000${n}`, code: null });
+  for (const [key, set] of Object.entries(COORDINATING_SETS)) {
+    const view = coordinatingPreview(set, paint("own", 0), [paint("a", 1), paint("b", 2), paint("c", 3)]);
+    const names = [view.walls, view.trim, ...view.accents].map((p) => p.name);
+    assert.deepEqual([...new Set(names)].sort(), ["a", "b", "c", "own"], key);
+    assert.ok(view.accents.length >= 2, key);
+  }
+  const bronze = coordinatingPreview(COORDINATING_SETS["sherwin-williams/urbane-bronze-7048"], paint("own", 0), [paint("a", 1), paint("b", 2), paint("c", 3)]);
+  assert.deepEqual([bronze.walls.name, bronze.walls.use, bronze.accents[0].name], ["a", "Walls around it", "own"]);
 });
 
 test("the FAQ names every partner with its place", () => {
