@@ -972,8 +972,8 @@ const BEDROOM_PICKS: RoomPick[] = [
 // corrected classifier and the maker's own description agree.
 const bmPaletteNote = (body: string, extra?: ReactNode) => (
   <>
-    Benjamin Moore&apos;s own palette for {body}, from its exterior ideas page.{extra ? <> {extra}</> : <> Benjamin Moore labels the third color the accent; using it on the door or shutters is our suggestion.</>} Build the set in the{" "}
-    <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
+    Benjamin Moore&apos;s own palette for {body}, from its exterior ideas page.{extra ? <> {extra}</> : <> Benjamin Moore labels the third color the accent; using it on the door or shutters is our suggestion.</>} To explore other combinations built around the body color, start the{" "}
+    <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> from it.
   </>
 );
 
@@ -12812,7 +12812,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">What LRV is best for exterior paint?</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          No single number suits every house. The seven bodies here run from LRV 83.7 (Pure White) down to 4.6 (Black). The practical limit at the dark end is heat: a dark color absorbs more of the sun that reaches it, and some door makers set LRV limits for that reason. RealCraft does not cover doors finished below LRV 25, Simpson treats any paint below LRV 55 as a dark paint, and ProVia requires LRV 57 or higher on painted frames and brickmold. If you are going dark, check your siding and door makers&apos; rules first. Our guide to <Link href="/blog/what-is-lrv-in-paint" className="text-brand-blue hover:underline">what LRV means in paint</Link> explains the scale.
+          No single number suits every house. The seven bodies here run from LRV 83.7 (Pure White) down to 4.6 (Black). The practical limit at the dark end is heat: a dark color absorbs more of the sun that reaches it, and some door makers set LRV limits for that reason. RealCraft does not cover doors finished below LRV 25, Simpson treats any paint below LRV 55 as a dark paint, and ProVia requires LRV 57 or higher on its painted PermaTech composite frames and brickmold. If you are going dark, check your siding and door makers&apos; rules first. Our guide to <Link href="/blog/what-is-lrv-in-paint" className="text-brand-blue hover:underline">what LRV means in paint</Link> explains the scale.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How many colors should a house have?</h2>
@@ -12823,7 +12823,7 @@ const blogPosts: BlogPost[] = [
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test exterior paint samples</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
           <li>Note the fixed colors first: the roof, any brick or stone, and the main trees. Pick the matching section above.</li>
-          <li>Build the body, trim and accent in the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>, and check two candidates side by side in the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>.</li>
+          <li>Check two body candidates side by side in the <Link href="/compare" className="text-brand-blue hover:underline">color comparison tool</Link>. For other combinations built around a body color, start the <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> from it.</li>
           <li>Buy samples of two or three body colors. If you are buying a match at another brand, sample the match itself, not the original.</li>
           <li>Paint each on a large board so you can move it, and hold it against the siding next to the roof line and any brick or stone.</li>
           <li>Look at the boards on a sunny wall and a shaded wall, in the morning, at midday and in late afternoon.</li>
