@@ -55,7 +55,7 @@ function Swatch({ hex, name, brand, href }: { hex: string; name: string; brand?:
         >
           {name}
         </span>
-        {brand && <span className="pch-swatch__code whitespace-nowrap text-sm text-gray-500">({brand})</span>}
+        {brand && <span className="pch-swatch__code text-sm text-gray-500">({brand})</span>}
       </span>
     </span>
   );
@@ -6038,7 +6038,7 @@ const blogPosts: BlogPost[] = [
           Each color below links to its color page. The matches are limited to colors we found in each brand&apos;s latest palette, rated in plain language, so a color page may list a nearer one that is retired or unconfirmed. A digital match is a starting point, so paint a sample of the substitute before buying a quart.
         </p>
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
+          <table className="pch-table-compact w-full text-sm border-collapse">
             <thead>
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Door color</th>
