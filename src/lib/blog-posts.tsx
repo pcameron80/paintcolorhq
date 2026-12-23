@@ -6011,7 +6011,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What LRV is too dark for a door behind a storm door?",
         answer:
-          "There is no industry-wide number. Door makers that set one differ: RealCraft does not cover doors finished below LRV 25, Simpson treats any paint below LRV 55 as a dark paint, and ProVia requires LRV 57 or higher on painted frames and brickmold. Every classic front door color is far below all three.",
+          "There is no industry-wide number. Door makers that set one differ: RealCraft does not cover doors finished below LRV 25, Simpson treats any paint below LRV 55 as a dark paint, and ProVia requires LRV 57 or higher on its painted PermaTech composite frames and brickmold. Every classic front door color is far below all three.",
       },
       {
         question: "What color front door goes with red brick?",
