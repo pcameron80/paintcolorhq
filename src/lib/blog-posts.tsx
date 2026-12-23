@@ -11661,7 +11661,7 @@ const blogPosts: BlogPost[] = [
           Seven more colors to consider when the picks above are too quiet. The four darkest have LRVs under 10, so use them on an island or lower cabinets unless the kitchen has strong daylight.
         </p>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
+          <table className="pch-table-compact w-full text-sm border-collapse">
             <thead>
               <tr className="text-left text-gray-500 border-b border-gray-200">
                 <th className="py-2 pr-4 font-semibold">Color</th>
