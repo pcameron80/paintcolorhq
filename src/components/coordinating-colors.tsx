@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AddPaletteToProject } from "@/components/add-palette-to-project";
 import { TrackedLink } from "@/components/tracked-link";
 import { closenessLabel } from "@/lib/closeness";
-import { coordinatingRoom, type CoordinatingSet } from "@/lib/coordinating-colors";
+import { coordinatingRoomPath, type CoordinatingSet } from "@/lib/coordinating-colors";
 import { swatchTextColor } from "@/lib/readable-text";
 import { displayColorNumber } from "@/lib/text";
 import type { ColorWithBrand, CrossBrandMatchWithColor } from "@/lib/types";
@@ -41,8 +41,6 @@ export function CoordinatingColors({
     ...partners.map((p, i) => ({ color: p, use: set.partners[i].use, role: set.partners[i].role, matches: partnerMatches[i] })),
   ];
   const brands = COMPARE_BRANDS.filter((b) => b.slug !== color.brand.slug);
-  const room = coordinatingRoom(set, color, partners);
-  const hex = (c: ColorWithBrand) => c.hex.replace(/^#/, "");
 
   return (
     <section aria-labelledby="coordinating-colors">
@@ -128,7 +126,7 @@ export function CoordinatingColors({
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
         <TrackedLink
-          href={`/tools/room-visualizer?walls=${hex(room.walls)}&trim=${hex(room.trim)}&accent=${hex(room.accent)}`}
+          href={coordinatingRoomPath(set, color, partners)}
           className="font-headline text-sm font-bold text-primary underline-offset-4 hover:underline"
           eventName="cta_click"
           eventParams={{ cta_label: "coordinating_visualizer", color_name: color.name }}

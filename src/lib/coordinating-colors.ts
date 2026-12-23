@@ -1,3 +1,5 @@
+import { UNPAINTED_CABINETS } from "./visualizer-presets";
+
 // Our own coordinating sets for the colors people most often search with
 // "coordinating colors", "complementary colors" or "colors that go with"
 // (OpenSEO US demand, 2026-12-23). These are PaintColorHQ picks, chosen for
@@ -156,16 +158,43 @@ export function coordinatingColorKeys(): string[] {
   return [...new Set(Object.entries(COORDINATING_SETS).flatMap(([key, set]) => [key, ...set.partners.map((p) => p.key)]))];
 }
 
-/** Walls, trim and accent for the room visualizer link. */
-export function coordinatingRoom<T>(set: CoordinatingSet, own: T, partners: readonly T[]): { walls: T; trim: T; accent: T } {
+const CABINET_USE = /cabinet|island|vanity|built-in/i;
+
+export interface CoordinatingRoom<T> {
+  walls: T;
+  trim: T;
+  /** Every accent in the set. The first is the one the room opens with. */
+  accents: T[];
+  /** The accents the set suggests for cabinets, an island, a vanity or built-ins. */
+  cabinets: T[];
+}
+
+/** Where each color of the set goes in the room visualizer. No color is left out. */
+export function coordinatingRoom<T>(set: CoordinatingSet, own: T, partners: readonly T[]): CoordinatingRoom<T> {
   const at = (role: SaveRole) => set.partners.findIndex((p) => p.role === role);
   const walls = at("walls");
   const trim = at("trim");
+  const accents = [
+    ...(set.own.role === "accent" ? [{ use: set.own.use, color: own }] : []),
+    ...set.partners.map((p, i) => ({ use: p.use, role: p.role, color: partners[i] })).filter((p) => p.role === "accent").reverse(),
+  ];
   return {
     walls: walls >= 0 ? partners[walls] : own,
     trim: trim >= 0 ? partners[trim] : own,
-    accent: walls >= 0 ? own : partners[partners.length - 1],
+    // The page's own color leads when it is the accent, else the strongest (last) partner.
+    accents: accents.map((a) => a.color),
+    cabinets: accents.filter((a) => CABINET_USE.test(a.use)).map((a) => a.color),
   };
+}
+
+/** The room visualizer link for a set, with every accent offered as a choice. */
+export function coordinatingRoomPath(set: CoordinatingSet, own: { hex: string }, partners: ReadonlyArray<{ hex: string }>): string {
+  const room = coordinatingRoom(set, own, partners);
+  const hex = (c: { hex: string }) => c.hex.replace(/^#/, "");
+  const params = [`walls=${hex(room.walls)}`, `trim=${hex(room.trim)}`, `accent=${room.accents.map(hex).join(",")}`];
+  // Unpainted comes first so kitchens still open on their own cabinets.
+  if (room.cabinets.length > 0) params.push(`cabinets=${[UNPAINTED_CABINETS, ...room.cabinets.map(hex)].join(",")}`);
+  return `/tools/room-visualizer?${params.join("&")}`;
 }
 
 /** The FAQ entry, built from the same rows the section shows. */
