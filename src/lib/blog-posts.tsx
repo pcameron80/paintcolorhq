@@ -1577,7 +1577,7 @@ const NORTH_PICKS: RoomPick[] = [
     lrv: 8.1, a: 0.4, b: 4.1,
     undertoneShort: "Warm brown-gray",
     body: [
-      "When a room is dim whatever you do, you can stop fighting it. Farrow &amp; Ball suggests darker walls for north-facing rooms, for what it calls a &quot;cosy, cocooning feel,&quot; and Sherwin-Williams says a bold, dark color can work if it still has warm undertones.",
+      "When a room is dim whatever you do, you can stop fighting it. Farrow & Ball suggests darker walls for north-facing rooms, for what it calls a \"cosy, cocooning feel,\" and Sherwin-Williams says a bold, dark color can work if it still has warm undertones.",
       "Urbane Bronze fits that: LRV 8.1 with a b* of 4.1, so it leans brown and not blue. It suits a den, a dining room or a bedroom used mostly at night. Plan on lamps, because walls this dark return very little light.",
     ],
     matches: [
