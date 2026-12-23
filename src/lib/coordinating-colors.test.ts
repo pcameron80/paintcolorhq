@@ -52,7 +52,7 @@ test("only pages with a set get the new lastmod", () => {
 
 test("small swatch text reaches 4.5:1, including the mid-tones navy and white miss", () => {
   // Cavern Clay, Retreat, Gloucester Sage, then a light and a dark swatch.
-  for (const hex of ["#ac6b53", "#7a8076", "#808471", "#edeae0", "#44484d"]) {
+  for (const hex of ["#ac6b53", "#7a8076", "#7c7766", "#edeae0", "#44484d"]) {
     assert.ok(contrast(hex, swatchTextColor(hex)) >= 4.5, hex);
   }
   for (let v = 0; v < 256; v++) {
