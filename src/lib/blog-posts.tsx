@@ -1350,7 +1350,7 @@ const KITCHEN_PICKS: RoomPick[] = [
     undertoneShort: "Muted sage",
     body: [
       "Honey and golden oak carry a lot of orange, and in a kitchen the doors put it at eye level. A beige wall repeats that orange. Softened Green has an a* of -4.1, on the green side, so the oak reads as wood against a color rather than more of the same tone. This is our reasoning, not a maker claim, so test it against a cabinet door.",
-      "At LRV 49.3 it is the darkest wall color in this guide. In an oak kitchen with one small window, use it on the wall you see first and keep the other walls in the trim white.",
+      "At LRV 49.3 it is the darkest of our six wall picks. In an oak kitchen with one small window, use it on the wall you see first and keep the other walls in the trim white.",
     ],
     matches: [
       { brand: "Behr", name: "Restful", href: "/colors/behr/restful-400f-4", hex: "#bbbba4", deltaE: 0.83 },
@@ -1457,7 +1457,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
           <a href={`#${p.slug}`} className="font-semibold text-brand-blue hover:underline">{p.situation}</a>
           <div className="mt-1"><Swatch hex={p.hex} name={p.name} brand={p.brand} href={p.href} /></div>
           <div className="mt-1 text-gray-600">LRV {fmtLrv(p.lrv)} (est.) · {p.undertoneShort}</div>
-          <div className="mt-1 text-gray-600">Closest elsewhere: {p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</div>
+          <div className="mt-1 text-gray-600">At another brand: {p.matches[0].brand} <Link href={p.matches[0].href} className="text-brand-blue hover:underline">{p.matches[0].name}</Link>, {closenessLabel(p.matches[0].deltaE).toLowerCase()}</div>
         </li>
       ))}
     </ul>
@@ -1469,7 +1469,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
             <th className="py-2 pr-4 font-semibold">Pick</th>
             <th className="py-2 pr-4 font-semibold">LRV (est.)</th>
             <th className="py-2 pr-4 font-semibold">Reads as</th>
-            <th className="py-2 font-semibold">Closest match elsewhere</th>
+            <th className="py-2 font-semibold">Match at another brand</th>
           </tr>
         </thead>
         <tbody className="text-gray-800">
@@ -1485,7 +1485,7 @@ function RoomQuickPicks({ picks }: { picks: RoomPick[] }) {
         </tbody>
       </table>
     </div>
-    <p className="mt-2 text-sm text-gray-500">Closest-elsewhere colors are digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
+    <p className="mt-2 text-sm text-gray-500">These are digital matches from CIEDE2000. Confirm with a physical sample before you buy.</p>
     </>
   );
 }
@@ -11693,7 +11693,7 @@ const blogPosts: BlogPost[] = [
               <tr className="border-b border-gray-100 align-top">
                 <td className="py-2 pr-4"><Swatch hex="#abb3b1" name="Boothbay Gray" brand="Benjamin Moore" href="/colors/benjamin-moore/boothbay-gray-hc-165" /></td>
                 <td className="py-2 pr-4">43.3</td>
-                <td className="py-2">Gray with a green lean. Walls or cabinets.</td>
+                <td className="py-2">Blue-gray with a green lean. Walls or cabinets.</td>
               </tr>
               <tr className="border-b border-gray-100 align-top">
                 <td className="py-2 pr-4"><Swatch hex="#bccbce" name="Sleepy Blue" brand="Sherwin-Williams" href="/colors/sherwin-williams/sleepy-blue-6225" /></td>
@@ -11719,7 +11719,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a kitchen color before you paint</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-6 text-gray-700 leading-relaxed">
-          <li>Find your cabinets in the table above. That sets the LRV gap and the undertone to look for.</li>
+          <li>Find your cabinet color in the quick picks above. That sets the LRV gap and the undertone to look for.</li>
           <li>Preview two or three candidates on a kitchen wall in the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>.</li>
           <li>Paint a sample board and stand it on the counter against the backsplash, touching a cabinet door. Those are the edges you will see every day.</li>
           <li>Look at it in the morning, at midday and at night with the under-cabinet lights on. If the kitchen faces north, our <Link href="/blog/best-paint-colors-north-facing-rooms" className="text-brand-blue hover:underline">north-facing rooms guide</Link> covers what that light does.</li>
