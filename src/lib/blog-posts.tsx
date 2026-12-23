@@ -12716,8 +12716,7 @@ const blogPosts: BlogPost[] = [
     ),
   },
 
-  
-/* ──────────────── Post 13 ──────────────── */
+  /* ──────────────── Post 13 ──────────────── */
   {
     slug: "best-home-office-paint-colors",
     title: "Best Home Office Paint Colors for Productivity in 2027",
