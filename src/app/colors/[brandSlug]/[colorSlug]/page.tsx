@@ -33,7 +33,7 @@ import { TrackPage } from "@/components/track-page";
 import { TrackedLink } from "@/components/tracked-link";
 import { PairingSelector } from "@/components/pairing-selector";
 import { CoordinatingColors } from "@/components/coordinating-colors";
-import { coordinatingFaq, getCoordinatingSet } from "@/lib/coordinating-colors";
+import { coordinatingFaq, coordinatingPreview, getCoordinatingSet } from "@/lib/coordinating-colors";
 import { prefersDarkText } from "@/lib/readable-text";
 import { POPULAR_COLOR_SLUGS, MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { matchPairsForColor } from "@/lib/match-pairs";
@@ -335,6 +335,7 @@ export default async function ColorPage({ params }: PageProps) {
     ? await Promise.all(coordinatingSet.partners.map((p) => getColorBySlug(...(p.key.split("/") as [string, string]))))
     : [];
   const partners = partnerRows.filter((p): p is NonNullable<typeof p> => p !== null && p.availability !== "retired");
+  const previewPaint = (c: typeof color) => ({ name: c.name, hex: c.hex, code: c.color_number ? displayColorNumber(c.brand.slug, c.color_number) : null });
   const coordinating = coordinatingSet && partners.length === coordinatingSet.partners.length
     ? { set: coordinatingSet, partners, partnerMatches: await Promise.all(partners.map((p) => getCrossBrandMatches(p.id))) }
     : null;
@@ -765,7 +766,7 @@ export default async function ColorPage({ params }: PageProps) {
       )}
 
       {/* Recommended Pairings — Room Preview */}
-      <PairingSelector colorHex={color.hex} colorName={color.name} compact={compactMobile} heading={coordinating ? `Try ${color.name} in a Room` : undefined} />
+      <PairingSelector colorHex={color.hex} colorName={color.name} compact={compactMobile} heading={coordinating ? `Try ${color.name} in a Room` : undefined} named={coordinating ? coordinatingPreview(coordinating.set, previewPaint(color), coordinating.partners.map(previewPaint)) : undefined} />
 
       {/* Complementary Colors */}
       <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
