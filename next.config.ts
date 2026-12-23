@@ -170,6 +170,13 @@ const nextConfig: NextConfig = {
         destination: "/blog/paint-color-trends-2026",
         permanent: true,
       },
+      // Kitchen guide moved 2026-12-23: the "-2025" slug read as stale in
+      // search results for a guide kept current every year.
+      {
+        source: "/blog/best-kitchen-paint-colors-2025",
+        destination: "/blog/best-kitchen-paint-colors",
+        permanent: true,
+      },
       // Deduped color rows: old slug → canonical slug (161 entries).
       ...Object.entries(colorRedirects).map(([from, to]) => ({
         source: `/colors/${from}`,
