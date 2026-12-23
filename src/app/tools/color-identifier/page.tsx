@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ColorIdentifier } from "./identifier";
+import { AddToHomeScreenHint } from "@/components/add-to-home-screen-hint";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
@@ -86,6 +87,7 @@ export default function ColorIdentifierPage() {
       <section className="pch-toolbody">
         <div className="wrap pch-wrap">
           <ColorIdentifier />
+          <AddToHomeScreenHint />
           <SamplizeOffer
             sid="color-identifier"
             intro="Found your match?"

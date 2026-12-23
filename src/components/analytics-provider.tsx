@@ -8,7 +8,9 @@ import {
   initTimeOnPageTracking,
   trackSwatchClick,
   trackRetailerClick,
+  trackEvent,
 } from "@/lib/analytics";
+import { getDisplayMode } from "@/lib/display-mode";
 import { classifyOutboundLink } from "@/lib/outbound-link";
 
 export function AnalyticsProvider() {
@@ -80,6 +82,22 @@ export function AnalyticsProvider() {
       document.removeEventListener("click", handleClick);
       document.removeEventListener("auxclick", handleClick);
     };
+  }, []);
+
+  // Installable-site test (2026-12): one launch event per document opened in
+  // the installed app window, and the browser's install acceptance (Chromium
+  // only; iOS home-screen adds send nothing, so standalone launches are the
+  // iOS signal).
+  useEffect(() => {
+    if (isNonTrackedPath(window.location.pathname)) return;
+    if (getDisplayMode() === "standalone") {
+      trackEvent("web_app_launch", { launch_path: window.location.pathname });
+    }
+    function handleInstalled() {
+      trackEvent("web_app_install", { install_path: window.location.pathname });
+    }
+    window.addEventListener("appinstalled", handleInstalled);
+    return () => window.removeEventListener("appinstalled", handleInstalled);
   }, []);
 
   // Scroll depth and time on page restart on every pathname change, so a
