@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useAuthUser } from "@/lib/use-auth-user";
+import { useKeepInViewport } from "@/lib/use-keep-in-viewport";
 
 interface Project {
   id: string;
@@ -31,6 +32,8 @@ export function AddPaletteToProject({
   currentPath: string;
 }) {
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useKeepInViewport(panelRef, open);
   const { user, ready } = useAuthUser();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(false);
@@ -119,7 +122,7 @@ export function AddPaletteToProject({
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-72 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
+        <div ref={panelRef} className="absolute right-0 z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
           <p className="text-sm font-semibold text-gray-900">
             Add all {count ?? colors?.length ?? 0} colors to project
           </p>
