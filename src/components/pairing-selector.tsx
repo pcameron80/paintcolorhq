@@ -150,7 +150,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading 
             Generated palette previews
           </span>
           <h2 className="font-headline text-4xl font-extrabold text-on-surface tracking-tight leading-tight">
-            {heading ?? `Colors That Work With ${colorName}`}
+            {heading ?? <>Colors That Work With {colorName}</>}
           </h2>
         </div>
 

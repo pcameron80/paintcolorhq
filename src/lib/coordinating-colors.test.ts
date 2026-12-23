@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COORDINATING_COLORS_DATE, COORDINATING_SETS, coordinatingFaq, coordinatingRoom, getCoordinatingSet } from "./coordinating-colors";
+import { contrast, swatchTextColor } from "./readable-text";
 import { COLOR_TEMPLATE_DATE, colorLastmod } from "./content-dates";
 
 test("each set stays in one brand, never repeats a color and never names itself", () => {
@@ -47,4 +48,15 @@ test("the FAQ names every partner with its place", () => {
 test("only pages with a set get the new lastmod", () => {
   assert.equal(colorLastmod({ brandSlug: "sherwin-williams", colorSlug: "agreeable-gray-7029" }), COORDINATING_COLORS_DATE);
   assert.equal(colorLastmod({ brandSlug: "benjamin-moore", colorSlug: "revere-pewter-hc-172" }), COLOR_TEMPLATE_DATE);
+});
+
+test("small swatch text reaches 4.5:1, including the mid-tones navy and white miss", () => {
+  // Cavern Clay, Retreat, Gloucester Sage, then a light and a dark swatch.
+  for (const hex of ["#ac6b53", "#7a8076", "#808471", "#edeae0", "#44484d"]) {
+    assert.ok(contrast(hex, swatchTextColor(hex)) >= 4.5, hex);
+  }
+  for (let v = 0; v < 256; v++) {
+    const h = v.toString(16).padStart(2, "0");
+    assert.ok(contrast(`#${h}${h}${h}`, swatchTextColor(`#${h}${h}${h}`)) >= 4.5, h);
+  }
 });

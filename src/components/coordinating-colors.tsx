@@ -3,7 +3,7 @@ import { AddPaletteToProject } from "@/components/add-palette-to-project";
 import { TrackedLink } from "@/components/tracked-link";
 import { closenessLabel } from "@/lib/closeness";
 import { coordinatingRoom, type CoordinatingSet } from "@/lib/coordinating-colors";
-import { prefersDarkText } from "@/lib/readable-text";
+import { swatchTextColor } from "@/lib/readable-text";
 import { displayColorNumber } from "@/lib/text";
 import type { ColorWithBrand, CrossBrandMatchWithColor } from "@/lib/types";
 
@@ -64,9 +64,9 @@ export function CoordinatingColors({
               <span className="mt-0.5 text-xs">{[code, lrv != null ? `LRV ${lrv}` : null].filter(Boolean).join(", ")}</span>
             </>
           );
-          const className = `flex h-full min-h-36 flex-col justify-end p-4 md:min-h-48 ${prefersDarkText(s.color.hex) ? "text-on-surface" : "text-on-primary"}`;
+          const className = "flex h-full min-h-36 flex-col justify-end p-4 md:min-h-48";
           return (
-            <li key={s.color.id} style={{ backgroundColor: s.color.hex }}>
+            <li key={s.color.id} style={{ backgroundColor: s.color.hex, color: swatchTextColor(s.color.hex) }}>
               {i === 0 ? (
                 <div className={className}>{body}</div>
               ) : (
@@ -137,6 +137,7 @@ export function CoordinatingColors({
         </TrackedLink>
         <AddPaletteToProject
           colors={swatches.map((s) => ({ colorId: s.color.id, role: s.role }))}
+          note={set.own.use === "Walls and trim" ? `Use ${color.name} on the trim too, in a higher sheen.` : undefined}
           currentPath={currentPath}
         />
       </div>
