@@ -12751,7 +12751,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "What trim color goes with a greige or beige house?",
         answer:
-          "An off-white with some warmth. Benjamin Moore's own palettes pair Revere Pewter with Swiss Coffee trim and Carrington Beige with China White trim. In those palettes, bodies on the yellow side (positive b*) get whites with a b* of 5.6 to 6.6, while bodies on the blue side (negative b*) get whites with a b* of 1.2 to 2.1.",
+          "An off-white with some warmth. Benjamin Moore's own palettes pair Revere Pewter with Swiss Coffee trim and Carrington Beige with China White trim. Across our six Benjamin Moore trim picks, including Halo as our suggested trim, bodies on the yellow side (positive b*) get whites with a b* of 5.6 to 6.6, while bodies on the blue side (negative b*) get whites with a b* of 1.2 to 2.1.",
       },
       {
         question: "What is the best LRV for exterior paint?",
