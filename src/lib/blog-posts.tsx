@@ -972,7 +972,7 @@ const BEDROOM_PICKS: RoomPick[] = [
 // corrected classifier and the maker's own description agree.
 const bmPaletteNote = (body: string, extra?: ReactNode) => (
   <>
-    Benjamin Moore&apos;s own palette for {body}, from its exterior ideas page.{extra ? <> {extra}</> : null} Build the set in the{" "}
+    Benjamin Moore&apos;s own palette for {body}, from its exterior ideas page.{extra ? <> {extra}</> : <> Benjamin Moore labels the third color the accent; using it on the door or shutters is our suggestion.</>} Build the set in the{" "}
     <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link>.
   </>
 );
@@ -1036,7 +1036,7 @@ const EXTERIOR_PICKS: RoomPick[] = [
     lrv: 61.9, a: -1.2, b: 14,
     undertoneShort: "Warm (beige)",
     body: [
-      "Benjamin Moore's advice is to build the palette from \"unchanging exterior elements like roofing, stone, brick and landscaping.\" A brown roof or tan brick already carries yellow, so a body color with some yellow of its own sits with it. Carrington Beige has the highest b* of the seven, 14.0. Benjamin Moore calls it a light neutral with a warm feel, and our classifier agrees that it is warm.",
+      "Benjamin Moore's advice is to build the palette from \"unchanging exterior elements like roofing, stone, brick and landscaping.\" Many brown roofs and tan bricks lean yellow; if yours does, a body color with some yellow of its own sits with it. Carrington Beige has the highest b* of the seven, 14.0. Benjamin Moore calls it a light neutral with a warm feel, and our classifier agrees that it is warm.",
       "In Benjamin Moore's palette the cool note is the accent: Lucerne, a deep blue with a b* of -18.5. Hold the sample against the shingles or the brick itself, not against a photo of them.",
     ],
     matches: [
@@ -1059,7 +1059,7 @@ const EXTERIOR_PICKS: RoomPick[] = [
     lrv: 60.3, a: -3.2, b: -2.8,
     undertoneShort: "Cool (blue-gray)",
     body: [
-      "A black or charcoal roof carries little yellow, so a body color without much yellow is the easier match. Silver Gray is the only light body here with a negative b* (-2.8), which puts it on the blue side. Benjamin Moore calls it a pale blue-gray with silvery undertones, and our classifier also reads it as cool blue.",
+      "If your black or charcoal roof shows little yellow, a body color without much yellow is the easier match. Silver Gray is the only light body here with a negative b* (-2.8), which puts it on the blue side. Benjamin Moore calls it a pale blue-gray with silvery undertones, and our classifier also reads it as cool blue.",
       "Benjamin Moore pairs it with Sea Mist Green as the accent, an aqua at LRV 58.2. That is almost as light as the body, so the accent stands out by color rather than by contrast. If you want a door that reads from the street, a dark accent from another scheme here will do more.",
     ],
     matches: [
@@ -1083,7 +1083,7 @@ const EXTERIOR_PICKS: RoomPick[] = [
     undertoneShort: "Cool (green)",
     body: [
       "Benjamin Moore lists landscaping with the roof and brick as the fixed elements to plan around, and a house set among trees has a lot of it. Louisburg Green is a medium green that Benjamin Moore says has gray undertones that give it \"a cool, muted quality.\" Our classifier reads it as cool green too, though its hue sits just past the line where we start calling colors warm, so the yellow (b* of 11.8) may show in low sun.",
-      "At LRV 33.8 it reflects about a third of the light that reaches it, and Benjamin Moore's point about shade applies: under trees it will read darker than the sample in your hand. Look at it on the shadiest wall as well as the sunniest.",
+      "At LRV 33.8 it reflects about a third of the light that reaches it, and Benjamin Moore's point about shade applies: a wall under trees will read darker than the same color on a sunny wall. Look at it on the shadiest wall as well as the sunniest.",
     ],
     matches: [
       { brand: "Behr", name: "Potting Moss", href: "/colors/behr/potting-moss-bxc-82", hex: "#a0a089", deltaE: 1.02 },
@@ -1129,7 +1129,7 @@ const EXTERIOR_PICKS: RoomPick[] = [
     undertoneShort: "Near-neutral black",
     body: [
       "Benjamin Moore calls Black \"a dark, anchoring neutral\" and shows it on both siding and trim. Our measurements agree that it is close to neutral: its a* and b* are both within 1 of zero. At LRV 4.6 it reflects under 5 percent of the light that reaches it.",
-      <>Benjamin Moore&apos;s palette for it is White OC-151 trim and a Caliente door, a red it also names among its popular front door colors. A dark color absorbs more heat in sun, so check the siding or door maker&apos;s guidance on dark colors first. Our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door colors guide</Link> lists the door makers that limit dark paint behind a storm door.</>,
+      <>Benjamin Moore&apos;s palette for it is White OC-151 trim with Caliente as the accent, a red it also names among its popular front door colors. Putting Caliente on the door is our suggestion. A dark color absorbs more heat in sun, so check the siding or door maker&apos;s guidance on dark colors first. Our <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door colors guide</Link> lists the door makers that limit dark paint behind a storm door.</>,
     ],
     matches: [
       { brand: "Sherwin-Williams", name: "Tricorn Black", href: "/colors/sherwin-williams/tricorn-black-6258", hex: "#2f2f30", deltaE: 0.64 },
@@ -12746,12 +12746,12 @@ const blogPosts: BlogPost[] = [
       {
         question: "How do I pick an exterior color that goes with my roof?",
         answer:
-          "Start from the roof. Benjamin Moore says to build an exterior palette from unchanging elements like roofing, stone, brick and landscaping. A brown roof or tan brick carries yellow, so a warm body such as Carrington Beige suits it. A black or charcoal roof carries little yellow, so a cool body such as Silver Gray is the easier match.",
+          "Start from the roof. Benjamin Moore says to build an exterior palette from unchanging elements like roofing, stone, brick and landscaping. If a brown roof or tan brick leans yellow, a warm body such as Carrington Beige suits it. If a black or charcoal roof shows little yellow, a cool body such as Silver Gray is the easier match.",
       },
       {
         question: "What trim color goes with a greige or beige house?",
         answer:
-          "An off-white with some warmth. Benjamin Moore's own palettes pair Revere Pewter with Swiss Coffee trim and Carrington Beige with China White trim. In its palettes the warm bodies get trims with a b* of 5.6 to 6.6, while cool, gray and black bodies get trims with a b* of 1.2 to 2.1.",
+          "An off-white with some warmth. Benjamin Moore's own palettes pair Revere Pewter with Swiss Coffee trim and Carrington Beige with China White trim. In those palettes, bodies on the yellow side (positive b*) get whites with a b* of 5.6 to 6.6, while bodies on the blue side (negative b*) get whites with a b* of 1.2 to 2.1.",
       },
       {
         question: "What is the best LRV for exterior paint?",
@@ -12766,7 +12766,7 @@ const blogPosts: BlogPost[] = [
       {
         question: "Can I buy these colors from another brand?",
         answer:
-          "Yes, as a starting point. Every pick lists its closest color at three other brands from our CIEDE2000 match data, and most are nearly identical. They are digital matches, so paint a physical sample of the substitute before you buy.",
+          "Yes, as a starting point. Every pick lists its closest color at three other brands from our CIEDE2000 match data. They are digital matches, so paint a physical sample of the substitute before you buy.",
       },
     ],
     content: () => (
@@ -12775,7 +12775,7 @@ const blogPosts: BlogPost[] = [
           The best exterior paint color depends on what you cannot change: the roof, any brick or stone, the trees and how much sun each wall gets. For a white house with black shutters we pick <Link href="/colors/sherwin-williams/pure-white-7005" className="text-brand-blue hover:underline">Sherwin-Williams Pure White</Link> (LRV 83.7). For a wall in full sun, <Link href="/colors/benjamin-moore/revere-pewter-hc-172" className="text-brand-blue hover:underline">Benjamin Moore Revere Pewter</Link> (55.1). For a brown roof or tan brick, <Link href="/colors/benjamin-moore/carrington-beige-hc-93" className="text-brand-blue hover:underline">Carrington Beige</Link> (61.9). For a black or charcoal roof, <Link href="/colors/benjamin-moore/silver-gray-2131-60" className="text-brand-blue hover:underline">Silver Gray</Link> (60.3). For a wooded lot, <Link href="/colors/benjamin-moore/louisburg-green-hc-113" className="text-brand-blue hover:underline">Louisburg Green</Link> (33.8). For a modern dark gray, <Link href="/colors/benjamin-moore/charcoal-slate-hc-178" className="text-brand-blue hover:underline">Charcoal Slate</Link> (14.5). For a black house, <Link href="/colors/benjamin-moore/black-hc-190" className="text-brand-blue hover:underline">Benjamin Moore Black</Link> (4.6).
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Six of the seven come with Benjamin Moore&apos;s own trim and accent colors, taken from the palettes on its exterior ideas page. The seventh is a Sherwin-Williams project house. Each pick also lists its closest color at three other brands. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
+          Six of the seven use Benjamin Moore&apos;s own body, trim and accent colors, taken from the palettes on its exterior ideas page. Where we move an accent onto the door or trim, we say so. The seventh is a Sherwin-Williams project house. Each pick also lists its closest color at three other brands. LRV (light reflectance value) runs from 0 for black to 100 for pure white. The LRVs here are estimates from published color data, so treat a gap of one or two points as no real difference.
         </p>
 
         <RoomQuickPicks picks={EXTERIOR_PICKS} />
@@ -12794,7 +12794,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to choose an exterior trim color</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore&apos;s palettes follow a pattern you can copy. The warm bodies get warm whites: Revere Pewter (b* 7.6) gets Swiss Coffee (5.6), Carrington Beige (14.0) gets China White (5.7) and Louisburg Green (11.8) gets Halo (6.6). The cool, gray and black bodies get cleaner whites: Silver Gray (-2.8) gets Brilliant White (2.1), Charcoal Slate (-1.5) gets Pure White OC-64 (1.2) and Black (-0.6) gets White OC-151 (1.3). Every trim is lighter than its body, by 14.5 LRV points for Carrington Beige and China White and by 79.0 for Black and White.
+          Benjamin Moore&apos;s palettes follow a pattern you can copy, sorted by b*, its yellowness. Bodies on the yellow side get yellower whites: Revere Pewter (b* 7.6) gets Swiss Coffee (5.6), Carrington Beige (14.0) gets China White (5.7) and Louisburg Green (11.8) gets Halo (6.6), which Benjamin Moore lists as the accent and we put on the trim. Bodies on the blue side get whites with less yellow: Silver Gray (-2.8) gets Brilliant White (2.1), Charcoal Slate (-1.5) gets Pure White OC-64 (1.2) and Black (-0.6) gets White OC-151 (1.3). Every trim is lighter than its body, by 14.5 LRV points for Carrington Beige and China White and by 79.0 for Black and White.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
           So match the trim white&apos;s yellowness to the body, then choose how much contrast you want. Our guide to <Link href="/blog/how-to-choose-trim-color" className="text-brand-blue hover:underline">how to choose a trim color</Link> covers the whites in more detail, and <Link href="/blog/front-door-paint-colors" className="text-brand-blue hover:underline">front door paint colors</Link> lists 15 door colors with the colors Sherwin-Williams and Benjamin Moore pair with each.
@@ -12802,7 +12802,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Exterior colors in sun and shade</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore says &quot;a paint color under a shaded tree will appear a bit darker than an exterior hue in direct sunlight,&quot; and that the direction of your home also changes how a color appears. A house has at least two lighting conditions at once: the sunny face and the shaded one. That is why we put a mid-tone, Revere Pewter, on the full-sun pick, and why a medium color such as Louisburg Green needs checking on its shadiest wall too. Pick the color on the wall people see most from the street, then confirm it on the others.
+          Benjamin Moore says &quot;a paint color under a shaded tree will appear a bit darker than an exterior hue in direct sunlight,&quot; and that the direction of your home also changes how a color appears. On most houses some walls get more sun than others, and that is why we put a mid-tone, Revere Pewter, on the full-sun pick, and why a medium color such as Louisburg Green needs checking on its shadiest wall too. Pick the color on the wall people see most from the street, then confirm it on the others.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Working with the roof, brick and stone</h2>
@@ -12817,7 +12817,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How many colors should a house have?</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Benjamin Moore says &quot;homeowners typically use three to four colors when creating an exterior color scheme,&quot; counting elements like trim, windows, garage doors and shutters. Every scheme above is three: a body, a trim and an accent. A fourth color usually goes on the garage door or window sashes. Our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> covers which finish goes on which surface.
+          Benjamin Moore says &quot;homeowners typically use three to four colors when creating an exterior color scheme,&quot; counting elements like trim, windows, garage doors and shutters. Every scheme above is three: a body, a trim and an accent. If you add a fourth, that list suggests where: the windows, the garage doors or the shutters. Our <Link href="/blog/paint-sheen-guide" className="text-brand-blue hover:underline">paint sheen guide</Link> covers which finish goes on which surface.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test exterior paint samples</h2>
