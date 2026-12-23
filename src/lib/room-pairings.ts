@@ -142,9 +142,11 @@ export function pickPaint(index: PaintIndex, hexes: readonly string[], brandId: 
   }).sort((a, b) => a.distance - b.distance)[0];
   const other = major ?? near();
   if (other) return other.paint;
-  const ownBest = nearestPaint(index, hexes[0], { brandId, avoid });
+  const closest = (brand?: string) =>
+    hexes.flatMap((hex) => nearestPaint(index, hex, { brandId: brand, avoid }) ?? []).sort((x, y) => x.distance - y.distance)[0];
+  const ownBest = closest(brandId);
   if (ownBest && ownBest.distance < VERY_SIMILAR_MAX) return ownBest.paint;
-  return nearestPaint(index, hexes[0], { avoid })?.paint ?? null;
+  return closest()?.paint ?? null;
 }
 
 /** The generated palettes as real paints. A palette missing a paint is left out. */

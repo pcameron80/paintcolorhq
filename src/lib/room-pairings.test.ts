@@ -39,6 +39,11 @@ test("other brands get to try the close shades too", () => {
   assert.equal(pickPaint(i, ["#808080", "#707070"], "dutch-boy", [])?.name, "near");
 });
 
+test("with nothing nearly identical, the own brand's best shade of any kind keeps the place", () => {
+  const i = index(paint("own", "#777777", 0), paint("other", "#898989", 2));
+  assert.equal(pickPaint(i, ["#a0a0a0", "#707070"], "dutch-boy", [])?.name, "own");
+});
+
 test("a visible difference in the own brand gives way to the closest paint anywhere", () => {
   const i = index(paint("own", "#ffffff", 0), paint("other", "#898989", 2));
   assert.equal(pickPaint(i, ["#808080"], "dutch-boy", [])?.name, "other");
