@@ -513,6 +513,160 @@ interface RoomPick {
   extra?: ReactNode;
 }
 
+// "Shop this look" scenes on the room guides (bedroom 2026-12-22, bathroom
+// 2026-12-22). Each is an AI-generated room made from the real wallpaper and
+// product photos, labeled as AI. Text props are plain strings so each renders
+// as one text node.
+type ScenePaper = { name: string; designer: string; colorway: string; url: string };
+// Decor in the scene. An item with an ASIN is the product shown in the picture
+// (the scene was generated with its Amazon image as a reference) and links to
+// its tagged product page under a short title. An item without one links to a
+// "shop similar" search and says so. Prices and ratings stay off the page
+// because they go stale.
+type SceneDecorItem = { item: string; query: string; title?: string; asin?: string };
+type SceneLook = {
+  /** Awin clickref for the Wallshoppe links. */
+  clickref: string;
+  heading: string;
+  /** Base name under /blog/scenes: <image>.webp is 1200 wide, <image>-768.webp is 768. */
+  image: string;
+  alt: string;
+  paint: { name: string; label: string; swatchBrand: string; hex: string; href: string; sold: string };
+  paper: ScenePaper;
+  /** Sentence after the wallpaper link, starting with a comma. */
+  paperNote: string;
+  decor: SceneDecorItem[];
+  /** Optional second paper, not pictured. */
+  second?: {
+    heading: string;
+    paper: ScenePaper;
+    /** Sentence after the paper link, starting with a comma. */
+    note: string;
+  };
+};
+
+const sceneDecorLink = (d: SceneDecorItem) => (d.asin ? getAmazonProductUrl(d.asin) : getAmazonSearchUrl(d.query));
+// Disclosure sentences for the decor list, correct for any mix of product and search links.
+function sceneDecorDisclosure(decor: SceneDecorItem[]): string {
+  const similar = decor.filter((d) => !d.asin).map((d) => d.item.toLowerCase());
+  const productCount = decor.length - similar.length;
+  const parts: string[] = [];
+  if (similar.length > 0) {
+    parts.push(`The ${similar.join(" and ")} ${similar.length === 1 ? "link is a search" : "links are searches"} for similar items.`);
+  }
+  if (productCount > 0) {
+    const subject = similar.length === 0 ? "The Amazon links go" : productCount === 1 ? "The other Amazon link goes" : "The other Amazon links go";
+    parts.push(`${subject} to ${productCount === 1 ? "the product" : "the products"} shown, and the image was generated from ${productCount === 1 ? "its product photo" : "their product photos"}, so details may differ from what arrives.`);
+  }
+  return parts.join(" ");
+}
+
+function ShopTheLook({ look }: { look: SceneLook }) {
+  const sponsored = "sponsored nofollow noopener noreferrer";
+  const { paint, paper, second } = look;
+  return (
+    <div className="mt-8 rounded-lg border border-gray-200 p-4">
+      <h3 className="text-lg font-semibold text-gray-900">{look.heading}</h3>
+      <figure className="mt-3">
+        <img
+          src={`/blog/scenes/${look.image}.webp`}
+          srcSet={`/blog/scenes/${look.image}-768.webp 768w, /blog/scenes/${look.image}.webp 1200w`}
+          sizes="(min-width: 768px) 720px, 100vw"
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          alt={look.alt}
+          className="w-full h-auto rounded-md"
+        />
+        <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
+          <span className="font-semibold text-gray-800">AI-generated image. Actual products may differ.</span>
+          <span>
+            Paint color: <Swatch hex={paint.hex} name={paint.name} brand={paint.swatchBrand} href={paint.href} />
+          </span>
+        </figcaption>
+      </figure>
+      <p className="mt-3 text-sm text-gray-600">
+        {`Screens can't show paint color accurately, so check ${paint.name} with a physical sample before you buy.`}
+      </p>
+      <h4 className="mt-4 font-semibold text-gray-900">In the picture</h4>
+      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
+        <li>
+          Walls: <Link href={paint.href} className="text-brand-blue hover:underline">{paint.label}</Link>{paint.sold}
+        </li>
+        <li>
+          Wallpaper: <a href={getWallshoppeAwinUrl(paper.url, look.clickref)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{paper.name}{`' by ${paper.designer} in `}{paper.colorway}</a>{look.paperNote}
+        </li>
+      </ul>
+      <h4 className="mt-4 font-semibold text-gray-900">Shop this look</h4>
+      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
+        {look.decor.map((d) => (
+          <li key={d.query}>
+            <a href={sceneDecorLink(d)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.asin ? d.title ?? d.item : `${d.item} (shop similar)`}</a>
+          </li>
+        ))}
+      </ul>
+      {second && (
+        <>
+          <h4 className="mt-4 font-semibold text-gray-900">{second.heading}</h4>
+          <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
+            <li>
+              <a href={getWallshoppeAwinUrl(second.paper.url, look.clickref)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{second.paper.name}&apos; by {second.paper.designer} in {second.paper.colorway}</a>{second.note}
+            </li>
+          </ul>
+        </>
+      )}
+      <p className="mt-4 text-sm text-gray-500">
+        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{" "}{sceneDecorDisclosure(look.decor)}
+      </p>
+    </div>
+  );
+}
+
+// Bedroom: Willowleaf with Wallshoppe Odette. ASINs picked 2026-12-22 (in
+// stock, sold by Amazon).
+const BEDROOM_LOOK: SceneLook = {
+  clickref: "bedroom-guide",
+  heading: "A Willowleaf bedroom with a leaf-chain wallpaper",
+  image: "bedroom-willowleaf-odette",
+  alt: "AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind a light oak bed, a cream white duvet, an ivory chunky knit throw, a light oak nightstand with one drawer and a shelf, a brass lamp with a white linen shade and a small matte white vase with eucalyptus.",
+  paint: { name: "Willowleaf", label: "Sherwin-Williams Willowleaf SW 9649", swatchBrand: "Sherwin-Williams SW 9649", hex: "#85877b", href: "/colors/sherwin-williams/willowleaf-9649", sold: ", sold in Sherwin-Williams' Designer Color Collection paints." },
+  paper: { name: "Odette", designer: "Wallshoppe", colorway: "Aged Olive", url: "https://www.wallshoppe.com/products/odette-wallpaper-by-wallshoppe-aged-olive" },
+  paperNote: ", drawn from Wallshoppe's product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family. Wallshoppe sells 8 by 8 inch samples.",
+  decor: [
+    { item: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade", title: "Gold table lamp with a white linen shade", asin: "B0GVMGTJ2L" },
+    { item: "Cream muslin cotton duvet cover set, queen", query: "cream muslin cotton duvet cover set queen", title: "EMME muslin cotton duvet cover set, cream white, queen", asin: "B0F1Y1KXWL" },
+    { item: "Light oak nightstand", query: "light oak nightstand with drawer" },
+    { item: "Small matte white ceramic vase", query: "small matte white ceramic bud vase", title: "6 inch frosted ceramic vase, white", asin: "B08YJK5NKJ" },
+    { item: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket", title: "L'AGRATY chunky knit throw, 50 x 60 inches, ivory", asin: "B0BR728TB6" },
+  ],
+  second: {
+    heading: "Another paper in the same green",
+    paper: { name: "Deer", designer: "Nathan Turner", colorway: "Green", url: "https://www.wallshoppe.com/products/deer-wallpaper-by-nathan-turner-green" },
+    note: ", a tonal fawn-spot print. Its main green measures very similar to Willowleaf in the product image. Not pictured above.",
+  },
+};
+
+// Bathroom: Sea Salt with Wallshoppe Evergreen Stripe, chosen by Philip
+// 2026-12-22 from three papers whose ground measures very similar to Sea Salt
+// (#cdd2ca) in Wallshoppe's design image. ASINs picked 2026-12-22.
+const BATHROOM_LOOK: SceneLook = {
+  clickref: "bathroom-guide",
+  heading: "A Sea Salt bathroom with a leaf-vine stripe wallpaper",
+  image: "bathroom-sea-salt-evergreen-stripe",
+  alt: "AI-generated concept image, not a real room: a bathroom with walls painted Sherwin-Williams Sea Salt, Wallshoppe Evergreen Stripe wallpaper in Sage Cream on the vanity wall, a white vanity with chrome pulls, a round brass mirror, a white ceramic soap pump, tumbler, toothbrush holder and soap dish on chrome bases, faux eucalyptus stems in a white vase, white waffle towels on a chrome bar and a white bath mat on a gray tile floor.",
+  paint: { name: "Sea Salt", label: "Sherwin-Williams Sea Salt SW 6204", swatchBrand: "Sherwin-Williams SW 6204", hex: "#cdd2ca", href: "/colors/sherwin-williams/sea-salt-6204", sold: "." },
+  paper: { name: "Evergreen Stripe", designer: "Wallshoppe", colorway: "Sage Cream", url: "https://www.wallshoppe.com/products/evergreen-stripe-wallpaper-by-wallshoppe-sage-cream" },
+  paperNote: ", drawn from Wallshoppe's product image, on the vanity wall. In that image its sage ground measures very similar to Sea Salt, a little deeper and greener, so the paper and the paint read as one family. Wallshoppe sells 8 by 8 inch samples.",
+  decor: [
+    { item: "Round brass mirror", query: "round brass gold metal frame mirror 24 inch", title: "FrameWorks 24 inch round mirror, brass gold aluminum frame", asin: "B09FP8QZKW" },
+    { item: "White waffle-weave bath towel set", query: "white waffle weave cotton bath towel set", title: "Madison Park Spa waffle cotton towel set, 6 piece, white", asin: "B07CZXY7V5" },
+    { item: "White cotton bath mat", query: "white cotton bath mat", title: "Amazon Basics cotton bath mat, 31 x 20 inches, white", asin: "B08FXL36XK" },
+    { item: "White ceramic bathroom accessory set", query: "white ceramic bathroom accessory set soap dispenser", title: "White ceramic tulip bathroom accessory set, 4 piece, metal base", asin: "B0C5FNCVFS" },
+    { item: "Faux eucalyptus stems", query: "faux eucalyptus stems", title: "Faux eucalyptus stems, 6 pack, 24 inches", asin: "B095JX8TY6" },
+  ],
+};
+
 const BATHROOM_PICKS: RoomPick[] = [
   {
     slug: "windowless",
@@ -593,6 +747,7 @@ const BATHROOM_PICKS: RoomPick[] = [
     trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
     accent: { name: "Naval", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/naval-6244", hex: "#2f3d4c", lrv: 4.5 },
     accentUse: "door or a painted mirror frame",
+    extra: <ShopTheLook look={BATHROOM_LOOK} />,
   },
   {
     slug: "wood-vanity",
@@ -660,103 +815,6 @@ const BATHROOM_PICKS: RoomPick[] = [
 // rules as the bathroom picks: hex, LRV, CIELAB a* and b*, and Delta E from
 // Supabase (read 2026-12-22), undertone stated only where the corrected
 // classifier and the maker agree.
-const BEDROOM_SCENE_PAPER = {
-  name: "Odette",
-  colorway: "Aged Olive",
-  url: "https://www.wallshoppe.com/products/odette-wallpaper-by-wallshoppe-aged-olive",
-};
-const BEDROOM_SECOND_PAPER = {
-  name: "Deer",
-  designer: "Nathan Turner",
-  colorway: "Green",
-  url: "https://www.wallshoppe.com/products/deer-wallpaper-by-nathan-turner-green",
-};
-// Decor in the scene. An item with an ASIN is the product shown in the picture
-// (the scene was generated with its Amazon image as a reference) and links to
-// its tagged product page under a short title. An item without one links to a
-// "shop similar" search and says so. ASINs picked 2026-12-22 (in stock, sold
-// by Amazon); prices and ratings stay off the page because they go stale.
-type SceneDecorItem = { item: string; query: string; title?: string; asin?: string };
-const BEDROOM_SCENE_DECOR: SceneDecorItem[] = [
-  { item: "Brass table lamp with a white linen drum shade", query: "brass table lamp white linen drum shade", title: "Gold table lamp with a white linen shade", asin: "B0GVMGTJ2L" },
-  { item: "Cream muslin cotton duvet cover set, queen", query: "cream muslin cotton duvet cover set queen", title: "EMME muslin cotton duvet cover set, cream white, queen", asin: "B0F1Y1KXWL" },
-  { item: "Light oak nightstand", query: "light oak nightstand with drawer" },
-  { item: "Small matte white ceramic vase", query: "small matte white ceramic bud vase", title: "6 inch frosted ceramic vase, white", asin: "B08YJK5NKJ" },
-  { item: "Cream chunky knit throw blanket", query: "cream chunky knit throw blanket", title: "L'AGRATY chunky knit throw, 50 x 60 inches, ivory", asin: "B0BR728TB6" },
-];
-const sceneDecorLink = (d: SceneDecorItem) => (d.asin ? getAmazonProductUrl(d.asin) : getAmazonSearchUrl(d.query));
-const sceneDecorSimilar = BEDROOM_SCENE_DECOR.filter((d) => !d.asin).map((d) => d.item.toLowerCase());
-const sceneDecorProductCount = BEDROOM_SCENE_DECOR.length - sceneDecorSimilar.length;
-// Disclosure sentences for the decor list, correct for any mix of product and search links.
-function sceneDecorDisclosure(): string {
-  const parts: string[] = [];
-  if (sceneDecorSimilar.length > 0) {
-    parts.push(`The ${sceneDecorSimilar.join(" and ")} ${sceneDecorSimilar.length === 1 ? "link is a search" : "links are searches"} for similar items.`);
-  }
-  if (sceneDecorProductCount > 0) {
-    const subject = sceneDecorSimilar.length === 0 ? "The Amazon links go" : sceneDecorProductCount === 1 ? "The other Amazon link goes" : "The other Amazon links go";
-    parts.push(`${subject} to ${sceneDecorProductCount === 1 ? "the product" : "the products"} shown, and the image was generated from ${sceneDecorProductCount === 1 ? "its product photo" : "their product photos"}, so details may differ from what arrives.`);
-  }
-  return parts.join(" ");
-}
-
-function BedroomShopTheLook() {
-  const sponsored = "sponsored nofollow noopener noreferrer";
-  return (
-    <div className="mt-8 rounded-lg border border-gray-200 p-4">
-      <h3 className="text-lg font-semibold text-gray-900">A Willowleaf bedroom with a leaf-chain wallpaper</h3>
-      <figure className="mt-3">
-        <img
-          src="/blog/scenes/bedroom-willowleaf-odette.webp"
-          srcSet="/blog/scenes/bedroom-willowleaf-odette-768.webp 768w, /blog/scenes/bedroom-willowleaf-odette.webp 1200w"
-          sizes="(min-width: 768px) 720px, 100vw"
-          width={1200}
-          height={800}
-          loading="lazy"
-          decoding="async"
-          alt="AI-generated concept image, not a real room: a bedroom with walls painted Sherwin-Williams Willowleaf, Wallshoppe Odette wallpaper in Aged Olive behind a light oak bed, a cream white duvet, an ivory chunky knit throw, a light oak nightstand with one drawer and a shelf, a brass lamp with a white linen shade and a small matte white vase with eucalyptus."
-          className="w-full h-auto rounded-md"
-        />
-        <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
-          <span className="font-semibold text-gray-800">AI-generated image. Actual products may differ.</span>
-          <span>
-            Paint color: <Swatch hex="#85877b" name="Willowleaf" brand="Sherwin-Williams SW 9649" href="/colors/sherwin-williams/willowleaf-9649" />
-          </span>
-        </figcaption>
-      </figure>
-      <p className="mt-3 text-sm text-gray-600">
-        Screens can&apos;t show paint color accurately, so check Willowleaf with a physical sample before you buy.
-      </p>
-      <h4 className="mt-4 font-semibold text-gray-900">In the picture</h4>
-      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
-        <li>
-          Walls: <Link href="/colors/sherwin-williams/willowleaf-9649" className="text-brand-blue hover:underline">Sherwin-Williams Willowleaf SW 9649</Link>, sold in Sherwin-Williams&apos; Designer Color Collection paints.
-        </li>
-        <li>
-          Wallpaper: <a href={getWallshoppeAwinUrl(BEDROOM_SCENE_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SCENE_PAPER.name}&apos; by Wallshoppe in {BEDROOM_SCENE_PAPER.colorway}</a>, drawn from Wallshoppe&apos;s product image. In that image its gray-green ground measures very similar to Willowleaf and a little lighter, so the paper and the paint read as one family. Wallshoppe sells 8 by 8 inch samples.
-        </li>
-      </ul>
-      <h4 className="mt-4 font-semibold text-gray-900">Shop this look</h4>
-      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
-        {BEDROOM_SCENE_DECOR.map((d) => (
-          <li key={d.query}>
-            <a href={sceneDecorLink(d)} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">{d.asin ? d.title ?? d.item : `${d.item} (shop similar)`}</a>
-          </li>
-        ))}
-      </ul>
-      <h4 className="mt-4 font-semibold text-gray-900">Another paper in the same green</h4>
-      <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700">
-        <li>
-          <a href={getWallshoppeAwinUrl(BEDROOM_SECOND_PAPER.url, "bedroom-guide")} target="_blank" rel={sponsored} className="text-brand-blue hover:underline">&apos;{BEDROOM_SECOND_PAPER.name}&apos; by {BEDROOM_SECOND_PAPER.designer} in {BEDROOM_SECOND_PAPER.colorway}</a>, a tonal fawn-spot print. Its main green measures very similar to Willowleaf in the product image. Not pictured above.
-        </li>
-      </ul>
-      <p className="mt-4 text-sm text-gray-500">
-        Affiliate disclosure: the Amazon links are Amazon Associates links, and the Wallshoppe links go through Awin. Paint Color HQ earns a commission if you buy through them, at no extra cost to you.{" "}{sceneDecorDisclosure()}
-      </p>
-    </div>
-  );
-}
-
 const BEDROOM_PICKS: RoomPick[] = [
   {
     slug: "north-facing",
@@ -877,7 +935,7 @@ const BEDROOM_PICKS: RoomPick[] = [
     trim: { name: "Alabaster", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/alabaster-7008", hex: "#edeae0", lrv: 82.2 },
     accent: { name: "Neutral Ground", brand: "Sherwin-Williams", href: "/colors/sherwin-williams/neutral-ground-7568", hex: "#e2daca", lrv: 70.6 },
     accentUse: "ceiling",
-    extra: <BedroomShopTheLook />,
+    extra: <ShopTheLook look={BEDROOM_LOOK} />,
   },
   {
     slug: "dark",
