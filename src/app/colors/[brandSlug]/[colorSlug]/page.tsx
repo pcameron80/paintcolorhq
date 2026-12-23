@@ -184,7 +184,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: url },
-    robots: shouldIndex ? undefined : { index: false, follow: true },
+    ...(!shouldIndex && { robots: { index: false, follow: true } }),
     openGraph: {
       title: `${color.name}${colorNum} by ${color.brand.name}${variant}`,
       description: `${color.name} (${color.hex.toUpperCase()}) by ${color.brand.name}${variant}. Find closest matches from other brands.`,
