@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COORDINATING_COLORS_DATE, COORDINATING_SETS, coordinatingFaq, coordinatingRoom, getCoordinatingSet } from "./coordinating-colors";
+import { COORDINATING_COLORS_DATE, COORDINATING_SETS, coordinatingFaq, coordinatingRoom, coordinatingRoomPath, getCoordinatingSet } from "./coordinating-colors";
 import { contrast, swatchTextColor } from "./readable-text";
 import { COLOR_TEMPLATE_DATE, colorLastmod } from "./content-dates";
 
@@ -33,9 +33,23 @@ test("lookup misses and prototype names return null", () => {
 
 test("the room link puts a dark page color on the accent, not the walls", () => {
   const bronze = COORDINATING_SETS["sherwin-williams/urbane-bronze-7048"];
-  assert.deepEqual(coordinatingRoom(bronze, "own", ["a", "b", "c"]), { walls: "a", trim: "b", accent: "own" });
+  assert.deepEqual(coordinatingRoom(bronze, "own", ["a", "b", "c"]), { walls: "a", trim: "b", accents: ["own", "c"], cabinets: ["own"] });
   const white = COORDINATING_SETS["sherwin-williams/alabaster-7008"];
-  assert.deepEqual(coordinatingRoom(white, "own", ["a", "b", "c"]), { walls: "own", trim: "own", accent: "c" });
+  assert.deepEqual(coordinatingRoom(white, "own", ["a", "b", "c"]), { walls: "own", trim: "own", accents: ["c", "b", "a"], cabinets: ["b"] });
+});
+
+test("the room link offers every color in the set", () => {
+  const hexes = ["#000001", "#000002", "#000003"];
+  for (const [key, set] of Object.entries(COORDINATING_SETS)) {
+    const params = new URL(coordinatingRoomPath(set, { hex: "#00000F" }, hexes.map((hex) => ({ hex }))), "https://x.test").searchParams;
+    const offered = ["walls", "trim", "accent"].flatMap((p) => params.get(p)!.split(","));
+    assert.deepEqual([...new Set(offered)].sort(), ["000001", "000002", "000003", "00000F"], key);
+  }
+  const agreeable = COORDINATING_SETS["sherwin-williams/agreeable-gray-7029"];
+  assert.equal(
+    coordinatingRoomPath(agreeable, { hex: "#D1CBC1" }, [{ hex: "#EDECE6" }, { hex: "#7A8076" }, { hex: "#44484D" }]),
+    "/tools/room-visualizer?walls=D1CBC1&trim=EDECE6&accent=44484D,7A8076&cabinets=F2F0EB,7A8076",
+  );
 });
 
 test("the FAQ names every partner with its place", () => {

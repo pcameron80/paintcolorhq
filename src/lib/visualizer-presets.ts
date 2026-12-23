@@ -8,6 +8,9 @@
 // slugs are the catalog's (checked 2026-10-31), so a preset saves to a project
 // as that exact paint and links to its color page.
 
+/** The photos' own cabinet color: a warm white, so kitchens open looking unpainted. No "#". */
+export const UNPAINTED_CABINETS = "F2F0EB";
+
 export interface PresetPaint {
   id: string;
   name: string;

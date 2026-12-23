@@ -12,7 +12,7 @@ import { RetiredChip } from "@/components/retired-chip";
 import { BIG_THREE_BRANDS, bigThreeRows } from "@/lib/best-per-brand";
 import { closenessLabel } from "@/lib/closeness";
 import type { ColorAvailability } from "@/lib/types";
-import { VISUALIZER_PRESETS, presetForHex } from "@/lib/visualizer-presets";
+import { UNPAINTED_CABINETS, VISUALIZER_PRESETS, presetForHex } from "@/lib/visualizer-presets";
 import { AddPaletteToProject } from "@/components/add-palette-to-project";
 import { renderRoomJpeg } from "@/lib/visualizer-download";
 
@@ -64,8 +64,7 @@ const DEFAULT_COLORS: Record<RegionId, string> = {
   accentWall: "#5B7FA5",
   trim: "#FFFFFF",
   windows: "#F4F3EF",
-  // A warm white close to the photos' own cabinets, so kitchens open looking unpainted.
-  cabinets: "#F2F0EB",
+  cabinets: `#${UNPAINTED_CABINETS}`,
 };
 
 /** Quiet period before a picker drag or hex edit counts as one "use". */
@@ -275,15 +274,17 @@ export function RoomVisualizer({ initialColors, colorOptions, popColors, initial
   };
 
   // Same params page.tsx reads on load, so the link reopens this room with
-  // these colors. Pop colors came in on the URL and are passed back through.
+  // these colors. The choices that came in on the URL are passed back through,
+  // so a copied link or a sign-in keeps them: current color first, then the rest.
   const sharePath = () => {
     const hex = (h: string) => h.replace("#", "").toUpperCase();
+    const choices = (id: RegionId) => [...new Set([colors[id], ...(colorOptions?.[id] ?? [])].map(hex))].join(",");
     const params = new URLSearchParams({
-      walls: hex(colors.walls),
-      accent: hex(colors.accentWall),
-      trim: hex(colors.trim),
-      windows: hex(colors.windows),
-      cabinets: hex(colors.cabinets),
+      walls: choices("walls"),
+      accent: choices("accentWall"),
+      trim: choices("trim"),
+      windows: choices("windows"),
+      cabinets: choices("cabinets"),
       room: room.id,
     });
     if (popColors && popColors.length > 0) params.set("pop", popColors.map(hex).join(","));
