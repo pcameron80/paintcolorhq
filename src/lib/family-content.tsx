@@ -133,7 +133,7 @@ const content: Record<string, FamilyContent> = {
         <h2 className="text-lg font-semibold text-gray-900">Green in Every Room</h2>
         <p className="mt-2 text-sm text-gray-600 leading-relaxed">
           Green works everywhere: sage tones for{" "}
-          <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">
+          <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">
             kitchens
           </Link> and{" "}
           <Link href="/blog/best-bathroom-paint-colors" className="text-brand-blue hover:underline">

@@ -4098,7 +4098,7 @@ const blogPosts: BlogPost[] = [
           The best kitchen cabinet paint color is the one whose yellowness matches your countertop and floor. Benjamin Moore tells painters to note the countertop&apos;s undertones and pick a cabinet color that shares them, and we turned that rule into numbers. The eleven Benjamin Moore and Sherwin-Williams cabinet whites we measured sit within about 8 LRV points of each other, but their yellowness (b*) ranges from 2.2 for <Link href="/colors/benjamin-moore/chantilly-lace-2121-70" className="text-brand-blue hover:underline">Chantilly Lace</Link> to 5.6 for <Link href="/colors/benjamin-moore/swiss-coffee-oc-45" className="text-brand-blue hover:underline">Swiss Coffee</Link>, which is why two &quot;white&quot; cabinets can look so different next to the same countertop. This post ranks the whites by that measure, adds six deep colors, and lists the closest match in other brands.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Wall color is a separate decision. For the walls around your cabinets, see our <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">guide to kitchen wall colors</Link>.
+          Wall color is a separate decision. For the walls around your cabinets, see our <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">guide to kitchen wall colors</Link>.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">Two numbers that decide a cabinet color</h2>
@@ -8505,7 +8505,7 @@ const blogPosts: BlogPost[] = [
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900">How to test a kitchen wall color</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Hold a sample next to the countertop, the backsplash and the cabinet doors, not on a bare wall by itself. Check it again at night under your kitchen lights. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> previews a wall color digitally, and the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> sizes the order. For the cross-brand view, see <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">best kitchen paint colors</Link>.
+          Hold a sample next to the countertop, the backsplash and the cabinet doors, not on a bare wall by itself. Check it again at night under your kitchen lights. Our guide to <Link href="/blog/how-to-test-paint-samples" className="text-brand-blue hover:underline">testing paint samples</Link> covers the method, the <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link> previews a wall color digitally, and the <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> sizes the order. For the cross-brand view, see <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">best kitchen paint colors</Link>.
         </p>
       </>
     ),
@@ -11446,7 +11446,7 @@ const blogPosts: BlogPost[] = [
 
   /* ──────────────── Post 4 ──────────────── */
   {
-    slug: "best-kitchen-paint-colors-2025",
+    slug: "best-kitchen-paint-colors",
     title: "The 14 Best Kitchen Paint Colors for 2027",
     date: "2026-02-19",
     modifiedDate: "2026-12-15",
@@ -12213,7 +12213,7 @@ const blogPosts: BlogPost[] = [
 
         <h3 className="mt-8 text-xl font-semibold text-gray-900">Best White for Kitchens</h3>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          Kitchens demand a white that works with both countertops and cabinetry. <strong>Simply White</strong> and <strong>Pure White</strong> are the safest picks because their slight warmth flatters both warm and cool countertops. For true white cabinets, <strong>Chantilly Lace</strong> delivers the crispest result. Read our <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">kitchen colors guide</Link> for more options.
+          Kitchens demand a white that works with both countertops and cabinetry. <strong>Simply White</strong> and <strong>Pure White</strong> are the safest picks because their slight warmth flatters both warm and cool countertops. For true white cabinets, <strong>Chantilly Lace</strong> delivers the crispest result. Read our <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">kitchen colors guide</Link> for more options.
         </p>
 
         <h3 className="mt-8 text-xl font-semibold text-gray-900">Best White for Bathrooms</h3>
@@ -13783,7 +13783,7 @@ const blogPosts: BlogPost[] = [
           <strong>Can I find Benjamin Moore equivalents for these colors?</strong> Yes. Click any <Link href="/brands/sherwin-williams" className="text-brand-blue hover:underline">Sherwin-Williams color</Link> on our site to see the closest match from all 13 brands in our database. Use <Link href="/search" className="text-brand-blue hover:underline">color search</Link> to find any color by name or code.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          For more kitchen inspiration beyond Sherwin-Williams, see our full <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">kitchen color guide</Link> covering all major brands, or check out our <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> to build a complete kitchen color scheme from scratch.
+          For more kitchen inspiration beyond Sherwin-Williams, see our full <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">kitchen color guide</Link> covering all major brands, or check out our <Link href="/tools/palette-generator" className="text-brand-blue hover:underline">palette generator</Link> to build a complete kitchen color scheme from scratch.
         </p>
       </>
     ),
@@ -14593,7 +14593,7 @@ const blogPosts: BlogPost[] = [
           <strong>Ceilings:</strong> Flat. <strong>Most walls:</strong> Eggshell. <strong>Kitchens & bathrooms:</strong> Satin. <strong>Trim & cabinets:</strong> Semi-gloss. <strong>Front door:</strong> Semi-gloss or high-gloss. This is the formula most painters follow, and it works for 95% of homes.
         </p>
         <p className="mt-4 text-gray-700 leading-relaxed">
-          For more help choosing colors for each room, check our guides for <Link href="/blog/best-kitchen-paint-colors-2025" className="text-brand-blue hover:underline">kitchens</Link>, <Link href="/blog/calming-bedroom-paint-colors" className="text-brand-blue hover:underline">bedrooms</Link>, <Link href="/blog/best-bathroom-paint-colors" className="text-brand-blue hover:underline">bathrooms</Link>, and <Link href="/blog/best-living-room-paint-colors" className="text-brand-blue hover:underline">living rooms</Link>. Preview how different sheens look on your walls with our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, and use our <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to figure out exactly how many gallons you need.
+          For more help choosing colors for each room, check our guides for <Link href="/blog/best-kitchen-paint-colors" className="text-brand-blue hover:underline">kitchens</Link>, <Link href="/blog/calming-bedroom-paint-colors" className="text-brand-blue hover:underline">bedrooms</Link>, <Link href="/blog/best-bathroom-paint-colors" className="text-brand-blue hover:underline">bathrooms</Link>, and <Link href="/blog/best-living-room-paint-colors" className="text-brand-blue hover:underline">living rooms</Link>. Preview how different sheens look on your walls with our <Link href="/tools/room-visualizer" className="text-brand-blue hover:underline">room visualizer</Link>, and use our <Link href="/tools/paint-calculator" className="text-brand-blue hover:underline">paint calculator</Link> to figure out exactly how many gallons you need.
         </p>
       </>
     ),
