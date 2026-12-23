@@ -48,7 +48,9 @@ function generatePairings(hex: string): Pairing[] {
   const isDark = l < 40;
   // A true gray has no hue of its own (0 would read as red), so it goes to slate.
   const isNeutral = s < 4;
-  const deepHue = isNeutral ? 210 : h;
+  // A darkened yellow turns olive, so strong yellows get slate as well.
+  const isYellow = !isDark && s > 35 && h >= 38 && h <= 75;
+  const useSlate = isNeutral || isYellow;
 
   return [
     {
@@ -67,16 +69,18 @@ function generatePairings(hex: string): Pairing[] {
     },
     {
       name: "Bold Contrast",
-      description: `Light trim with one ${isDark ? "pale" : "deep"} accent${isNeutral ? "" : " from the same color family"}`,
+      description: `Light trim with one ${isDark ? "pale" : "deep"} accent${useSlate ? "" : " from the same color family"}`,
       trim: {
         hex: "#F6F5F1",
         label: "Soft White",
         desc: "A light frame, so the accent does the work.",
       },
       accent: {
-        hex: hslToHex(deepHue, Math.min(Math.max(s * 0.8, 10), 32), isDark ? 84 : 21),
-        label: isNeutral ? (isDark ? "Pale Blue-Gray" : "Dark Slate") : isDark ? "Pale Accent" : "Deep Accent",
-        desc: isNeutral
+        hex: useSlate ? hslToHex(210, 12, isDark ? 84 : 21) : hslToHex(h, Math.min(s, 32), isDark ? 84 : 21),
+        label: useSlate ? (isDark ? "Pale Blue-Gray" : "Dark Slate") : isDark ? "Pale Accent" : "Deep Accent",
+        desc: isYellow
+          ? "A cool dark that steadies a strong yellow."
+          : isNeutral
           ? "The wall is close to a plain gray, so this adds a little blue."
           : isDark ? "The wall color's own hue, taken much lighter." : "The wall color's own hue, taken much darker.",
       },
