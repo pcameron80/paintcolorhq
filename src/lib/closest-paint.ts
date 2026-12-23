@@ -32,6 +32,8 @@ interface Entry {
 export interface PaintIndex {
   all: Entry[];
   byBrand: Map<string, Entry[]>;
+  /** Brand slug to id. */
+  brandIds: Map<string, string>;
 }
 
 /** Sorted by lightness, so a search can start at the target and stop early. */
@@ -45,7 +47,7 @@ export function buildPaintIndex(file: PaintCatalogFile): PaintIndex {
     if (list) list.push(entry);
     else byBrand.set(entry.paint.brand.id, [entry]);
   }
-  return { all, byBrand };
+  return { all, byBrand, brandIds: new Map(file.brands.map((b) => [b.slug, b.id])) };
 }
 
 /** CIEDE2000 divides a lightness step by at most this, so a bigger step alone rules a paint out. */
@@ -80,6 +82,15 @@ function search(entries: readonly Entry[], hex: string, skipHexes: ReadonlySet<s
     if (downGap <= upGap) consider(entries[down--]);
     else consider(entries[up++]);
   }
+}
+
+/** The single closest paint to a hex and its CIEDE2000 distance. */
+export function nearestPaint(
+  index: PaintIndex,
+  hex: string,
+  { brandId, avoid = [] }: { brandId?: string; avoid?: readonly string[] } = {},
+): { paint: ClosestPaint; distance: number } | null {
+  return search(brandId ? (index.byBrand.get(brandId) ?? []) : index.all, hex, new Set(avoid.map((h) => h.toLowerCase())));
 }
 
 /**

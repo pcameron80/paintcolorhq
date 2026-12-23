@@ -58,6 +58,20 @@ export function rgbToLab(
   };
 }
 
+/** The sRGB hex for a CIELAB color, channels clipped to the screen's range. */
+export function labToHex({ L, a, b }: Lab): string {
+  const fy = (L + 16) / 116;
+  const inv = (t: number) => (t ** 3 > 0.008856 ? t ** 3 : (116 * t - 16) / 903.3);
+  const x = inv(fy + a / 500) * 0.95047;
+  const y = L > 7.9996 ? fy ** 3 : L / 903.3;
+  const z = inv(fy - b / 200) * 1.08883;
+  const channel = (v: number) => {
+    const s = v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+    return Math.round(255 * Math.min(1, Math.max(0, s))).toString(16).padStart(2, "0");
+  };
+  return `#${channel(3.2404542 * x - 1.5371385 * y - 0.4985314 * z)}${channel(-0.969266 * x + 1.8760108 * y + 0.041556 * z)}${channel(0.0556434 * x - 0.2040259 * y + 1.0572252 * z)}`;
+}
+
 export function deltaE2000(lab1: Lab, lab2: Lab): number {
   const { L: L1, a: a1, b: b1 } = lab1;
   const { L: L2, a: a2, b: b2 } = lab2;

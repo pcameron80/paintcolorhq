@@ -1,120 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { RoomCanvas } from "@/components/room-canvas";
 import { ROOMS } from "@/lib/rooms";
 import { TrackedLink } from "@/components/tracked-link";
 import type { CoordinatingPreview } from "@/lib/coordinating-colors";
-
-function hexToHsl(hex: string): [number, number, number] {
-  const r = parseInt(hex.slice(1, 3), 16) / 255;
-  const g = parseInt(hex.slice(3, 5), 16) / 255;
-  const b = parseInt(hex.slice(5, 7), 16) / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-  if (max === min) return [0, 0, l * 100];
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  let h = 0;
-  if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-  else if (max === g) h = ((b - r) / d + 2) / 6;
-  else h = ((r - g) / d + 4) / 6;
-  return [h * 360, s * 100, l * 100];
-}
-
-function hslToHex(h: number, s: number, l: number): string {
-  h = ((h % 360) + 360) % 360;
-  s = s / 100;
-  l = l / 100;
-  const a = s * Math.min(l, 1 - l);
-  const f = (n: number) => {
-    const k = (n + h / 30) % 12;
-    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-    return Math.round(255 * color).toString(16).padStart(2, "0");
-  };
-  return `#${f(0)}${f(8)}${f(4)}`;
-}
-
-interface Pairing {
-  name: string;
-  description: string;
-  trim: { hex: string; label: string; desc: string };
-  accent: { hex: string; label: string; desc: string };
-}
-
-function generatePairings(hex: string): Pairing[] {
-  const [h, s, l] = hexToHsl(hex);
-  const isDark = l < 40;
-  // A true gray has no hue of its own (0 would read as red), so it goes to slate.
-  const isNeutral = s < 4;
-  // A darkened yellow turns olive, so yellows and yellow creams get slate as well.
-  const isYellow = !isDark && s > 35 && h >= 38 && h <= 75;
-  const useSlate = isNeutral || isYellow;
-
-  return [
-    {
-      name: "Classic",
-      description: "Timeless pairing with clean white trim and a tonal accent wall",
-      trim: {
-        hex: "#FFFFFF",
-        label: "Digital white",
-        desc: "Crisp white trim for a clean, traditional look.",
-      },
-      accent: {
-        hex: hslToHex(h + 30, Math.max(s * 0.6, 20), Math.min(l + 10, 60)),
-        label: "Tonal Shift",
-        desc: "A warm shift that adds depth without clashing.",
-      },
-    },
-    {
-      name: "Bold Contrast",
-      description: `Light trim with one ${isDark ? "pale" : "deep"} accent${useSlate ? "" : " from the same color family"}`,
-      trim: {
-        hex: "#F6F5F1",
-        label: "Soft White",
-        desc: "A light frame, so the accent does the work.",
-      },
-      accent: {
-        hex: useSlate ? hslToHex(210, 12, isDark ? 84 : 21) : hslToHex(h, Math.min(s, 32), isDark ? 84 : 21),
-        label: useSlate ? (isDark ? "Pale Blue-Gray" : "Dark Slate") : isDark ? "Pale Accent" : "Deep Accent",
-        desc: isYellow
-          ? "A cool dark beside a wall that leans yellow."
-          : isNeutral
-          ? "The wall is close to a plain gray, so this adds a little blue."
-          : isDark ? "The wall color's own hue, taken much lighter." : "The wall color's own hue, taken much darker.",
-      },
-    },
-    {
-      name: "Warm Neutral",
-      description: "Soft, inviting palette with warm-toned trim and an earthy accent",
-      trim: {
-        hex: hslToHex(35, 20, 90),
-        label: "Warm Cream",
-        desc: "A creamy warm tone that softens transitions.",
-      },
-      accent: {
-        hex: hslToHex(Math.max(h - 15, 0), Math.max(s * 0.4, 15), Math.min(l + 15, 65)),
-        label: "Earthy Tone",
-        desc: "An analogous shift toward warmth and comfort.",
-      },
-    },
-    {
-      name: "Cool Modern",
-      description: "Sleek palette with cool gray trim and a muted complementary accent",
-      trim: {
-        hex: hslToHex(210, 8, 85),
-        label: "Cool Gray",
-        desc: "Contemporary gray trim with a subtle blue undertone.",
-      },
-      accent: {
-        hex: hslToHex(h + 150, Math.max(s * 0.35, 15), Math.min(Math.max(l, 35), 50)),
-        label: "Split Complement",
-        desc: "A sophisticated offset that feels curated, not random.",
-      },
-    },
-  ];
-}
+import type { PairingPaint, PaintPairing } from "@/lib/room-pairings";
+import { displayColorNumber } from "@/lib/text";
 
 // One room per room type. Each is picked so the main walls (this page's color) are
 // a large share of the painted area; kitchen-1 is skipped because its main walls are
@@ -133,6 +26,9 @@ const PREVIEW_ROOMS = [
 interface PairingSelectorProps {
   colorHex: string;
   colorName: string;
+  brandName: string;
+  /** Generated palettes as real paints (src/lib/room-pairings.ts), resolved on the server. */
+  pairings: PaintPairing[];
   /** Phones: tighter section and the three swatch cards as one scroll-snap rail. md and up unchanged. */
   compact?: boolean;
   /** Replaces "Colors That Work With X" where a named set above already answers that. */
@@ -143,11 +39,10 @@ interface PairingSelectorProps {
 
 const NAMED_TAB = "Our pairing";
 
-export function PairingSelector({ colorHex, colorName, compact = false, heading, named }: PairingSelectorProps) {
+export function PairingSelector({ colorHex, colorName, brandName, pairings, compact = false, heading, named }: PairingSelectorProps) {
   // Ordinary pages: 12px minimum for content text. Head colors keep 10px.
   const tiny = compact ? "text-xs" : "text-[10px]";
-  const generated = useMemo(() => generatePairings(colorHex), [colorHex]);
-  const tabs = named ? [NAMED_TAB, ...generated.map((p) => p.name)] : generated.map((p) => p.name);
+  const tabs = named ? [NAMED_TAB, ...pairings.map((p) => p.name)] : pairings.map((p) => p.name);
   const [activeIndex, setActiveIndex] = useState(0);
   const [accentIndex, setAccentIndex] = useState(0);
   const [roomIndex, setRoomIndex] = useState(0);
@@ -155,10 +50,17 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
   const showNamed = named !== undefined && activeIndex === 0;
   const active = useMemo(() => {
     if (!named || activeIndex > 0) {
-      const p = generated[named ? activeIndex - 1 : activeIndex];
-      return { ...p, walls: { hex: colorHex, label: colorName, code: null }, trim: { ...p.trim, code: null }, accent: { ...p.accent, code: null } };
+      const p = pairings[named ? activeIndex - 1 : activeIndex];
+      const card = (c: PairingPaint) => ({
+        hex: c.hex,
+        label: c.name,
+        code: [c.brandName, c.number && displayColorNumber(c.brandSlug, c.number)].filter(Boolean).join(" "),
+        desc: c.desc,
+        href: `/colors/${c.brandSlug}/${c.slug}`,
+      });
+      return { description: p.description, walls: { hex: colorHex, label: colorName, code: null }, trim: card(p.trim), accent: card(p.accent) };
     }
-    const card = (c: CoordinatingPreview["trim"]) => ({ hex: c.hex, label: c.name, code: c.code, desc: "" });
+    const card = (c: CoordinatingPreview["trim"]) => ({ hex: c.hex, label: c.name, code: c.code, desc: "", href: null });
     const accent = named.accents[accentIndex];
     return {
       description: `${named.walls.name} on the walls with ${named.trim.name} trim. Pick an accent to see it on the wall.`,
@@ -166,8 +68,10 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
       trim: card(named.trim),
       accent: { ...card(accent), desc: `We suggest it for: ${accent.use.toLowerCase()}.` },
     };
-  }, [named, generated, activeIndex, accentIndex, colorHex, colorName]);
+  }, [named, pairings, activeIndex, accentIndex, colorHex, colorName]);
   const hexLine = (c: { hex: string; code: string | null }) => [c.code, c.hex.toUpperCase()].filter(Boolean).join(", ");
+  const paintName = (c: { label: string; href: string | null }) =>
+    c.href ? <Link href={c.href} prefetch={false} className="underline-offset-4 hover:underline">{c.label}</Link> : c.label;
   const roomColors = useMemo(
     () => ({ main: active.walls.hex, accent: active.accent.hex, trim: active.trim.hex, window: "#F4F3EF" }),
     [active],
@@ -187,7 +91,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
       <div className="max-w-7xl mx-auto">
         <div className={compact ? "mb-6 md:mb-12" : "mb-12"}>
           <span className={`inline-block px-4 py-1 bg-on-secondary-container/10 text-on-surface ${tiny} font-bold uppercase tracking-widest rounded-full mb-6`}>
-            {showNamed ? "Room preview" : "Generated palette previews"}
+            Room preview
           </span>
           <h2 className="font-headline text-4xl font-extrabold text-on-surface tracking-tight leading-tight">
             {heading ?? <>Colors That Work With {colorName}</>}
@@ -197,7 +101,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
         <p className="mb-6 text-sm text-on-surface-variant">
           {showNamed
             ? "These are real paints, shown as a digital preview. Confirm them with physical samples before you buy."
-            : "These are generated digital colors, not named manufacturer paints. Use the palette tools to find paint candidates, then compare physical samples."}
+            : `These are real paints. We look in ${brandName} first and go to another brand when ${brandName} has nothing close enough. Digital preview: confirm with physical samples before you buy.`}
         </p>
         {/* Pairing tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
@@ -262,7 +166,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
               <RoomCanvas
                 room={preview.room}
                 colors={roomColors}
-                alt={`${preview.label} with ${active.walls.label} walls, ${showNamed ? `${active.accent.label} on the accent wall and ${active.trim.label}` : `a ${active.accent.label.toLowerCase()} accent wall and ${active.trim.label.toLowerCase()}`} trim`}
+                alt={`${preview.label} with ${active.walls.label} walls, ${active.accent.label} on the accent wall and ${active.trim.label} trim`}
                 maxWidth={800}
                 deferUntilVisible
                 sizes="(max-width: 1024px) 100vw, 760px"
@@ -288,7 +192,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
                 <div className="w-14 h-14 rounded-lg shrink-0 border border-outline-variant/10" style={{ backgroundColor: active.accent.hex }} />
                 <div>
                   <p className={`${tiny} uppercase text-outline font-bold tracking-widest`}>Accent Wall</p>
-                  <h4 className="font-headline font-bold text-on-surface">{active.accent.label}</h4>
+                  <h4 className="font-headline font-bold text-on-surface">{paintName(active.accent)}</h4>
                 </div>
               </div>
               <p className="text-sm text-on-surface-variant">{active.accent.desc}</p>
@@ -300,7 +204,7 @@ export function PairingSelector({ colorHex, colorName, compact = false, heading,
                 <div className="w-14 h-14 rounded-lg shrink-0 border border-outline-variant/10" style={{ backgroundColor: active.trim.hex }} />
                 <div>
                   <p className={`${tiny} uppercase text-outline font-bold tracking-widest`}>Trim &amp; Molding</p>
-                  <h4 className="font-headline font-bold text-on-surface">{active.trim.label}</h4>
+                  <h4 className="font-headline font-bold text-on-surface">{paintName(active.trim)}</h4>
                 </div>
               </div>
               {active.trim.desc && <p className="text-sm text-on-surface-variant">{active.trim.desc}</p>}
