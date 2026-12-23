@@ -403,17 +403,18 @@ a.pch-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -14px rg
 @media (max-width: 639px) {
   .pch-article #blog-content table { font-size: 15px; }
   .pch-article #blog-content :is(th, td) { padding: var(--s-2) 6px; overflow-wrap: anywhere; }
-  /* Opt-in (table.pch-table-compact): whole-word wrapping at 13px with the swatch code under the name.
-     Opt in only tables measured to fit 327px at 375 wide; others keep overflow-wrap: anywhere so they never clip. */
-  .pch-article #blog-content table.pch-table-compact { font-size: 13px; }
-  .pch-article #blog-content table.pch-table-compact :is(th, td) { overflow-wrap: normal; padding: 6px 4px; }
-  .pch-article #blog-content table.pch-table-compact :is(th, td):first-child { padding-left: 0; }
-  .pch-article #blog-content table.pch-table-compact :is(th, td):last-child { padding-right: 0; }
-  .pch-article #blog-content table.pch-table-compact td .pch-swatch { align-items: flex-start; gap: 5px; }
-  .pch-article #blog-content table.pch-table-compact td .pch-swatch > span:first-child { width: 16px; height: 16px; }
-  .pch-article #blog-content table.pch-table-compact td .pch-swatch__text { flex-direction: column; align-items: flex-start; gap: 0; }
-  .pch-article #blog-content table.pch-table-compact td :is(.pch-swatch__name, .pch-swatch__code) { overflow-wrap: normal; line-height: 1.3; font-size: 13px; }
-  .pch-article #blog-content table.pch-table-compact td .pch-swatch__code { font-size: 12px; }
+  /* Whole-word wrapping at 13px with the swatch code under the name. Applies to every table of 4 columns or fewer
+     that shows color swatches (all 29 on the blog measured to fit 327px at 375 wide on 2026-12-23), plus any table
+     that opts in with .pch-table-compact. Wider tables keep overflow-wrap: anywhere. */
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) { font-size: 13px; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) :is(th, td) { overflow-wrap: normal; padding: 6px 4px; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) :is(th, td):first-child { padding-left: 0; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) :is(th, td):last-child { padding-right: 0; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) td .pch-swatch { align-items: flex-start; gap: 5px; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) td .pch-swatch > span:first-child { width: 16px; height: 16px; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) td .pch-swatch__text { flex-direction: column; align-items: flex-start; gap: 0; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) td :is(.pch-swatch__name, .pch-swatch__code) { overflow-wrap: normal; line-height: 1.3; font-size: 13px; }
+  .pch-article #blog-content table:is(.pch-table-compact, :has(.pch-swatch):not(:has(th:nth-child(5)))) td .pch-swatch__code { font-size: 12px; }
 }
 
 /* 640px and up: a color swatch in a table cell keeps whole words (article links otherwise wrap anywhere)
