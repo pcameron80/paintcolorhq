@@ -18,7 +18,7 @@ import { PinterestSaveButton } from "@/components/pinterest-save-button";
 import { permanentRedirect } from "next/navigation";
 import { getColorBySlug, getColorSlugByNumber, getCrossBrandMatches, getNearbyColorsFromSameBrand, getMoreFromFamily, getSamplizeFlags } from "@/lib/queries";
 import { altSamplizeCandidates, altSamplizeLinks, wantsAltSamplize } from "@/lib/alt-samplize";
-import { closestPaints } from "@/lib/paint-catalog";
+import { closestPaints, roomPairings } from "@/lib/paint-catalog";
 import { generateColorLede, nearestMatchesPerBrand } from "@/lib/color-description";
 import { buildColorFaq, buildPinDescription, codeForCopy, colorMetadataText, pageUndertone } from "@/lib/color-page-copy";
 import { withManufacturerFamily } from "@/lib/manufacturer-family";
@@ -339,6 +339,7 @@ export default async function ColorPage({ params }: PageProps) {
   const coordinating = coordinatingSet && partners.length === coordinatingSet.partners.length
     ? { set: coordinatingSet, partners, partnerMatches: await Promise.all(partners.map((p) => getCrossBrandMatches(p.id))) }
     : null;
+  const pairings = roomPairings({ hex: color.hex, brandId: color.brand_id });
   const faqItems = [
     ...(coordinating ? [coordinatingFaq(color.name, coordinating.set, coordinating.partners)] : []),
     ...buildColorFaq(color, matches, isHeadColor),
@@ -766,7 +767,9 @@ export default async function ColorPage({ params }: PageProps) {
       )}
 
       {/* Recommended Pairings — Room Preview */}
-      <PairingSelector colorHex={color.hex} colorName={color.name} compact={compactMobile} heading={coordinating ? `Try ${color.name} in a Room` : undefined} named={coordinating ? coordinatingPreview(coordinating.set, previewPaint(color), coordinating.partners.map(previewPaint)) : undefined} />
+      {(coordinating || pairings.length > 0) && (
+        <PairingSelector colorHex={color.hex} colorName={color.name} brandName={color.brand.name} pairings={pairings} compact={compactMobile} heading={coordinating ? `Try ${color.name} in a Room` : undefined} named={coordinating ? coordinatingPreview(coordinating.set, previewPaint(color), coordinating.partners.map(previewPaint)) : undefined} />
+      )}
 
       {/* Complementary Colors */}
       <section className={`max-w-7xl mx-auto px-6 md:px-12 ${secPad}`}>
