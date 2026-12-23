@@ -29,6 +29,13 @@ export const metadata: Metadata = {
   description:
     `Free paint color cross-reference tool. Match any color across Sherwin-Williams, Benjamin Moore, Behr & ${moreBrands(3)} more brands. 26,000+ colors with room visualizer & photo color identifier.`,
   metadataBase: new URL("https://www.paintcolorhq.com"),
+  // Lets Google show large image previews (Search and Discover). Pages that set
+  // their own robots (noindex cases) replace this object, so they must not set
+  // `robots: undefined` on indexable pages: an explicit undefined wipes it.
+  robots: {
+    "max-image-preview": "large",
+    googleBot: { "max-image-preview": "large" },
+  },
   // No og:url here: a default url made every page without its own openGraph
   // (the tool pages, for one) share as the homepage. Pages set their own url.
   openGraph: {
