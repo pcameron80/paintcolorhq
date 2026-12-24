@@ -10,6 +10,8 @@
 // half-typed, so it is left alone when it is under 5 letters or still a prefix
 // of a catalog word.
 
+import { normalizeSearchQuery } from "./search-query";
+
 export type WordCounts = Record<string, number>;
 
 /** Lowercase letters only: "Farrow's" -> "farrows". */
@@ -91,4 +93,19 @@ export function isWeakResult(name: string, resultNames: string[]): boolean {
   const first = normalizeWord(name.trim().split(/\s+/)[0] ?? "");
   if (!first) return false;
   return !resultNames.some((n) => nameWords(n).some((w) => w.startsWith(first)));
+}
+
+/**
+ * The query with its misspelled name words fixed ("agean" -> "aegean"), or
+ * null. Brand words and codes are left as typed.
+ */
+export function correctedQuery(q: string, words: WordCounts): string | null {
+  const { name } = normalizeSearchQuery(q);
+  if (!name) return null;
+  const fixed = correctName(name, words);
+  if (!fixed) return null;
+  const from = name.split(" ");
+  const to = fixed.split(" ");
+  const swap = new Map(from.map((w, i): [string, string] => [w, to[i]]).filter(([a, b]) => a !== b));
+  return q.split(/\s+/).map((t) => swap.get(t.toLowerCase()) ?? t).join(" ");
 }

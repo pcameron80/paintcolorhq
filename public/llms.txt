@@ -142,6 +142,7 @@ All 13 brands, with color counts as of October 2026 (retired colors can usually 
 
 ## For Developers & AI Agents
 - [Free Color-Match API](https://www.paintcolorhq.com/api): GET https://www.paintcolorhq.com/api/color-match?hex=7F9B8E (CORS-open, no key). Returns the closest paint colors across 13 brands for any hex value, ranked by CIEDE2000. Add brands=all (or a comma-separated list of brand slugs) and perBrand=1 to 5 to get the closest few in each brand from one request.
+- Free paint color search API: GET https://www.paintcolorhq.com/api/color-search?q=agreeable+gray (CORS-open, no key). Looks up a color by name or number, with optional brand (slug) and limit (1 to 25), and returns brand, number, hex, availability and page URL.
 - MCP server (Model Context Protocol) for AI agents: https://www.paintcolorhq.com/api/mcp (stateless Streamable HTTP, no auth). Tool `match_paint_color` (args: hex, optional brand, limit) returns the closest real, purchasable paint colors across 13 brands with links to their pages.
 - [Free Embeddable Widget](https://www.paintcolorhq.com/embed): One-line iframe that adds a cross-brand paint matcher to any site.
 - Attribution: free use of the API, the MCP tool and the widget requires a visible link to https://www.paintcolorhq.com on the page that shows the results, for example "Cross-brand paint matching by PaintColorHQ".

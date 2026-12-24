@@ -196,6 +196,43 @@ export default function ApiDocsPage() {
           </p>
         </section>
 
+        <section id="color-search" className="mt-10">
+          <h2 className="font-headline text-2xl font-bold text-on-surface">Search by color name or number</h2>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Only have a name like &ldquo;Agreeable Gray&rdquo; or a number like &ldquo;SW 7029&rdquo;? Look it up here, then pass its{" "}
+            <code className="font-mono">hex</code> to <code className="font-mono">/api/color-match</code> to get the closest colors in other brands. Drop the <code className="font-mono">#</code> or send it as{" "}
+            <code className="font-mono">%23</code>, because a plain <code className="font-mono">#</code> cuts a URL short.
+          </p>
+          <Code>GET https://www.paintcolorhq.com/api/color-search?q=agreeable+gray&amp;limit=1</Code>
+          <Code>{`{
+  "query": "agreeable gray",
+  "correctedQuery": null,
+  "results": [
+    {
+      "name": "Agreeable Gray",
+      "hex": "#d1cbc1",
+      "brandName": "Sherwin-Williams",
+      "brandSlug": "sherwin-williams",
+      "colorSlug": "agreeable-gray-7029",
+      "colorNumber": "7029",
+      "availability": "current",
+      "url": "https://www.paintcolorhq.com/colors/sherwin-williams/agreeable-gray-7029"
+    }
+  ],
+  "attribution": { ... }
+}`}</Code>
+          <ul className="mt-3 space-y-2 text-sm text-on-surface-variant list-disc pl-5">
+            <li><code className="font-mono">q</code> (required): a name, a number, or both, 2 to 80 characters. Add a brand to narrow it, such as <code className="font-mono">hale navy benjamin moore</code>.</li>
+            <li><code className="font-mono">brand</code>: one brand slug. It overrides a brand named in <code className="font-mono">q</code>.</li>
+            <li><code className="font-mono">limit</code>: 1 to 25 results. The default is 10.</li>
+            <li>Exact names and numbers come first, then partial ones. If a word looks misspelled, <code className="font-mono">correctedQuery</code> shows the spelling that was searched.</li>
+            <li><code className="font-mono">availability</code> is <code className="font-mono">current</code>, <code className="font-mono">retired</code> or <code className="font-mono">discontinued</code>.</li>
+            <li>No match returns an empty <code className="font-mono">results</code> list.</li>
+            <li>A 400 error means the request needs fixing: <code className="font-mono">q</code> is missing, too short or too long, names only a brand, or is a hex or RGB value, or the brand slug is unknown. The <code className="font-mono">error</code> field says which. A 500 means the search is down for the moment, so try again.</li>
+            <li>No key is needed, and the same free API terms apply.</li>
+          </ul>
+        </section>
+
         <section className="mt-10">
           <h2 className="font-headline text-2xl font-bold text-on-surface">Paid tier (RapidAPI)</h2>
           <p className="mt-2 text-sm text-on-surface-variant">
@@ -250,7 +287,9 @@ export default function ApiDocsPage() {
           <p className="mt-3 text-sm text-on-surface-variant">
             Tool <code className="font-mono">match_paint_color</code>: pass a <code className="font-mono">hex</code> value and
             get the closest real, purchasable paint colors across 13 brands, scored with CIEDE2000. Optional
-            <code className="font-mono"> brand</code> and <code className="font-mono">limit</code> arguments.
+            <code className="font-mono"> brand</code> and <code className="font-mono">limit</code> arguments. Tool{" "}
+            <code className="font-mono">find_paint_color</code> looks up a color by name or number, and{" "}
+            <code className="font-mono">list_brands</code> returns the brand slugs.
           </p>
           <p className="mt-3 text-sm text-on-surface-variant">
             The same attribution rule applies: if an app or site shows these results on a web page, that page needs a

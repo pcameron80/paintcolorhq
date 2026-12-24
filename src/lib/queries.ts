@@ -519,6 +519,18 @@ export async function searchColorsDetailed(query: string, limit = 50): Promise<S
   return { results, brand };
 }
 
+/**
+ * Name or number lookup for the public API (/api/color-search). Stricter than
+ * site search: a named brand is never dropped to find something, "warm gray" is
+ * a name rather than a category, a brand alone finds nothing, and a hex is never
+ * answered with nearby paints (that is /api/color-match). A bare token that is
+ * both hex-shaped and a code ("DEFD39") is looked up as the code.
+ */
+export async function lookupColors(n: NormalizedSearch, brandSlug: string | null, limit: number): Promise<ColorWithBrand[]> {
+  if (!n.name && n.codes.length === 0) return [];
+  return runSearch({ ...n, hex: null }, brandSlug ?? n.brandSlug, limit);
+}
+
 export async function searchColors(query: string, limit = 50): Promise<ColorWithBrand[]> {
   return (await searchColorsDetailed(query, limit)).results;
 }
