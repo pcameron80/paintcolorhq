@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
 import { trackEvent, trackToolEngagement } from "@/lib/analytics";
-import { closenessLabel, closenessLabelLower } from "@/lib/closeness";
+import { closenessLabel, photoClosenessLabel } from "@/lib/closeness";
 import { BIG_THREE_BRANDS, bigThreeRows, currentFirstRows, isPastColor } from "@/lib/best-per-brand";
 import { availabilityLabel } from "@/lib/availability";
 import { looksLikePhoto, isHeic, photoErrorMessage } from "@/lib/photo-file";
@@ -39,8 +39,8 @@ interface ColorMatch {
 
 // Plain-language closeness — site convention: never show the raw Delta E number
 // in the UI (same thresholds as the compare tool and embed widget).
-function closeness(deltaE: number): string {
-  return closenessLabel(deltaE);
+function closeness(deltaE: number, fromPhoto: boolean): string {
+  return fromPhoto ? photoClosenessLabel(deltaE) : closenessLabel(deltaE);
 }
 
 interface BrandRow {
@@ -521,6 +521,8 @@ export function ColorIdentifier() {
     setWhiteMessage(null);
   };
 
+  // Named here because the result cards reuse `sample` for their order link.
+  const fromPhoto = sample !== null;
   let warning: keyof typeof WARNING_TEXT | null = null;
   if (sample) {
     const known = !!whiteRef?.white.hex;
@@ -865,7 +867,7 @@ export function ColorIdentifier() {
                           <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
                             <span>
                               {m.colorNumber ? `${m.colorNumber} · ` : ""}
-                              {closeness(m.deltaE)}
+                              {closeness(m.deltaE, fromPhoto)}
                             </span>
                             <RetiredChip
                               availability={m.availability}
@@ -896,7 +898,7 @@ export function ColorIdentifier() {
                           />
                           <span className="min-w-0">
                             {availabilityLabel(retired.availability)}: {retired.name}
-                            {retired.colorNumber ? ` ${retired.colorNumber}` : ""}, {closenessLabelLower(retired.deltaE)}
+                            {retired.colorNumber ? ` ${retired.colorNumber}` : ""}, {closeness(retired.deltaE, fromPhoto).toLowerCase()}
                           </span>
                         </Link>
                       )}
@@ -905,7 +907,9 @@ export function ColorIdentifier() {
                 })}
               </div>
               <p className="mt-3 text-xs text-gray-500">
-                Digital matches, so confirm with a physical sample on your wall before you buy.
+                {fromPhoto
+                  ? "These match the color in your photo, which can differ from the real paint. Confirm with a physical sample on your wall before you buy."
+                  : "Digital matches, so confirm with a physical sample on your wall before you buy."}
               </p>
             </div>
           )}
@@ -969,7 +973,7 @@ export function ColorIdentifier() {
                           <p className="text-sm text-gray-500">{match.brandName}</p>
                           <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-gray-400">
                             <span>
-                              {match.hex.toUpperCase()} &middot; {closeness(match.deltaE)}
+                              {match.hex.toUpperCase()} &middot; {closeness(match.deltaE, fromPhoto)}
                             </span>
                             <RetiredChip
                               availability={match.availability}
