@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { closenessLabel, closenessLabelLower, closenessTier, roundDeltaE } from "./closeness";
+import { closenessLabel, photoClosenessLabel, closenessLabelLower, closenessTier, roundDeltaE } from "./closeness";
 
 test("labels follow the 2 and 5 CIEDE2000 thresholds", () => {
   assert.equal(closenessLabel(0), "Nearly identical");
@@ -29,4 +29,10 @@ test("roundDeltaE rounds to 2 decimals without crossing a label boundary", () =>
   for (const v of [1.9951, 1.999999, 4.9951, 4.999999, 0.004, 7.126]) {
     assert.equal(closenessLabel(roundDeltaE(v)), closenessLabel(v), `label changed for ${v}`);
   }
+});
+
+test("the photo label keeps the same three tiers and names the photo", () => {
+  assert.equal(photoClosenessLabel(1), "Nearly identical to your photo");
+  assert.equal(photoClosenessLabel(3), "Very similar to your photo");
+  assert.equal(photoClosenessLabel(9), "Visible difference from your photo");
 });

@@ -49,3 +49,14 @@ export function closenessLabel(deltaE: number): ClosenessLabel {
 export function closenessLabelLower(deltaE: number): Lowercase<ClosenessLabel> {
   return closenessLabel(deltaE).toLowerCase() as Lowercase<ClosenessLabel>;
 }
+
+/**
+ * The label for a paint matched to a photo. It names the photo, because the
+ * reading can sit well off the real wall: a wall in Behr Shark Fin read as a
+ * different gray, and every match to that gray was "Nearly identical"
+ * (2026-12-24).
+ */
+export function photoClosenessLabel(deltaE: number): string {
+  const label = closenessLabel(deltaE);
+  return label === "Visible difference" ? `${label} from your photo` : `${label} to your photo`;
+}
