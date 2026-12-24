@@ -7,7 +7,20 @@ import { closenessLabel, closenessLabelLower } from "@/lib/closeness";
 import { BIG_THREE_BRANDS, bigThreeRows, currentFirstRows, isPastColor } from "@/lib/best-per-brand";
 import { availabilityLabel } from "@/lib/availability";
 import { looksLikePhoto, isHeic, photoErrorMessage } from "@/lib/photo-file";
-import { applyWhiteGain, whiteGainFromReference, type Gain } from "@/lib/white-reference";
+import {
+  applyWhiteGain,
+  gainForWhite,
+  highlightLuminance,
+  KNOWN_WHITES,
+  overshootsWhite,
+  photoWarning,
+  sameInPhoto,
+  UNKNOWN_WHITE,
+  type Gain,
+  type KnownWhite,
+  type PhotoWarning,
+  type WhiteGainResult,
+} from "@/lib/white-reference";
 import { RetiredChip } from "@/components/retired-chip";
 import type { ColorAvailability } from "@/lib/types";
 
@@ -70,25 +83,35 @@ async function fetchCurrent(hex: string): Promise<ColorMatch[]> {
 // Side of the square patch sampled around a click, in canvas pixels. One pixel
 // on a phone photo is mostly sensor noise and JPEG artifacts, so neighboring
 // clicks landed on different paints. The per-channel median of a 7x7 patch
-// ignores stray pixels and returns the same paint for the same spot.
-const PATCH_SIZE = 7;
+// ignores stray pixels and returns the same paint for the same spot. A wider
+// canvas shows the same photo larger, so the patch grows with it; otherwise a
+// computer sampled a much smaller piece of wall than a phone, and on textured
+// walls landed on one bump or one shadow.
+const MIN_PATCH = 7;
+const PATCH_SHARE = 0.027;
+
+function patchSizeFor(canvasWidth: number): number {
+  const size = Math.round(canvasWidth * PATCH_SHARE);
+  return Math.max(MIN_PATCH, size % 2 === 0 ? size + 1 : size);
+}
 
 function medianOf(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)];
 }
 
-/** Per-channel median color of a PATCH_SIZE square centered on (x, y), clamped to the canvas. */
+/** Per-channel median color, and the pixels, of a square centered on (x, y), clamped to the canvas. */
 function samplePatch(
   ctx: CanvasRenderingContext2D,
   canvasWidth: number,
   canvasHeight: number,
   x: number,
   y: number,
-): string {
-  const w = Math.max(1, Math.min(PATCH_SIZE, canvasWidth));
-  const h = Math.max(1, Math.min(PATCH_SIZE, canvasHeight));
-  const half = Math.floor(PATCH_SIZE / 2);
+): { hex: string; patch: Uint8ClampedArray } {
+  const size = patchSizeFor(canvasWidth);
+  const w = Math.max(1, Math.min(size, canvasWidth));
+  const h = Math.max(1, Math.min(size, canvasHeight));
+  const half = Math.floor(size / 2);
   const left = Math.min(Math.max(0, x - half), Math.max(0, canvasWidth - w));
   const top = Math.min(Math.max(0, y - half), Math.max(0, canvasHeight - h));
   const data = ctx.getImageData(left, top, w, h).data;
@@ -101,7 +124,7 @@ function samplePatch(
     b.push(data[i + 2]);
   }
   const toHex = (n: number) => n.toString(16).padStart(2, "0");
-  return `#${toHex(medianOf(r))}${toHex(medianOf(g))}${toHex(medianOf(b))}`;
+  return { hex: `#${toHex(medianOf(r))}${toHex(medianOf(g))}${toHex(medianOf(b))}`, patch: data };
 }
 
 function deviceType(): string {
@@ -112,23 +135,46 @@ function deviceType(): string {
 const NEXT_STEP =
   "inline-flex min-h-11 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-center text-sm font-medium text-gray-900 hover:bg-gray-50";
 
+const WHITE_BUTTON =
+  "inline-flex min-h-11 items-center rounded-md border border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-900 hover:bg-gray-100";
+
 function normalizeHex(input: string): string | null {
   const v = input.trim().replace(/^#/, "");
   return /^[0-9a-fA-F]{6}$/.test(v) ? `#${v.toLowerCase()}` : null;
 }
 
-const WHITE_REJECTED: Record<"invalid" | "too-dark" | "too-colorful", string> = {
-  invalid: "That spot could not be read. Try another white spot.",
-  "too-dark": "That spot is too dark to use as white. Try a brighter white surface.",
-  "too-colorful": "That spot has too much color to be white. Try trim, a ceiling or a sheet of paper.",
+const WHITE_REJECTED: Record<Extract<WhiteGainResult, { ok: false }>["reason"], string> = {
+  invalid: "That spot could not be read. Tap another white spot.",
+  "too-dark": "That spot is too dark to use as white. Tap a brighter white surface.",
+  "too-colorful": "That spot has too much color to be white. Tap paper, trim or a ceiling.",
+  "too-bright": "That white is washed out in the photo. Tap a less bright part of it, or retake the photo without flash or glare.",
+  uneven: "That spot crosses an edge or a shadow. Tap the middle of the white area.",
 };
+
+const PAPER = KNOWN_WHITES[0];
+const WHITE_PAINTS = KNOWN_WHITES.slice(1);
+
+// Worded as "if", because a true black or white paint can look the same to us.
+const WARNING_TEXT: Record<PhotoWarning | "brighter-than-white" | "same-as-white", string> = {
+  "washed-out": "This spot is washed out in the photo. Unless the paint is a bright white, tap a spot with less glare.",
+  uneven: "This spot has texture, shadows or an edge, so the color can be off. Tap a smoother, evenly lit spot, or try a few and compare.",
+  dim: "This photo looks dim. Unless the paint really is this dark, correct it with something white.",
+  "same-as-white": "The white you tapped and the paint look the same in this photo. Unless the paint is white too, tap the white again.",
+  "brighter-than-white": "This spot is in brighter light than the white you tapped. For a better match, tap paint right beside it.",
+};
+
+/** The last spot tapped, as the camera saw it. Corrections always start from here, never from a corrected color. */
+interface Sample {
+  hex: string;
+  warning: PhotoWarning | null;
+}
 
 export function ColorIdentifier() {
   const [stage, setStage] = useState<Stage>("upload");
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [pickedColor, setPickedColor] = useState<string | null>(null);
-  // The photo's own pixel when a white reference corrected it, else null.
-  const [rawSample, setRawSample] = useState<string | null>(null);
+  // Null for a typed hex, which has no photo to correct.
+  const [sample, setSample] = useState<Sample | null>(null);
   const [matches, setMatches] = useState<ColorMatch[]>([]);
   const [brandRows, setBrandRows] = useState<BrandRow[]>([]);
   // Ready-to-render Samplize sample links, keyed by color id — only for matches
@@ -143,9 +189,13 @@ export function ColorIdentifier() {
   const [photoReady, setPhotoReady] = useState(false);
   const [hexText, setHexText] = useState("");
   const [hexError, setHexError] = useState(false);
-  // Optional white reference: per-channel gain, and whether the next click sets it.
-  const [whiteGain, setWhiteGain] = useState<Gain | null>(null);
-  const [pickingWhite, setPickingWhite] = useState(false);
+  // Optional white reference: per-channel gain and which white gave it.
+  const [whiteRef, setWhiteRef] = useState<{ gain: Gain; white: KnownWhite; hex: string } | null>(null);
+  // The white the next tap will set, or null when the next tap picks the paint.
+  const [pickingWhite, setPickingWhite] = useState<KnownWhite | null>(null);
+  // Came from the results to correct them: once a white is set, the last spot is matched again.
+  const [correcting, setCorrecting] = useState(false);
+  const highlight = useRef(1);
   const [whiteMessage, setWhiteMessage] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
@@ -194,8 +244,9 @@ export function ColorIdentifier() {
 
   const clearWhiteReference = useCallback(() => {
     cancelLookup();
-    setWhiteGain(null);
-    setPickingWhite(false);
+    setWhiteRef(null);
+    setPickingWhite(null);
+    setCorrecting(false);
     setWhiteMessage(null);
   }, [cancelLookup]);
 
@@ -235,7 +286,7 @@ export function ColorIdentifier() {
       setImageSrc(e.target?.result as string);
       setStage("pick");
       setPickedColor(null);
-      setRawSample(null);
+      setSample(null);
       setMatches([]);
       setBrandRows([]);
       // A white reference belongs to one photo's lighting.
@@ -283,16 +334,20 @@ export function ColorIdentifier() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    highlight.current = highlightLuminance(ctx.getImageData(0, 0, canvas.width, canvas.height).data, 16);
     setPhotoReady(true);
   }, [failPhoto]);
 
-  /** Fetch matches for a hex and move to the results stage. */
-  const lookup = useCallback(async (hex: string, retry = false) => {
+  /**
+   * Fetch matches for a hex and move to the results stage. `again` is a retry
+   * or a corrected version of the same spot, not a new identification.
+   */
+  const lookup = useCallback(async (hex: string, { again = false } = {}) => {
     const seq = ++lookupSeq.current;
     setPickedColor(hex);
     setLoading(true);
     setLookupFailed(false);
-    if (!retry) trackToolEngagement("color-identifier", "complete", hex);
+    if (!again) trackToolEngagement("color-identifier", "complete", hex);
 
     try {
       const data = await fetchJson(
@@ -366,33 +421,37 @@ export function ColorIdentifier() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const sample = samplePatch(ctx, canvas.width, canvas.height, x, y);
+      const { hex, patch } = samplePatch(ctx, canvas.width, canvas.height, x, y);
 
       if (pickingWhite) {
-        setPickingWhite(false);
-        cancelLookup();
-        const result = whiteGainFromReference(sample);
-        if (result.ok) {
-          setWhiteGain(result.gain);
-          setWhiteMessage(null);
-          trackEvent("identifier_white_reference", { device: deviceType() });
-        } else {
-          setWhiteGain(null);
+        // While correcting, the old results may still be loading sample links,
+        // and Cancel goes back to them.
+        if (!correcting) cancelLookup();
+        const result = gainForWhite(hex, pickingWhite, patch);
+        if (!result.ok) {
+          // Keep picking, so the next tap can be a better white.
           setWhiteMessage(WHITE_REJECTED[result.reason]);
+          return;
+        }
+        setWhiteRef({ gain: result.gain, white: pickingWhite, hex });
+        setPickingWhite(null);
+        setWhiteMessage(null);
+        trackEvent("identifier_white_reference", { device: deviceType(), reference: pickingWhite.id });
+        if (correcting && sample) {
+          setCorrecting(false);
+          // The gain itself, not state: state has not updated yet.
+          void lookup(applyWhiteGain(sample.hex, result.gain), { again: true });
         }
         return;
       }
 
       setTapped({ left: ((x + 0.5) / canvas.width) * 100, top: ((y + 0.5) / canvas.height) * 100 });
-      if (whiteGain) {
-        setRawSample(sample);
-        void lookup(applyWhiteGain(sample, whiteGain));
-      } else {
-        setRawSample(null);
-        void lookup(sample);
-      }
+      const warning = photoWarning(patch, highlight.current);
+      if (warning) trackEvent("identifier_photo_warning", { device: deviceType(), warning });
+      setSample({ hex, warning });
+      void lookup(whiteRef ? applyWhiteGain(hex, whiteRef.gain) : hex);
     },
-    [pickingWhite, whiteGain, lookup, photoReady, cancelLookup],
+    [pickingWhite, whiteRef, correcting, sample, lookup, photoReady, cancelLookup],
   );
 
   const handleHexSubmit = (e: React.FormEvent) => {
@@ -407,7 +466,7 @@ export function ColorIdentifier() {
     // A photo still being read must not replace the hex result.
     fileSeq.current++;
     setImageSrc(null);
-    setRawSample(null);
+    setSample(null);
     clearWhiteReference();
     // GA4 only: how many visitors use the hex field instead of a photo.
     trackEvent("identifier_hex_lookup", { device: deviceType() });
@@ -422,7 +481,7 @@ export function ColorIdentifier() {
     setStage("upload");
     setImageSrc(null);
     setPickedColor(null);
-    setRawSample(null);
+    setSample(null);
     setMatches([]);
     setBrandRows([]);
     clearWhiteReference();
@@ -431,12 +490,46 @@ export function ColorIdentifier() {
   const resetToPick = () => {
     setStage("pick");
     setPickedColor(null);
-    setRawSample(null);
+    setSample(null);
     setMatches([]);
     setBrandRows([]);
     // The photo mounts again with this stage and redraws itself on load.
     setPhotoReady(false);
   };
+
+  /** Back to the photo to tap a white, keeping the spot and its results. */
+  const startCorrection = (white: KnownWhite) => {
+    setCorrecting(true);
+    setPickingWhite(white);
+    setWhiteMessage(null);
+    setPhotoReady(false);
+    setStage("pick");
+  };
+
+  const cancelPickingWhite = () => {
+    setPickingWhite(null);
+    setWhiteMessage(null);
+    if (correcting) {
+      setCorrecting(false);
+      setStage("results");
+    }
+  };
+
+  const chooseWhite = (white: KnownWhite) => {
+    if (!correcting) cancelLookup();
+    setPickingWhite(white);
+    setWhiteMessage(null);
+  };
+
+  let warning: keyof typeof WARNING_TEXT | null = null;
+  if (sample) {
+    const known = !!whiteRef?.white.hex;
+    if (whiteRef && sameInPhoto(sample.hex, whiteRef.hex)) warning = "same-as-white";
+    else if (sample.warning && !(sample.warning === "dim" && known)) warning = sample.warning;
+    else if (whiteRef && known && overshootsWhite(sample.hex, whiteRef.gain)) warning = "brighter-than-white";
+  }
+  // Offer a white until one has fixed brightness, and again if it looks wrong.
+  const offerWhite = !whiteRef?.white.hex || warning === "same-as-white" || warning === "brighter-than-white";
 
   const lookupError = lookupFailed && pickedColor && (
     <div ref={errorRef} role="alert" className="mt-4 flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-gray-300 bg-white p-3">
@@ -445,7 +538,7 @@ export function ColorIdentifier() {
       </p>
       <button
         type="button"
-        onClick={() => void lookup(pickedColor, true)}
+        onClick={() => void lookup(pickedColor, { again: true })}
         className="min-h-11 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
       >
         Try again
@@ -568,7 +661,9 @@ export function ColorIdentifier() {
         <div>
           <p className="mb-4 text-sm text-gray-600" aria-live="polite">
             {pickingWhite
-              ? "Tap or click something that is white in real life, like trim, a ceiling or a sheet of paper."
+              ? pickingWhite.id === PAPER.id
+                ? "Now tap or click the white paper in your photo."
+                : "Now tap or click the white trim, ceiling or door in your photo."
               : "Tap or click the paint in your photo to find its closest colors."}
           </p>
           {/* Hidden image element for loading */}
@@ -602,43 +697,60 @@ export function ColorIdentifier() {
 
           {/* Optional white reference */}
           <div className="mt-3 max-w-3xl rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600">
-            {whiteGain ? (
+            {pickingWhite ? (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                {pickingWhite.id === PAPER.id ? (
+                  <p className="min-w-0 flex-1">
+                    The paper should be plain white, flat against the wall and in
+                    the same light as the paint.
+                  </p>
+                ) : (
+                  <label className="min-w-0 flex-1">
+                    Know which white it is? We can fix brightness too.
+                    <select
+                      value={pickingWhite.id}
+                      onChange={(e) =>
+                        chooseWhite(WHITE_PAINTS.find((w) => w.id === e.target.value) ?? UNKNOWN_WHITE)
+                      }
+                      className="mt-1 block min-h-11 w-full max-w-xs rounded-md border border-gray-300 bg-white px-2 text-base text-gray-900 sm:text-sm"
+                    >
+                      <option value={UNKNOWN_WHITE.id}>{UNKNOWN_WHITE.label}</option>
+                      {WHITE_PAINTS.map((w) => (
+                        <option key={w.id} value={w.id}>{w.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <button type="button" onClick={cancelPickingWhite} className={WHITE_BUTTON}>
+                  Cancel
+                </button>
+              </div>
+            ) : whiteRef ? (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <p className="min-w-0 flex-1">
-                  White reference set. Samples are corrected for the color cast
-                  in this photo. This is an approximation: it does not fix a
-                  photo that is too dark or too bright.
+                  {whiteRef.white.hex
+                    ? "White set. Your samples are corrected for tint and brightness. This is an approximation, not a measurement."
+                    : "White set. Your samples are corrected for tint. This does not fix a photo that is too dark or too bright."}
                 </p>
-                <button
-                  type="button"
-                  onClick={clearWhiteReference}
-                  className="font-medium text-gray-700 underline hover:text-gray-900"
-                >
-                  Clear white reference
+                <button type="button" onClick={clearWhiteReference} className={WHITE_BUTTON}>
+                  Clear white
                 </button>
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <p className="min-w-0 flex-1">
-                  Optional: tap something white first, and the tool removes
-                  the yellow or blue cast your camera and bulbs add. An
-                  approximation, not a measurement.
+                <p className="w-full">
+                  Optional: is there something white in the photo? Tapping it first
+                  corrects the match. Plain paper held beside the paint works best.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    cancelLookup();
-                    setPickingWhite((v) => !v);
-                    setWhiteMessage(null);
-                  }}
-                  aria-pressed={pickingWhite}
-                  className="rounded-md border border-gray-300 bg-white px-2.5 py-1 font-medium text-gray-700 hover:bg-gray-100"
-                >
-                  {pickingWhite ? "Cancel" : "Set a white reference"}
+                <button type="button" onClick={() => chooseWhite(PAPER)} className={WHITE_BUTTON}>
+                  White paper
+                </button>
+                <button type="button" onClick={() => chooseWhite(UNKNOWN_WHITE)} className={WHITE_BUTTON}>
+                  White trim or ceiling
                 </button>
               </div>
             )}
-            {whiteMessage && <p className="mt-2 text-rose-600">{whiteMessage}</p>}
+            {whiteMessage && <p role="alert" className="mt-2 text-rose-700">{whiteMessage}</p>}
           </div>
 
           {loading && (
@@ -673,9 +785,10 @@ export function ColorIdentifier() {
                 <p className="font-mono text-sm text-gray-600">
                   {pickedColor.toUpperCase()}
                 </p>
-                {rawSample && (
+                {sample && whiteRef && (
                   <p className="text-xs text-gray-500">
-                    Corrected from {rawSample.toUpperCase()} with your white reference
+                    Corrected from {sample.hex.toUpperCase()} using{" "}
+                    {whiteRef.white.id === PAPER.id ? "white paper" : whiteRef.white.hex ? whiteRef.white.label : "your white"}
                   </p>
                 )}
               </div>
@@ -697,6 +810,27 @@ export function ColorIdentifier() {
               </button>
             </div>
           </div>
+
+          {sample && (warning || offerWhite) && (
+            <div className="mb-6 max-w-3xl rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+              {warning && <p role="status">{WARNING_TEXT[warning]}</p>}
+              {offerWhite && (
+                <div className={`flex flex-wrap items-center gap-2 ${warning ? "mt-3" : ""}`}>
+                  {(!warning || warning === "washed-out" || warning === "uneven") && (
+                    <p className="w-full">
+                      Not the color you expected? Tap something white in the photo to correct it.
+                    </p>
+                  )}
+                  <button type="button" onClick={() => startCorrection(PAPER)} className={WHITE_BUTTON}>
+                    White paper
+                  </button>
+                  <button type="button" onClick={() => startCorrection(UNKNOWN_WHITE)} className={WHITE_BUTTON}>
+                    White trim or ceiling
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Closest in each of the three biggest brands. The overall list
               below is often one or two catalogs deep, so a visitor shopping
