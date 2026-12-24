@@ -281,12 +281,12 @@ export default async function ColorPage({ params }: PageProps) {
   // are teal-outlined.
   const shoppingCtas = [
     // rel="sponsored" only when the Samplize link is actually affiliate-wrapped.
-    ...sampleLinks.filter((l) => l.primary).map((l) => ({ key: l.label, href: l.url, label: `${l.label} of ${color.name}`, sponsored: l.affiliate })),
+    ...sampleLinks.filter((l) => l.primary).map((l) => ({ key: l.label, href: l.url, label: `${l.label} of ${color.name}`, shortLabel: l.label, sponsored: l.affiliate })),
     ...buyRetailerLinks.map((l) => {
       const a = affiliatizeRetailer(l.url);
-      return { key: l.retailerName, href: a.url, label: `Buy at ${l.retailerName}`, sponsored: a.affiliate };
+      return { key: l.retailerName, href: a.url, label: `Buy at ${l.retailerName}`, shortLabel: `Buy at ${l.retailerName}`, sponsored: a.affiliate };
     }),
-    ...sampleLinks.filter((l) => !l.primary).map((l) => ({ key: l.label, href: l.url, label: l.label, sponsored: true })),
+    ...sampleLinks.filter((l) => !l.primary).map((l) => ({ key: l.label, href: l.url, label: l.label, shortLabel: l.label, sponsored: true })),
   ];
   // Whether any shopping link besides Amazon is affiliate-wrapped right now
   // (Samplize or a store prefix set in Vercel). The disclosure says so only
@@ -303,17 +303,37 @@ export default async function ColorPage({ params }: PageProps) {
     altSamples.some((l) => l.affiliate) ||
     sampleLinks.some((l) => l.primary && l.affiliate) ||
     buyRetailerLinks.some((l) => affiliatizeRetailer(l.url).affiliate);
-  // Phone sample action under the brand strip: the same first CTA that leads
-  // "Get this color". A Samplize primary gets its own SID so CJ Insights can
-  // tell this placement from the lower one; retailer links have no SID.
-  const phoneCta = compactMobile && shoppingCtas.length > 0
-    ? (() => {
-        const first = shoppingCtas[0];
-        const isSamplize = sampleLinks[0]?.primary && first.key === sampleLinks[0].label;
-        const href = isSamplize ? getSamplizeProductLink(color.slug, color.samplize_handle, "phone-top").url : first.href;
-        return { ...first, href };
-      })()
-    : null;
+  // Sample action at the top of the page: the same first CTA that leads
+  // "Get this color". A Samplize primary gets its own SID per placement so CJ
+  // Insights can tell them apart; retailer links have no SID.
+  const topCta = (sid: "phone-top" | "desktop-top") => {
+    const first = shoppingCtas[0];
+    if (!first) return null;
+    const isSamplize = sampleLinks[0]?.primary && first.key === sampleLinks[0].label;
+    return isSamplize ? { ...first, href: getSamplizeProductLink(color.slug, color.samplize_handle, sid).url } : first;
+  };
+  const phoneCta = topCta("phone-top");
+  const heroCta = topCta("desktop-top");
+  // Phones only: the page's first shopping CTA, one tap from the match strip.
+  // On a phone the first buy link used to sit four screens down (eight on the
+  // head colors, where this goes above the step nav). The full disclosure
+  // stays in "Get this color".
+  const phoneTop = phoneCta && (
+    <div className={`px-6 pb-6 md:hidden${isHeadColor ? " pt-6" : ""}`}>
+      <a
+        href={phoneCta.href}
+        target="_blank"
+        rel={`${phoneCta.sponsored ? "sponsored " : ""}nofollow noopener noreferrer`}
+        className="block w-full rounded-xl bg-secondary px-6 py-3 text-center font-headline text-sm font-bold text-on-secondary shadow-lg shadow-secondary/20"
+      >
+        {phoneCta.label}
+      </a>
+      <p className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-on-surface-variant">
+        <a href="#sample-options" className="py-2 text-sm font-semibold text-primary underline underline-offset-4">More ways to buy</a>
+        {phoneCta.sponsored && <span>Affiliate link. We may earn a commission at no cost to you.</span>}
+      </p>
+    </div>
+  );
   const harmonies = resolveHarmonies(color);
   const light = compactMobile ? prefersDarkText(color.hex) : isLightColor(color.hex);
   const textClass = light ? "text-on-surface" : "text-on-primary";
@@ -426,11 +446,33 @@ export default async function ColorPage({ params }: PageProps) {
         </div>
         <div className={`relative z-10 mb-8 mx-4 w-[calc(100%_-_2rem)] max-w-3xl flex flex-wrap justify-center items-center gap-3 ${light ? "bg-on-surface/10" : "bg-white/10"} backdrop-blur-xl px-4 py-3 rounded-2xl border ${light ? "border-on-surface/10" : "border-white/10"}`}>
           <Link href="#color-matches" className={`bg-white text-slate-900 rounded-xl px-5 py-3 text-sm font-bold${heroFocus}`}>Compare alternatives</Link>
-          <Link href="#sample-options" className={`px-3 py-3 text-sm font-bold underline underline-offset-4${heroFocus} ${textClass}`}>Test a sample</Link>
+          {/* Tablet and up: the order button itself. Desktop's first buy link used
+              to sit two and a half screens down, and store clicks from phones
+              doubled once theirs moved up (2026-11-17). Phones keep the jump
+              link here and get the button in phoneTop. */}
+          <Link href="#sample-options" className={`px-3 py-3 text-sm font-bold underline underline-offset-4${heroCta ? " md:hidden" : ""}${heroFocus} ${textClass}`}>Test a sample</Link>
+          {heroCta && (
+            <a
+              href={heroCta.href}
+              target="_blank"
+              rel={`${heroCta.sponsored ? "sponsored " : ""}nofollow noopener noreferrer`}
+              aria-label={heroCta.label}
+              className={`hidden md:inline-block rounded-xl bg-secondary px-5 py-3 text-sm font-bold text-on-secondary ring-1 ring-white/70${heroFocus}`}
+            >
+              {heroCta.shortLabel}
+            </a>
+          )}
           <SaveToProject colorId={color.id} currentPath={`/colors/${brandSlug}/${colorSlug}`} buttonClassName={heroFocus.trim()} />
-
+          {heroCta && (
+            <p className={`hidden md:block w-full text-center text-xs ${textClass}`}>
+              <a href="#sample-options" className={`font-semibold underline underline-offset-4${heroFocus}`}>More ways to buy</a>
+              {heroCta.sponsored && <span> · Affiliate link. We may earn a commission at no cost to you.</span>}
+            </p>
+          )}
         </div>
       </section>
+
+      {isHeadColor && phoneTop}
 
       {/* Nearest color in each other brand, directly under the hero. 81% of
           visits that land on a color page leave after it (Plausible,
@@ -470,25 +512,7 @@ export default async function ColorPage({ params }: PageProps) {
       </nav>
       )}
 
-      {/* Phones only: the page's first shopping CTA, one tap from the match
-          strip. On a phone the first buy link used to sit four screens down.
-          The full disclosure stays in "Get this color". */}
-      {phoneCta && (
-        <div className="px-6 pb-6 md:hidden">
-          <a
-            href={phoneCta.href}
-            target="_blank"
-            rel={`${phoneCta.sponsored ? "sponsored " : ""}nofollow noopener noreferrer`}
-            className="block w-full rounded-xl bg-secondary px-6 py-3 text-center font-headline text-sm font-bold text-on-secondary shadow-lg shadow-secondary/20"
-          >
-            {phoneCta.label}
-          </a>
-          <p className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-on-surface-variant">
-            <a href="#sample-options" className="py-2 text-sm font-semibold text-primary underline underline-offset-4">More ways to buy</a>
-            {phoneCta.sponsored && <span>Affiliate link. We may earn a commission at no cost to you.</span>}
-          </p>
-        </div>
-      )}
+      {!isHeadColor && phoneTop}
 
       {/* Data-derived lede — rendered immediately after the hero. Composed from
           the color's own values (hex/LRV/undertone/family) plus its single
