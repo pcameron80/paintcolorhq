@@ -93,3 +93,11 @@ test("joining leaves names, brand prefixes and known prefixes alone", () => {
   assert.deepEqual(parseLookupQuery("HC 154").codes, ["HC154"]);
   assert.equal(parseLookupQuery("bm 2136-40").brandSlug, "benjamin-moore");
 });
+
+test("a spaced prefix after a color name is joined and the name kept", () => {
+  const n = parseLookupQuery("Vista Paint Olympic Circle K 1182");
+  assert.deepEqual(n.codes, ["K1182"]);
+  assert.equal(n.name, "olympic circle");
+  assert.equal(n.brandSlug, "vista-paint");
+  assert.deepEqual(parseLookupQuery("lilacs in spring no 1182").codes, ["1182"]);
+});

@@ -22,8 +22,11 @@ export type ColorSearchParams =
  */
 export function parseLookupQuery(query: string): NormalizedSearch {
   const n = normalizeSearchQuery(query);
-  if (!/^[a-z]{1,2}$/.test(n.name) || n.codes.length === 0) return n;
-  const joined = query.replace(new RegExp(`(^|\\s)(${n.name})\\s+(?=\\d)`, "i"), "$1$2-");
+  // The name's last word, so "Olympic Circle K 1182" is joined too. "No 1182" is
+  // a number, not a prefix.
+  const prefix = n.name.match(/(?:^|\s)([a-z]{1,2})$/)?.[1];
+  if (!prefix || prefix === "no" || n.codes.length === 0) return n;
+  const joined = query.replace(new RegExp(`(^|\\s)(${prefix})\\s+(?=\\d)`, "i"), "$1$2-");
   return joined === query ? n : normalizeSearchQuery(joined);
 }
 
