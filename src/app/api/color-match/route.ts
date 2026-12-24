@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
-import { findColorMatches, findColorMatchesWithBestPerBrand } from "@/lib/color-match";
+import { findColorMatches, findColorMatchesWithBestPerBrand, findMatchesForBrands } from "@/lib/color-match";
+import { parsePerBrand, readBrands } from "@/lib/brands-param";
 import { logUsageEvent, usageMetaFromRequest, isOnSiteReferer } from "@/lib/usage-log";
 import { logRequestReferrer } from "@/lib/referrer-log";
 import { ATTRIBUTION } from "@/lib/attribution";
@@ -17,6 +18,10 @@ import { LRV_NOTE } from "@/lib/lrv-note";
 // Retired or discontinued colors carry an additive `availability` field. With
 // `perBrand=1` (unfiltered only) the body also has `bestPerBrand`: the closest
 // color in each brand, always including Sherwin-Williams, Benjamin Moore, Behr.
+//
+// With `brands=` (comma-separated slugs, or `all`) either tier answers a different
+// body: `byBrand`, the closest `perBrand` colors (1 to 5, default 3) in each brand
+// listed, so an app needs one request per color instead of one per brand.
 //
 // PAID tier (valid X-RapidAPI-Proxy-Secret, set via RAPIDAPI_PROXY_SECRET): the
 // enhanced response — up to 50 matches, optional batch (comma-separated hex), and
@@ -74,6 +79,11 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const brandsParam = readBrands(params, isBatch);
+  if (brandsParam && !brandsParam.ok) {
+    return NextResponse.json({ error: brandsParam.error }, { status: 400, headers: CORS_HEADERS });
+  }
+
   // Adoption telemetry (docs/api-adoption-plan-2026-06-27.md §1) — runs after the
   // response flushes, swallows its own errors, and only fires on a cache MISS
   // (the free body is edge-cached, so repeat lookups aren't re-logged). `tier`
@@ -110,6 +120,14 @@ export async function GET(request: NextRequest) {
     );
     // Paid batches carry LRV per match; free ones do not, so their shape is unchanged.
     return NextResponse.json(paid ? { results, lrvNote: LRV_NOTE } : { results }, { headers });
+  }
+
+  if (brandsParam) {
+    const byBrand = await findMatchesForBrands(hexes[0], brandsParam.brands, parsePerBrand(params.get("perBrand")), paid);
+    return NextResponse.json(
+      paid ? { byBrand, lrvNote: LRV_NOTE } : { byBrand, attribution: ATTRIBUTION },
+      { headers },
+    );
   }
 
   // Free, unfiltered, perBrand=1 (the on-site tools and the widget): the same

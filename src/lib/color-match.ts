@@ -196,6 +196,26 @@ export async function findColorMatches(
   return scoreCandidates(inputLab, candidates, paid).slice(0, limit);
 }
 
+/**
+ * The closest few colors in each of several brands, in the order given. Each
+ * brand runs the same search as a `brand=` request (limit 10) and is then cut,
+ * so the results match that request's first rows and share its cached lookup.
+ */
+export async function findMatchesForBrands(
+  hex: string,
+  brands: readonly { slug: string; name: string }[],
+  perBrand: number,
+  paid: boolean,
+): Promise<{ brandName: string; brandSlug: string; matches: PaintMatch[] }[]> {
+  return Promise.all(
+    brands.map(async ({ slug, name }) => ({
+      brandName: name,
+      brandSlug: slug,
+      matches: (await findColorMatches(hex, slug, 10, paid)).slice(0, perBrand),
+    })),
+  );
+}
+
 // Pool for the per-brand view: the matcher's existing cap, wide enough that
 // most brands have their closest color in it.
 const PER_BRAND_POOL = 500;
