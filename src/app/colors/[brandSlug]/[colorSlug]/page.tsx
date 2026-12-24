@@ -467,9 +467,10 @@ export default async function ColorPage({ params }: PageProps) {
           <SaveToProject colorId={color.id} currentPath={`/colors/${brandSlug}/${colorSlug}`} buttonClassName={heroFocus.trim()} />
         </div>
         {/* Outside the tinted panel, whose tint would drop this small print under
-            4.5:1 on mid-tones. swatchTextColor clears it on the paint itself. */}
+            4.5:1 on mid-tones. swatchTextColor clears it on the paint itself, so
+            the flat background also keeps the hero gradient out from behind it. */}
         {heroCta && (
-          <p className="relative z-10 hidden md:block -mt-4 mb-8 px-6 text-center text-xs" style={{ color: swatchTextColor(color.hex) }}>
+          <p className="relative z-10 hidden md:block -mt-4 mb-8 px-3 text-center text-xs" style={{ color: swatchTextColor(color.hex), backgroundColor: color.hex }}>
             <a href="#sample-options" className={`font-semibold underline underline-offset-4${heroFocus}`}>More ways to buy</a>
             {heroCta.sponsored && <span> · Affiliate link. We may earn a commission at no cost to you.</span>}
           </p>
