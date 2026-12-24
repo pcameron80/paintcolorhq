@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { lookupColors } from "@/lib/queries";
-import { HEX_QUERY_ERROR, parseColorSearchParams } from "@/lib/color-search-params";
-import { normalizeSearchQuery } from "@/lib/search-query";
+import { HEX_QUERY_ERROR, parseColorSearchParams, parseLookupQuery } from "@/lib/color-search-params";
 import { correctedQuery, isWeakResult, type WordCounts } from "@/lib/search-spelling";
 import { ATTRIBUTION } from "@/lib/attribution";
 import { logUsageEvent, usageMetaFromRequest, isOnSiteReferer } from "@/lib/usage-log";
@@ -41,9 +40,12 @@ export async function GET(request: NextRequest) {
 
   // api_usage_events only accepts the sources in migration 009, so a search is
   // logged as color-match with no hex; a match call always has one. The query
-  // text is never stored. Cache misses only, like the other free routes.
+  // text is never stored, so the referring page is logged without its own query
+  // string. Cache misses only, like the other free routes.
   if (!isOnSiteReferer(request.headers.get("referer"))) {
-    after(() => logUsageEvent({ source: "color-match", tier: "free", hex: null, ...usageMetaFromRequest(request) }));
+    const meta = usageMetaFromRequest(request);
+    const referer = meta.referer?.split(/[?#]/)[0] ?? null;
+    after(() => logUsageEvent({ source: "color-match", tier: "free", hex: null, ...meta, referer }));
   }
   after(() => logRequestReferrer("api", request));
 
@@ -54,7 +56,7 @@ export async function GET(request: NextRequest) {
     // Nothing, or only mid-word hits: try the spelling-corrected query once.
     if (search.name && isWeakResult(search.name, colors.map((c) => c.name))) {
       const fixed = correctedQuery(query, WORDS);
-      const better = fixed ? await lookupColors(normalizeSearchQuery(fixed), brand, limit) : [];
+      const better = fixed ? await lookupColors(parseLookupQuery(fixed), brand, limit) : [];
       if (better.length > 0) {
         colors = better;
         corrected = fixed;

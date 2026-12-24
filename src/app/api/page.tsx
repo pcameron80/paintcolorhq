@@ -200,7 +200,8 @@ export default function ApiDocsPage() {
           <h2 className="font-headline text-2xl font-bold text-on-surface">Search by color name or number</h2>
           <p className="mt-2 text-sm text-on-surface-variant">
             Only have a name like &ldquo;Agreeable Gray&rdquo; or a number like &ldquo;SW 7029&rdquo;? Look it up here, then pass its{" "}
-            <code className="font-mono">hex</code> to <code className="font-mono">/api/color-match</code> to get the closest colors in other brands.
+            <code className="font-mono">hex</code> to <code className="font-mono">/api/color-match</code> to get the closest colors in other brands. Drop the <code className="font-mono">#</code> or send it as{" "}
+            <code className="font-mono">%23</code>, because a plain <code className="font-mono">#</code> cuts a URL short.
           </p>
           <Code>GET https://www.paintcolorhq.com/api/color-search?q=agreeable+gray&amp;limit=1</Code>
           <Code>{`{
@@ -209,7 +210,7 @@ export default function ApiDocsPage() {
   "results": [
     {
       "name": "Agreeable Gray",
-      "hex": "#D1CBC1",
+      "hex": "#d1cbc1",
       "brandName": "Sherwin-Williams",
       "brandSlug": "sherwin-williams",
       "colorSlug": "agreeable-gray-7029",
@@ -226,7 +227,9 @@ export default function ApiDocsPage() {
             <li><code className="font-mono">limit</code>: 1 to 25 results. The default is 10.</li>
             <li>Exact names and numbers come first, then partial ones. If a word looks misspelled, <code className="font-mono">correctedQuery</code> shows the spelling that was searched.</li>
             <li><code className="font-mono">availability</code> is <code className="font-mono">current</code>, <code className="font-mono">retired</code> or <code className="font-mono">discontinued</code>.</li>
-            <li>No match returns an empty <code className="font-mono">results</code> list. No key is needed, and the same free API terms apply.</li>
+            <li>No match returns an empty <code className="font-mono">results</code> list.</li>
+            <li>A 400 error means the request needs fixing: <code className="font-mono">q</code> is missing, too short or too long, names only a brand, or is a hex or RGB value, or the brand slug is unknown. The <code className="font-mono">error</code> field says which. A 500 means the search is down for the moment, so try again.</li>
+            <li>No key is needed, and the same free API terms apply.</li>
           </ul>
         </section>
 

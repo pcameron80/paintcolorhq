@@ -15,6 +15,18 @@ export type ColorSearchParams =
   | { ok: true; query: string; search: NormalizedSearch; brand: string | null; limit: number }
   | { ok: false; error: string };
 
+/**
+ * Joins a one or two letter prefix to its number: "Vista Paint C 1182" is
+ * C-1182, a different paint from 1182, but the site parser reads the C as a name
+ * and returns 1182. Longer prefixes ("HC 154") are joined by the parser itself.
+ */
+export function parseLookupQuery(query: string): NormalizedSearch {
+  const n = normalizeSearchQuery(query);
+  if (!/^[a-z]{1,2}$/.test(n.name) || n.codes.length === 0) return n;
+  const joined = query.replace(new RegExp(`(^|\\s)(${n.name})\\s+(?=\\d)`, "i"), "$1$2-");
+  return joined === query ? n : normalizeSearchQuery(joined);
+}
+
 export function parseColorSearchParams(params: URLSearchParams): ColorSearchParams {
   const query = (params.get("q") ?? "").trim();
   if (query.length < MIN_QUERY_LENGTH || query.length > MAX_QUERY_LENGTH) {
@@ -35,7 +47,7 @@ export function parseColorSearchParams(params: URLSearchParams): ColorSearchPara
     }
   }
 
-  const search = normalizeSearchQuery(query);
+  const search = parseLookupQuery(query);
   if (!search.name && search.codes.length === 0) {
     return {
       ok: false,

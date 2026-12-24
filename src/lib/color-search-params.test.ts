@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HEX_QUERY_ERROR, parseColorSearchParams } from "./color-search-params";
+import { HEX_QUERY_ERROR, parseColorSearchParams, parseLookupQuery } from "./color-search-params";
 import { correctedQuery } from "./search-spelling";
 
 const parse = (qs: string) => parseColorSearchParams(new URLSearchParams(qs));
@@ -70,4 +70,26 @@ test("correctedQuery fixes name words and keeps brand words and codes", () => {
   assert.equal(correctedQuery("agean teal behr", words), "aegean teal behr");
   assert.equal(correctedQuery("teal", words), null);
   assert.equal(correctedQuery("SW 7029", words), null);
+});
+
+test("a one or two letter prefix typed apart is joined to its number", () => {
+  for (const [q, code] of [
+    ["Vista Paint C 1182", "C1182"],
+    ["vista paint k 1040", "K1040"],
+    ["C 1182", "C1182"],
+    ["h 0001 hirshfields", "H0001"],
+    ["kilz TB 01", "TB01"],
+  ]) {
+    const n = parseLookupQuery(q);
+    assert.deepEqual(n.codes, [code], q);
+    assert.equal(n.name, "", q);
+  }
+});
+
+test("joining leaves names, brand prefixes and known prefixes alone", () => {
+  assert.equal(parseLookupQuery("vitamin c").name, "vitamin c");
+  assert.equal(parseLookupQuery("october mist 1495").name, "october mist");
+  assert.deepEqual(parseLookupQuery("SW 7029").codes, ["7029"]);
+  assert.deepEqual(parseLookupQuery("HC 154").codes, ["HC154"]);
+  assert.equal(parseLookupQuery("bm 2136-40").brandSlug, "benjamin-moore");
 });
