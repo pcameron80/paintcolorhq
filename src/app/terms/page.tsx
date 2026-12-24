@@ -30,7 +30,7 @@ export default function TermsOfServicePage() {
             <h1 className="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter text-on-surface leading-[0.9] mt-2 mb-4">
               Terms of Service
             </h1>
-            <p className="text-sm text-outline">Effective date: February 2025</p>
+            <p className="text-sm text-outline">Effective date: December 23, 2026</p>
           </div>
         </section>
 
@@ -85,7 +85,8 @@ export default function TermsOfServicePage() {
                 <li>Internal use is allowed without credit. Tools used only by you or your staff, behind a login, need no credit link. Please tell us at <a href="mailto:support@paintcolorhq.com" className="text-primary underline hover:text-primary/80">support@paintcolorhq.com</a> what you are building so we can contact you about changes.</li>
                 <li>Keep the embed code unmodified, including its credit line.</li>
                 <li>Results are digital matches. Confirm any color with a physical sample before buying paint.</li>
-                <li>Heavy or commercial use belongs on the paid tier through RapidAPI, which has no credit requirement. We may rate-limit or block free use that ignores these terms.</li>
+                <li>Fair use is up to 1,000 API or MCP requests a month. If you expect to go over that, email <a href="mailto:support@paintcolorhq.com" className="text-primary underline hover:text-primary/80">support@paintcolorhq.com</a> first. We may agree to higher free use or point you to the paid plans on RapidAPI, which need no credit link. The embed widget has no request limit.</li>
+                <li>Changes come with notice. We will post at least 60 days&apos; notice here before we enforce a limit. If you told us about your use before January 1, 2027, your current arrangement continues, with credit wherever these terms require it, and we will email you before changing it. We may still block abuse or uncredited public use at any time.</li>
               </ol>
             </div>
 

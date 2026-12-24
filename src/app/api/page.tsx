@@ -106,7 +106,9 @@ export default function ApiDocsPage() {
           <p className="mt-3 text-sm text-on-surface">Copy-paste credit line (also returned as <code className="font-mono">attribution.html</code>). Leave the link followed, with no <code className="font-mono">rel=&quot;nofollow&quot;</code>:</p>
           <Code>{`<p>Paint color matches powered by <a href="https://www.paintcolorhq.com">PaintColorHQ</a></p>`}</Code>
           <p className="mt-3 text-sm text-on-surface-variant">
-            Internal tools behind a login need no credit. Full conditions are in the{" "}
+            Internal tools behind a login need no credit. Fair use is up to 1,000 API or MCP requests a month; email{" "}
+            <a href="mailto:support@paintcolorhq.com" className="text-secondary underline underline-offset-2 hover:no-underline">support@paintcolorhq.com</a>{" "}
+            first if you expect more. Full conditions are in the{" "}
             <Link href="/terms#api-terms" className="text-secondary underline underline-offset-2 hover:no-underline">free API terms</Link>.
           </p>
         </section>
