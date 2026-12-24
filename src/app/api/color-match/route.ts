@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { findColorMatches, findColorMatchesWithBestPerBrand, findMatchesForBrands } from "@/lib/color-match";
-import { parseBrandsParam, parsePerBrand } from "@/lib/brands-param";
+import { parsePerBrand, readBrands } from "@/lib/brands-param";
 import { logUsageEvent, usageMetaFromRequest, isOnSiteReferer } from "@/lib/usage-log";
 import { logRequestReferrer } from "@/lib/referrer-log";
 import { ATTRIBUTION } from "@/lib/attribution";
@@ -79,15 +79,9 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const brandsRaw = params.get("brands");
-  const brandsParam = brandsRaw === null ? null : parseBrandsParam(brandsRaw);
-  const brandsError = brandsParam && !brandsParam.ok
-    ? brandsParam.error
-    : brandsParam && (isBatch || brand)
-      ? "Use brands with a single hex and without the brand parameter."
-      : null;
-  if (brandsError) {
-    return NextResponse.json({ error: brandsError }, { status: 400, headers: CORS_HEADERS });
+  const brandsParam = readBrands(params, isBatch);
+  if (brandsParam && !brandsParam.ok) {
+    return NextResponse.json({ error: brandsParam.error }, { status: 400, headers: CORS_HEADERS });
   }
 
   // Adoption telemetry (docs/api-adoption-plan-2026-06-27.md §1) — runs after the
@@ -128,7 +122,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(paid ? { results, lrvNote: LRV_NOTE } : { results }, { headers });
   }
 
-  if (brandsParam?.ok) {
+  if (brandsParam) {
     const byBrand = await findMatchesForBrands(hexes[0], brandsParam.brands, parsePerBrand(params.get("perBrand")), paid);
     return NextResponse.json(
       paid ? { byBrand, lrvNote: LRV_NOTE } : { byBrand, attribution: ATTRIBUTION },

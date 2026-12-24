@@ -27,6 +27,19 @@ export function parseBrandsParam(raw: string): BrandsParam {
   return { ok: true, brands: slugs.map((slug) => ({ slug, name: NAME_BY_SLUG.get(slug)! })) };
 }
 
+/**
+ * Reads `brands` from a request. null when it is absent. It cannot be combined
+ * with `brand` (even an empty one) or with a batch of hexes.
+ */
+export function readBrands(params: URLSearchParams, isBatch: boolean): BrandsParam | null {
+  const raw = params.get("brands");
+  if (raw === null) return null;
+  if (isBatch || params.has("brand")) {
+    return { ok: false, error: "Use brands with a single hex and without the brand parameter." };
+  }
+  return parseBrandsParam(raw);
+}
+
 /** Matches per brand: 1 to 5, or 3 when missing or not a number. */
 export function parsePerBrand(raw: string | null): number {
   const n = parseInt(raw ?? "", 10);

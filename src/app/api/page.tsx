@@ -57,7 +57,7 @@ export default function ApiDocsPage() {
           {
             "@type": "Offer",
             name: "Free tier",
-            description: "Up to 10 matches per hex, no key required. Requires a visible link to https://www.paintcolorhq.com.",
+            description: "Up to 10 matches per hex, or up to 5 in each brand, no key required. Requires a visible link to https://www.paintcolorhq.com.",
             price: "0",
             priceCurrency: "USD",
             url: API_URL,
@@ -145,7 +145,7 @@ export default function ApiDocsPage() {
                 <tr>
                   <td className="py-2 pr-4 font-mono">limit</td>
                   <td className="py-2 pr-4">no</td>
-                  <td className="py-2">Number of matches. Free tier returns 10; paid tier accepts 1–50.</td>
+                  <td className="py-2">Number of matches. Free tier returns 10; paid tier accepts 1–50. Not used with <code className="font-mono">brands</code>, where <code className="font-mono">perBrand</code> sets the count.</td>
                 </tr>
               </tbody>
             </table>
@@ -191,7 +191,8 @@ export default function ApiDocsPage() {
   "attribution": { ... }
 }`}</Code>
           <p className="mt-3 text-sm text-on-surface-variant">
-            Each match has the same fields as the free response above. An unknown brand slug returns a 400 error that lists the valid ones.
+            It works on both tiers. Free matches have the same fields as the free response above. Paid matches add the
+            color-science fields below, with <code className="font-mono">lrvNote</code> in place of <code className="font-mono">attribution</code>. An unknown brand slug returns a 400 error that lists the valid ones.
           </p>
         </section>
 
