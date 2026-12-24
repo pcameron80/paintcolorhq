@@ -62,7 +62,7 @@ export const OPENAPI_DOCUMENT = {
             name: "q",
             in: "query",
             required: true,
-            description: "A color name, a color number, or both, optionally with a brand name. Not a hex value.",
+            description: "A color name, a color number, or both, optionally with a brand name. Not a hex or RGB value.",
             schema: { type: "string", minLength: MIN_QUERY_LENGTH, maxLength: MAX_QUERY_LENGTH },
             example: "agreeable gray",
           },
@@ -81,7 +81,7 @@ export const OPENAPI_DOCUMENT = {
         ],
         responses: {
           200: ok("The colors found, best first.", "ColorSearchResponse"),
-          400: error("q is missing, too short or too long, names only a brand, or is a hex value; or the brand slug is unknown."),
+          400: error("q is missing, too short or too long, names only a brand, or is a hex or RGB value; or the brand slug is unknown."),
           500: error("The search is temporarily unavailable. Try again."),
         },
       },
@@ -120,7 +120,7 @@ export const OPENAPI_DOCUMENT = {
             in: "query",
             description:
               `With brands: matches per brand, ${DEFAULT_PER_BRAND} when not sent. ` +
-              "Without brand or brands, only the value 1 has an effect: it adds bestPerBrand, the closest color in each brand.",
+              "Without brand or brands, only the value 1 has an effect: it adds bestPerBrand, the closest color in each brand found nearby. To get every brand, send brands=all.",
             schema: { type: "integer", minimum: 1, maximum: MAX_PER_BRAND },
           },
         ],
@@ -189,7 +189,7 @@ export const OPENAPI_DOCUMENT = {
         required: ["attribution"],
         properties: {
           matches: list("ColorMatch", "The closest colors. Not present when brands was sent."),
-          bestPerBrand: list("ColorMatch", "The closest color in each brand. Only with perBrand=1 and no brand or brands."),
+          bestPerBrand: list("ColorMatch", "The closest color in each brand found nearby; a brand with nothing close can be missing. Only with perBrand=1 and no brand or brands."),
           byBrand: list("BrandMatches", "One entry per brand, in the order asked for. Only when brands was sent."),
           attribution: ref("Attribution"),
         },

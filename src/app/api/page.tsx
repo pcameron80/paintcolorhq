@@ -120,7 +120,7 @@ export default function ApiDocsPage() {
           <h3 className="mt-6 font-headline text-lg font-bold text-on-surface">curl</h3>
           <Code>{EXAMPLE_CURL}</Code>
           <h3 className="mt-6 font-headline text-lg font-bold text-on-surface">JavaScript</h3>
-          <p className="mt-2 text-sm text-on-surface-variant">Works in a browser module or in Node 18 and later.</p>
+          <p className="mt-2 text-sm text-on-surface-variant">Works in a browser module, or in Node 18 and later when saved as an <code className="font-mono">.mjs</code> file.</p>
           <Code>{EXAMPLE_JS}</Code>
           <h3 className="mt-6 font-headline text-lg font-bold text-on-surface">Python</h3>
           <p className="mt-2 text-sm text-on-surface-variant">Needs the <code className="font-mono">requests</code> package.</p>
