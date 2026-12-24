@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { ORG_REF } from "@/lib/entity-schema";
 import { ogDefaults } from "@/lib/og";
 import { BRAND_COUNT } from "@/lib/site-facts";
+import { EXAMPLE_CURL, EXAMPLE_JS, EXAMPLE_OUTPUT, EXAMPLE_PYTHON } from "@/lib/api-examples";
 import { urbanist } from "@/lib/redesign-font";
 import "@/app/redesign.css";
 
@@ -110,6 +111,36 @@ export default function ApiDocsPage() {
           </p>
         </section>
 
+        <section id="examples" className="mt-10">
+          <h2 className="font-headline text-2xl font-bold text-on-surface">Copy-paste examples</h2>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Each one looks up Sherwin-Williams Agreeable Gray by name, then finds the closest Behr and Benjamin Moore colors.
+            They run as written, with no key.
+          </p>
+          <h3 className="mt-6 font-headline text-lg font-bold text-on-surface">curl</h3>
+          <Code>{EXAMPLE_CURL}</Code>
+          <h3 className="mt-6 font-headline text-lg font-bold text-on-surface">JavaScript</h3>
+          <p className="mt-2 text-sm text-on-surface-variant">Works in a browser module or in Node 18 and later.</p>
+          <Code>{EXAMPLE_JS}</Code>
+          <h3 className="mt-6 font-headline text-lg font-bold text-on-surface">Python</h3>
+          <p className="mt-2 text-sm text-on-surface-variant">Needs the <code className="font-mono">requests</code> package.</p>
+          <Code>{EXAMPLE_PYTHON}</Code>
+          <p className="mt-4 text-sm text-on-surface-variant">The JavaScript and Python versions print:</p>
+          <Code>{EXAMPLE_OUTPUT}</Code>
+        </section>
+
+        <section id="openapi" className="mt-10">
+          <h2 className="font-headline text-2xl font-bold text-on-surface">OpenAPI file</h2>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Import this address into Postman, Insomnia or a code generator to get every free endpoint, parameter and response
+            field, in OpenAPI 3.0 format:
+          </p>
+          <Code>https://www.paintcolorhq.com/openapi.json</Code>
+          <p className="mt-3 text-sm text-on-surface">
+            <a href="/openapi.json" className="text-secondary underline underline-offset-2 hover:no-underline">Open the OpenAPI file</a>
+          </p>
+        </section>
+
         <section className="mt-10">
           <h2 className="font-headline text-2xl font-bold text-on-surface">Parameters</h2>
           <div className="mt-4 overflow-x-auto">
@@ -158,13 +189,14 @@ export default function ApiDocsPage() {
           <Code>{`{
   "matches": [
     {
-      "name": "Comfort Gray",
-      "hex": "#9C9B8E",
-      "brandName": "Sherwin-Williams",
-      "brandSlug": "sherwin-williams",
-      "colorSlug": "comfort-gray-6205",
-      "colorNumber": "6205",
-      "deltaE": 1.84
+      "id": "b185c561-b87f-4ac5-9cd1-ea68078d667c",
+      "name": "Mother Earth",
+      "hex": "#849c8d",
+      "brandName": "Dunn-Edwards",
+      "brandSlug": "dunn-edwards",
+      "colorSlug": "mother-earth-de5718",
+      "colorNumber": "DE5718",
+      "deltaE": 1.56
     }
   ],
   "attribution": {
@@ -254,13 +286,15 @@ export default function ApiDocsPage() {
           <Code>{`{
   "matches": [
     {
-      "name": "Comfort Gray", "hex": "#9C9B8E",
-      "brandName": "Sherwin-Williams", "colorSlug": "comfort-gray-6205",
-      "colorNumber": "6205", "deltaE": 1.84,
-      "lab": { "L": 63.2, "a": -2.1, "b": 4.8 },
-      "rgb": { "r": 156, "g": 155, "b": 142 },
+      "id": "b185c561-b87f-4ac5-9cd1-ea68078d667c",
+      "name": "Mother Earth", "hex": "#849c8d",
+      "brandName": "Dunn-Edwards", "brandSlug": "dunn-edwards",
+      "colorSlug": "mother-earth-de5718", "colorNumber": "DE5718",
+      "deltaE": 1.56,
+      "lab": { "L": 62.17, "a": -11.5, "b": 5.04 },
+      "rgb": { "r": 132, "g": 156, "b": 141 },
       "undertone": "Cool (Green)", "undertoneDisplay": "Cool (Green)",
-      "lrv": 31.4, "colorFamily": "green"
+      "lrv": 29, "colorFamily": "gray"
     }
   ],
   "lrvNote": "Estimated light reflectance value. ..."

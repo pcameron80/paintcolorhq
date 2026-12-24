@@ -29,6 +29,7 @@
 | `/api/search` | API | Dynamic | Search endpoint: `GET /api/search?q=query` |
 | `/api/color-match` | API | Dynamic | Color matching endpoint: `GET /api/color-match?hex=...`; add `brands=<slugs or all>&perBrand=1..5` for the closest few in several brands |
 | `/api/color-search` | API | Dynamic | Public name or number lookup: `GET /api/color-search?q=...`, optional `brand=<slug>` and `limit=1..25` |
+| `/openapi.json` | API | Static | OpenAPI 3.0 file for the free API, built from `src/lib/openapi.ts` |
 | `/api/sitemap` | API | Dynamic | Sitemap index XML |
 | `/api/sitemap/[id]` | API | Dynamic | Individual sitemap pages (5000 URLs each) |
 | `/api/projects/[projectId]` | API | Dynamic | Project CRUD operations |
