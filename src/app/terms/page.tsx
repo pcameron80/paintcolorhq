@@ -81,7 +81,7 @@ export default function TermsOfServicePage() {
               </h2>
               <p>You may use the free PaintColorHQ API, MCP server and embed widget at no cost under these conditions.</p>
               <ol className="mt-3 list-decimal pl-5 space-y-2">
-                <li>Public use requires credit. If results from PaintColorHQ appear on a page or screen that the public can see, that page must show the text &ldquo;Paint color matches powered by PaintColorHQ&rdquo; as a visible link to https://www.paintcolorhq.com, near the results. Do not add rel=&quot;nofollow&quot; to that link.</li>
+                <li>Public use requires credit. If results from PaintColorHQ appear on a page or screen that the public can see, that page must show &ldquo;Paint color matches powered by PaintColorHQ&rdquo; or &ldquo;Cross-brand paint matching by PaintColorHQ&rdquo; with a visible link to https://www.paintcolorhq.com, near the results. Do not add rel=&quot;nofollow&quot; to that link.</li>
                 <li>Internal use is allowed without credit. Tools used only by you or your staff, behind a login, need no credit link. Please tell us at <a href="mailto:support@paintcolorhq.com" className="text-primary underline hover:text-primary/80">support@paintcolorhq.com</a> what you are building so we can contact you about changes.</li>
                 <li>Keep the embed code unmodified, including its credit line.</li>
                 <li>Results are digital matches. Confirm any color with a physical sample before buying paint.</li>
