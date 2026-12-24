@@ -165,10 +165,15 @@ function clippedShare(patch: ArrayLike<number>): number {
   return Math.max(...count) / n;
 }
 
+/** Widest light-to-dark spread of any channel, so an edge between two colors of equal green still counts. */
 function patchSpread(patch: ArrayLike<number>): number {
-  const greens: number[] = [];
-  for (let i = 1; i < patch.length; i += 4) greens.push(patch[i]);
-  return greens.length === 0 ? 0 : percentile(greens, 0.9) - percentile(greens, 0.1);
+  return Math.max(
+    ...[0, 1, 2].map((c) => {
+      const values: number[] = [];
+      for (let i = c; i < patch.length; i += 4) values.push(patch[i]);
+      return values.length === 0 ? 0 : percentile(values, 0.9) - percentile(values, 0.1);
+    }),
+  );
 }
 
 /** Luminance of the photo's highlights (95th percentile), from RGBA pixels, reading every `step`th. */

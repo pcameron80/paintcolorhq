@@ -84,6 +84,9 @@ test("a known white refuses washed-out, part-clipped and uneven spots", () => {
   assert.deepEqual(gainForWhite("#e0e0e0", PAPER, part), { ok: false, reason: "too-bright" });
   const edge = [...flat("#e0e0e0", 30), ...flat("#808080", 19)];
   assert.deepEqual(gainForWhite("#e0e0e0", PAPER, edge), { ok: false, reason: "uneven" });
+  // Same green on both sides of the edge.
+  const colored = [...flat("#8cd28c", 25), ...flat("#d2d2d2", 24)];
+  assert.deepEqual(gainForWhite("#8cd28c", PAPER, colored), { ok: false, reason: "uneven" });
   // An unnamed white keeps working as before.
   assert.equal(gainForWhite("#ffc080", UNKNOWN_WHITE, flat("#ffc080")).ok, true);
 });

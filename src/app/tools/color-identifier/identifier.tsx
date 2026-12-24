@@ -412,7 +412,9 @@ export function ColorIdentifier() {
       const { hex, patch } = samplePatch(ctx, canvas.width, canvas.height, x, y);
 
       if (pickingWhite) {
-        cancelLookup();
+        // While correcting, the old results may still be loading sample links,
+        // and Cancel goes back to them.
+        if (!correcting) cancelLookup();
         const result = gainForWhite(hex, pickingWhite, patch);
         if (!result.ok) {
           // Keep picking, so the next tap can be a better white.
@@ -485,7 +487,6 @@ export function ColorIdentifier() {
 
   /** Back to the photo to tap a white, keeping the spot and its results. */
   const startCorrection = (white: KnownWhite) => {
-    cancelLookup();
     setCorrecting(true);
     setPickingWhite(white);
     setWhiteMessage(null);
@@ -503,7 +504,7 @@ export function ColorIdentifier() {
   };
 
   const chooseWhite = (white: KnownWhite) => {
-    cancelLookup();
+    if (!correcting) cancelLookup();
     setPickingWhite(white);
     setWhiteMessage(null);
   };
