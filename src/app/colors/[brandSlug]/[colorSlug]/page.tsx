@@ -34,7 +34,7 @@ import { TrackedLink } from "@/components/tracked-link";
 import { PairingSelector } from "@/components/pairing-selector";
 import { CoordinatingColors } from "@/components/coordinating-colors";
 import { coordinatingFaq, coordinatingPreview, getCoordinatingSet } from "@/lib/coordinating-colors";
-import { prefersDarkText } from "@/lib/readable-text";
+import { prefersDarkText, swatchTextColor } from "@/lib/readable-text";
 import { POPULAR_COLOR_SLUGS, MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { matchPairsForColor } from "@/lib/match-pairs";
 import { COTY_BY_COLOR } from "@/lib/color-of-the-year";
@@ -310,7 +310,9 @@ export default async function ColorPage({ params }: PageProps) {
     const first = shoppingCtas[0];
     if (!first) return null;
     const isSamplize = sampleLinks[0]?.primary && first.key === sampleLinks[0].label;
-    return isSamplize ? { ...first, href: getSamplizeProductLink(color.slug, color.samplize_handle, sid).url } : first;
+    if (isSamplize) return { ...first, href: getSamplizeProductLink(color.slug, color.samplize_handle, sid).url };
+    // Never lead with a store link right under a "discontinued" notice.
+    return color.availability === "discontinued" ? null : first;
   };
   const phoneCta = topCta("phone-top");
   const heroCta = topCta("desktop-top");
@@ -463,13 +465,15 @@ export default async function ColorPage({ params }: PageProps) {
             </a>
           )}
           <SaveToProject colorId={color.id} currentPath={`/colors/${brandSlug}/${colorSlug}`} buttonClassName={heroFocus.trim()} />
-          {heroCta && (
-            <p className={`hidden md:block w-full text-center text-xs ${textClass}`}>
-              <a href="#sample-options" className={`font-semibold underline underline-offset-4${heroFocus}`}>More ways to buy</a>
-              {heroCta.sponsored && <span> · Affiliate link. We may earn a commission at no cost to you.</span>}
-            </p>
-          )}
         </div>
+        {/* Outside the tinted panel, whose tint would drop this small print under
+            4.5:1 on mid-tones. swatchTextColor clears it on the paint itself. */}
+        {heroCta && (
+          <p className="relative z-10 hidden md:block -mt-4 mb-8 px-6 text-center text-xs" style={{ color: swatchTextColor(color.hex) }}>
+            <a href="#sample-options" className={`font-semibold underline underline-offset-4${heroFocus}`}>More ways to buy</a>
+            {heroCta.sponsored && <span> · Affiliate link. We may earn a commission at no cost to you.</span>}
+          </p>
+        )}
       </section>
 
       {isHeadColor && phoneTop}
