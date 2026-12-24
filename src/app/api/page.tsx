@@ -132,6 +132,16 @@ export default function ApiDocsPage() {
                   <td className="py-2 pr-4">no</td>
                   <td className="py-2">Restrict matches to one brand slug (e.g. <code className="font-mono">sherwin-williams</code>, <code className="font-mono">benjamin-moore</code>).</td>
                 </tr>
+                <tr className="border-b border-outline-variant/15">
+                  <td className="py-2 pr-4 font-mono">brands</td>
+                  <td className="py-2 pr-4">no</td>
+                  <td className="py-2">Several brands in one request: comma-separated brand slugs, or <code className="font-mono">all</code>. Returns <code className="font-mono">byBrand</code> instead of <code className="font-mono">matches</code>. Use it with a single hex and without <code className="font-mono">brand</code>.</td>
+                </tr>
+                <tr className="border-b border-outline-variant/15">
+                  <td className="py-2 pr-4 font-mono">perBrand</td>
+                  <td className="py-2 pr-4">no</td>
+                  <td className="py-2">With <code className="font-mono">brands</code>: matches per brand, 1 to 5. The default is 3.</td>
+                </tr>
                 <tr>
                   <td className="py-2 pr-4 font-mono">limit</td>
                   <td className="py-2 pr-4">no</td>
@@ -164,6 +174,25 @@ export default function ApiDocsPage() {
     "required": "Free use requires a visible link to https://www.paintcolorhq.com on the page that shows these results."
   }
 }`}</Code>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="font-headline text-2xl font-bold text-on-surface">Several brands in one request</h2>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            If your app shows the closest few colors in each brand, ask for them together instead of sending one request
+            per brand. Brands come back in the order you list them, each with its own matches sorted by Delta E.
+          </p>
+          <Code>GET https://www.paintcolorhq.com/api/color-match?hex=7F9B8E&amp;brands=sherwin-williams,behr&amp;perBrand=3</Code>
+          <Code>{`{
+  "byBrand": [
+    { "brandName": "Sherwin-Williams", "brandSlug": "sherwin-williams", "matches": [ ... ] },
+    { "brandName": "Behr", "brandSlug": "behr", "matches": [ ... ] }
+  ],
+  "attribution": { ... }
+}`}</Code>
+          <p className="mt-3 text-sm text-on-surface-variant">
+            Each match has the same fields as the free response above. An unknown brand slug returns a 400 error that lists the valid ones.
+          </p>
         </section>
 
         <section className="mt-10">

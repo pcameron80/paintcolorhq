@@ -27,7 +27,7 @@
 | `/auth/callback` | Route | Dynamic | OAuth callback handler |
 | `/api/og` | API | Edge | Dynamic OG image generation (1200x630 PNG) |
 | `/api/search` | API | Dynamic | Search endpoint: `GET /api/search?q=query` |
-| `/api/color-match` | API | Dynamic | Color matching endpoint: `GET /api/color-match?hex=...` |
+| `/api/color-match` | API | Dynamic | Color matching endpoint: `GET /api/color-match?hex=...`; add `brands=<slugs or all>&perBrand=1..5` for the closest few in several brands |
 | `/api/sitemap` | API | Dynamic | Sitemap index XML |
 | `/api/sitemap/[id]` | API | Dynamic | Individual sitemap pages (5000 URLs each) |
 | `/api/projects/[projectId]` | API | Dynamic | Project CRUD operations |
