@@ -1,25 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchColorsDetailed, searchColorsInBrand } from "@/lib/queries";
 import { normalizeSearchQuery } from "@/lib/search-query";
-import { correctName, isWeakResult, type WordCounts } from "@/lib/search-spelling";
+import { correctedQuery, isWeakResult, type WordCounts } from "@/lib/search-spelling";
 import searchWords from "@/generated/search-words.json";
 
 const WORDS = searchWords as WordCounts;
-
-/**
- * The query with its misspelled name words fixed ("agean" -> "aegean"), or
- * null. Brand words and codes are left as typed.
- */
-function correctedQuery(q: string): string | null {
-  const { name } = normalizeSearchQuery(q);
-  if (!name) return null;
-  const fixed = correctName(name, WORDS);
-  if (!fixed) return null;
-  const from = name.split(" ");
-  const to = fixed.split(" ");
-  const swap = new Map(from.map((w, i): [string, string] => [w, to[i]]).filter(([a, b]) => a !== b));
-  return q.split(/\s+/).map((t) => swap.get(t.toLowerCase()) ?? t).join(" ");
-}
 
 export async function GET(request: NextRequest) {
   const q = (request.nextUrl.searchParams.get("q") ?? "").trim();
@@ -39,7 +24,7 @@ export async function GET(request: NextRequest) {
       // Nothing, or only mid-word hits ("agean" finding Pageant colors):
       // try the spelling-corrected query and put its results first.
       const name = normalizeSearchQuery(q).name;
-      const fixed = name && isWeakResult(name, body.results.map((c) => c.name)) ? correctedQuery(q) : null;
+      const fixed = name && isWeakResult(name, body.results.map((c) => c.name)) ? correctedQuery(q, WORDS) : null;
       if (fixed) {
         const better = await searchColorsDetailed(fixed, 50);
         if (better.results.length) {

@@ -66,7 +66,10 @@ function isExternal(host: string | null): host is string {
 }
 
 function summarize(rows: UsageRow[]) {
-  const colorMatchFree = rows.filter((r) => r.source === "color-match" && r.tier !== "paid").length;
+  const free = rows.filter((r) => r.source === "color-match" && r.tier !== "paid");
+  // /api/color-search logs as color-match with no hex (see its route).
+  const colorSearch = free.filter((r) => r.hex === null).length;
+  const colorMatchFree = free.length - colorSearch;
   const colorMatchPaid = rows.filter((r) => r.source === "color-match" && r.tier === "paid").length;
   const mcpCalls = rows.filter((r) => r.source === "mcp").length;
   const embedBeacons = rows.filter((r) => r.source === "embed").length;
@@ -103,6 +106,7 @@ function summarize(rows: UsageRow[]) {
   return {
     streamA: {
       colorMatchFreeCalls: colorMatchFree,
+      colorSearchCalls: colorSearch,
       externalReferrers: externalReferrers.size,
       externalReferrerHosts: [...externalReferrers].sort(),
       widgetEmbedBeacons: embedBeacons,
@@ -156,6 +160,7 @@ async function main() {
     console.log("PaintColorHQ — API adoption (last 7 days)\n");
     console.log("Stream A — distribution (the flywheel):");
     console.log(`  Free color-match calls (cache misses): ${w.streamA.colorMatchFreeCalls}`);
+    console.log(`  Free color-search calls (cache misses): ${w.streamA.colorSearchCalls}`);
     console.log(`  Distinct external referrers:           ${w.streamA.externalReferrers}`);
     if (w.streamA.externalReferrerHosts.length) console.log(`    ${w.streamA.externalReferrerHosts.join(", ")}`);
     console.log(`  Widget embed beacons:                  ${w.streamA.widgetEmbedBeacons}`);

@@ -1,0 +1,73 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { HEX_QUERY_ERROR, parseColorSearchParams } from "./color-search-params";
+import { correctedQuery } from "./search-spelling";
+
+const parse = (qs: string) => parseColorSearchParams(new URLSearchParams(qs));
+
+test("a name, a number and a name with a brand parse", () => {
+  const name = parse("q=Agreeable+Gray");
+  assert.ok(name.ok);
+  assert.equal(name.query, "Agreeable Gray");
+  assert.equal(name.search.name, "agreeable gray");
+  assert.equal(name.brand, null);
+  assert.equal(name.limit, 10);
+
+  const code = parse("q=SW+7029");
+  assert.ok(code.ok);
+  assert.deepEqual(code.search.codes, ["7029"]);
+  assert.equal(code.search.brandSlug, "sherwin-williams");
+
+  const both = parse("q=hale+navy+benjamin+moore");
+  assert.ok(both.ok);
+  assert.equal(both.search.brandSlug, "benjamin-moore");
+  assert.equal(both.search.name, "hale navy");
+});
+
+test("limit is clamped to 1..25 and falls back to 10", () => {
+  for (const [raw, want] of [["0", 1], ["-3", 1], ["7", 7], ["999", 25], ["abc", 10], ["", 10]] as const) {
+    const r = parse(`q=white&limit=${raw}`);
+    assert.ok(r.ok);
+    assert.equal(r.limit, want, raw);
+  }
+});
+
+test("missing, short and long queries are errors", () => {
+  for (const qs of ["", "q=", "q=a", "q=+a+", `q=${"a".repeat(81)}`]) assert.equal(parse(qs).ok, false, qs);
+});
+
+test("an unknown or empty brand is an error that lists the slugs", () => {
+  for (const qs of ["q=white&brand=glidden", "q=white&brand="]) {
+    const r = parse(qs);
+    assert.ok(!r.ok, qs);
+    assert.match(r.error, /benjamin-moore/);
+  }
+  const ok = parse("q=white&brand=Behr");
+  assert.ok(ok.ok);
+  assert.equal(ok.brand, "behr");
+});
+
+test("an explicit hex or RGB points to color-match; a hex-shaped code is searched", () => {
+  for (const q of ["%237F9B8E", "rgb(127,155,142)"]) {
+    const r = parse(`q=${q}`);
+    assert.ok(!r.ok, q);
+    assert.equal(r.error, HEX_QUERY_ERROR);
+  }
+  const code = parse("q=DEFD39");
+  assert.ok(code.ok);
+  assert.ok(code.search.codes.includes("DEFD39"));
+});
+
+test("a brand with no color in it is an error", () => {
+  const r = parse("q=sherwin+williams");
+  assert.ok(!r.ok);
+  assert.match(r.error, /no color name or number/);
+});
+
+test("correctedQuery fixes name words and keeps brand words and codes", () => {
+  const words = { aegean: 3, teal: 9 };
+  assert.equal(correctedQuery("agean teal", words), "aegean teal");
+  assert.equal(correctedQuery("agean teal behr", words), "aegean teal behr");
+  assert.equal(correctedQuery("teal", words), null);
+  assert.equal(correctedQuery("SW 7029", words), null);
+});
