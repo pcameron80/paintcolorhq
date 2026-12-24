@@ -90,6 +90,9 @@ test("a known white refuses washed-out, part-clipped and uneven spots", () => {
   // Paper against a pale wall in a dim photo.
   const dimEdge = [...flat("#9c917f", 28), ...flat("#83816c", 21)];
   assert.deepEqual(gainForWhite("#9c917f", PAPER, dimEdge), { ok: false, reason: "uneven" });
+  // Grainy but clean paper in good light is fine.
+  const grainy = [...flat("#d8d8d8", 30), ...flat("#c9c9c9", 19)];
+  assert.equal(gainForWhite("#d8d8d8", PAPER, grainy).ok, true);
   // An unnamed white keeps working as before.
   assert.equal(gainForWhite("#ffc080", UNKNOWN_WHITE, flat("#ffc080")).ok, true);
 });
@@ -107,6 +110,10 @@ test("photoWarning puts the tapped spot ahead of a dim photo", () => {
   assert.equal(photoWarning(flat("#c2cdc5"), 0.1), "dim");
   assert.equal(photoWarning(flat("#ffffff"), 0.1), "washed-out");
   assert.equal(photoWarning([...flat("#e0e0e0", 25), ...flat("#808080", 24)], 0.1), "uneven");
+  // A textured wall: shaded bumps around the same paint.
+  assert.equal(photoWarning([...flat("#7d7d7d", 30), ...flat("#606060", 19)], 0.8), "uneven");
+  // Noise on a dark paint is not texture.
+  assert.equal(photoWarning([...flat("#2a2a2a", 30), ...flat("#222222", 19)], 0.8), null);
 });
 
 test("highlightLuminance reads the bright end of a photo", () => {

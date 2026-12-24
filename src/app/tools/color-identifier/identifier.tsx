@@ -83,15 +83,24 @@ async function fetchCurrent(hex: string): Promise<ColorMatch[]> {
 // Side of the square patch sampled around a click, in canvas pixels. One pixel
 // on a phone photo is mostly sensor noise and JPEG artifacts, so neighboring
 // clicks landed on different paints. The per-channel median of a 7x7 patch
-// ignores stray pixels and returns the same paint for the same spot.
-const PATCH_SIZE = 7;
+// ignores stray pixels and returns the same paint for the same spot. A wider
+// canvas shows the same photo larger, so the patch grows with it; otherwise a
+// computer sampled a much smaller piece of wall than a phone, and on textured
+// walls landed on one bump or one shadow.
+const MIN_PATCH = 7;
+const PATCH_SHARE = 0.027;
+
+function patchSizeFor(canvasWidth: number): number {
+  const size = Math.round(canvasWidth * PATCH_SHARE);
+  return Math.max(MIN_PATCH, size % 2 === 0 ? size + 1 : size);
+}
 
 function medianOf(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)];
 }
 
-/** Per-channel median color, and the pixels, of a PATCH_SIZE square centered on (x, y), clamped to the canvas. */
+/** Per-channel median color, and the pixels, of a square centered on (x, y), clamped to the canvas. */
 function samplePatch(
   ctx: CanvasRenderingContext2D,
   canvasWidth: number,
@@ -99,9 +108,10 @@ function samplePatch(
   x: number,
   y: number,
 ): { hex: string; patch: Uint8ClampedArray } {
-  const w = Math.max(1, Math.min(PATCH_SIZE, canvasWidth));
-  const h = Math.max(1, Math.min(PATCH_SIZE, canvasHeight));
-  const half = Math.floor(PATCH_SIZE / 2);
+  const size = patchSizeFor(canvasWidth);
+  const w = Math.max(1, Math.min(size, canvasWidth));
+  const h = Math.max(1, Math.min(size, canvasHeight));
+  const half = Math.floor(size / 2);
   const left = Math.min(Math.max(0, x - half), Math.max(0, canvasWidth - w));
   const top = Math.min(Math.max(0, y - half), Math.max(0, canvasHeight - h));
   const data = ctx.getImageData(left, top, w, h).data;
@@ -147,7 +157,7 @@ const WHITE_PAINTS = KNOWN_WHITES.slice(1);
 // Worded as "if", because a true black or white paint can look the same to us.
 const WARNING_TEXT: Record<PhotoWarning | "brighter-than-white" | "same-as-white", string> = {
   "washed-out": "This spot is washed out in the photo. Unless the paint is a bright white, tap a spot with less glare.",
-  uneven: "This spot crosses an edge, a shadow or a pattern. Try a flat, evenly lit area.",
+  uneven: "This spot has texture, shadows or an edge, so the color can be off. Tap a smoother, evenly lit spot, or try a few and compare.",
   dim: "This photo looks dim. Unless the paint really is this dark, correct it with something white.",
   "same-as-white": "The white you tapped and the paint look the same in this photo. Unless the paint is white too, tap the white again.",
   "brighter-than-white": "This spot is in brighter light than the white you tapped. For a better match, tap paint right beside it.",

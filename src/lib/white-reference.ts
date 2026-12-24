@@ -125,7 +125,7 @@ export function knownWhiteGain(referenceHex: string, knownHex: string): WhiteGai
 export function gainForWhite(referenceHex: string, white: KnownWhite, patch: ArrayLike<number>): WhiteGainResult {
   if (!white.hex) return whiteGainFromReference(referenceHex);
   if (clippedShare(patch) > 0.25) return { ok: false, reason: "too-bright" };
-  if (patchSpread(patch) > REFERENCE_SPREAD) return { ok: false, reason: "uneven" };
+  if (isUneven(patch, REFERENCE_SHARE)) return { ok: false, reason: "uneven" };
   return knownWhiteGain(referenceHex, white.hex);
 }
 
@@ -140,10 +140,14 @@ export function overshootsWhite(hex: string, gain: Gain): boolean {
 
 export type PhotoWarning = "washed-out" | "uneven" | "dim";
 
-/** Spread between the light and dark ends of a patch, in 8-bit steps, that reads as uneven. */
-const UNEVEN_SPREAD = 40;
-/** A white we scale everything by has to be flatter: in a dim photo, paper and wall can be 16 steps apart. */
-const REFERENCE_SPREAD = 12;
+// How far a patch may run from light to dark, as a share of its light end. A
+// share, not a fixed step, because the same edge or shadow spans fewer steps
+// in a dim photo. Set from a phone photo of a textured wall and an envelope
+// (2026-12-24): clean paper ran about 7%, the wall about 25%.
+const UNEVEN_SHARE = 0.2;
+const REFERENCE_SHARE = 0.11;
+// Below this many steps it is camera noise, even on a dark paint.
+const NOISE_STEPS = 12;
 /** If even the photo's brightest areas sit below this linear luminance, the shot is dim. */
 const DIM_HIGHLIGHT = 0.3;
 
@@ -174,15 +178,15 @@ function clippedShare(patch: ArrayLike<number>): number {
   return Math.max(...count) / n;
 }
 
-/** Widest light-to-dark spread of any channel, so an edge between two colors of equal green still counts. */
-function patchSpread(patch: ArrayLike<number>): number {
-  return Math.max(
-    ...[0, 1, 2].map((c) => {
-      const values: number[] = [];
-      for (let i = c; i < patch.length; i += 4) values.push(patch[i]);
-      return values.length === 0 ? 0 : percentile(values, 0.9) - percentile(values, 0.1);
-    }),
-  );
+/** True when any channel runs from light to dark by more than `share`, so an edge between two colors of equal green still counts. */
+function isUneven(patch: ArrayLike<number>, share: number): boolean {
+  return [0, 1, 2].some((c) => {
+    const values: number[] = [];
+    for (let i = c; i < patch.length; i += 4) values.push(patch[i]);
+    if (values.length === 0) return false;
+    const light = percentile(values, 0.9);
+    return light - percentile(values, 0.1) > Math.max(NOISE_STEPS, light * share);
+  });
 }
 
 /** Luminance of the photo's highlights (95th percentile), from RGBA pixels, reading every `step`th. */
@@ -200,7 +204,7 @@ export function photoWarning(patch: ArrayLike<number>, highlight: number): Photo
     if (Math.min(patch[i], patch[i + 1], patch[i + 2]) >= CLIPPED_CHANNEL) clipped++;
   }
   if (clipped > patch.length / 8) return "washed-out";
-  if (patchSpread(patch) > UNEVEN_SPREAD) return "uneven";
+  if (isUneven(patch, UNEVEN_SHARE)) return "uneven";
   return highlight < DIM_HIGHLIGHT ? "dim" : null;
 }
 
