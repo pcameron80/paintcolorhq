@@ -14,6 +14,7 @@ import {
   KNOWN_WHITES,
   overshootsWhite,
   photoWarning,
+  sameInPhoto,
   UNKNOWN_WHITE,
   type Gain,
   type KnownWhite,
@@ -144,10 +145,11 @@ const PAPER = KNOWN_WHITES[0];
 const WHITE_PAINTS = KNOWN_WHITES.slice(1);
 
 // Worded as "if", because a true black or white paint can look the same to us.
-const WARNING_TEXT: Record<PhotoWarning | "brighter-than-white", string> = {
+const WARNING_TEXT: Record<PhotoWarning | "brighter-than-white" | "same-as-white", string> = {
   "washed-out": "This spot is washed out in the photo. Unless the paint is a bright white, tap a spot with less glare.",
   uneven: "This spot crosses an edge, a shadow or a pattern. Try a flat, evenly lit area.",
   dim: "This photo looks dim. Unless the paint really is this dark, correct it with something white.",
+  "same-as-white": "The white you tapped and the paint look the same in this photo. Unless the paint is white too, tap the white again.",
   "brighter-than-white": "This spot is in brighter light than the white you tapped. For a better match, tap paint right beside it.",
 };
 
@@ -178,7 +180,7 @@ export function ColorIdentifier() {
   const [hexText, setHexText] = useState("");
   const [hexError, setHexError] = useState(false);
   // Optional white reference: per-channel gain and which white gave it.
-  const [whiteRef, setWhiteRef] = useState<{ gain: Gain; white: KnownWhite } | null>(null);
+  const [whiteRef, setWhiteRef] = useState<{ gain: Gain; white: KnownWhite; hex: string } | null>(null);
   // The white the next tap will set, or null when the next tap picks the paint.
   const [pickingWhite, setPickingWhite] = useState<KnownWhite | null>(null);
   // Came from the results to correct them: once a white is set, the last spot is matched again.
@@ -421,7 +423,7 @@ export function ColorIdentifier() {
           setWhiteMessage(WHITE_REJECTED[result.reason]);
           return;
         }
-        setWhiteRef({ gain: result.gain, white: pickingWhite });
+        setWhiteRef({ gain: result.gain, white: pickingWhite, hex });
         setPickingWhite(null);
         setWhiteMessage(null);
         trackEvent("identifier_white_reference", { device: deviceType(), reference: pickingWhite.id });
@@ -509,13 +511,15 @@ export function ColorIdentifier() {
     setWhiteMessage(null);
   };
 
-  const warning: keyof typeof WARNING_TEXT | null = !sample
-    ? null
-    : sample.warning && !(sample.warning === "dim" && whiteRef?.white.hex)
-      ? sample.warning
-      : whiteRef?.white.hex && overshootsWhite(sample.hex, whiteRef.gain)
-        ? "brighter-than-white"
-        : null;
+  let warning: keyof typeof WARNING_TEXT | null = null;
+  if (sample) {
+    const known = !!whiteRef?.white.hex;
+    if (whiteRef && sameInPhoto(sample.hex, whiteRef.hex)) warning = "same-as-white";
+    else if (sample.warning && !(sample.warning === "dim" && known)) warning = sample.warning;
+    else if (whiteRef && known && overshootsWhite(sample.hex, whiteRef.gain)) warning = "brighter-than-white";
+  }
+  // Offer a white until one has fixed brightness, and again if it looks wrong.
+  const offerWhite = !whiteRef?.white.hex || warning === "same-as-white" || warning === "brighter-than-white";
 
   const lookupError = lookupFailed && pickedColor && (
     <div ref={errorRef} role="alert" className="mt-4 flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-gray-300 bg-white p-3">
@@ -797,14 +801,16 @@ export function ColorIdentifier() {
             </div>
           </div>
 
-          {sample && (warning || !whiteRef?.white.hex) && (
+          {sample && (warning || offerWhite) && (
             <div className="mb-6 max-w-3xl rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
               {warning && <p role="status">{WARNING_TEXT[warning]}</p>}
-              {!whiteRef?.white.hex && (
+              {offerWhite && (
                 <div className={`flex flex-wrap items-center gap-2 ${warning ? "mt-3" : ""}`}>
-                  <p className="w-full">
-                    Not the color you expected? Tap something white in the photo to correct it.
-                  </p>
+                  {(!warning || warning === "washed-out" || warning === "uneven") && (
+                    <p className="w-full">
+                      Not the color you expected? Tap something white in the photo to correct it.
+                    </p>
+                  )}
                   <button type="button" onClick={() => startCorrection(PAPER)} className={WHITE_BUTTON}>
                     White paper
                   </button>

@@ -125,7 +125,7 @@ export function knownWhiteGain(referenceHex: string, knownHex: string): WhiteGai
 export function gainForWhite(referenceHex: string, white: KnownWhite, patch: ArrayLike<number>): WhiteGainResult {
   if (!white.hex) return whiteGainFromReference(referenceHex);
   if (clippedShare(patch) > 0.25) return { ok: false, reason: "too-bright" };
-  if (patchSpread(patch) > UNEVEN_SPREAD) return { ok: false, reason: "uneven" };
+  if (patchSpread(patch) > REFERENCE_SPREAD) return { ok: false, reason: "uneven" };
   return knownWhiteGain(referenceHex, white.hex);
 }
 
@@ -142,6 +142,8 @@ export type PhotoWarning = "washed-out" | "uneven" | "dim";
 
 /** Spread between the light and dark ends of a patch, in 8-bit steps, that reads as uneven. */
 const UNEVEN_SPREAD = 40;
+/** A white we scale everything by has to be flatter: in a dim photo, paper and wall can be 16 steps apart. */
+const REFERENCE_SPREAD = 12;
 /** If even the photo's brightest areas sit below this linear luminance, the shot is dim. */
 const DIM_HIGHLIGHT = 0.3;
 
@@ -152,6 +154,13 @@ function luma(r: number, g: number, b: number): number {
 function percentile(values: number[], p: number): number {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
+}
+
+/** True when the tapped "white" and the paint are the same color in the photo, so one of them is probably a mis-tap. */
+export function sameInPhoto(a: string, b: string): boolean {
+  const x = parseHex(a);
+  const y = parseHex(b);
+  return !!x && !!y && x.every((c, i) => Math.abs(c - y[i]) <= 5);
 }
 
 /** Largest share of the patch's pixels, over the three channels, that is cut off. */

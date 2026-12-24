@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   applyWhiteGain, gainForWhite, highlightLuminance, knownWhiteGain, KNOWN_WHITES, linearToSrgb,
-  overshootsWhite, photoWarning, srgbToLinear, UNKNOWN_WHITE, whiteGainFromReference,
+  overshootsWhite, photoWarning, sameInPhoto, srgbToLinear, UNKNOWN_WHITE, whiteGainFromReference,
 } from "./white-reference";
 import { deltaE2000, hexToRgb, rgbToLab } from "./color-utils";
 
@@ -87,6 +87,9 @@ test("a known white refuses washed-out, part-clipped and uneven spots", () => {
   // Same green on both sides of the edge.
   const colored = [...flat("#8cd28c", 25), ...flat("#d2d2d2", 24)];
   assert.deepEqual(gainForWhite("#8cd28c", PAPER, colored), { ok: false, reason: "uneven" });
+  // Paper against a pale wall in a dim photo.
+  const dimEdge = [...flat("#9c917f", 28), ...flat("#83816c", 21)];
+  assert.deepEqual(gainForWhite("#9c917f", PAPER, dimEdge), { ok: false, reason: "uneven" });
   // An unnamed white keeps working as before.
   assert.equal(gainForWhite("#ffc080", UNKNOWN_WHITE, flat("#ffc080")).ok, true);
 });
@@ -109,4 +112,10 @@ test("photoWarning puts the tapped spot ahead of a dim photo", () => {
 test("highlightLuminance reads the bright end of a photo", () => {
   assert.ok(highlightLuminance([...flat("#202020", 80), ...flat("#f0f0f0", 20)]) > 0.8);
   assert.ok(highlightLuminance(flat("#404040", 100)) < 0.1);
+});
+
+test("sameInPhoto catches the paint tapped as the white", () => {
+  assert.equal(sameInPhoto("#83816c", "#85806d"), true);
+  assert.equal(sameInPhoto("#83816c", "#9c917f"), false);
+  assert.equal(sameInPhoto("nope", "#9c917f"), false);
 });
