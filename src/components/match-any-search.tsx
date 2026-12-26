@@ -43,16 +43,19 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
   const [search, setSearch] = useState<SearchState>(EMPTY_SEARCH);
   const [matches, setMatches] = useState<MatchState | null>(null);
   const requestId = useRef(0);
+  const hexTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const inputRef = useRef<HTMLInputElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const focusHeading = useRef(false);
 
   const term = query.trim();
   const hex = matchBoxHex(term);
-  const pickedTerm = matches ? pickedLabel(matches.picked) : null;
-  const showingPick = pickedTerm !== null && pickedTerm === term;
+  // A color picked from the list puts its own name in the box.
+  const showingPick = matches?.picked.color ? pickedLabel(matches.picked.color) === term : false;
   const searching = term.length >= 2 && !hex && !showingPick;
   const loading = searching && search.term !== term;
 
-  const loadMatches = useCallback(async (picked: Picked, moveFocus: boolean) => {
+  const loadMatches = useCallback(async (picked: Picked) => {
     const id = ++requestId.current;
     setMatches({ picked, rows: null, failed: false });
     try {
@@ -61,8 +64,7 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
       const body = (await res.json()) as { results: MatchRow[] };
       if (id !== requestId.current) return;
       setMatches({ picked, rows: otherBrandMatches(body.results, picked.color?.brand.slug ?? null), failed: false });
-      trackToolEngagement("match-hub", "complete", picked.color ? `${picked.color.brand.name} ${picked.color.name}` : picked.hex);
-      if (moveFocus) headingRef.current?.focus();
+      trackToolEngagement("match-hub", "complete", picked.color ? pickedLabel(picked.color) : picked.hex);
     } catch {
       if (id === requestId.current) setMatches({ picked, rows: null, failed: true });
     }
@@ -93,22 +95,42 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
   // A full color value needs no list to pick from.
   useEffect(() => {
     if (!hex) return;
-    const timer = setTimeout(() => void loadMatches({ hex, color: null }, false), 400);
-    return () => clearTimeout(timer);
+    hexTimer.current = setTimeout(() => void loadMatches({ hex, color: null }), 400);
+    return () => clearTimeout(hexTimer.current);
   }, [hex, loadMatches]);
 
-  // A picked color puts its own name in the box; that is not another search.
+  // Picking a color or pressing Enter moves focus to the matches as soon as
+  // they appear, since the button that was pressed is gone.
+  const pickedColor = matches?.picked;
+  useEffect(() => {
+    if (!pickedColor || !focusHeading.current) return;
+    focusHeading.current = false;
+    headingRef.current?.focus();
+  }, [pickedColor]);
+
   useSearchTracking(showingPick ? "" : term, hex ? 1 : loading ? null : search.total, "match_hub");
 
   function pick(color: ColorWithBrand) {
-    const picked = { hex: color.hex, color };
-    setQuery(pickedLabel(picked));
-    void loadMatches(picked, true);
+    focusHeading.current = true;
+    setQuery(pickedLabel(color));
+    void loadMatches({ hex: color.hex, color });
+  }
+
+  function submitHex(value: string) {
+    clearTimeout(hexTimer.current);
+    if (matches && !matches.failed && !matches.picked.color && matches.picked.hex === value) {
+      headingRef.current?.focus();
+      return;
+    }
+    focusHeading.current = true;
+    void loadMatches({ hex: value, color: null });
   }
 
   function change(value: string) {
     setQuery(value);
-    // The matches belong to the last color, so they go once the text changes.
+    // The matches belong to the last color, so they go once the text means
+    // something else. A space after the same color value changes nothing.
+    if (matches && !matches.picked.color && matchBoxHex(value) === matches.picked.hex) return;
     requestId.current++;
     setMatches(null);
   }
@@ -122,7 +144,7 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
         role="search"
         onSubmit={(e) => {
           e.preventDefault();
-          if (hex) void loadMatches({ hex, color: null }, true);
+          if (hex) submitHex(hex);
           else if (searching && !loading && search.results.length > 0) pick(search.results[0]);
         }}
       >
@@ -134,6 +156,7 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
             <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
           </svg>
           <input
+            ref={inputRef}
             id="match-any-search"
             type="search"
             value={query}
@@ -155,7 +178,10 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
             <button
               key={example}
               type="button"
-              onClick={() => change(example)}
+              onClick={() => {
+                change(example);
+                inputRef.current?.focus();
+              }}
               className="min-h-11 px-2 font-semibold text-primary underline-offset-4 hover:underline"
             >
               {example}
@@ -276,6 +302,6 @@ export function MatchAnySearch({ brandCount }: { brandCount: number }) {
   );
 }
 
-function pickedLabel({ color, hex }: Picked): string {
-  return color ? `${color.brand.name} ${color.name}` : hex;
+function pickedLabel(color: ColorWithBrand): string {
+  return `${color.brand.name} ${color.name}`;
 }
