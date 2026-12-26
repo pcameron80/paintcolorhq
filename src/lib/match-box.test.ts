@@ -12,8 +12,14 @@ test("color values go to the hex lookup", () => {
 });
 
 test("paint numbers and names stay a search", () => {
-  for (const term of ["968", "7029", "SW 7029", "2138-60", "facade", "agreeable gray", "#zzz", "", "790700", "DE6228", "de6374", "DEFD39", "DEA187"]) {
+  for (const term of ["968", "7029", "SW 7029", "2138-60", "facade", "agreeable gray", "#zzz", "", "790700", "DE6228", "de6374", "DEFD39", "DEFD62", "DEA187", "DEC799", "DE1925", "DE5000", "DE6399"]) {
     assert.equal(matchBoxHex(term), null, term);
+  }
+});
+
+test("values outside the Dunn-Edwards ranges are color values", () => {
+  for (const v of ["DE1234", "DE6400", "DE9999", "DEAD10", "DEA200", "DEC800", "DEFD70"]) {
+    assert.equal(matchBoxHex(v), `#${v.toLowerCase()}`, v);
   }
 });
 

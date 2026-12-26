@@ -1,7 +1,9 @@
 import { parseColorInput } from "@/lib/color-input";
 
-// Dunn-Edwards numbers (DE6228, DEFD39, DEC700) are also six hex digits.
-const DUNN_EDWARDS_NUMBER = /^de[a-f]{0,2}\d{2,4}$/i;
+// Dunn-Edwards is the one brand with six-hex-digit paint numbers: DE1925,
+// DE5000-5999, DE6000-6399, DEA000-199, DEC700-799 and DEFD01-62 (checked in
+// the colors table 2026-12-25). Other DE values are color values.
+const DUNN_EDWARDS_NUMBER = /^de(1925|5\d{3}|6[0-3]\d{2}|a[01]\d{2}|c7\d{2}|fd[0-6]\d)$/i;
 
 /**
  * The color value typed into the /match search box, or null when the text is a
