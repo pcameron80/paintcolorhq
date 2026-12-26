@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getEcosAwinUrl, getSampleLinks, getWallshoppeAwinUrl, getAmazonProductUrl } from "./affiliate";
+import { getEcosAwinUrl, getSampleLinks, getWallshoppeAwinUrl, getAmazonProductUrl, topSampleSid } from "./affiliate";
 import { HEAD_COLOR_PUSH } from "./head-colors";
 
 const info = (
@@ -48,4 +48,10 @@ test("Amazon product link is a tagged /dp/ URL and rejects malformed ASINs", () 
   assert.equal(getAmazonProductUrl("B0ABC12345"), "https://www.amazon.com/dp/B0ABC12345?tag=paintcolorhq-20");
   assert.throws(() => getAmazonProductUrl("b0abc12345"));
   assert.throws(() => getAmazonProductUrl("B0ABC"));
+});
+
+test("top sample button SID keeps the placement first and names the color, within CJ's 64 characters", () => {
+  assert.equal(topSampleSid("phone-top", "rainwashed-6211"), "phone-top-rainwashed-6211");
+  assert.equal(topSampleSid("desktop-top", "swiss-coffee-oc-45"), "desktop-top-swiss-coffee-oc-45");
+  assert.equal(topSampleSid("desktop-top", "x".repeat(80)).length, 64);
 });
