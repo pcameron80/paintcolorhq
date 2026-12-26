@@ -28,7 +28,7 @@ import { getColorEditorial } from "@/lib/color-editorial";
 import { SamplizeOffer } from "@/components/samplize-offer";
 import { getUndertoneDotClass } from "@/lib/undertone-utils";
 import { getRetailerLinks, isAffiliateRetailer } from "@/lib/retailer-links";
-import { getSampleLinks, getSamplizeProductLink, getSamplizeShopLink, SAMPLIZE_OFFER, affiliatizeRetailer, AFFILIATE_ENABLED } from "@/lib/affiliate";
+import { getSampleLinks, getSamplizeProductLink, topSampleSid, getSamplizeShopLink, SAMPLIZE_OFFER, affiliatizeRetailer, AFFILIATE_ENABLED } from "@/lib/affiliate";
 import { TrackPage } from "@/components/track-page";
 import { TrackedLink } from "@/components/tracked-link";
 import { PairingSelector } from "@/components/pairing-selector";
@@ -304,13 +304,13 @@ export default async function ColorPage({ params }: PageProps) {
     sampleLinks.some((l) => l.primary && l.affiliate) ||
     buyRetailerLinks.some((l) => affiliatizeRetailer(l.url).affiliate);
   // Sample action at the top of the page: the same first CTA that leads
-  // "Get this color". A Samplize primary gets its own SID per placement so CJ
+  // "Get this color". A Samplize primary gets its own SID per placement and color so CJ
   // Insights can tell them apart; retailer links have no SID.
-  const topCta = (sid: "phone-top" | "desktop-top") => {
+  const topCta = (placement: "phone-top" | "desktop-top") => {
     const first = shoppingCtas[0];
     if (!first) return null;
     const isSamplize = sampleLinks[0]?.primary && first.key === sampleLinks[0].label;
-    if (isSamplize) return { ...first, href: getSamplizeProductLink(color.slug, color.samplize_handle, sid).url };
+    if (isSamplize) return { ...first, href: getSamplizeProductLink(color.slug, color.samplize_handle, topSampleSid(placement, color.slug)).url };
     // Never lead with a store link right under a "discontinued" notice.
     return color.availability === "discontinued" ? null : first;
   };

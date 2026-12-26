@@ -235,6 +235,15 @@ export function getSamplizeProductLink(
 }
 
 /**
+ * SID for the sample button at the top of a color page: placement first, so
+ * CJ Insights can still total "phone-top" against "desktop-top", then the color
+ * so each sale names the page it came from. CJ caps SIDs at 64 characters.
+ */
+export function topSampleSid(placement: "phone-top" | "desktop-top", colorSlug: string): string {
+  return `${placement}-${colorSlug}`.slice(0, 64);
+}
+
+/**
  * Generic Samplize "shop all samples" link for multi-color contexts (where we
  * can't deep-link one specific color), with a per-surface SID for CJ attribution.
  * Affiliate-wrapped when NEXT_PUBLIC_SAMPLIZE_AFFILIATE_PREFIX is set, else plain.
