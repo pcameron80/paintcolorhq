@@ -5,9 +5,11 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrackPage } from "@/components/track-page";
-import { MatchHubPicker } from "@/components/match-hub-picker";
+import { MatchAnySearch } from "@/components/match-any-search";
 import { ToolCrossSell } from "@/components/tool-cross-sell";
 import { getAllBrands } from "@/lib/queries";
+import { CROSS_BRAND_MOST_SEARCHED } from "@/lib/blog-posts";
+import { closenessLabel } from "@/lib/closeness";
 import { MAJOR_MATCH_BRANDS } from "@/lib/popular-colors";
 import { ogDefaults } from "@/lib/og";
 import { urbanist } from "@/lib/redesign-font";
@@ -17,7 +19,7 @@ export const revalidate = 2592000;
 
 const TITLE = "Paint Color Match: Find Any Color in Another Brand";
 const DESCRIPTION =
-  "Match a paint color from Sherwin-Williams, Benjamin Moore, Behr and 4 more brands to its closest equivalent. Free CIEDE2000 matching across 26,000+ colors.";
+  "Type any paint color name, number or hex code and see its closest match in 13 brands, including Sherwin-Williams, Benjamin Moore and Behr. 26,000+ colors, free.";
 const URL = "https://www.paintcolorhq.com/match";
 
 export const metadata: Metadata = {
@@ -56,10 +58,14 @@ function orderedPairs(): [string, string][] {
   return out;
 }
 
+// The first 12 rows of the site's cross-brand search ranking (Google Ads, US,
+// 12-month average). Search interest, not sales, so the copy must say searched.
+const MOST_SEARCHED = CROSS_BRAND_MOST_SEARCHED.slice(0, 12);
+
 const FAQS = [
   {
     q: "How do I match a paint color to another brand?",
-    a: "Pick the brand your color comes from and the brand you want to buy in, then type the color name or number. Paint Color HQ opens that color's match page, which lists the closest colors in the other brand ranked by how similar they look.",
+    a: "Type the color's name, its number or a hex code in the search box and pick your color from the list. Paint Color HQ shows the closest current color in every other brand we carry, with a plain label for how similar the two look.",
   },
   {
     q: "Can I match Sherwin-Williams paint to Benjamin Moore or Behr?",
@@ -89,6 +95,7 @@ export default async function MatchHubPage() {
   const brands = MAJOR_MATCH_BRANDS.map((slug) => all.find((b) => b.slug === slug))
     .filter((b): b is NonNullable<typeof b> => Boolean(b))
     .map((b) => ({ slug: b.slug, name: b.name }));
+  const otherBrands = all.filter((b) => !MAJOR_MATCH_BRANDS.includes(b.slug));
   const nameOf = (slug: string) => brands.find((b) => b.slug === slug)?.name ?? slug;
   const pairs = orderedPairs().filter(([a, b]) => brands.some((x) => x.slug === a) && brands.some((x) => x.slug === b));
 
@@ -127,17 +134,59 @@ export default async function MatchHubPage() {
             Paint Color Match
           </h1>
           <p className="text-on-surface-variant max-w-2xl leading-relaxed mb-8">
-            Get a paint color match in another brand. Choose where your color comes from and where you want to buy,
-            type the color name or number, and get the matches ranked by how similar they look. Covers {brands.length} major brands
-            and 26,000+ colors.
+            Get a paint color match in another brand. Type any color name, number or hex code to see its closest match in
+            every brand we carry: {all.length} brands and 26,000+ colors.
           </p>
-          <MatchHubPicker brands={brands} />
-          <p className="mt-6 text-sm text-on-surface-variant">
-            Starting from a photo instead?{" "}
-            <Link href="/tools/color-identifier" className="text-primary font-semibold hover:underline underline-offset-4">
-              Match a color from a photo
-            </Link>
-            .
+          <MatchAnySearch brandCount={all.length} />
+          <Link
+            href="/tools/color-identifier"
+            className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-xl border border-primary/20 bg-surface-container-lowest px-5 py-3 font-bold text-primary transition-colors hover:bg-surface-container"
+          >
+            <svg aria-hidden="true" className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6.8 6.2A2.3 2.3 0 0 1 5.2 7.2l-1.1.2A2.3 2.3 0 0 0 2.2 9.6V18a2.3 2.3 0 0 0 2.3 2.3h15a2.3 2.3 0 0 0 2.3-2.3V9.6a2.3 2.3 0 0 0-1.9-2.2l-1.1-.2a2.3 2.3 0 0 1-1.6-1l-.8-1.4a2.2 2.2 0 0 0-1.8-1h-5.2a2.2 2.2 0 0 0-1.8 1l-.8 1.4Z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            Match a color from a photo
+          </Link>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-12 py-14">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-2">Matches for the most searched colors</h2>
+          <p className="text-on-surface-variant max-w-2xl mb-8">
+            Twelve of the most searched paint colors in the US, with the closest color to each in two other brands.
+          </p>
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {MOST_SEARCHED.map((c) => (
+              <li key={`${c.brandSlug}/${c.slug}`} className="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-5">
+                <Link href={`/colors/${c.brandSlug}/${c.slug}`} className="group flex items-center gap-3">
+                  <span className="h-14 w-14 shrink-0 rounded-md border border-outline-variant/30" style={{ backgroundColor: c.hex }} />
+                  <span className="min-w-0">
+                    <span className="block font-headline text-lg font-bold text-on-surface group-hover:text-primary">{c.name}</span>
+                    <span className="block text-sm text-on-surface-variant">{c.brandName} {c.code}</span>
+                  </span>
+                </Link>
+                <ul className="mt-4 space-y-3 border-t border-outline-variant/20 pt-4">
+                  {[c.otherBigBrand, { ...c.behr, brandSlug: "behr", brandName: "Behr" }].map((m) => (
+                    <li key={m.brandSlug}>
+                      <Link href={`/match/${c.brandSlug}/${c.slug}-to-${m.brandSlug}`} prefetch={false} className="group flex items-center gap-3">
+                        <span className="h-10 w-10 shrink-0 rounded-md border border-outline-variant/30" style={{ backgroundColor: m.hex }} />
+                        <span className="min-w-0 text-sm">
+                          <span className="block font-medium text-on-surface group-hover:text-primary">{m.brandName} {m.name} {m.code}</span>
+                          <span className="block text-on-surface-variant">{closenessLabel(m.deltaE)}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-2xl text-sm text-on-surface-variant">
+            Ranked by average monthly US Google searches, December 2025 to November 2026. That is search interest, not sales. The
+            matches are digital, so confirm with a physical sample.{" "}
+            <Link href="/blog/most-popular-paint-colors" className="text-primary underline-offset-4 hover:underline">See the full ranking</Link>.
           </p>
         </div>
       </section>
@@ -160,11 +209,23 @@ export default async function MatchHubPage() {
               </li>
             ))}
           </ul>
+          {otherBrands.length > 0 && (
+            <p className="mt-6 max-w-2xl text-sm text-on-surface-variant">
+              The search box also covers{" "}
+              {otherBrands.map((b, i) => (
+                <span key={b.slug}>
+                  {i > 0 && (i < otherBrands.length - 1 ? ", " : " and ")}
+                  <Link href={`/brands/${b.slug}`} className="text-primary underline-offset-4 hover:underline">{b.name}</Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </div>
       </section>
 
       {/* The page's one ad: after the brand-pair list, well below the match
-          picker (never inside the tool). */}
+          search box (never inside the tool). */}
       <AdUnit slot="matchIndexAfterPairs" />
 
       <section className="px-6 md:px-12 py-14">
